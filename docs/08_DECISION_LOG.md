@@ -1,0 +1,213 @@
+# 08 — Decision Log
+
+> Lưu trữ tập trung mọi quyết định kỹ thuật, sản phẩm và quy trình để các phiên AI agent sau kế thừa chính xác, không hỏi lại hoặc tự ý đảo ngược quyết định đã chốt.
+
+---
+
+## 1. Quyết định đã xác nhận (Confirmed Decisions)
+
+| Mã | Ngày | Hạng mục | Quyết định | Căn cứ / Người duyệt |
+| :-- | :-: | :--- | :--- | :--- |
+| `D-PRE-01` | 2026-12-09 | Phạm vi công cụ AI | Cài đặt & sử dụng 6 bộ Skill + 3 MCP mới (`playwright`, `chrome-devtools`, `codegraph`) + `playwright` CLI/framework + `webanalyze`; giữ nguyên `rea@6.7.0`, `notebooklm`, `figma`. | PO phê duyệt PRE-00 (`docs/tools/INSTALLATION_REPORT.md`) |
+| `D-PRE-02` | 2026-12-09 | Loại trừ `craft-anything` & `SoduWork` | Không cài `craft-anything` (early alpha, trùng `rea`, lỗi tải/thiếu CLI rời cho Windows) và không cài `SoduWork` (nền tảng độc lập ~398 MB, không tích hợp Skill/MCP Antigravity). | PO phê duyệt PRE-00 (`docs/tools/TOOL_COMPATIBILITY.md`) |
+| `D-PRE-03` | 2026-12-09 | Quyền riêng tư & Telemetry | Tắt mặc định telemetry cho `codegraph` (`telemetry off` + `--no-telemetry`) và `chrome-devtools-mcp` (`--no-usage-statistics --no-performance-crux`); không tự gọi API trả phí. | Yêu cầu PRE-00 §5 (`docs/tools/TOKEN_OPTIMIZATION_POLICY.md`) |
+| `D-T00-01` | 2026-12-09 | Ranh giới sản phẩm | Website **chỉ chuyên luyện đề TOEIC Listening & Reading**; loại bỏ khóa học, Speaking & Writing, giao tiếp, mạng xã hội, diễn đàn. | Yêu cầu PO tại TASK 00 |
+| `D-T00-02` | 2026-12-09 | Trì hoãn chốt Tech Stack tới TASK 07 | **Chưa chốt** framework/database ở giai đoạn này; quyết định ở `TASK 07.01 (ADR-001)` dựa trên bằng chứng PRD & ngân sách. | Yêu cầu TASK 00 & CR-01 §8 |
+| `D-T00-03` | 2026-12-09 | Cơ chế cổng phê duyệt (Stage-Gate) | Không tự động chuyển giữa các TASK lớn (`G0` → `G10`). | Yêu cầu TASK 00 & CR-01 §8 |
+| `D-T00-04` | 2026-12-09 | Bảo mật đáp án & lưu bài kép | Không trả đáp án đúng/lời giải xuống client trước khi nộp; lưu tiến trình kép (local + server idempotent). | Nguyên tắc kiến trúc (R-05, R-06) |
+| `D-T01-01` | 2026-12-09 | Chuẩn hóa cấu trúc `research/` | Áp dụng 7 thư mục con trong `research/` và 11 báo cáo `research/environment/01..11`. | TASK 01 |
+| `D-T01-02` | 2026-12-09 | Phân vai công cụ nghiên cứu chính thức | Browser Agent *(chính UI/UX)*, Chrome DevTools MCP *(chính CSS/Network/Audio/Perf)*, Playwright MCP & REA *(bổ trợ)*, Webanalyze *(header nhanh)*. | Thực nghiệm TASK 01 (`10_RESEARCH_TOOL_STRATEGY.md`) |
+| `D-CR01-01` | 2026-12-09 | **Framework First – Content Later** *(đóng `D-PO-02`)* | Xây dựng toàn bộ bộ khung website hoàn chỉnh trước bằng dữ liệu mẫu tự tạo gắn nhãn **`DEMO` / `TEST DATA`** (gồm Full Test 200 câu, Practice, Mini Test); PO bổ sung kho đề thật sau qua Admin. | **CHANGE REQUEST 01** (PO) |
+| `D-CR01-02` | 2026-12-09 | **Data-Driven Architecture & Exam Versioning** | Tuyệt đối không hardcode câu hỏi, đáp án, bộ đề, đường dẫn audio/ảnh hoặc lời giải; hỗ trợ Part 1–7, câu đơn & nhóm câu (3/4 đáp án), bulk import, validation trước publish, và phiên bản đề bất biến (`test_version`). | **CHANGE REQUEST 01** §3 |
+| `D-CR01-03` | 2026-12-09 | **Rút gọn nghiên cứu website (`TASK 02–03`)** | Rút gọn `TASK 02` & `TASK 03` từ 11 xuống **5 chuyên đề/site** tập trung vào UI/UX, luồng nghiệp vụ và kiến trúc các Engine; bỏ khảo sát số lượng đề và nội dung câu hỏi. | **CHANGE REQUEST 01** §2 & §6 |
+| `D-CR01-04` | 2026-12-09 | **Chốt danh mục 24 Modules & 5 Waves** *(đóng `D-PO-06`, `D-PO-07`)* | Toàn bộ 24 module (`M01`–`M24` + `M00` schema/seed) được đưa vào phạm vi triển khai theo **5 Waves**, trong đó **Admin & Import (`M17`–`M22`)** xây ở **Wave 2** trước **Learner Runtime (`Wave 3`)**. `M14` thiết kế data-driven gắn với đề, không dùng API từ điển trả phí. | **CHANGE REQUEST 01** §4 & Kế hoạch đã duyệt |
+
+---
+
+## 2. Quyết định còn mở chờ Product Owner phê duyệt (Open PO Decisions)
+
+| Mã | Câu hỏi quyết định | Phương án & Đề xuất của Team | Cần chốt trước |
+| :-- | :--- | :--- | :-: |
+| `D-PO-01` | **Tên sản phẩm & tên miền dự kiến**? | Giữ tên làm việc `TOEIC Practice` trong tài liệu nội bộ cho tới khi PO chốt thương hiệu độc lập. | TASK 06 / TASK 10 |
+| `D-PO-03` | **Mô hình kinh doanh** (miễn phí / freemium / nội bộ)? | Thiết kế sẵn cờ `access_tier` trên dữ liệu đề thi để linh hoạt mở rộng, chưa gắn cổng thanh toán ở bản khung đầu. | TASK 05 |
+| `D-PO-04` | **Ngân sách hạ tầng hàng tháng** tối đa? | Đề xuất mức tối ưu chi phí (\$0–\$50/tháng) với storage audio ít phí egress; chốt cùng stack ở `ADR-001`. | **TASK 07** |
+| `D-PO-05` | **Quy mô người dùng mục tiêu** giai đoạn đầu? | Thiết kế mặc định cho quy mô vừa (1.000–20.000 MAU, 50–500 thi đồng thời). | TASK 07 |
+| `D-PO-08` | **Phương thức đăng nhập** (`M03`)? | Đề xuất Email/Password + Google OAuth. | TASK 05 / TASK 07 |
+| `D-PO-09` | Có cho phép **làm thử Guest** ở bản khung đầu không? | **ĐÃ CHỐT (`D-T02.1-01`)**: Cho phép làm bài không cần đăng nhập (Guest mode với lưu tiến trình cục bộ). | ĐÃ ĐÓNG (`TASK 02.1`) |
+| `D-PO-10` | Có khởi tạo **Git repository cục bộ** (`git init`) cho `D:\TOEIC-PRACTICE` không? | **Khuyến nghị: CÓ** (cục bộ, chưa đẩy remote). | **Trước TASK 02 / 08** |
+| `D-PO-11` | Ở TASK 06, duyệt thiết kế qua **HTML Prototype** hay **Figma**? | **Khuyến nghị: HTML Prototype + Design Tokens** trong `design/`. | TASK 06 |
+| `D-PO-12` | **Đăng nhập thủ công khi vào phòng thi ở `TASK 02` & `TASK 03`**? | **ĐÃ CHỐT (`D-T02.1-01`)**: Không đăng nhập (`"không cần đăng nhập cài chế độ không cần đăng nhập"`); phòng thi sau login ghi nhận `NOT VERIFIED`. | ĐÃ ĐÓNG (`TASK 02.1`) |
+| `D-T02.1-01` | Phạm vi xác thực `TASK 02.1` & chế độ Guest cho `TOEIC-PRACTICE` | Giữ trạng thái chưa đăng nhập trên Đậu English / ByeTOEIC; thiết kế `TOEIC-PRACTICE` hỗ trợ Guest / Không cần đăng nhập. | ĐÃ CHỐT (`TASK 02.1`) |
+| `D-T02.2-01` | Kiến trúc lõi Audio/Timer/Session (`TASK 02.2`) | Chuẩn hóa `AudioTrackSpec` (hỗ trợ cả file rời & timestamp sprite), `TimerEngine` dựa trên `deadline_at` (chống drift), `SessionEngine` lưu kép `IndexedDB` + Server sync theo `revision` & `BroadcastChannel` khóa multi-tab. | ĐÃ CHỐT (`TASK 02.2`) |
+| `D-T02.3-01` | Kiến trúc Scoring, Conversion & Review (`TASK 02.3`) | Chấm điểm rule-based (không dùng AI), `ScoreConversionVersion` tách riêng với fallback điểm thô, Review tái sử dụng `QuestionRenderer` và hiển thị an toàn khi thiếu lời giải/transcript/bản dịch; luyện lại câu sai không sửa điểm bài thi gốc. | ĐÃ CHỐT (`TASK 02.3`) |
+| `D-T02.4-01` | Analytics, Recommendation & Đóng Giai đoạn Nghiên cứu (`TASK 02.4`) | Tách rạch ròi `Full Test` vs `Practice` vs `wrong_retry`, ngưỡng `>= 15` câu để gắn nhãn Part yếu, 8 quy tắc đề xuất không dùng AI trả phí, phân kỳ MVP (Exam loop + Guest + Admin/Import) vs Phase 2 (Full Analytics/Charts/Recs), và hợp nhất hoàn tất `TASK 02/03` qua `02.1`–`02.4` + `research/final/`. | ĐÃ CHỐT (`TASK 02.4`) |
+
+
+## 3. TASK 03 — Điều phối và đề xuất chờ duyệt
+
+| Mã | Ngày | Trạng thái | Nội dung |
+| --- | --- | --- | --- |
+| D-T03-01 | 2026-12-09 | Chỉ thị nhiệm vụ của PO | Yêu cầu hiện hành giao PRD cho TASK 03 và chỉ thực hiện TASK 03. Hồ sơ ByeTOEIC thuộc nghiên cứu TASK 02 hợp nhất. |
+| D-T03-02 | 2026-12-09 | Đề xuất chờ G3 | P0/P1 cho MVP; P2/P3 cho các pha sau. Dashboard cơ bản ở MVP, Analytics đầy đủ ở Phase 2. |
+| D-T03-03 | 2026-12-09 | Chờ PO | G2.4 chưa có xác nhận trong hồ sơ; G3 chờ duyệt, TASK 04 chưa mở. Việc sử dụng G5 sau G4 chờ xác định. ADR-001 giữ tại TASK 07 theo D-T00-02. |
+
+[Open Decisions](product/12_OPEN_DECISIONS.md) ghi chi tiết phương án. Hạn “TASK 05” trong các D-PO cũ là mốc PRD của kế hoạch trước; dùng hạn ở OD-01–10 cho hồ sơ trình duyệt hiện tại. Các quyết định đã chốt về Guest, Framework First và versioning tiếp tục áp dụng.
+
+
+## 4. Change Request 02 — Reading First
+
+| Mã | Ngày | Trạng thái | Quyết định |
+| --- | --- | --- | --- |
+| D-CR02-01 | 2026-12-09 | PO xác nhận | Phase 1 phát hành Reading Part 5–7, Full Reading 100 câu/75 phút, Analytics Reading, Review và Admin. Phase 2 tích hợp Listening, audio, Full L&R 200 câu và tổng điểm 990. Điều chỉnh thứ tự, DEMO và phân kỳ ở D-CR01-01/04 và D-T02.4-01; giữ nguyên data-driven, versioning và Guest. |
+| D-CR02-02 | 2026-12-09 | PO xác nhận | Mini Reading thuộc MVP. Dùng preset từ dữ liệu, giữ nhóm câu và chấm điểm thô. |
+| D-CR02-03 | 2026-12-09 | Lộ trình cập nhật theo CR-02 | TASK 04R–15R thay kế hoạch cũ sau PRD. Lát cắt 12R đi trước 07R và 12R hoàn thiện trước 13R. 05R kế nhiệm phạm vi kiến trúc TASK 07 cũ; nguyên tắc D-T00-02 được giữ, công nghệ chỉ được chốt khi PO duyệt ADR-001 ở 05R. |
+| D-CR02-04 | 2026-12-09 | Chờ PO mở task | G2.4 và G3 chưa có ghi nhận phê duyệt. CR-02 chỉ cập nhật hồ sơ. TASK 04R chỉ bắt đầu sau chỉ thị tiếp theo của PO. |
+
+[Phạm vi Reading](product/READING_FIRST_SCOPE.md) · [Báo cáo CR-02](product/CHANGE_REQUEST_02_REPORT.md). Các mốc TASK cũ ở mục 1–3 giữ để tra quyết định lịch sử. D-PO-11 vẫn chờ chọn định dạng duyệt thiết kế ở 04R.
+
+## 5. TASK 04R — Quyết định thiết kế đang trình duyệt
+
+| Mã | Ngày | Trạng thái | Quyết định |
+| --- | --- | --- | --- |
+| D-04R-01 | 2026-12-09 | Chỉ thị thực hiện 04R của PO | Brief trực tiếp mở riêng 04R. Giữ lịch sử G2.4/G3, không suy ra phê duyệt nghiên cứu hoặc PRD từ lệnh mở prototype. |
+| D-04R-02 | 2026-12-09 | Thiết kế đề xuất | Reading Studio dùng cobalt, nền giấy, sans giao diện và serif passage; hai panel ở desktop/tablet, xếp dọc mobile, dialog navigator ở màn hẹp. |
+| D-04R-03 | 2026-12-09 | Quy ước prototype | HTML/CSS/JavaScript độc lập và tokens CSS để duyệt, chưa chọn framework production. Mini Reading theo CR-02; Full biểu diễn 100 vị trí với 12 câu có nội dung. Có điểm thô khi thiếu bảng hợp lệ, ưu tiên đề cương Reading thay cho brief L&R cũ. |
+| D-04R-04 | 2026-12-09 | Chờ PO | D-PO-11 được đáp ứng bằng bản HTML để xem thử; định dạng bàn giao dài hạn, thiết kế và việc mở 05R cần PO duyệt. |
+
+[Bản bàn giao thiết kế](design/reading/11_DEVELOPMENT_HANDOFF.md) · [Kiểm chứng](design/reading/12_VERIFICATION_REPORT.md).
+
+## 6. TASK 05R — Chính sách xác nhận và ADR đề xuất
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-05R-01 | PO xác nhận | Mục tiêu hạ tầng Reading 50 USD/tháng, tính riêng tên miền. Chốt quy mô/overage sau đo tải. |
+| D-05R-02 | PO xác nhận | Phiên timed của Guest và Learner chỉ chấm đáp án server đã tiếp nhận hợp lệ trước hạn. Đồng bộ đến muộn không được tính; UI phân biệt local và server ACK. |
+| D-05R-03 | PO xác nhận | Hoãn chuyển phiên/lịch sử Guest vào tài khoản sau MVP; giữ Guest luyện theo quyền phiên riêng. |
+| D-05R-04 | Đề xuất chờ duyệt | Next.js/TypeScript, Supabase/PostgreSQL/Auth/Storage, Vercel tham chiếu và modular monolith. ADR-001 chưa Approved. |
+| D-05R-05 | Chỉ thị PO mở riêng 05R | Thực hiện tài liệu/nháp trong phạm vi brief; trạng thái G2.4/G3 và 04R không thay đổi. 06R cần ủy quyền riêng. |
+
+[ADR-001–006](architecture/22_ARCHITECTURE_DECISION_RECORDS.md) · [Kiểm nghiệm hồ sơ](architecture/23_ARCHITECTURE_ACCEPTANCE_REPORT.md).
+
+## 7. TASK 06R.1 — Architecture approval và Foundation
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-06R1-01 | PO phê duyệt có điều kiện | Thông qua hướng ADR-001: Next.js/React/TypeScript strict, PostgreSQL, Supabase, REST BFF và modular monolith; chỉ mở 06R.1. Vercel là hosting tham chiếu, chưa cấp quyền triển khai hay mua dịch vụ. Thay trạng thái “chờ duyệt” của D-05R-04 về định hướng; phiên bản chốt sau kiểm tương thích. |
+| D-06R1-02 | PO xác nhận | D-PO-10: khởi tạo Git local sau .gitignore, không commit/remote. Dùng Supabase local cho nghiệm thu Auth/migration, không cấp cloud. |
+| D-06R1-03 | Đã triển khai nền tảng | Schema private, role runtime giới hạn RLS/column grants và kiểm danh tính phía server. Guest tiếp tục nằm ở quyết định riêng; chưa có Guest endpoint hoặc merge. DEMO dùng shape validator, chưa seed vào DB. |
+| D-06R1-04 | Chờ nghiệm thu tích hợp | Host thiếu Docker/Podman; PGlite kiểm DDL/grants trong PostgreSQL nhúng. Ca Supabase local chưa chạy. Chưa cấp lệnh TASK 06R.2. |
+
+[Foundation](implementation/06R.1_FOUNDATION_REPORT.md) · [Kiểm thử](implementation/06R.1_TEST_REPORT.md).
+
+## 8. TASK 06R.2 — Content Foundation
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-06R2-01 | PO giao 06R.2 | Dùng Supabase local để nghiệm thu, với phạm vi Reading và stack đã duyệt. |
+| D-06R2-02 | Đã triển khai | JSON Schema v1 hỗ trợ cả gói độc lập và gói legacy với test đích. Server cấp version, ghim validation theo revision và giữ lịch sử. Catalog dùng projection Published riêng. |
+| D-06R2-03 | Chờ nghiệm thu | PostgreSQL native local đã xác minh migration, nghiệp vụ, quyền SQL và API. Supabase Auth và Storage còn cần runtime Docker hoặc Podman. 06R.3 chờ PO mở riêng. |
+
+[Bàn giao](implementation/06R.2_CONTENT_FOUNDATION_REPORT.md) · [Kiểm thử](implementation/06R.2_TEST_REPORT.md)
+
+## 9. TASK 07R — Production UI và Reading Test Engine
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-07R-01 | PO giao TASK 07R | Gộp Application Shell 06R.3 và Reading Test Engine 07R. Kế thừa thiết kế 04R, PostgreSQL và Supabase. |
+| D-07R-02 | Đã triển khai | Guest có cookie riêng và chỉ mở đề công khai. Learner dùng identity Supabase. Manifest và deadline do server cấp. Phiên giữ test version cũ khi đề có bản mới. |
+| D-07R-03 | Đã triển khai | Practice theo một hoặc nhiều Part, với tùy chọn không giới hạn hoặc các mốc thời lượng được server xác nhận. Mini Reading dùng preset từ PRD. Nộp bài và tự nộp nằm ở task sau. |
+| D-07R-04 | Chờ nghiệm thu | SQL và Guest E2E chạy trên PostgreSQL local. Supabase Auth và Storage cần runtime container để chạy E2E Learner. Chờ PO mở task tiếp theo sau nghiệm thu. |
+
+[Bàn giao](implementation/07R_IMPLEMENTATION_REPORT.md) · [Kiểm thử](implementation/07R_TEST_REPORT.md)
+
+## 10. TASK 07R-AUDIT — Bằng chứng và thứ tự ưu tiên
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-07RA-01 | Điều khoản đã xác minh | Không mở phiên sau đăng nhập bằng công cụ tự động trên hai website tham khảo. Bằng chứng thay thế cần là mô tả hoặc ảnh đã che nội dung được phép chia sẻ. |
+| D-07RA-02 | Đề xuất, chờ PO | Xử lý nghiệm thu Learner/ảnh và khôi phục bài trước, sau đó nộp/chấm, Review và quản lý học tập. Backlog dùng PRD và bằng chứng dự án. |
+| D-07RA-03 | Giữ quyết định phạm vi | Giữ chữa sau nộp và đa dạng chế độ Reading. Khoảng thiếu sau đăng nhập ở hai website không được tính là phát hiện đã xác minh. |
+
+[Ma trận](../research/authenticated-audit/03_FEATURE_COMPARISON_MATRIX.md) · [Backlog](../research/authenticated-audit/06_UPDATED_IMPLEMENTATION_BACKLOG.md)
+
+## 11. TASK 08R — Timer, Session và Auto Save
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-08R-01 | Đã triển khai theo D-05R-02 | Phiên timed của Guest và Learner chỉ tính batch server chấp nhận hợp lệ trước deadline. Draft chưa ACK sau hạn giữ trên thiết bị và có trạng thái rõ. |
+| D-08R-02 | Đã triển khai | Một lease server theo phiên, cùng revision và idempotency theo batch. Chồng lấn cùng trường cần lựa chọn; trường độc lập có thể rebase. Web Locks và BroadcastChannel phối hợp các tab cùng trình duyệt. |
+| D-08R-03 | Đã triển khai | Timeout ghi latch `locked` và một yêu cầu chờ nộp với snapshot đã khóa. Không thay đổi phạm vi nộp thủ công, Scoring và Review của giai đoạn tiếp theo. |
+| D-08R-04 | Chờ Auth end-to-end | Dùng PostgreSQL native kiểm Guest, quyền SQL và worker. Supabase Auth cần runtime local. Giữ NOT VERIFIED cho phần audit tham khảo sau đăng nhập. |
+
+[Bàn giao 08R](implementation/08R_IMPLEMENTATION_REPORT.md) · [Kiểm thử 08R](implementation/08R_TEST_REPORT.md)
+
+## 12. TASK 09R–10R — Nộp, chấm và Review
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-09R10R-01 | Chỉ thị PO | Gộp Submission & Scoring Engine với Review Engine cho Reading Part 5–7. Giữ điều kiện chuyển giai đoạn và phạm vi CR-02. |
+| D-09R10R-02 | Đã triển khai | Nộp tay dùng revision đã được máy chủ xác nhận, cùng khóa hàng với autosave/timeout. Submission và result duy nhất theo session. Hàng đợi dùng lease/token 30 giây và 5 lần thử tự động trước khi chủ phiên yêu cầu chấm lại. |
+| D-09R10R-03 | Đã triển khai theo BR-12 | Bảng hợp lệ có nguồn và đủ 101 mốc raw 0–100, được duyệt, đơn điệu theo bội số 5 trong thang 5–495. Ghim bảng lúc khóa theo ưu tiên đề → bộ → mặc định. Đề mặc định có điểm thô nếu chưa có bảng. |
+| D-09R10R-04 | Đã triển khai | Kết quả và lời giải giữ version cũ. Làm lại tạo phiên mới từ manifest ghim, kể cả khi kho phát hành version mới. Luyện lại câu sai của kết quả dành cho tài khoản và không tính câu bỏ trống vào sổ sai. |
+| D-09R10R-05 | Chờ nghiệm thu Auth | PostgreSQL native xác minh quyền role, scoring và phiên Guest. Supabase Auth/Storage local cần runtime để chạy ca Learner và ảnh riêng. TASK 11R chờ chỉ thị PO. |
+
+[Bàn giao 09R–10R](implementation/09R-10R_IMPLEMENTATION_REPORT.md) · [Kiểm thử](implementation/09R-10R_TEST_REPORT.md)
+
+## 13. TASK 11R — Quản lý học tập Reading
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-11R-01 | Chỉ thị PO | Triển khai Dashboard, lịch sử, thống kê, sổ câu sai và sổ từ vựng. |
+| D-11R-02 | Đã triển khai | Độ chính xác tổng hợp lấy tổng đúng chia tổng câu trong manifest. Trung bình theo lượt hiển thị riêng. Mặc định dùng Full, Mini và Practice. Wrong retry có bộ lọc riêng. Nhóm kỳ theo Asia/Ho_Chi_Minh. |
+| D-11R-03 | Đã triển khai | Luyện lại theo từng version, dùng engine và manifest riêng. Trạng thái ôn dựa trên lượt luyện thực tế. Ngưỡng gợi ý Part kế thừa tối thiểu 15 câu, với tỷ lệ dưới 60% theo ma trận đề xuất. |
+| D-11R-04 | Chờ nghiệm thu | Đã chạy PostgreSQL native và Chromium với dịch vụ Auth thử nghiệm. E2E trên Supabase Auth/Storage local còn chờ runtime. TASK 12R chờ PO. |
+
+## 14. CR-03 và TASK 12R — Quản lý nội dung cá nhân
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-12R-01 | Chỉ thị PO · Đã triển khai | Giới hạn ứng dụng vào một UUID Owner do Auth xác minh. Giữ actor hiện có khi dùng cùng UUID. Tắt Guest và đăng ký công khai. |
+| D-12R-02 | Đã triển khai | XLSX chuyển sang canonical JSON và dùng chung pipeline kiểm tra, phiên bản và xuất bản. Xuất gói JSON kèm ảnh có checksum. |
+| D-12R-03 | Đã triển khai | Ghi chú Review đưa Owner về trình soạn. Sửa phiên bản đã xuất bản đi qua bản nháp mới. Bảng quy đổi chỉ được nhập với nguồn và đủ các mốc hợp lệ. |
+| D-12R-04 | Đã kiểm trên PostgreSQL native | Sao lưu schema Reading và ảnh theo snapshot. Tài khoản Auth và cấu hình lưu riêng. Đã thử restore vào database mới và xác minh số lượng bản ghi, ảnh và checksum. |
+| D-12R-05 | Chờ nghiệm thu Supabase local | Chromium đã đi hết luồng zero-code với dịch vụ Auth thử nghiệm. Supabase Auth và Storage thật cần runtime container. TASK 13R chờ PO. |
+
+[Bàn giao 12R](implementation/12R_IMPLEMENTATION_REPORT.md) · [Kiểm thử 12R](implementation/12R_TEST_REPORT.md)
+
+## 15. TASK 13R — Nghiệm thu bộ khung Reading
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-13R-01 | Đã kiểm local | Tái tạo database từ migration. Đề Full mới được thêm vào kho trống trên cùng bản build. V2 thay cho lượt mới, V1 giữ điểm và Review theo dữ liệu đã ghim. |
+| D-13R-02 | Đã sửa | Dùng lại CSRF còn hiệu lực. Thu hồi ảnh ngoài PostgreSQL khi import bị rollback. Điều hướng khách tới Login và giảm truy vấn hồ sơ Owner đã có. |
+| D-13R-03 | Chờ xác minh provider | Nghiệm thu dựa trên PostgreSQL native, Chromium và dịch vụ Auth thử nghiệm. Xác minh Supabase Auth và Storage thật phụ thuộc Docker hoặc Podman. |
+| D-13R-04 | Chờ Product Owner | Giữ phạm vi Reading cá nhân. Listening, Hosting và giai đoạn tiếp theo theo chỉ thị riêng. |
+
+[Nghiệm thu 13R](implementation/13R_FINAL_ACCEPTANCE_REPORT.md)
+
+## 16. TASK FINAL — Bàn giao vận hành Windows
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-FINAL-01 | Đã bàn giao | Launcher Windows chạy stack local và website, dùng chế độ lưu dữ liệu hiện tại. Mở trình duyệt sau bootstrap. Stop mặc định xử lý process được ghi nhận. |
+| D-FINAL-02 | CONDITIONAL PASS | Build, luồng Owner, kho trống, Full zero-code và backup/restore kiểm trên môi trường thử. Supabase Auth/Storage thật chờ runtime container. |
+
+## 17. CR-04 — Truy cập trực tiếp
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-CR04-01 | PO phê duyệt · Đã triển khai | Dashboard và quản lý đề truy cập trực tiếp trên loopback. Bỏ Auth website theo chỉ thị CR-04. |
+| D-CR04-02 | Đã triển khai | Chọn một hồ sơ trong schema Reading. Giữ Actor ID cũ và tất cả khóa ngoại. Khi có nhiều ứng viên, dùng UUID từ cấu hình cũ trước lần mở đầu tiên. |
+| D-CR04-03 | Đã triển khai | Giữ role PostgreSQL riêng cho phòng thi, soạn đề và worker, kiểm tra Host, Origin và CSRF. Website xác minh kho ảnh cấu hình trên loopback và dùng bucket riêng nếu chọn Supabase Storage. |
+
+[Báo cáo và bằng chứng kiểm thử](implementation/CR04_REMOVE_AUTHENTICATION_REPORT.md)
+
+## 18. CR-05 — Redesign Reading
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-CR05-01 | PO giao · Đã triển khai | Dùng nhận diện xanh đậm/xanh lá riêng. Ưu tiên không gian đọc Part 7, chữa đề cạnh dẫn chứng và mở đúng Part từ kho. |
+| D-CR05-02 | Đã triển khai | Phân loại theo năm xuất bản tại Việt Nam vì schema chưa có năm gốc của đề. Tiến độ từng đề tổng hợp các bản đã làm theo Actor ID. Chỉ bổ sung hàm đọc kho đề. |
+| D-CR05-03 | Đã kiểm thử | Giữ truy cập trực tiếp, quy trình import, phiên thi, tính điểm và lưu tiến độ hiện có. Ảnh tham khảo công khai dùng để đối chiếu bố cục. |
+
+[Báo cáo redesign](design/CR05_REDESIGN_REPORT.md) · [Hồi quy](implementation/CR05_TEST_REPORT.md)

@@ -1,0 +1,28 @@
+{
+  "freshDatabase": true,
+  "readingStatistics": {
+    "profiles": 4,
+    "test_collections": 3,
+    "test_versions": 12,
+    "question_groups": 83,
+    "questions": 353,
+    "passages": 128,
+    "answer_keys": 353,
+    "question_explanations": 23,
+    "option_explanations": 3,
+    "passage_translations": 6,
+    "evidence_refs": 10,
+    "media_assets": 6,
+    "version_assets": 4,
+    "exam_sessions": 54,
+    "exam_results": 43,
+    "wrong_answer_records": 23,
+    "saved_questions": 1,
+    "user_vocabulary": 1
+  },
+  "matchingTableDigests": 18,
+  "imagesWithMatchingSha256": 6,
+  "readHistoricalResultAndReviewAsRestrictedRole": true,
+  "latestVersionAvailableInCatalog": true,
+  "readingSchemaOnly": true
+}

@@ -1,0 +1,7 @@
+# 13 — Submission và Scoring Engine
+
+Input gồm `exam_sessions`, manifest câu, đáp án đã chấp nhận và key đúng version. Lock session row; quyết định mode/cause/revision, khóa đúng một `exam_submissions` (PK session_id) và ghim conversion version. Đáp án chỉ mutable khi in_progress và trước hạn, sau khóa trở thành snapshot logic chỉ đọc. Chỉ một logical result per session.
+
+Worker claim submission chưa xử lý với lease, retry với số lần/thời gian, và transaction result: khóa hàng submission, kiểm result đã có, tạo `exam_results`, `part_results`, `question_results`, upsert wrong-answer counters của Learner đúng một lần, chuyển Completed, đánh processed. Nếu worker crash giữa chừng, transaction rollback và lease hết hạn để lần khác làm tiếp. Queue ở DB cho at-least-once; unique constraint cho kết quả observable duy nhất. Guest không cập nhật sổ học tài khoản.
+
+Mỗi câu manifest: không có đáp án → unanswered; ordinal trùng key → correct; còn lại incorrect. Không tính câu ngoài manifest. Tỷ lệ là correct / total × 100; UI làm tròn 1 chữ số, API có thể giữ số chính xác hơn. Đo durationMs theo active segments cho untimed; timed theo mốc khóa capped ở deadline. Chỉ Full Reading 100 câu dùng bảng raw 0–100 đủ và đơn điệu, thang 5–495 bội 5; ưu tiên đề, bộ đề, mặc định đã duyệt. Lock chọn theo thời điểm khóa và giữ conversion_version_id, điểm số và brief source. Nếu không có bảng phù hợp, estimatedReading null, trả điểm thô và label UI rõ. Mini/Practice/retry không quy đổi. Không dùng AI; không tạo điểm 990 cho Reading. [Test vector](19_TESTING_STRATEGY.md).

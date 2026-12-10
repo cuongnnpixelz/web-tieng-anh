@@ -1,0 +1,19 @@
+# 01 — Website Comparison: Scoring, Review & Study Tools
+
+> **Task**: `TASK 02.3 – SCORING ENGINE & REVIEW ENGINE RESEARCH`  
+> **Scope**: Publicly observable features & promises on `dauenglish.com/mock-test` and `byetoeic.com/mock-test` (unauthenticated per `D-T02.1-01`).  
+> **Evidence Tagging**: `VERIFIED` | `INFERRED` | `NOT VERIFIED` | `NOT AVAILABLE`
+
+---
+
+## 1. Feature Comparison Matrix
+
+| Chức năng | Đậu English | ByeTOEIC | Hành vi đã quan sát | Ưu điểm | Nhược điểm | Evidence ID | Giải pháp đề xuất cho TOEIC-PRACTICE |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Submission & Auto-Scoring** | `VERIFIED` (mô tả công khai) / `NOT VERIFIED` (UI nộp bài thực tế) | `VERIFIED` (mô tả công khai) / `NOT VERIFIED` (UI nộp bài thực tế) | Đậu English nêu *"Nộp bài là có điểm ngay"*; ByeTOEIC nêu *"Hệ thống tự động chấm điểm theo thang điểm TOEIC chuẩn"*. | Cả 2 đều cam kết chấm tự động tức thì sau nộp bài. | Luồng xác nhận nộp bài, cảnh báo bỏ trống, xử lý mất mạng sau login đều bị chặn bởi cổng đăng nhập. | `EV-01`, `EV-02`, `EV-03`, `EV-04` | Xây `SubmissionManager` idempotent (chống nộp trùng, khóa phiên thi, retry an toàn) + hỗ trợ cả Guest và Authenticated. |
+| **Score Display & Conversion** | `VERIFIED` (`Điểm số` button trên card) / `NOT VERIFIED` (chi tiết quy đổi) | `VERIFIED` (mô tả *"thang điểm TOEIC chuẩn"*) / `NOT VERIFIED` (bảng quy đổi) | Không thể xem công thức/bảng quy đổi nội bộ từ bên ngoài. | — | Không phân biệt rõ công khai giữa *"điểm ước tính"* và *"điểm ETS chính thức"*. | `EV-01`, `EV-03` | Tách rõ **Điểm thô**, **Tỷ lệ %**, **Điểm TOEIC ước tính** (gắn `ScoreConversionVersion`) và hiển thị miễn trừ; fallback điểm thô nếu thiếu bảng quy đổi. |
+| **Result Breakdown & Analytics** | `NOT VERIFIED (Blocked by Login Gate)` | `NOT VERIFIED (Blocked by Login Gate)` | Tab `Tiến độ` Đậu English chặn bằng *"Đăng nhập để xem tiến độ"*. | — | — | `research/screenshots/01`–`06` | `ResultAnalyzer` thống kê đúng/sai/bỏ trống, L/R, từng Part 1–7, thời gian làm bài, Part yếu & gợi ý ôn. |
+| **Review Engine (Giải thích, Dịch, Transcript)** | `VERIFIED` (mô tả công khai) / `NOT VERIFIED` (màn hình chữa đề) | `VERIFIED` (tab `Luyện tập` nêu xem đáp án & giải thích ngay) / `NOT VERIFIED` (màn hình chữa đề) | Đậu English Detail nêu *"xem lại từng câu kèm giải thích và bản dịch"*. | Cả 2 định hướng giải thích + bản dịch ngay trên hệ thống. | Chưa kiểm chứng được UI Part 1–7 hay cách xử lý khi đề thiếu transcript/lời giải. | `EV-01`, `EV-04` | Tái sử dụng `QuestionRenderer` cho Review Part 1–7; hiển thị an toàn khi thiếu lời giải/transcript/bản dịch (không crash, không bịa nội dung). |
+| **Wrong Answer Notebook (`Làm lại câu sai`)** | `VERIFIED` (nút icon `Làm lại câu sai` trên Test Card & mô tả *"Lưu câu sai... để ôn lại sau"*) | `NOT VERIFIED` (không thấy trên public card/detail) | Đậu English gắn trực tiếp action `Làm lại câu sai` trên từng thẻ đề. | Truy cập nhanh ngay từ kho đề. | Gây rối thẻ đề (5 icon nhỏ cạnh nhau). | `EV-01`, `research/screenshots/01` | Hỗ trợ tự lưu & lưu thủ công câu sai, lọc theo Part/Bộ đề, **Luyện lại câu sai** (giữ nguyên audio/đoạn văn nhóm, không sửa điểm bài thi cũ). |
+| **Vocabulary Bookmark & Notes** | `VERIFIED` (icon `Ghi chú`, `Từ vựng đã thêm cho đề` trên card) | `NOT VERIFIED` (chỉ có module `/vocabulary` riêng ở sidebar) | Đậu English gắn từ vựng & ghi chú theo từng đề thi. | Gắn ngữ cảnh câu hỏi khi chữa đề. | — | `EV-01`, `EV-03` | `VocabularyBookmark` cho phép lưu từ trực tiếp từ câu hỏi/transcript/đoạn văn trong Review, kèm nghĩa & nguồn câu hỏi. |
+| **Question Reporting (`Báo lỗi đề`)** | `NOT VERIFIED` | `NOT VERIFIED` | Không quan sát thấy ở public UI. | — | — | `EV-01`–`EV-04` | Tích hợp nút `Báo lỗi câu hỏi` gắn `question_id` + `test_version_id` đẩy về Admin queue (`M23`). |

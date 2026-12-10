@@ -1,0 +1,101 @@
+export type Part = 5 | 6 | 7;
+export type Issue = {
+  code: string;
+  severity: "error" | "warning";
+  fieldPath: string;
+  questionRef?: string;
+  groupRef?: string;
+  message: string;
+  suggestedFix: string;
+};
+type TextBlock = { kind: "text"; id: string; text: string };
+type TableBlock = {
+  kind: "table";
+  id: string;
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
+export type Block =
+  | TextBlock
+  | TableBlock
+  | { kind: "image"; id: string; mediaId: string; alt: string }
+  | { kind: "blank"; id: string; questionId: string };
+export type Collection = { slug: string; title: string; description?: string };
+export type ContentPackage = {
+  schemaVersion: 1;
+  collection?: Collection;
+  test: {
+    slug?: string;
+    title: string;
+    kind: "full_reading" | "practice_set";
+    accessTier: "public" | "account";
+    isDemo: boolean;
+    durationMinutes?: number;
+  };
+  version?: { id: string; revision: number; mode: "replace" | "supersede" };
+  groups: { id: string; part: 6 | 7; order: number }[];
+  passages: {
+    id: string;
+    groupId: string;
+    order: number;
+    kind:
+      | "text"
+      | "email"
+      | "notice"
+      | "advertisement"
+      | "article"
+      | "schedule"
+      | "form";
+    title: string;
+    blocks: Block[];
+    translationVi?: (TextBlock | TableBlock)[];
+  }[];
+  questions: {
+    id: string;
+    part: Part;
+    groupId?: string;
+    ordinal: number;
+    prompt: string;
+    completionKind?: "word" | "phrase" | "sentence";
+    options: {
+      ordinal: number;
+      body: string;
+      explanation?: string;
+      translationVi?: string;
+    }[];
+    correctOption: number;
+    explanation?: string;
+    explanationTranslationVi?: string;
+    translationVi?: string;
+    grammar?: string;
+    vocabulary?: {
+      term: string;
+      meaningVi?: string;
+      partOfSpeech?: string;
+      example?: string;
+      context?: string;
+    }[];
+    evidence?: {
+      passageId: string;
+      blockId: string;
+      start: number;
+      end: number;
+      confirmed?: boolean;
+    }[];
+  }[];
+  media: { id: string; uploadId: string; sha256: string }[];
+  miniPresets: {
+    id: string;
+    label: string;
+    minutes: number;
+    questionIds: string[];
+  }[];
+};
+export type Asset = {
+  id: string;
+  sha256: string;
+  objectKey: string;
+  contentType: string;
+  byteSize: number;
+};

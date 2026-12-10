@@ -1,0 +1,13 @@
+{
+  "browser": "159.0.8154.6",
+  "desktop": "1366x768",
+  "server": "production build, local PostgreSQL, warm same-group, no network throttling",
+  "samples": 30,
+  "answerP95Ms": 2.7000000001862645,
+  "navigationP95Ms": 16.40000000037253,
+  "manifestGzipBytes": 3769,
+  "largestQuestionWindowGzipBytes": 714,
+  "initialJsGzipBytes": 153471,
+  "coldQuestionMs": 497,
+  "coldNetwork": "Chromium cache disabled, 10 Mbps down, 2 Mbps up and 100 ms RTT, one sample"
+}

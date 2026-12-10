@@ -1,0 +1,15 @@
+{
+  "empty": true,
+  "fixture": "DEMO Full Reading 5930ea5d",
+  "versionOne": "65282538-69a1-4112-a47a-4d192b593e07",
+  "versionTwo": "f1128af5-7d38-4885-af49-cee54cedcf87",
+  "result": {
+    "total": 100,
+    "correct": 0,
+    "incorrect": 1,
+    "unanswered": 99,
+    "accuracyPct": 0
+  },
+  "images": 1,
+  "signedOut": true
+}

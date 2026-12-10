@@ -1,0 +1,83 @@
+/* Semantic tokens shared by the Reading application and prototype. */
+:root {
+  --primary: #146653;
+  --primary-strong: #0e5343;
+  --secondary: #203750;
+  --accent: #f3ce75;
+  --on-accent: #30230d;
+  --background: #f2f5f8;
+  --surface: #fff;
+  --paper: #faf9f4;
+  --text: #182b3f;
+  --muted: #4d6177;
+  --border: #d4dfe7;
+  --control-border: #788da2;
+  --success: #176247;
+  --success-soft: #e5f5ed;
+  --warning: #814907;
+  --warning-soft: #fff0d2;
+  --error: #9d293d;
+  --error-soft: #ffedf0;
+  --disabled: #53677b;
+  --disabled-soft: #e8edf2;
+  --selected: #146653;
+  --selected-soft: #e5f4ee;
+  --answered: #176247;
+  --answered-soft: #e5f5ed;
+  --unanswered: #4d6177;
+  --flagged: #814907;
+  --focus: #236acc;
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --font-reading: Georgia, "Times New Roman", serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --on-primary: #fff;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --container: 1280px;
+  --header-height: 4rem;
+  --shadow: 0 2px 10px #2037500e;
+  --z-header: 10;
+  --z-toast: 30;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #85dfba;
+    --primary-strong: #a8efd3;
+    --secondary: #e0edf8;
+    --on-primary: #143b30;
+    --background: #121e2b;
+    --surface: #1b2a3a;
+    --paper: #202c35;
+    --text: #e3edf7;
+    --muted: #b1c3d4;
+    --border: #3b5266;
+    --control-border: #8199ac;
+    --success: #9ee8c7;
+    --success-soft: #193b32;
+    --warning: #ffda8c;
+    --warning-soft: #453917;
+    --error: #ffacb7;
+    --error-soft: #472732;
+    --disabled: #b2c4d3;
+    --disabled-soft: #304354;
+    --selected: #85dfba;
+    --selected-soft: #203f3a;
+    --answered: #9ee8c7;
+    --answered-soft: #213f37;
+    --unanswered: #b1c3d4;
+    --flagged: #ffda8c;
+    --focus: #96bbff;
+    --shadow: 0 2px 10px #0004;
+  }
+}

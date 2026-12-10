@@ -1,0 +1,118 @@
+{
+  "browser": "Chromium 159.0.8154.6",
+  "verification": [
+    "Tương phản: 11 cặp chữ/nền token đạt ≥ 4,5:1",
+    "Kho đề/chi tiết, tìm kiếm, loading/empty/error, Full Reading 100 vị trí và đồng hồ 75 phút",
+    "Practice Part 5, bàn phím, đổi đáp án, cờ, reload, lỗi nộp/retry, 1 đúng/1 trống, chữa và lịch sử",
+    "Part 6 highlight, Part 7 đơn/kép/ba có bảng, giữ cuộn, review sai/dẫn chứng, Analytics theo chế độ",
+    "Mini Reading 8 câu, timeout tự nộp khi tải lại",
+    "Admin tạo đề, nhập câu/key và nhóm hai passage, validation, preview, publish và hiển thị trong kho",
+    "Import lỗi chặn preview; Excel mô phỏng, lưu Draft/publish; đọc tệp JSON thật",
+    "responsive 1920×1080: split, không tràn ngang, chạm ≥ 44px",
+    "responsive 1366×768: split, không tràn ngang, chạm ≥ 44px",
+    "responsive 768×1024: split, không tràn ngang, chạm ≥ 44px",
+    "responsive 390×844: stack, không tràn ngang, chạm ≥ 44px",
+    "responsive 360×800: stack, không tràn ngang, chạm ≥ 44px",
+    "Console/pageerror: 0 lỗi qua toàn bộ ca chạy"
+  ],
+  "states": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "split": true,
+      "answer": 49,
+      "submit": 44,
+      "timer": 50.5
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "split": true,
+      "answer": 49,
+      "submit": 44,
+      "timer": 50.5
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "split": true,
+      "answer": 49,
+      "submit": 44,
+      "timer": 50.5
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "split": false,
+      "answer": 49,
+      "submit": 44,
+      "timer": 91
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "split": false,
+      "answer": 49,
+      "submit": 44,
+      "timer": 91
+    }
+  ],
+  "contrast": [
+    {
+      "foreground": "text",
+      "background": "surface",
+      "ratio": 16.58
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 7.14
+    },
+    {
+      "foreground": "text",
+      "background": "paper",
+      "ratio": 16.31
+    },
+    {
+      "foreground": "primary",
+      "background": "surface",
+      "ratio": 8
+    },
+    {
+      "foreground": "secondary",
+      "background": "surface",
+      "ratio": 14.57
+    },
+    {
+      "foreground": "on-accent",
+      "background": "accent",
+      "ratio": 10.03
+    },
+    {
+      "foreground": "success",
+      "background": "success-soft",
+      "ratio": 6.16
+    },
+    {
+      "foreground": "warning",
+      "background": "warning-soft",
+      "ratio": 5.89
+    },
+    {
+      "foreground": "error",
+      "background": "error-soft",
+      "ratio": 6.37
+    },
+    {
+      "foreground": "primary-strong",
+      "background": "selected-soft",
+      "ratio": 9.44
+    },
+    {
+      "foreground": "disabled",
+      "background": "disabled-soft",
+      "ratio": 4.91
+    }
+  ],
+  "errors": []
+}

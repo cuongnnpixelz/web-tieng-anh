@@ -1,0 +1,7 @@
+# 11 — Bàn giao phát triển
+
+- [Mở index.html](../../../design/reading-prototype/index.html). Windows PowerShell từ workspace dùng `Invoke-Item .\design\reading-prototype\index.html`. Không cần web server. Chạy kiểm tra bằng `node .\design\reading-prototype\verify.cjs` với Playwright đã có; `PLAYWRIGHT_PATH` trỏ thư mục module nếu cài ngoài npm global trên Windows.
+- [Tokens CSS](../../../design/tokens/reading.css), [fixture](../../../design/reading-prototype/demo-data.js), [app](../../../design/reading-prototype/app.js), [admin](../../../design/reading-prototype/admin.js), [sitemap](04_READING_SITEMAP_AND_USER_FLOW.md) và [bằng chứng](../../../design/reading-screenshots/).
+- Hợp đồng giao diện bao gồm test/version, mode, thứ tự/Part, question/option, group/passage/marker, answer/cờ, deadline, trạng thái lưu, snapshot kết quả, enrichment và evidence. Thi thật dùng projection không chứa key/lời giải; Review nhận dữ liệu sau nộp có quyền. Prototype có fixture chung phía client để mô phỏng.
+- 05R đặc tả schema/API, idempotency, quyền Guest/Learner/Admin, chấm phía máy chủ, chính sách timeout/mạng và bảo toàn version. 12R thực hiện phân tích Excel, mapping thực, asset, import nguyên tử và lifecycle quyền. Không lấy localStorage hay cách lưu fixture của prototype làm kiến trúc production.
+- PO xem hướng màu/chữ, bố cục split, phím tắt, độ rõ trạng thái fixture trong Full Reading, và trình tự import/validation. Opt-in bản thiết kế và chỉ thị riêng là điều kiện mở 05R. Trạng thái các gate trước đó giữ theo [Project Progress](../../07_PROJECT_PROGRESS.md).

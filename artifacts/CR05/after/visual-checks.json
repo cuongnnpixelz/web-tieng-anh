@@ -1,0 +1,75 @@
+[
+  {
+    "scheme": "light",
+    "contrast": [
+      [
+        "Nội dung",
+        13.18
+      ],
+      [
+        "Tiêu đề Dashboard",
+        14.16
+      ],
+      [
+        "Nút chính Dashboard",
+        9.58
+      ],
+      [
+        "Mục điều hướng hiện tại",
+        7.92
+      ]
+    ]
+  },
+  {
+    "scheme": "dark",
+    "contrast": [
+      [
+        "Nội dung",
+        14.22
+      ],
+      [
+        "Tiêu đề Dashboard",
+        14.16
+      ],
+      [
+        "Nút chính Dashboard",
+        9.58
+      ],
+      [
+        "Mục điều hướng hiện tại",
+        8.7
+      ]
+    ]
+  },
+  {
+    "independentReviewScroll": {
+      "passageStayed": true,
+      "questionScrolled": true
+    }
+  },
+  {
+    "chrome": "159.0.8154.6",
+    "cdp": [
+      {
+        "name": "Nodes",
+        "value": 2616
+      },
+      {
+        "name": "LayoutCount",
+        "value": 3
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 14114980
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "layoutsWithoutHorizontalOverflow": 37
+  },
+  {
+    "phase": "after",
+    "layoutsWithoutHorizontalOverflow": 37
+  }
+]

@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "test": {
+    "title": "DEMO — Library renovation",
+    "kind": "practice_set",
+    "accessTier": "public",
+    "isDemo": true,
+    "slug": "demo-compact-reading"
+  },
+  "groups": [
+    {
+      "id": "g6",
+      "part": 6,
+      "order": 1
+    },
+    {
+      "id": "g7",
+      "part": 7,
+      "order": 3
+    },
+    {
+      "id": "g71",
+      "part": 7,
+      "order": 1
+    },
+    {
+      "id": "g72",
+      "part": 7,
+      "order": 2
+    }
+  ],
+  "passages": [
+    {
+      "id": "p6",
+      "groupId": "g6",
+      "order": 1,
+      "kind": "notice",
+      "title": "Library update",
+      "blocks": [
+        {
+          "id": "t1",
+          "kind": "text",
+          "text": "The library will reopen on Monday."
+        },
+        {
+          "id": "lead1",
+          "kind": "text",
+          "text": "The opening ceremony begins"
+        },
+        {
+          "id": "b1",
+          "kind": "blank",
+          "questionId": "q61"
+        },
+        {
+          "id": "lead2",
+          "kind": "text",
+          "text": "Visitors should arrive"
+        },
+        {
+          "id": "b2",
+          "kind": "blank",
+          "questionId": "q62"
+        },
+        {
+          "id": "lead3",
+          "kind": "text",
+          "text": "The events team will"
+        },
+        {
+          "id": "b3",
+          "kind": "blank",
+          "questionId": "q63"
+        },
+        {
+          "id": "lead4",
+          "kind": "text",
+          "text": "We look forward to"
+        },
+        {
+          "id": "b4",
+          "kind": "blank",
+          "questionId": "q64"
+        }
+      ],
+      "translationVi": [
+        {
+          "id": "vi1",
+          "kind": "text",
+          "text": "Th? vi?n s? m? l?i v?o th? Hai."
+        }
+      ]
+    },
+    {
+      "id": "p71",
+      "groupId": "g7",
+      "order": 1,
+      "kind": "notice",
+      "title": "Invitation",
+      "blocks": [
+        {
+          "id": "text1",
+          "kind": "text",
+          "text": "Members are invited to the reopening ceremony."
+        }
+      ]
+    },
+    {
+      "id": "p72",
+      "groupId": "g7",
+      "order": 2,
+      "kind": "schedule",
+      "title": "Schedule",
+      "blocks": [
+        {
+          "id": "text1",
+          "kind": "text",
+          "text": "Doors open at 9 a.m."
+        }
+      ]
+    },
+    {
+      "id": "p73",
+      "groupId": "g7",
+      "order": 3,
+      "kind": "notice",
+      "title": "Reminder",
+      "blocks": [
+        {
+          "id": "text1",
+          "kind": "text",
+          "text": "Please use the north entrance."
+        }
+      ]
+    },
+    {
+      "id": "p71single",
+      "groupId": "g71",
+      "order": 1,
+      "kind": "schedule",
+      "title": "Workshop timetable",
+      "blocks": [
+        {
+          "id": "hours",
+          "kind": "table",
+          "headers": [
+            "Workshop",
+            "Time"
+          ],
+          "rows": [
+            [
+              "Bookbinding",
+              "10:30"
+            ],
+            [
+              "Catalog tour",
+              "14:00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p72first",
+      "groupId": "g72",
+      "order": 1,
+      "kind": "email",
+      "title": "Donations desk",
+      "blocks": [
+        {
+          "id": "desk",
+          "kind": "text",
+          "text": "The donations desk will accept magazines during the opening week."
+        }
+      ]
+    },
+    {
+      "id": "p72second",
+      "groupId": "g72",
+      "order": 2,
+      "kind": "notice",
+      "title": "Updated policy",
+      "blocks": [
+        {
+          "id": "update",
+          "kind": "text",
+          "text": "Starting next week, only books will be accepted."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q5",
+      "part": 5,
+      "ordinal": 1,
+      "prompt": "The new reading room is ___ than the old one.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "quiet"
+        },
+        {
+          "ordinal": 2,
+          "body": "quieter"
+        },
+        {
+          "ordinal": 3,
+          "body": "quietly"
+        },
+        {
+          "ordinal": 4,
+          "body": "quietest"
+        }
+      ],
+      "correctOption": 2,
+      "explanation": "The clause uses a comparative followed by than."
+    },
+    {
+      "id": "q52",
+      "part": 5,
+      "ordinal": 2,
+      "prompt": "A staff member will ___ new visitors at the main door.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "welcome"
+        },
+        {
+          "ordinal": 2,
+          "body": "welcoming"
+        },
+        {
+          "ordinal": 3,
+          "body": "welcomed"
+        },
+        {
+          "ordinal": 4,
+          "body": "welcomes"
+        }
+      ],
+      "correctOption": 1,
+      "translationVi": "M?t nh?n vi?n s? ??n kh?ch m?i ? c?a ch?nh."
+    },
+    {
+      "id": "q61",
+      "part": 6,
+      "groupId": "g6",
+      "ordinal": 3,
+      "prompt": "Choose the best completion for blank 1.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "at ten."
+        },
+        {
+          "ordinal": 2,
+          "body": "tomorrow's."
+        },
+        {
+          "ordinal": 3,
+          "body": "after."
+        },
+        {
+          "ordinal": 4,
+          "body": "soonest."
+        }
+      ],
+      "correctOption": 1,
+      "completionKind": "phrase"
+    },
+    {
+      "id": "q62",
+      "part": 6,
+      "groupId": "g6",
+      "ordinal": 4,
+      "prompt": "Choose the best completion for blank 2.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "early."
+        },
+        {
+          "ordinal": 2,
+          "body": "former."
+        },
+        {
+          "ordinal": 3,
+          "body": "nearest."
+        },
+        {
+          "ordinal": 4,
+          "body": "already's."
+        }
+      ],
+      "correctOption": 1,
+      "completionKind": "phrase"
+    },
+    {
+      "id": "q63",
+      "part": 6,
+      "groupId": "g6",
+      "ordinal": 5,
+      "prompt": "Choose the best completion for blank 3.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "greet visitors."
+        },
+        {
+          "ordinal": 2,
+          "body": "greeting visitors."
+        },
+        {
+          "ordinal": 3,
+          "body": "greeted visitors."
+        },
+        {
+          "ordinal": 4,
+          "body": "greets visitors."
+        }
+      ],
+      "correctOption": 1,
+      "completionKind": "phrase"
+    },
+    {
+      "id": "q64",
+      "part": 6,
+      "groupId": "g6",
+      "ordinal": 6,
+      "prompt": "Choose the best completion for blank 4.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "seeing you."
+        },
+        {
+          "ordinal": 2,
+          "body": "see you."
+        },
+        {
+          "ordinal": 3,
+          "body": "seen you."
+        },
+        {
+          "ordinal": 4,
+          "body": "saw you."
+        }
+      ],
+      "correctOption": 1,
+      "completionKind": "phrase"
+    },
+    {
+      "id": "q71",
+      "part": 7,
+      "ordinal": 7,
+      "prompt": "When does the catalog tour start?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "10:00"
+        },
+        {
+          "ordinal": 2,
+          "body": "10:30"
+        },
+        {
+          "ordinal": 3,
+          "body": "13:00"
+        },
+        {
+          "ordinal": 4,
+          "body": "14:00"
+        }
+      ],
+      "correctOption": 4,
+      "groupId": "g71"
+    },
+    {
+      "id": "q72",
+      "part": 7,
+      "ordinal": 8,
+      "prompt": "What may visitors donate after the opening week?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Magazines"
+        },
+        {
+          "ordinal": 2,
+          "body": "Maps"
+        },
+        {
+          "ordinal": 3,
+          "body": "Books"
+        },
+        {
+          "ordinal": 4,
+          "body": "Newspapers"
+        }
+      ],
+      "correctOption": 3,
+      "groupId": "g72"
+    },
+    {
+      "id": "q7",
+      "part": 7,
+      "groupId": "g7",
+      "ordinal": 9,
+      "prompt": "Which entrance should members use?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "North"
+        },
+        {
+          "ordinal": 2,
+          "body": "South"
+        },
+        {
+          "ordinal": 3,
+          "body": "East"
+        },
+        {
+          "ordinal": 4,
+          "body": "West"
+        }
+      ],
+      "correctOption": 1,
+      "evidence": [
+        {
+          "passageId": "p73",
+          "blockId": "text1",
+          "start": 11,
+          "end": 29
+        }
+      ],
+      "translationVi": "C?c th?nh vi?n n?n s? d?ng l?i v?o n?o?",
+      "explanation": "The reminder tells readers to use the north entrance.",
+      "vocabulary": [
+        {
+          "term": "entrance",
+          "meaningVi": "l?i v?o"
+        }
+      ]
+    }
+  ],
+  "media": [],
+  "miniPresets": [
+    {
+      "id": "mini1",
+      "label": "DEMO preset",
+      "minutes": 10,
+      "questionIds": [
+        "q5",
+        "q52",
+        "q61",
+        "q62",
+        "q63",
+        "q64",
+        "q71",
+        "q72",
+        "q7"
+      ]
+    }
+  ],
+  "collection": {
+    "slug": "reading-demo",
+    "title": "Reading DEMO",
+    "description": "Bộ dữ liệu mẫu tự biên soạn."
+  }
+}

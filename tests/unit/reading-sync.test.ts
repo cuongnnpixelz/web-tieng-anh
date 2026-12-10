@@ -1,0 +1,175 @@
+import { describe, expect, it } from "vitest";
+import { draftKey } from "@/features/reading/drafts";
+import {
+  clockReading,
+  warningMinutes,
+  type ClockSample,
+} from "@/features/reading/session-clock";
+import {
+  applyPatch,
+  backoff,
+  combine,
+  fieldConflict,
+  parseSync,
+  pendingPatch,
+  type Draft,
+} from "@/features/reading/sync-contract";
+import type { Session } from "@/features/reading/contract";
+
+const writerId = "00000000-0000-4000-8000-000000000801";
+const base = { writerId, baseRevision: 2 };
+const draft: Draft = {
+  owner: writerId,
+  epoch: 1,
+  revision: 2,
+  baseline: { 1: 1, 2: 3 },
+  baselineFlags: [2],
+  cursor: 2,
+  pending: { changes: [{ position: 1, option: 4 }], cursor: 3 },
+};
+const stamp = "2026-12-10T00:00:00Z";
+const clock: ClockSample = {
+  mono: 1000,
+  wall: 10000,
+  transit: 50,
+  timing: {
+    revision: 0,
+    status: "in_progress",
+    serverNow: stamp,
+    lastSavedAt: null,
+    submission: null,
+    deadlineAt: "2026-12-10T00:01:00Z",
+    elapsedMs: 1500,
+  },
+};
+
+describe("08R exam synchronization", () => {
+  it("accepts only bounded, distinct position changes and a safe revision", () => {
+    expect(
+      parseSync({
+        ...base,
+        changes: [{ position: 1, option: null, flagged: false }],
+        cursor: 3,
+      })?.patch,
+    ).toEqual({
+      changes: [{ position: 1, option: null, flagged: false }],
+      cursor: 3,
+    });
+    expect(parseSync({ ...base, baseRevision: -1, cursor: 1 })).toBeNull();
+    expect(
+      parseSync({
+        ...base,
+        changes: [
+          { position: 1, option: 2 },
+          { position: 1, flagged: true },
+        ],
+      }),
+    ).toBeNull();
+    expect(
+      parseSync({ ...base, changes: [{ position: 101, option: 2 }] }),
+    ).toBeNull();
+    expect(
+      parseSync({ ...base, changes: [{ position: 1, option: 7 }] }),
+    ).toBeNull();
+    expect(parseSync({ ...base, deadlineAt: stamp, cursor: 1 })).toBeNull();
+    expect(parseSync({ ...base, changes: null, cursor: 1 })).toBeNull();
+  });
+  it("merges changed fields while retaining frozen operations for exact replay", () => {
+    const flight = {
+      id: writerId,
+      revision: 2,
+      patch: { changes: [{ position: 1, option: 3 as const, flagged: true }] },
+    };
+    const pending = pendingPatch({ ...draft, flight });
+    expect(pending).toEqual({
+      changes: [{ position: 1, option: 4, flagged: true }],
+      cursor: 3,
+    });
+    expect(flight.patch.changes[0].option).toBe(3);
+    const updated = applyPatch(
+      draft,
+      combine(pending, {
+        changes: [
+          { position: 1, option: null },
+          { position: 2, flagged: false },
+        ],
+      }),
+    );
+    expect(updated.answers).toEqual({ 2: 3 });
+    expect([...updated.flags]).toEqual([1]);
+  });
+  it("identifies overlap by field and keeps unrelated revisions rebasable", () => {
+    const server = {
+      answers: { 1: 1, 2: 4 },
+      flags: [2],
+      cursorPosition: 2,
+    } satisfies Pick<Session, "answers" | "flags" | "cursorPosition">;
+    expect(fieldConflict(draft, server, draft.pending)).toBe(false);
+    expect(
+      fieldConflict(draft, { ...server, answers: { 1: 2 } }, draft.pending),
+    ).toBe(true);
+    expect(
+      fieldConflict(draft, { ...server, answers: { 1: 4 } }, draft.pending),
+    ).toBe(false);
+    expect(
+      fieldConflict(draft, { ...server, cursorPosition: 4 }, draft.pending),
+    ).toBe(true);
+  });
+  it("bounds exponential retry and separates account/session storage namespaces", () => {
+    expect([0, 1, 2, 8].map((attempt) => backoff(attempt, 0))).toEqual([
+      1000, 2000, 4000, 30000,
+    ]);
+    expect(draftKey("learner-a", "session-1")).not.toBe(
+      draftKey("learner-b", "session-1"),
+    );
+    expect(draftKey("learner-a", "session-1")).not.toBe(
+      draftKey("learner-a", "session-2"),
+    );
+  });
+  it("counts down from the server deadline, detects drift and clamps expired display", () => {
+    expect(clockReading(clock, 2000, 11000)).toMatchObject({
+      remaining: 58950,
+      drift: 0,
+    });
+    expect(clockReading(clock, 2000, 29000)).toMatchObject({
+      remaining: 58950,
+      drift: 18000,
+    });
+    expect(clockReading(clock, 2000, 81000, true).remaining).toBe(0);
+    expect(
+      clockReading(
+        {
+          ...clock,
+          mono: 2000,
+          wall: 11000,
+          timing: { ...clock.timing, serverNow: "2026-12-10T00:00:40Z" },
+        },
+        2000,
+        11000,
+      ).remaining,
+    ).toBe(19950);
+    expect(warningMinutes).toEqual({
+      full_reading: 5,
+      mini_reading: 3,
+      practice: 1,
+      wrong_retry: 1,
+    });
+  });
+  it("shows elapsed time for practice and stops accumulating time while paused", () => {
+    const practice = {
+      ...clock,
+      timing: { ...clock.timing, deadlineAt: null },
+    };
+    expect(clockReading(practice, 2000, 11000)).toMatchObject({
+      remaining: null,
+      elapsed: 2550,
+    });
+    expect(
+      clockReading(
+        { ...practice, timing: { ...practice.timing, status: "paused" } },
+        10000,
+        19000,
+      ).elapsed,
+    ).toBe(1500);
+  });
+});

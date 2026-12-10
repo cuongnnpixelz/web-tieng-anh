@@ -1,0 +1,62 @@
+# 03 — System Architecture
+
+| Phương án | Ưu/nhược điểm trong Reading MVP | Quyết định |
+| --- | --- | --- |
+| Monolith ít ranh giới | Khởi động nhanh, nhưng dễ dùng chung key trong query/UI và xuyên module | Tách domain/policy và repository. |
+| Modular monolith | Một origin, một nơi sở hữu transaction, module có contract riêng | Đề xuất. |
+| Microservices | Scale riêng nhưng tăng xác thực liên dịch vụ, lỗi phân tán và chi phí đội nhỏ | Xem lại khi có số liệu chỉ ra bottleneck độc lập. |
+| Serverless | Là kiểu triển khai web phù hợp lưu lượng biến động; timeout, pool và tác vụ dài phải có thiết kế | Web stateless; job bền nằm ngoài request, worker tùy tải. |
+
+**Context**.
+```mermaid
+flowchart LR
+  L[Guest và Learner] --> S[TOEIC Reading]
+  A[Administrator] --> S
+  S --> I[Identity và email provider]
+  S --> M[Object storage]
+```
+**Containers**.
+```mermaid
+flowchart LR
+  B[Browser + IndexedDB] --> W[Next.js UI và REST BFF]
+  W --> A[Supabase Auth]
+  W --> D[(PostgreSQL)]
+  W --> S[Private Storage]
+  J[Scheduled worker hoặc Node runner] --> D
+  J --> S
+```
+**Components**.
+```mermaid
+flowchart TD
+  R[Route / page] --> P[Request actor + validation]
+  P --> U[Application use cases]
+  U --> D[Domain mode policy / lifecycle / scoring]
+  U --> Q[Repository ports]
+  Q --> T[PostgreSQL transaction adapter]
+  U --> I[Auth / Storage / Queue adapters]
+```
+**Deployment**.
+```mermaid
+flowchart LR
+  U[Browser] --> H[Vercel Node / portable Node host]
+  H --> P[Pooler near DB]
+  P --> D[(Supabase PostgreSQL)]
+  H --> S[Supabase Auth + Storage]
+  C[Authenticated schedule / worker] --> P
+  C --> S
+```
+**Luồng dữ liệu**.
+```mermaid
+flowchart LR
+  F[Excel / JSON] --> Q[Quarantine / normalize]
+  Q --> V[Validate + preview]
+  V --> D[Draft]
+  D --> P[Published snapshot]
+  P --> E[Session ghim version và danh sách câu]
+  E --> A[Revisioned answers]
+  A --> X[Locked submission]
+  X --> R[Result snapshot]
+  R --> Y[Review / History / Analytics]
+```
+
+Presentation chỉ dùng projection an toàn và trạng thái UI. Application xác thực actor, điều phối transaction và kiểm phân quyền use case. Domain giữ mode, validation theo Part, scoring và lifecycle thuần. Data Access thực thi truy vấn tham số hóa và SQL constraints. Infrastructure quản lý kết nối, Auth, Storage, clock, job runner và telemetry. Không xây lớp trung gian nếu một hàm domain hoặc repository theo feature là đủ. Sơ đồ phụ thuộc module thứ sáu ở [04](04_MODULE_DEPENDENCY_MAP.md).

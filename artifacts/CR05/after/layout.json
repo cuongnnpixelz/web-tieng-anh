@@ -1,0 +1,448 @@
+[
+  {
+    "label": "dashboard",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "Không gian học tập cá nhân",
+    "panes": []
+  },
+  {
+    "label": "library",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "Kho đề Reading",
+    "panes": []
+  },
+  {
+    "label": "configuration",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "exam-part7",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 763,
+        "height": 926,
+        "scrollHeight": 926,
+        "overflow": "auto"
+      },
+      {
+        "width": 578,
+        "height": 926,
+        "scrollHeight": 926,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "review",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "Chữa đề",
+    "panes": [
+      {
+        "width": 766,
+        "height": 307,
+        "scrollHeight": 307,
+        "overflow": "auto"
+      },
+      {
+        "width": 664,
+        "height": 814,
+        "scrollHeight": 992,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "result",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "admin",
+    "width": 1920,
+    "height": 1080,
+    "viewport": 1920,
+    "heading": "Quản lý ngân hàng đề",
+    "panes": []
+  },
+  {
+    "label": "dashboard",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "Không gian học tập cá nhân",
+    "panes": []
+  },
+  {
+    "label": "library",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "Kho đề Reading",
+    "panes": []
+  },
+  {
+    "label": "configuration",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "exam-part7",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 598,
+        "height": 614,
+        "scrollHeight": 614,
+        "overflow": "auto"
+      },
+      {
+        "width": 453,
+        "height": 614,
+        "scrollHeight": 636,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "review",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "Chữa đề",
+    "panes": [
+      {
+        "width": 679,
+        "height": 307,
+        "scrollHeight": 307,
+        "overflow": "auto"
+      },
+      {
+        "width": 589,
+        "height": 502,
+        "scrollHeight": 991,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "result",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "admin",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "Quản lý ngân hàng đề",
+    "panes": []
+  },
+  {
+    "label": "dashboard",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "Không gian học tập cá nhân",
+    "panes": []
+  },
+  {
+    "label": "library",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "Kho đề Reading",
+    "panes": []
+  },
+  {
+    "label": "configuration",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "exam-part7",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 361,
+        "height": 617,
+        "scrollHeight": 617,
+        "overflow": "auto"
+      },
+      {
+        "width": 361,
+        "height": 617,
+        "scrollHeight": 617,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "review",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "Chữa đề",
+    "panes": [
+      {
+        "width": 718,
+        "height": 285,
+        "scrollHeight": 285,
+        "overflow": "visible"
+      },
+      {
+        "width": 718,
+        "height": 979,
+        "scrollHeight": 979,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "label": "result",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "admin",
+    "width": 768,
+    "height": 1024,
+    "viewport": 768,
+    "heading": "Quản lý ngân hàng đề",
+    "panes": []
+  },
+  {
+    "label": "dashboard",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "Không gian học tập cá nhân",
+    "panes": []
+  },
+  {
+    "label": "library",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "Kho đề Reading",
+    "panes": []
+  },
+  {
+    "label": "configuration",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "exam-part7",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 372,
+        "height": 398,
+        "scrollHeight": 398,
+        "overflow": "visible"
+      },
+      {
+        "width": 372,
+        "height": 673,
+        "scrollHeight": 673,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "label": "review",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "Chữa đề",
+    "panes": [
+      {
+        "width": 364,
+        "height": 329,
+        "scrollHeight": 329,
+        "overflow": "visible"
+      },
+      {
+        "width": 364,
+        "height": 1087,
+        "scrollHeight": 1087,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "label": "result",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "admin",
+    "width": 390,
+    "height": 844,
+    "viewport": 390,
+    "heading": "Quản lý ngân hàng đề",
+    "panes": []
+  },
+  {
+    "label": "dashboard",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "Không gian học tập cá nhân",
+    "panes": []
+  },
+  {
+    "label": "library",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "Kho đề Reading",
+    "panes": []
+  },
+  {
+    "label": "configuration",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "exam-part7",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 342,
+        "height": 398,
+        "scrollHeight": 398,
+        "overflow": "visible"
+      },
+      {
+        "width": 342,
+        "height": 673,
+        "scrollHeight": 673,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "label": "review",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "Chữa đề",
+    "panes": [
+      {
+        "width": 334,
+        "height": 329,
+        "scrollHeight": 329,
+        "overflow": "visible"
+      },
+      {
+        "width": 334,
+        "height": 1111,
+        "scrollHeight": 1111,
+        "overflow": "visible"
+      }
+    ]
+  },
+  {
+    "label": "result",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": []
+  },
+  {
+    "label": "admin",
+    "width": 360,
+    "height": 800,
+    "viewport": 360,
+    "heading": "Quản lý ngân hàng đề",
+    "panes": []
+  },
+  {
+    "label": "exam-part5",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 907,
+        "height": 614,
+        "scrollHeight": 614,
+        "overflow": "auto"
+      }
+    ]
+  },
+  {
+    "label": "exam-part6",
+    "width": 1366,
+    "height": 768,
+    "viewport": 1366,
+    "heading": "DEMO Full Reading bb3fe37b",
+    "panes": [
+      {
+        "width": 598,
+        "height": 614,
+        "scrollHeight": 614,
+        "overflow": "auto"
+      },
+      {
+        "width": 453,
+        "height": 614,
+        "scrollHeight": 614,
+        "overflow": "auto"
+      }
+    ]
+  }
+]

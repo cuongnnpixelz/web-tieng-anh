@@ -1,0 +1,72 @@
+import { notFound } from "next/navigation";
+import { StateCard } from "@/components/reading-ui";
+import {
+  AnalyticsPanel,
+  History,
+  LearningNav,
+  Notebook,
+} from "@/features/learning/components";
+import {
+  notebookLabels,
+  pageFilters,
+  type NotebookKind,
+} from "@/features/learning/model";
+import {
+  analyticsData,
+  historyData,
+  notebookData,
+  withLearning,
+} from "@/features/learning/server";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Học tập Reading", robots: { index: false } };
+export default async function LearningSection({
+  params,
+  searchParams,
+}: PageProps<"/dashboard/[section]">) {
+  const { section } = await params;
+  const isNotebook = Object.hasOwn(notebookLabels, section);
+  if (section !== "analytics" && section !== "history" && !isNotebook)
+    notFound();
+  const title =
+    section === "analytics"
+      ? "Thống kê và tiến độ"
+      : section === "history"
+        ? "Lịch sử làm bài"
+        : notebookLabels[section as NotebookKind];
+  const filters = pageFilters(await searchParams);
+  const content =
+    filters &&
+    (await withLearning(async (query) => {
+      if (section === "analytics")
+        return (
+          <AnalyticsPanel
+            stats={await analyticsData(query, filters)}
+            filters={filters}
+          />
+        );
+      if (section === "history")
+        return (
+          <History data={await historyData(query, filters)} filters={filters} />
+        );
+      const notebook = section as NotebookKind;
+      return (
+        <Notebook
+          view={notebook}
+          data={await notebookData(query, notebook, filters)}
+          filters={filters}
+        />
+      );
+    }).catch(() => null));
+  return (
+    <div className="stack">
+      <h1>{title}</h1>
+      <LearningNav />
+      {content ?? (
+        <StateCard title="Chưa tải được dữ liệu" error>
+          Kiểm tra bộ lọc hoặc tải lại trang.
+        </StateCard>
+      )}
+    </div>
+  );
+}

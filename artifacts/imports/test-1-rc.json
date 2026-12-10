@@ -1,0 +1,3357 @@
+{
+  "schemaVersion": 1,
+  "test": {
+    "title": "TEST 1 RC",
+    "kind": "full_reading",
+    "accessTier": "public",
+    "isDemo": false,
+    "slug": "test-1-rc",
+    "durationMinutes": 75
+  },
+  "groups": [
+    {
+      "id": "g6-1",
+      "part": 6,
+      "order": 1
+    },
+    {
+      "id": "g6-2",
+      "part": 6,
+      "order": 2
+    },
+    {
+      "id": "g6-3",
+      "part": 6,
+      "order": 3
+    },
+    {
+      "id": "g6-4",
+      "part": 6,
+      "order": 4
+    },
+    {
+      "id": "g7-1",
+      "part": 7,
+      "order": 1
+    },
+    {
+      "id": "g7-2",
+      "part": 7,
+      "order": 2
+    },
+    {
+      "id": "g7-3",
+      "part": 7,
+      "order": 3
+    },
+    {
+      "id": "g7-4",
+      "part": 7,
+      "order": 4
+    },
+    {
+      "id": "g7-5",
+      "part": 7,
+      "order": 5
+    },
+    {
+      "id": "g7-6",
+      "part": 7,
+      "order": 6
+    },
+    {
+      "id": "g7-7",
+      "part": 7,
+      "order": 7
+    },
+    {
+      "id": "g7-8",
+      "part": 7,
+      "order": 8
+    },
+    {
+      "id": "g7-9",
+      "part": 7,
+      "order": 9
+    },
+    {
+      "id": "g7-10",
+      "part": 7,
+      "order": 10
+    },
+    {
+      "id": "g7-11",
+      "part": 7,
+      "order": 11
+    },
+    {
+      "id": "g7-12",
+      "part": 7,
+      "order": 12
+    },
+    {
+      "id": "g7-13",
+      "part": 7,
+      "order": 13
+    },
+    {
+      "id": "g7-14",
+      "part": 7,
+      "order": 14
+    },
+    {
+      "id": "g7-15",
+      "part": 7,
+      "order": 15
+    }
+  ],
+  "passages": [
+    {
+      "id": "p6-1",
+      "groupId": "g6-1",
+      "order": 1,
+      "kind": "notice",
+      "title": "Announcement",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Come to the Maxley Heights Center for Horticulture and learn how to create a beautiful, eco-friendly garden for your home or business."
+        },
+        {
+          "id": "m131",
+          "kind": "blank",
+          "questionId": "q131"
+        },
+        {
+          "id": "b2",
+          "kind": "text",
+          "text": ". We will teach you how to plant a rain garden, which is simply a shallow sunken garden"
+        },
+        {
+          "id": "m132",
+          "kind": "blank",
+          "questionId": "q132"
+        },
+        {
+          "id": "b3",
+          "kind": "text",
+          "text": "a special soil mix to filter pollutants from rainwater flowing from nearby roads and rooftops. These gardens can be landscaped with native plants and flowers."
+        },
+        {
+          "id": "m133",
+          "kind": "blank",
+          "questionId": "q133"
+        },
+        {
+          "id": "b4",
+          "kind": "text",
+          "text": ", rain gardens are always beneficial to the local environment. Among other things,"
+        },
+        {
+          "id": "m134",
+          "kind": "blank",
+          "questionId": "q134"
+        },
+        {
+          "id": "b5",
+          "kind": "text",
+          "text": "improve drainage and protect rivers and streams.\n\nTo register, visit www.maxley-horticulture.org."
+        }
+      ]
+    },
+    {
+      "id": "p6-2",
+      "groupId": "g6-2",
+      "order": 1,
+      "kind": "text",
+      "title": "Letter",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "31 July\n\nAkwasi Dombo\nFourth Avenue\nGA 105\nAccra, Ghana\n\nDear Mr. Dombo,\n\nThank you for your"
+        },
+        {
+          "id": "m135",
+          "kind": "blank",
+          "questionId": "q135"
+        },
+        {
+          "id": "b2",
+          "kind": "text",
+          "text": "support in helping me to plan the opening gala for Tokyo's fashion week. The event was a huge success, and I was honored to work with you. I know that our attendees follow your work closely, and they loved the designs you contributed for this event. Your designs received a lot of"
+        },
+        {
+          "id": "m136",
+          "kind": "blank",
+          "questionId": "q136"
+        },
+        {
+          "id": "b3",
+          "kind": "text",
+          "text": "on social media. Shows like this will keep Tokyo on the map as a premier fashion centre."
+        },
+        {
+          "id": "m137",
+          "kind": "blank",
+          "questionId": "q137"
+        },
+        {
+          "id": "b4",
+          "kind": "text",
+          "text": ". I realize that the multiple delays made the planning no easy task. The auction"
+        },
+        {
+          "id": "m138",
+          "kind": "blank",
+          "questionId": "q138"
+        },
+        {
+          "id": "b5",
+          "kind": "text",
+          "text": "our Young Designers Award program is coming up soon and I look forward to working with you on that as well.\n\nSincerely,\n\nAsahi Ishioka\nDirector, Japanese Guild of Fashion Designers"
+        }
+      ]
+    },
+    {
+      "id": "p6-3",
+      "groupId": "g6-3",
+      "order": 1,
+      "kind": "email",
+      "title": "Card expiration date approaching",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "From: Patron Services (patronservices@menachinlibrary.org)\nTo: Edgar Hughes (hughese98@villachesta.com)\nSubject: Card expiration date approaching\nDate: December 3\n\nDear Mr. Hughes,\n\nPlease be advised that your Mena Chin Library card will expire one month from today.\n\n"
+        },
+        {
+          "id": "m139",
+          "kind": "blank",
+          "questionId": "q139"
+        },
+        {
+          "id": "b2",
+          "kind": "text",
+          "text": "must be renewed if you intend to keep your membership for the coming year."
+        },
+        {
+          "id": "m140",
+          "kind": "blank",
+          "questionId": "q140"
+        },
+        {
+          "id": "b3",
+          "kind": "text",
+          "text": ". This can be done at the information desk at any branch location.\n\n"
+        },
+        {
+          "id": "m141",
+          "kind": "blank",
+          "questionId": "q141"
+        },
+        {
+          "id": "b4",
+          "kind": "text",
+          "text": "you decide to close your account, no action is necessary. Failure to complete your renewal by the"
+        },
+        {
+          "id": "m142",
+          "kind": "blank",
+          "questionId": "q142"
+        },
+        {
+          "id": "b5",
+          "kind": "text",
+          "text": "date will result in the expiration of your library privileges.\n\nIf you have any questions about this notice, or about general library services, you may reply directly to this e-mail.\n\nSincerely,\n\nPatron Services"
+        }
+      ]
+    },
+    {
+      "id": "p6-4",
+      "groupId": "g6-4",
+      "order": 1,
+      "kind": "text",
+      "title": "Letter",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "April 7\n\nNaomi Burwell\n43 Waymire Road\nSouth Portland, ME 04109\n\nDear Ms. Burwell,\n\nI am Omar Ridha, the manager of Droplight Studio."
+        },
+        {
+          "id": "m143",
+          "kind": "blank",
+          "questionId": "q143"
+        },
+        {
+          "id": "b2",
+          "kind": "text",
+          "text": ". We offer a full range of photography services for real estate professionals like you. We take pride in composing interior and exterior shots that make a property look its best. Droplight Studio spares no effort in"
+        },
+        {
+          "id": "m144",
+          "kind": "blank",
+          "questionId": "q144"
+        },
+        {
+          "id": "b3",
+          "kind": "text",
+          "text": "superior digital images."
+        },
+        {
+          "id": "m145",
+          "kind": "blank",
+          "questionId": "q145"
+        },
+        {
+          "id": "b4",
+          "kind": "text",
+          "text": ", our professional-grade equipment, lighting, and staging techniques allow us to highlight the best features of a property. And once the photo shoot is over, every image"
+        },
+        {
+          "id": "m146",
+          "kind": "blank",
+          "questionId": "q146"
+        },
+        {
+          "id": "b5",
+          "kind": "text",
+          "text": "expert editing. All these services come standard in every package.\n\nPlease visit our Web site to view our work as well as our pricing and scheduling information. We are happy to work with you to customize orders.\n\nSincerely,\n\nOmar Ridha, Droplight Studio"
+        }
+      ]
+    },
+    {
+      "id": "p7-1",
+      "groupId": "g7-1",
+      "order": 1,
+      "kind": "notice",
+      "title": "STOP! PLEASE READ FIRST.",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Thank you for purchasing this item.\n\nAs you do the unpacking, please verify that all components are included and place them in a safe area to avoid loss or damage. Assemble the item on a soft surface or on the flattened empty box.\n\nFollow the pictures and begin the assembly by placing the main part on its side. Never overtighten any screws or bolts, or you may damage the wood or cushioning. Please visit our Web site to obtain maintenance tips and register your product for warranty coverage: www.indoordelight.com."
+        }
+      ]
+    },
+    {
+      "id": "p7-2",
+      "groupId": "g7-2",
+      "order": 1,
+      "kind": "schedule",
+      "title": "Meeting Schedule",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "We are asking all Winnipeg staff to keep a copy of this schedule at their desks as a quick reference tool for scheduling interoffice meetings. Whenever possible, please schedule these meetings during one of the underlined hours, that is, after 7:00 A.M. but before 11:00 A.M."
+        },
+        {
+          "id": "t1",
+          "kind": "table",
+          "caption": "Interoffice Meeting Hours (underlined: 7:00 A.M. – 10:00 A.M. Winnipeg)",
+          "headers": [
+            "Winnipeg",
+            "Toulouse"
+          ],
+          "rows": [
+            [
+              "7:00 A.M. (underlined)",
+              "2:00 P.M."
+            ],
+            [
+              "8:00 A.M. (underlined)",
+              "3:00 P.M."
+            ],
+            [
+              "9:00 A.M. (underlined)",
+              "4:00 P.M."
+            ],
+            [
+              "10:00 A.M. (underlined)",
+              "5:00 P.M."
+            ],
+            [
+              "11:00 A.M.",
+              "6:00 P.M."
+            ],
+            [
+              "12:00 noon",
+              "7:00 P.M."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p7-3",
+      "groupId": "g7-3",
+      "order": 1,
+      "kind": "advertisement",
+      "title": "The Bryant Foyer Brochure",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "The Bryant Foyer is one of the premier event spaces in our area. Set on a hill, it has expansive windows that provide sweeping views of the adjacent botanical gardens and the river. Built in 1897, it was the home of the Francona Charitable Trust until its renovation just over a year ago. Today, the space can accommodate up to 200 guests and is ideal for wedding receptions, office parties, and panel presentations. With its marble floors, cathedral ceiling, and stunning artwork, the Bryant Foyer is the ideal location for your next gathering.\n\nThe on-site restaurant, Andito's, caters our events and also operates as its own business. This farm-to-table restaurant, headed by chef Michaela Rymond, meets all dietary needs and has revolutionized the local food scene. Area residents know to plan far in advance to get a seat.\n\nTo reserve the event space or to make a dinner reservation, give us a call at 216-555-0157."
+        }
+      ]
+    },
+    {
+      "id": "p7-4",
+      "groupId": "g7-4",
+      "order": 1,
+      "kind": "text",
+      "title": "Text-Message Chain",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Joan Chi (12:39 P.M.)\nHello Mina. Are you almost finished with the field measurements? I'm getting hungry.\n\nMina Evers (12:40 P.M.)\nSorry, Joan. I'm afraid you and Ms. Lim will have to go to lunch without me today. There's a problem with the site coordinates. This is going to take some time.\n\nJoan Chi (12:51 P.M.)\nOh no. Should we bring something back for you?\n\nMina Evers (12:59 P.M.)\nGet me a chicken sandwich.\n\nJoan Chi (1:00 P.M.)\nSure thing, Mina. See you in a while."
+        }
+      ]
+    },
+    {
+      "id": "p7-5",
+      "groupId": "g7-5",
+      "order": 1,
+      "kind": "notice",
+      "title": "Vosey Farm and Garden Notice",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "This season's excellent weather has yielded a substantial harvest of fruits and vegetables, in many cases more than growers may find buyers for. Those of you wishing to donate surplus produce to community organizations can do so by visiting Vosey Farm and Garden's Web site (www.vfgrdn.org), where you will find our list of drop-off locations.\n\nIf you need us to come to you instead, please contact us. We will reach out to one of the many independent truck drivers who have kindly volunteered to transport and quickly distribute your food donations to vetted groups that need it. Check our Web site for more information about this service as well as for insights into topics related to farming and gardening in the Northern Great Plains region."
+        }
+      ]
+    },
+    {
+      "id": "p7-6",
+      "groupId": "g7-6",
+      "order": 1,
+      "kind": "notice",
+      "title": "Event Guidelines",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "We are delighted that you are joining us for today's event. — [1] —. We ask that you adhere to the following guidelines to ensure that all attendees have an enjoyable experience.\n\nUpon entering the venue, please put any and all electronic devices in silent mode. Ringtones and lit screens are very distracting to both the performers and your fellow audience members. — [2] —. Moreover, audience members are not allowed to make an audio or visual recording of the performance.\n\nBags and other items in the aisles pose a safety concern. — [3] —. If your bag is too big to fit properly under a seat, consider storing it in a locker for just $2. — [4] —. One of our attendants will gladly assist you with that.\n\nThank you for your cooperation."
+        }
+      ]
+    },
+    {
+      "id": "p7-7",
+      "groupId": "g7-7",
+      "order": 1,
+      "kind": "email",
+      "title": "Event order",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "To: Camille Ayala (ayala@esplinelectronics.com)\nFrom: Masae Adachi (madachi@sweeterspecialties.com)\nDate: February 12\nSubject: Event order\nAttachment: Sweeter Specialties Request Form\n\nDear Ms. Ayala,\n\nThank you for selecting our business to provide baked goods for the Esplin Electronics conference event in March. We are honored that you chose us for a fourth year in a row! On March 29, we will provide a large vanilla cake for each of the ten venues you indicated, and we will deliver a custom-baked multilayer cake on the following day. You will be billed on March 28. Please review the attached order form and return it to me within seven days.\n\nRegarding the cake you ordered for March 30, our head pastry chef will produce it according to your specifications. In fact, he created a sample of the complete recipe earlier today—almond crème cake with fresh raspberry filling. We have judged it to be a delectable treat, and we are sure that you will be pleased.\n\nIf you have any concerns, just send me an e-mail. As always, we value your business.\n\nMasae Adachi, Owner\nSweeter Specialties"
+        }
+      ]
+    },
+    {
+      "id": "p7-8",
+      "groupId": "g7-8",
+      "order": 1,
+      "kind": "article",
+      "title": "Great Dishwasher!",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "I never had a dishwasher before. After remodeling my kitchen, I finally had room for a compact dishwasher. I did a lot of research, and the Dish Magic 300 seemed to be the best choice. It was pricier than other models, but all of the reviews were excellent. So, I decided to spend the extra money. I have had the dishwasher for one month now, and I could not be happier with my decision. Most importantly, the dishes come out sparkling clean, no matter how dirty they were going in. Also, the machine is so quiet, you do not even know it is running. Lastly, it is designed to use water efficiently, which is very important to me. Overall, I am very pleased with this dishwasher.\n\n– Anna Yakovleva"
+        }
+      ]
+    },
+    {
+      "id": "p7-9",
+      "groupId": "g7-9",
+      "order": 1,
+      "kind": "advertisement",
+      "title": "Skyler Airlines Careers",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Skyler Airlines employs more than 20,000 people from all over the world. We're growing fast and have many positions available. — [1] —. So regardless of your background, there's probably a place for you on our team. Skyler Airlines employees enjoy many perks. — [2] —. For example, our discount program enables them to fly to any of our destinations for a fraction of the average ticket price. — [3] —. We offer upward and global mobility, tuition reimbursement, a mentorship program, and a generous compensation package. — [4] —. Annual paid vacations enable a comfortable work-life balance. It's no wonder that Skyler Airlines was named \"Best Airline to Work For\" by Travel Vista Journal three years in a row."
+        }
+      ]
+    },
+    {
+      "id": "p7-10",
+      "groupId": "g7-10",
+      "order": 1,
+      "kind": "text",
+      "title": "Online Chat Discussion",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Susan Gowan 9:16 A.M.\nGood morning. The presentation slides about the new line of headphones are almost ready for distribution to our many partner stores. We are on track to send them out next Monday.\n\nMaggie Lorenz 9:17 A.M.\nHow do they look?\n\nSusan Gowan 9:20 A.M.\nThere are still some missing elements.\n\nAlan Woodson 9:21 A.M.\nWe mainly need the information from the user studies that reviewed the headphones for sport use. We should have that report from the research and development office by Wednesday.\n\nMaggie Lorenz 9:22 A.M.\nYes, let's not overlook that. And if you're concerned about the report not arriving by Wednesday, please contact Matt Harven and remind him to expedite a summary to us.\n\nSusan Gowan 9:23 A.M.\nAssuming we receive that summary soon enough to incorporate its findings into the slides, should the three of us schedule a trial run through the presentation on Thursday or Friday?\n\nMaggie Lorenz 9:24 A.M.\nLet's try for Thursday afternoon. Then we will still have Friday to make any necessary changes.\n\nAlan Woodson 9:25 A.M.\nFine by me. I'm free after 2 P.M."
+        }
+      ]
+    },
+    {
+      "id": "p7-11a",
+      "groupId": "g7-11",
+      "order": 1,
+      "kind": "article",
+      "title": "Press Release — Kitchen Swifts",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Aparna Kothari, Media Contact\nKitchen Swifts\nakothari@kitchenswifts.com.au\n\nFOR IMMEDIATE RELEASE\n\nSYDNEY (4 June)—Kitchen Swifts and Chef Darius Cordero are joining together to give home cooks a new culinary experience. The award-winning chef is the owner of restaurants in both the Philippines and Australia, including the recently opened Enriqua's. He says his cooking reflects his Filipino heritage, which is a blend of many cultures.\n\n\"I've designed these simplified recipes for Kitchen Swifts so that cooks at home can enjoy new and exciting flavours with ease,\" he said. \"While preparing and eating these meals, you can feel like you are travelling the world with me.\"\n\nZahra Chambers, vice president of Kitchen Swifts, says she is pleased to work with Chef Cordero and to offer delicious new recipes to their customers. Kitchen Swifts supplies menus, recipes, and ingredients for two people, four people, or six people, including a range of vegetarian selections. Customers choose the most appropriate meal options, and then a box is delivered weekly. Current customers will see no price increase with the partnership. To find out more, visit the Kitchen Swifts Web site at www.kitchenswifts.com.au."
+        }
+      ]
+    },
+    {
+      "id": "p7-11b",
+      "groupId": "g7-11",
+      "order": 2,
+      "kind": "article",
+      "title": "Restaurant Review — Enriqua's",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "https://www.sydneyrestaurants.com.au\n\nA colleague arranged for us to eat at Enriqua's while I was at a conference in Sydney. It is usually fully booked for dinner; you may need to call months in advance for a table. We had a wonderful lunch there instead. Everything was delicious, and the bread and desserts are baked on-site! It was a worthwhile treat before I flew back to Hong Kong.\n\n—Meili Guan"
+        }
+      ]
+    },
+    {
+      "id": "p7-12a",
+      "groupId": "g7-12",
+      "order": 1,
+      "kind": "email",
+      "title": "RE: Some suggestions",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "To: laura.savard@orbitmail.scot\nFrom: cboyle@ceoleire.co.uk\nDate: 25 May\nSubject: RE: Some suggestions\n\nDear Ms. Savard,\n\nThank you for your kind offer to either pick up your online order from my shop or to pay extra for air or train transport. Neither arrangement is necessary, as I am happy to deliver your items to you in Stranraer myself. It so happens that my sister and her children live nearby in Kirkcolm. Before seeing them, I will drive my rental car to your house and hand deliver the items to you.\n\nAs you know, my merchandise is 100 percent handcrafted. If any damage occurs in transit, the repair turns into an expensive, time-consuming ordeal. Over the years, I've seen too much damage done by inattentive baggage handlers. My policy is to deliver items personally whenever feasible or hire a ground- or sea-based courier service I trust.\n\nI look forward to meeting you on 5 June. I expect to arrive at your house no later than 5 p.m.\n\nSincerely,\n\nConor Boyle\nCeoleire Classics"
+        }
+      ]
+    },
+    {
+      "id": "p7-12b",
+      "groupId": "g7-12",
+      "order": 2,
+      "kind": "form",
+      "title": "Northern Ireland Ferry Service Ticket",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Northern Ireland Ferry Service\n\nDate of Issuance: 26 May\nPassenger Name: Conor Boyle\n\nDeparting Belfast: Friday, 5 June, 1:05 PM\nDocking at Cairnryan: Friday, 5 June, 3:20 PM\n\nBaggage: 1 suitcase (small), 2 instrument cases (1 mandolin, 1 guitar)\nVehicle transport: No\n\nAdult Standard Class: £55.00\n\nPlease arrive 30 minutes prior to departure."
+        }
+      ]
+    },
+    {
+      "id": "p7-13a",
+      "groupId": "g7-13",
+      "order": 1,
+      "kind": "advertisement",
+      "title": "Train to Achieve (TTA)",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Train to Achieve (TTA)—Our classes prepare you to succeed!\n\nProfiled in the latest Business Directions Nigeria newsletter, Train to Achieve (TTA) is one of the most innovative training providers in West Africa. By offering our classes entirely in online format, we bring the classroom to your home. All classes include individualized instruction and are taught by recognized professionals in their respective fields. Upon successful completion of a class, you will receive an official Certificate of Training, a valuable addition to any résumé. For a complete list of class fees and schedules, visit our Web site at www.traintoachieve.org.ng. The following are some of our most popular classes.\n\nIntroduction to Social Media Marketing (TTA1504): Taught by marketing consultant Marcus Akpan, the class equips you with the know-how to promote your business online.\n\nBecome a Successful Freelance Writer (TTA3283): Business writer Brenda Akande gives you expert guidance on how to hone your writing skills and sell your writing services.\n\nStarting an Internet Radio Station (TTA7629): Online radio host Natalie Kabiru shows you how to appeal to your target market and gives practical tips for setting up your broadcast service.\n\nBasics of Graphic Design (TTA7633): Veteran graphic designer Doug Umaru helps you acquire the basic skills needed to start a graphic design business."
+        }
+      ]
+    },
+    {
+      "id": "p7-13b",
+      "groupId": "g7-13",
+      "order": 2,
+      "kind": "text",
+      "title": "Discussion Forum — Class TTA1504",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Discussion forum for students enrolled in Train to Achieve Class TTA1504\nPosted on: 21 May, 9:41 A.M.   Posted by: Joseph Egbe   Subject: Presentations\n\nViewing the list of students enrolled in this class, I remembered chatting with some of you on the forum for January's poster design class. I look forward to sharing our learning experiences again for this class. Yesterday I was the second student to meet with Mr. Akpan for an individual videoconference about my business. I own a food truck from which I sell baked goods, and when I shared with Mr. Akpan the outline for my Web site, he suggested that I add a section with vivid images of all my baked goods. It was helpful advice."
+        }
+      ]
+    },
+    {
+      "id": "p7-13c",
+      "groupId": "g7-13",
+      "order": 3,
+      "kind": "text",
+      "title": "Egbe's Bakery Outline",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Egbe's Bakery—Unique baked-in flavours in every bite!\n\n• Section 1: Explore our menu and price list\n• Section 2: Browse photos of our delicious treats\n• Section 3: Learn about our catering services\n• Section 4: View lists of ingredients"
+        }
+      ]
+    },
+    {
+      "id": "p7-14a",
+      "groupId": "g7-14",
+      "order": 1,
+      "kind": "article",
+      "title": "Caribbean Flavours Abound",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "By Rebecca Roats\n\nNOTTINGHAM (1 August)—Orange Bay Kitchen has been serving up an infusion of Jamaican flavours in a laid-back Caribbean atmosphere for six months now. Managed by Keron Deslandes, the 150-seat restaurant is an aromatic jewel amid the bustling shops and eateries in Wester Square. The servers are always happy to help diners select from the variety of delights on the extensive menu, which includes curried goat, oxtail soup, and red snapper. The restaurant is most famous for its jerk chicken. Marinated for 24 hours prior to grilling and served with sides of stewed cabbage and coconut rice, the dish is a good deal at £12.\n\nIf you stop in on any Friday night between 7 and 11 P.M., you will enjoy live reggae music."
+        }
+      ]
+    },
+    {
+      "id": "p7-14b",
+      "groupId": "g7-14",
+      "order": 2,
+      "kind": "article",
+      "title": "Customer Review — Orange Bay Kitchen",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "https://www.dinerreviews.co.uk/orangebaykitchen\n\nPosted on 22 August by Tamika Peterkin, tpeterkin@sunmail.co.uk\n\nOrange Bay Kitchen: 2/5 Stars\n\nAfter reading a glowing article about Orange Bay Kitchen by Rebecca Roats, I was eager to give this place a try. My husband and I arrived there at 7 P.M. yesterday, keen to enjoy live music with our dinner. Unfortunately, the band's performance that night had been cancelled. Undeterred, we stayed and both ordered the jerk chicken. While the chicken's smoky flavour was outstanding, the stewed cabbage was lacking in flavour. Also, the portion size was smaller than we had anticipated, so we ordered another appetiser to avoid going home hungry. The head chef came out to apologise and was extremely nice, but we will probably not go back anytime soon."
+        }
+      ]
+    },
+    {
+      "id": "p7-14c",
+      "groupId": "g7-14",
+      "order": 3,
+      "kind": "email",
+      "title": "Your review",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "To: tpeterkin@sunmail.co.uk\nFrom: vsmith@orangebaykitchen.co.uk\nDate: 24 August\nSubject: Your review\nAttachment: 0258\n\nDear Ms. Peterkin,\n\nThank you for visiting Orange Bay Kitchen and leaving a review. Our manager, Keron Deslandes, told me more about your visit and our failure to live up to your expectations that evening. Please accept the attached £20 gift certificate; I do hope that you will give us another try.\n\nDuring your visit, our band had an equipment malfunction, which is what led to the last-minute cancellation. However, the band will be back performing weekly beginning in September. Also, I want you to know that Head Chef Adio Brown has changed the spices he uses in the stewed cabbage. I am sure you will find them delightful.\n\nSincerely,\n\nVea Smith, Owner\nOrange Bay Kitchen"
+        }
+      ]
+    },
+    {
+      "id": "p7-15a",
+      "groupId": "g7-15",
+      "order": 1,
+      "kind": "form",
+      "title": "Orbys Distributors Invoice",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Orbys Distributors\nClient: Green Canyon   Date: June 10\nAccount: 4352-0"
+        },
+        {
+          "id": "t1",
+          "kind": "table",
+          "headers": [
+            "Item",
+            "Price"
+          ],
+          "rows": [
+            [
+              "Garden soil, 33 cubic meters",
+              "$1,170.00"
+            ],
+            [
+              "Crushed gravel, 30 metric tons",
+              "1,710.00"
+            ],
+            [
+              "Decorative stone, 20 metric tons",
+              "1,140.00"
+            ],
+            [
+              "70 paving stones, .6 x .6 meters",
+              "630.00"
+            ],
+            [
+              "Subtotal",
+              "4,650.00"
+            ],
+            [
+              "Discount (10%)",
+              "465.00"
+            ],
+            [
+              "Delivery charge",
+              "350.00"
+            ],
+            [
+              "Grand Total",
+              "4,535.00"
+            ]
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "text",
+          "text": "Please see the enclosed notice outlining important changes to your billing."
+        }
+      ]
+    },
+    {
+      "id": "p7-15b",
+      "groupId": "g7-15",
+      "order": 2,
+      "kind": "notice",
+      "title": "Orbys Distributors Billing Notice",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "Orbys Distributors\n\nTo our valued customers:\nOur current invoicing system has been in use since Orbys Distributors was founded over twenty years ago. As a much-needed upgrade, we are switching to electronic invoicing. Starting August 1, invoices will be generated automatically each month and will be sent to the e-mail address associated with your company's account.\n\nRest assured that our long-standing incentives remain in place:\n• A 10% discount for orders of more than $4,000\n• A 20% discount for charitable organizations\n• Free deliveries to locations within 5 miles of one of our supply centers\n• Free samples for members of our Frequent Buyer Club\n\nMore information about our transition to electronic invoicing is available on our Web site. Thank you for your support. Orbys Distributors appreciates your business."
+        }
+      ]
+    },
+    {
+      "id": "p7-15c",
+      "groupId": "g7-15",
+      "order": 3,
+      "kind": "email",
+      "title": "Account 1012-4",
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "text",
+          "text": "To: Mary Peterson, Billing Department\nFrom: Tanvir Singh, Account Manager\nDate: September 12\nSubject: Account 1012-4\n\nHello Mary,\n\nI received a query today from William Tesoriero at Tesoriero Remodeling. His monthly invoice for August never arrived.\n\nAs you know, Mr. Tesoriero was one of our very first customers. Since we first opened for business, he has made purchases from us on a regular basis. He is also a member of the Frequent Buyer Club. This is a customer we absolutely do not want to lose. I explained to him that the rollout of our electronic invoicing system did not go as smoothly as we had hoped and promised that this would not happen again.\n\nI would appreciate it if you could please investigate the problem without delay and send the invoice for August to Mr. Tesoriero.\n\nTanvir"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q101",
+      "part": 5,
+      "ordinal": 1,
+      "prompt": "Former Sendai Company CEO Ken Nakata spoke about ___ career experiences.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "he"
+        },
+        {
+          "ordinal": 2,
+          "body": "his"
+        },
+        {
+          "ordinal": 3,
+          "body": "him"
+        },
+        {
+          "ordinal": 4,
+          "body": "himself"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q102",
+      "part": 5,
+      "ordinal": 2,
+      "prompt": "Passengers who will be taking a ___ domestic flight should go to Terminal A.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "connectivity"
+        },
+        {
+          "ordinal": 2,
+          "body": "connects"
+        },
+        {
+          "ordinal": 3,
+          "body": "connect"
+        },
+        {
+          "ordinal": 4,
+          "body": "connecting"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q103",
+      "part": 5,
+      "ordinal": 3,
+      "prompt": "Fresh and ___ apple-cider donuts are available at Oakcrest Orchard's retail shop for £6 per dozen.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "eaten"
+        },
+        {
+          "ordinal": 2,
+          "body": "open"
+        },
+        {
+          "ordinal": 3,
+          "body": "tasty"
+        },
+        {
+          "ordinal": 4,
+          "body": "free"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q104",
+      "part": 5,
+      "ordinal": 4,
+      "prompt": "Zahn Flooring has the widest selection of ___ in the United Kingdom.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "paints"
+        },
+        {
+          "ordinal": 2,
+          "body": "tiles"
+        },
+        {
+          "ordinal": 3,
+          "body": "furniture"
+        },
+        {
+          "ordinal": 4,
+          "body": "curtains"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q105",
+      "part": 5,
+      "ordinal": 5,
+      "prompt": "One responsibility of the IT department is to ensure that the company is using ___ software.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "update"
+        },
+        {
+          "ordinal": 2,
+          "body": "updating"
+        },
+        {
+          "ordinal": 3,
+          "body": "updates"
+        },
+        {
+          "ordinal": 4,
+          "body": "updated"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q106",
+      "part": 5,
+      "ordinal": 6,
+      "prompt": "It is wise to check a company's dress code ___ visiting its head office.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "so"
+        },
+        {
+          "ordinal": 2,
+          "body": "how"
+        },
+        {
+          "ordinal": 3,
+          "body": "like"
+        },
+        {
+          "ordinal": 4,
+          "body": "before"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q107",
+      "part": 5,
+      "ordinal": 7,
+      "prompt": "Wexler Store's management team expects that employees will ___ support any new hires.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "enthusiastically"
+        },
+        {
+          "ordinal": 2,
+          "body": "enthusiasm"
+        },
+        {
+          "ordinal": 3,
+          "body": "enthusiastic"
+        },
+        {
+          "ordinal": 4,
+          "body": "enthused"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q108",
+      "part": 5,
+      "ordinal": 8,
+      "prompt": "Wheel alignments and brake system ___ are part of our vehicle service plan.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "inspects"
+        },
+        {
+          "ordinal": 2,
+          "body": "inspector"
+        },
+        {
+          "ordinal": 3,
+          "body": "inspected"
+        },
+        {
+          "ordinal": 4,
+          "body": "inspections"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q109",
+      "part": 5,
+      "ordinal": 9,
+      "prompt": "Registration for the Marketing Coalition Conference is now open ___ September 30.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "until"
+        },
+        {
+          "ordinal": 2,
+          "body": "into"
+        },
+        {
+          "ordinal": 3,
+          "body": "yet"
+        },
+        {
+          "ordinal": 4,
+          "body": "while"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q110",
+      "part": 5,
+      "ordinal": 10,
+      "prompt": "Growth in the home entertainment industry has been ___ this quarter.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "separate"
+        },
+        {
+          "ordinal": 2,
+          "body": "limited"
+        },
+        {
+          "ordinal": 3,
+          "body": "willing"
+        },
+        {
+          "ordinal": 4,
+          "body": "assorted"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q111",
+      "part": 5,
+      "ordinal": 11,
+      "prompt": "Hawson Furniture will be making ___ on the east side of town on Thursday.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "deliveries"
+        },
+        {
+          "ordinal": 2,
+          "body": "delivered"
+        },
+        {
+          "ordinal": 3,
+          "body": "deliver"
+        },
+        {
+          "ordinal": 4,
+          "body": "deliverable"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q112",
+      "part": 5,
+      "ordinal": 12,
+      "prompt": "The Marlton City Council does not have the authority to ___ parking on city streets.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "drive"
+        },
+        {
+          "ordinal": 2,
+          "body": "prohibit"
+        },
+        {
+          "ordinal": 3,
+          "body": "bother"
+        },
+        {
+          "ordinal": 4,
+          "body": "travel"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q113",
+      "part": 5,
+      "ordinal": 13,
+      "prompt": "Project Earth Group is ___ for ways to reduce transport-related greenhouse gas emissions.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "looking"
+        },
+        {
+          "ordinal": 2,
+          "body": "seeing"
+        },
+        {
+          "ordinal": 3,
+          "body": "driving"
+        },
+        {
+          "ordinal": 4,
+          "body": "leaning"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q114",
+      "part": 5,
+      "ordinal": 14,
+      "prompt": "Our skilled tailors are happy to design a custom-made suit that fits your style and budget ___.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "perfect"
+        },
+        {
+          "ordinal": 2,
+          "body": "perfects"
+        },
+        {
+          "ordinal": 3,
+          "body": "perfectly"
+        },
+        {
+          "ordinal": 4,
+          "body": "perfection"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q115",
+      "part": 5,
+      "ordinal": 15,
+      "prompt": "Project manager Hannah Chung has proved to be very ___ with completing company projects.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "helpfulness"
+        },
+        {
+          "ordinal": 2,
+          "body": "help"
+        },
+        {
+          "ordinal": 3,
+          "body": "helpfully"
+        },
+        {
+          "ordinal": 4,
+          "body": "helpful"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q116",
+      "part": 5,
+      "ordinal": 16,
+      "prompt": "Lehua Vacation Club members will receive double points ___ the month of August at participating hotels.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "onto"
+        },
+        {
+          "ordinal": 2,
+          "body": "above"
+        },
+        {
+          "ordinal": 3,
+          "body": "during"
+        },
+        {
+          "ordinal": 4,
+          "body": "between"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q117",
+      "part": 5,
+      "ordinal": 17,
+      "prompt": "The costumes were not received ___ enough to be used in the first dress rehearsal.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "far"
+        },
+        {
+          "ordinal": 2,
+          "body": "very"
+        },
+        {
+          "ordinal": 3,
+          "body": "almost"
+        },
+        {
+          "ordinal": 4,
+          "body": "soon"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q118",
+      "part": 5,
+      "ordinal": 18,
+      "prompt": "As a former publicist for several renowned orchestras, Mr. Wu would excel in the role of event ___.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "organized"
+        },
+        {
+          "ordinal": 2,
+          "body": "organizer"
+        },
+        {
+          "ordinal": 3,
+          "body": "organizes"
+        },
+        {
+          "ordinal": 4,
+          "body": "organizational"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q119",
+      "part": 5,
+      "ordinal": 19,
+      "prompt": "The northbound lane on Davis Street will be ___ closed because of the city's bridge reinforcement project.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "temporarily"
+        },
+        {
+          "ordinal": 2,
+          "body": "competitively"
+        },
+        {
+          "ordinal": 3,
+          "body": "recently"
+        },
+        {
+          "ordinal": 4,
+          "body": "collectively"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q120",
+      "part": 5,
+      "ordinal": 20,
+      "prompt": "Airline representatives must handle a wide range of passenger issues, ___ missed connections to lost luggage.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "from"
+        },
+        {
+          "ordinal": 2,
+          "body": "under"
+        },
+        {
+          "ordinal": 3,
+          "body": "on"
+        },
+        {
+          "ordinal": 4,
+          "body": "against"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q121",
+      "part": 5,
+      "ordinal": 21,
+      "prompt": "The meeting notes were ___ deleted, but Mr. Hahm was able to recreate them from memory.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "accident"
+        },
+        {
+          "ordinal": 2,
+          "body": "accidental"
+        },
+        {
+          "ordinal": 3,
+          "body": "accidents"
+        },
+        {
+          "ordinal": 4,
+          "body": "accidentally"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q122",
+      "part": 5,
+      "ordinal": 22,
+      "prompt": "The current issue of Farming Scene magazine predicts that the price of corn will rise 5 percent over the ___ year.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "next"
+        },
+        {
+          "ordinal": 2,
+          "body": "with"
+        },
+        {
+          "ordinal": 3,
+          "body": "which"
+        },
+        {
+          "ordinal": 4,
+          "body": "now"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q123",
+      "part": 5,
+      "ordinal": 23,
+      "prompt": "Anyone who still ___ to take the fire safety training should do so before the end of the month.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "needing"
+        },
+        {
+          "ordinal": 2,
+          "body": "needs"
+        },
+        {
+          "ordinal": 3,
+          "body": "has needed"
+        },
+        {
+          "ordinal": 4,
+          "body": "were needing"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q124",
+      "part": 5,
+      "ordinal": 24,
+      "prompt": "Emerging technologies have ___ begun to transform the shipping industry in ways that were once unimaginable.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "already"
+        },
+        {
+          "ordinal": 2,
+          "body": "exactly"
+        },
+        {
+          "ordinal": 3,
+          "body": "hardly"
+        },
+        {
+          "ordinal": 4,
+          "body": "closely"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q125",
+      "part": 5,
+      "ordinal": 25,
+      "prompt": "The company handbook outlines the high ___ that employees are expected to meet every day.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "experts"
+        },
+        {
+          "ordinal": 2,
+          "body": "accounts"
+        },
+        {
+          "ordinal": 3,
+          "body": "recommendations"
+        },
+        {
+          "ordinal": 4,
+          "body": "standards"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q126",
+      "part": 5,
+      "ordinal": 26,
+      "prompt": "Because ___ of the board members have scheduling conflicts, the board meeting will be moved to a date when all can attend.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "any"
+        },
+        {
+          "ordinal": 2,
+          "body": "everybody"
+        },
+        {
+          "ordinal": 3,
+          "body": "those"
+        },
+        {
+          "ordinal": 4,
+          "body": "some"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q127",
+      "part": 5,
+      "ordinal": 27,
+      "prompt": "The project ___ the collaboration of several teams across the company.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "passed"
+        },
+        {
+          "ordinal": 2,
+          "body": "decided"
+        },
+        {
+          "ordinal": 3,
+          "body": "required"
+        },
+        {
+          "ordinal": 4,
+          "body": "performed"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q128",
+      "part": 5,
+      "ordinal": 28,
+      "prompt": "We cannot send the store's coupon booklet to the printers until it ___ by Ms. Jeon.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "is approving"
+        },
+        {
+          "ordinal": 2,
+          "body": "approves"
+        },
+        {
+          "ordinal": 3,
+          "body": "has been approved"
+        },
+        {
+          "ordinal": 4,
+          "body": "will be approved"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q129",
+      "part": 5,
+      "ordinal": 29,
+      "prompt": "___ the closure of Verdigold Transport Services, we are looking for a new shipping company.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "In spite of"
+        },
+        {
+          "ordinal": 2,
+          "body": "Just as"
+        },
+        {
+          "ordinal": 3,
+          "body": "In light of"
+        },
+        {
+          "ordinal": 4,
+          "body": "According to"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q130",
+      "part": 5,
+      "ordinal": 30,
+      "prompt": "The ___ information provided by Uniss Bank's brochure helps applicants understand the terms of their loans.",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "arbitrary"
+        },
+        {
+          "ordinal": 2,
+          "body": "supplemental"
+        },
+        {
+          "ordinal": 3,
+          "body": "superfluous"
+        },
+        {
+          "ordinal": 4,
+          "body": "potential"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q131",
+      "part": 6,
+      "groupId": "g6-1",
+      "ordinal": 31,
+      "prompt": "Select the best answer for blank 131.",
+      "completionKind": "sentence",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Children of all ages will enjoy the new exhibits."
+        },
+        {
+          "ordinal": 2,
+          "body": "Learn about rainfall patterns across the region."
+        },
+        {
+          "ordinal": 3,
+          "body": "Build a set of simple patio furniture with easy-to-acquire materials."
+        },
+        {
+          "ordinal": 4,
+          "body": "Next Saturday at 4 P.M., we are hosting a free workshop for the public."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q132",
+      "part": 6,
+      "groupId": "g6-1",
+      "ordinal": 32,
+      "prompt": "Select the best answer for blank 132.",
+      "completionKind": "phrase",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "to use"
+        },
+        {
+          "ordinal": 2,
+          "body": "used to"
+        },
+        {
+          "ordinal": 3,
+          "body": "by using"
+        },
+        {
+          "ordinal": 4,
+          "body": "that uses"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q133",
+      "part": 6,
+      "groupId": "g6-1",
+      "ordinal": 33,
+      "prompt": "Select the best answer for blank 133.",
+      "completionKind": "phrase",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Best of all"
+        },
+        {
+          "ordinal": 2,
+          "body": "For example"
+        },
+        {
+          "ordinal": 3,
+          "body": "In any event"
+        },
+        {
+          "ordinal": 4,
+          "body": "As a matter of fact"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q134",
+      "part": 6,
+      "groupId": "g6-1",
+      "ordinal": 34,
+      "prompt": "Select the best answer for blank 134.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "we"
+        },
+        {
+          "ordinal": 2,
+          "body": "they"
+        },
+        {
+          "ordinal": 3,
+          "body": "both"
+        },
+        {
+          "ordinal": 4,
+          "body": "yours"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q135",
+      "part": 6,
+      "groupId": "g6-2",
+      "ordinal": 35,
+      "prompt": "Select the best answer for blank 135.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "amazed"
+        },
+        {
+          "ordinal": 2,
+          "body": "amazement"
+        },
+        {
+          "ordinal": 3,
+          "body": "amazing"
+        },
+        {
+          "ordinal": 4,
+          "body": "amazingly"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q136",
+      "part": 6,
+      "groupId": "g6-2",
+      "ordinal": 36,
+      "prompt": "Select the best answer for blank 136.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "attention"
+        },
+        {
+          "ordinal": 2,
+          "body": "proposals"
+        },
+        {
+          "ordinal": 3,
+          "body": "innovation"
+        },
+        {
+          "ordinal": 4,
+          "body": "criticism"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q137",
+      "part": 6,
+      "groupId": "g6-2",
+      "ordinal": 37,
+      "prompt": "Select the best answer for blank 137.",
+      "completionKind": "sentence",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Several other events have gone surprisingly well."
+        },
+        {
+          "ordinal": 2,
+          "body": "Thank you also for your flexibility in planning the event."
+        },
+        {
+          "ordinal": 3,
+          "body": "Please stop by our office the next time you are in the city."
+        },
+        {
+          "ordinal": 4,
+          "body": "Tokyo is a top tourism destination for many reasons."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q138",
+      "part": 6,
+      "groupId": "g6-2",
+      "ordinal": 38,
+      "prompt": "Select the best answer for blank 138.",
+      "completionKind": "phrase",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "will benefit"
+        },
+        {
+          "ordinal": 2,
+          "body": "to benefit"
+        },
+        {
+          "ordinal": 3,
+          "body": "has benefited"
+        },
+        {
+          "ordinal": 4,
+          "body": "benefits"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q139",
+      "part": 6,
+      "groupId": "g6-3",
+      "ordinal": 39,
+      "prompt": "Select the best answer for blank 139.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It"
+        },
+        {
+          "ordinal": 2,
+          "body": "You"
+        },
+        {
+          "ordinal": 3,
+          "body": "Our"
+        },
+        {
+          "ordinal": 4,
+          "body": "Each"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q140",
+      "part": 6,
+      "groupId": "g6-3",
+      "ordinal": 40,
+      "prompt": "Select the best answer for blank 140.",
+      "completionKind": "sentence",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To sign up for a card, visit your local library branch."
+        },
+        {
+          "ordinal": 2,
+          "body": "For questions about library membership, please visit our Web site."
+        },
+        {
+          "ordinal": 3,
+          "body": "Renewal must be completed at least one week before your card expires."
+        },
+        {
+          "ordinal": 4,
+          "body": "You may opt out of this program at any time."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q141",
+      "part": 6,
+      "groupId": "g6-3",
+      "ordinal": 41,
+      "prompt": "Select the best answer for blank 141.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Also"
+        },
+        {
+          "ordinal": 2,
+          "body": "Should"
+        },
+        {
+          "ordinal": 3,
+          "body": "Because"
+        },
+        {
+          "ordinal": 4,
+          "body": "Although"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q142",
+      "part": 6,
+      "groupId": "g6-3",
+      "ordinal": 42,
+      "prompt": "Select the best answer for blank 142.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "specifically"
+        },
+        {
+          "ordinal": 2,
+          "body": "specifics"
+        },
+        {
+          "ordinal": 3,
+          "body": "specified"
+        },
+        {
+          "ordinal": 4,
+          "body": "specificity"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q143",
+      "part": 6,
+      "groupId": "g6-4",
+      "ordinal": 43,
+      "prompt": "Select the best answer for blank 143.",
+      "completionKind": "sentence",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "I would like to introduce you to our business."
+        },
+        {
+          "ordinal": 2,
+          "body": "Great photographs can make your property stand out."
+        },
+        {
+          "ordinal": 3,
+          "body": "We are looking forward to your visit."
+        },
+        {
+          "ordinal": 4,
+          "body": "It was the first studio of its kind to open in this area."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q144",
+      "part": 6,
+      "groupId": "g6-4",
+      "ordinal": 44,
+      "prompt": "Select the best answer for blank 144.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "researching"
+        },
+        {
+          "ordinal": 2,
+          "body": "creating"
+        },
+        {
+          "ordinal": 3,
+          "body": "purchasing"
+        },
+        {
+          "ordinal": 4,
+          "body": "displaying"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q145",
+      "part": 6,
+      "groupId": "g6-4",
+      "ordinal": 45,
+      "prompt": "Select the best answer for blank 145.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "If not"
+        },
+        {
+          "ordinal": 2,
+          "body": "By comparison"
+        },
+        {
+          "ordinal": 3,
+          "body": "Otherwise"
+        },
+        {
+          "ordinal": 4,
+          "body": "Indeed"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q146",
+      "part": 6,
+      "groupId": "g6-4",
+      "ordinal": 46,
+      "prompt": "Select the best answer for blank 146.",
+      "completionKind": "word",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "receives"
+        },
+        {
+          "ordinal": 2,
+          "body": "is receiving"
+        },
+        {
+          "ordinal": 3,
+          "body": "had received"
+        },
+        {
+          "ordinal": 4,
+          "body": "had to receive"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q147",
+      "part": 7,
+      "groupId": "g7-1",
+      "ordinal": 47,
+      "prompt": "Where is the information most likely found?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "On a door"
+        },
+        {
+          "ordinal": 2,
+          "body": "On a receipt"
+        },
+        {
+          "ordinal": 3,
+          "body": "In a box"
+        },
+        {
+          "ordinal": 4,
+          "body": "On a Web site"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q148",
+      "part": 7,
+      "groupId": "g7-1",
+      "ordinal": 48,
+      "prompt": "What kind of item is most likely discussed?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "A desktop computer"
+        },
+        {
+          "ordinal": 2,
+          "body": "A piece of furniture"
+        },
+        {
+          "ordinal": 3,
+          "body": "A household appliance"
+        },
+        {
+          "ordinal": 4,
+          "body": "A power tool"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q149",
+      "part": 7,
+      "groupId": "g7-2",
+      "ordinal": 49,
+      "prompt": "What is suggested by the schedule?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "A conference has been scheduled."
+        },
+        {
+          "ordinal": 2,
+          "body": "A firm has offices in two time zones."
+        },
+        {
+          "ordinal": 3,
+          "body": "Administrative assistants make travel plans."
+        },
+        {
+          "ordinal": 4,
+          "body": "Some meeting times have been changed."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q150",
+      "part": 7,
+      "groupId": "g7-2",
+      "ordinal": 50,
+      "prompt": "What is indicated about 11:00 A.M. Winnipeg time?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It is when the Winnipeg office closes for lunch."
+        },
+        {
+          "ordinal": 2,
+          "body": "It is when staff in Toulouse begin their workday."
+        },
+        {
+          "ordinal": 3,
+          "body": "It is not a preferred time to schedule a meeting."
+        },
+        {
+          "ordinal": 4,
+          "body": "It has just been added to the schedule."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q151",
+      "part": 7,
+      "groupId": "g7-3",
+      "ordinal": 51,
+      "prompt": "What is indicated about the Bryant Foyer?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It is located on the shores of a lake."
+        },
+        {
+          "ordinal": 2,
+          "body": "It has recently been renovated."
+        },
+        {
+          "ordinal": 3,
+          "body": "It will build a botanical garden for guests."
+        },
+        {
+          "ordinal": 4,
+          "body": "It is reserved solely for corporate events."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q152",
+      "part": 7,
+      "groupId": "g7-3",
+      "ordinal": 52,
+      "prompt": "What is suggested about Andito's?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It was started by an international chef."
+        },
+        {
+          "ordinal": 2,
+          "body": "It offers limited menu options."
+        },
+        {
+          "ordinal": 3,
+          "body": "It is now funded by a charitable organization."
+        },
+        {
+          "ordinal": 4,
+          "body": "It is very popular with local residents."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q153",
+      "part": 7,
+      "groupId": "g7-4",
+      "ordinal": 53,
+      "prompt": "At 1:00 P.M., what does Ms. Chi most likely mean when she writes, \"Sure thing, Mina\"?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She will bring lunch for Ms. Evers."
+        },
+        {
+          "ordinal": 2,
+          "body": "She can provide a tool that Ms. Evers needs."
+        },
+        {
+          "ordinal": 3,
+          "body": "Some site coordinates are correct."
+        },
+        {
+          "ordinal": 4,
+          "body": "Some measurements must be double-checked."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q154",
+      "part": 7,
+      "groupId": "g7-4",
+      "ordinal": 54,
+      "prompt": "What will happen next?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Ms. Chi will get new site coordinates."
+        },
+        {
+          "ordinal": 2,
+          "body": "Ms. Chi and Ms. Lim will be out for a while."
+        },
+        {
+          "ordinal": 3,
+          "body": "Ms. Evers will share a recipe."
+        },
+        {
+          "ordinal": 4,
+          "body": "Ms. Lim will begin taking measurements."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q155",
+      "part": 7,
+      "groupId": "g7-5",
+      "ordinal": 55,
+      "prompt": "For whom is the notice most likely intended?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Farmers"
+        },
+        {
+          "ordinal": 2,
+          "body": "Professional chefs"
+        },
+        {
+          "ordinal": 3,
+          "body": "Truck drivers"
+        },
+        {
+          "ordinal": 4,
+          "body": "Supermarket managers"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q156",
+      "part": 7,
+      "groupId": "g7-5",
+      "ordinal": 56,
+      "prompt": "What does the notice indicate about the weather?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It caused transportation delays."
+        },
+        {
+          "ordinal": 2,
+          "body": "It included heavier rain than usual."
+        },
+        {
+          "ordinal": 3,
+          "body": "It was frequently a topic in the local news."
+        },
+        {
+          "ordinal": 4,
+          "body": "It was beneficial for crops."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q157",
+      "part": 7,
+      "groupId": "g7-5",
+      "ordinal": 57,
+      "prompt": "What service does the notice mention?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Staffing for local businesses"
+        },
+        {
+          "ordinal": 2,
+          "body": "Food collection and distribution"
+        },
+        {
+          "ordinal": 3,
+          "body": "Farm machinery repair"
+        },
+        {
+          "ordinal": 4,
+          "body": "Gardening workshops"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q158",
+      "part": 7,
+      "groupId": "g7-6",
+      "ordinal": 58,
+      "prompt": "Where most likely is the notice posted?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "In an airplane"
+        },
+        {
+          "ordinal": 2,
+          "body": "In a concert hall"
+        },
+        {
+          "ordinal": 3,
+          "body": "At a restaurant"
+        },
+        {
+          "ordinal": 4,
+          "body": "At a post office"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q159",
+      "part": 7,
+      "groupId": "g7-6",
+      "ordinal": 59,
+      "prompt": "What is stated about large bags?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "They can be put in a locked box for a fee."
+        },
+        {
+          "ordinal": 2,
+          "body": "They must be left outside the building."
+        },
+        {
+          "ordinal": 3,
+          "body": "They will be inspected by an attendant."
+        },
+        {
+          "ordinal": 4,
+          "body": "They must be stored under a seat."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q160",
+      "part": 7,
+      "groupId": "g7-6",
+      "ordinal": 60,
+      "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"Please refrain from making phone calls or texting at all times.\"",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "[1]"
+        },
+        {
+          "ordinal": 2,
+          "body": "[2]"
+        },
+        {
+          "ordinal": 3,
+          "body": "[3]"
+        },
+        {
+          "ordinal": 4,
+          "body": "[4]"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q161",
+      "part": 7,
+      "groupId": "g7-7",
+      "ordinal": 61,
+      "prompt": "What is the main purpose of the e-mail?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To request confirmation of an order"
+        },
+        {
+          "ordinal": 2,
+          "body": "To adjust some delivery dates"
+        },
+        {
+          "ordinal": 3,
+          "body": "To announce the expansion of a business"
+        },
+        {
+          "ordinal": 4,
+          "body": "To promote new dessert products"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q162",
+      "part": 7,
+      "groupId": "g7-7",
+      "ordinal": 62,
+      "prompt": "What is suggested about Ms. Ayala?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She is receiving a professional award."
+        },
+        {
+          "ordinal": 2,
+          "body": "She has worked as a pastry chef."
+        },
+        {
+          "ordinal": 3,
+          "body": "She has been a Sweeter Specialties client in the past."
+        },
+        {
+          "ordinal": 4,
+          "body": "She received a positive recommendation about a chef."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q163",
+      "part": 7,
+      "groupId": "g7-7",
+      "ordinal": 63,
+      "prompt": "What is indicated about the multilayer cake?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It has been a best-selling product with clients."
+        },
+        {
+          "ordinal": 2,
+          "body": "It is the most expensive cake at Sweeter Specialties."
+        },
+        {
+          "ordinal": 3,
+          "body": "It is baked for Esplin Electronics annually."
+        },
+        {
+          "ordinal": 4,
+          "body": "It is a new flavor combination for Sweeter Specialties."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q164",
+      "part": 7,
+      "groupId": "g7-7",
+      "ordinal": 64,
+      "prompt": "The word \"judged\" in paragraph 2, line 3, is closest in meaning to",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "criticized"
+        },
+        {
+          "ordinal": 2,
+          "body": "settled"
+        },
+        {
+          "ordinal": 3,
+          "body": "determined"
+        },
+        {
+          "ordinal": 4,
+          "body": "described"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q165",
+      "part": 7,
+      "groupId": "g7-8",
+      "ordinal": 65,
+      "prompt": "Why did Ms. Yakovleva choose the Dish Magic 300 dishwasher?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It was less expensive than most models."
+        },
+        {
+          "ordinal": 2,
+          "body": "It was the largest model available."
+        },
+        {
+          "ordinal": 3,
+          "body": "It was rated very highly."
+        },
+        {
+          "ordinal": 4,
+          "body": "It was the same brand as her other appliances."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q166",
+      "part": 7,
+      "groupId": "g7-8",
+      "ordinal": 66,
+      "prompt": "The word \"running\" in paragraph 1, line 7, is closest in meaning to",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "adjusting"
+        },
+        {
+          "ordinal": 2,
+          "body": "controlling"
+        },
+        {
+          "ordinal": 3,
+          "body": "moving"
+        },
+        {
+          "ordinal": 4,
+          "body": "operating"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q167",
+      "part": 7,
+      "groupId": "g7-8",
+      "ordinal": 67,
+      "prompt": "What is indicated about Ms. Yakovleva?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She cares about saving water."
+        },
+        {
+          "ordinal": 2,
+          "body": "She recently moved to a new home."
+        },
+        {
+          "ordinal": 3,
+          "body": "She bought the dishwasher a year ago."
+        },
+        {
+          "ordinal": 4,
+          "body": "She remodels kitchens professionally."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q168",
+      "part": 7,
+      "groupId": "g7-9",
+      "ordinal": 68,
+      "prompt": "For whom is the information intended?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Skyler Airlines employees"
+        },
+        {
+          "ordinal": 2,
+          "body": "Skyler Airlines customers"
+        },
+        {
+          "ordinal": 3,
+          "body": "Potential journal subscribers"
+        },
+        {
+          "ordinal": 4,
+          "body": "Current job seekers"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q169",
+      "part": 7,
+      "groupId": "g7-9",
+      "ordinal": 69,
+      "prompt": "In the information, what is NOT mentioned as being offered to employees?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Payment for educational expenses"
+        },
+        {
+          "ordinal": 2,
+          "body": "Free airline tickets"
+        },
+        {
+          "ordinal": 3,
+          "body": "Opportunities for mentoring"
+        },
+        {
+          "ordinal": 4,
+          "body": "Paid days off"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q170",
+      "part": 7,
+      "groupId": "g7-9",
+      "ordinal": 70,
+      "prompt": "What is mentioned about Skyler Airlines?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It flies to the most destinations around the world."
+        },
+        {
+          "ordinal": 2,
+          "body": "It is planning to merge with another airline."
+        },
+        {
+          "ordinal": 3,
+          "body": "It has been praised by a trade publication."
+        },
+        {
+          "ordinal": 4,
+          "body": "It has replaced its seats with more comfortable ones."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q171",
+      "part": 7,
+      "groupId": "g7-9",
+      "ordinal": 71,
+      "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"Our openings cover a broad range of skill sets.\"",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "[1]"
+        },
+        {
+          "ordinal": 2,
+          "body": "[2]"
+        },
+        {
+          "ordinal": 3,
+          "body": "[3]"
+        },
+        {
+          "ordinal": 4,
+          "body": "[4]"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q172",
+      "part": 7,
+      "groupId": "g7-10",
+      "ordinal": 72,
+      "prompt": "What is indicated about a presentation?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It will be expensive to produce."
+        },
+        {
+          "ordinal": 2,
+          "body": "It will highlight some best-selling products."
+        },
+        {
+          "ordinal": 3,
+          "body": "It will be Ms. Gowan's first project."
+        },
+        {
+          "ordinal": 4,
+          "body": "It will be sent to multiple locations."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q173",
+      "part": 7,
+      "groupId": "g7-10",
+      "ordinal": 73,
+      "prompt": "At 9:22 A.M., what does Ms. Lorenz imply when she writes, \"let's not overlook that\"?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "More staff should attend a meeting."
+        },
+        {
+          "ordinal": 2,
+          "body": "Information from the user studies is important."
+        },
+        {
+          "ordinal": 3,
+          "body": "The presentation must run smoothly."
+        },
+        {
+          "ordinal": 4,
+          "body": "Partner stores must be notified about an upcoming report."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q174",
+      "part": 7,
+      "groupId": "g7-10",
+      "ordinal": 74,
+      "prompt": "Who most likely is Mr. Harven?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "A store manager"
+        },
+        {
+          "ordinal": 2,
+          "body": "An amateur athlete"
+        },
+        {
+          "ordinal": 3,
+          "body": "A product researcher"
+        },
+        {
+          "ordinal": 4,
+          "body": "An advertising executive"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q175",
+      "part": 7,
+      "groupId": "g7-10",
+      "ordinal": 75,
+      "prompt": "When do the writers plan to meet to review a slide presentation?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "On Monday"
+        },
+        {
+          "ordinal": 2,
+          "body": "On Wednesday"
+        },
+        {
+          "ordinal": 3,
+          "body": "On Thursday"
+        },
+        {
+          "ordinal": 4,
+          "body": "On Friday"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q176",
+      "part": 7,
+      "groupId": "g7-11",
+      "ordinal": 76,
+      "prompt": "What is the purpose of the press release?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To promote the opening of a restaurant"
+        },
+        {
+          "ordinal": 2,
+          "body": "To announce a business partnership"
+        },
+        {
+          "ordinal": 3,
+          "body": "To introduce a travel program"
+        },
+        {
+          "ordinal": 4,
+          "body": "To congratulate an award recipient"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q177",
+      "part": 7,
+      "groupId": "g7-11",
+      "ordinal": 77,
+      "prompt": "In the press release, the word \"reflects\" in paragraph 1, line 4, is closest in meaning to",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "results in"
+        },
+        {
+          "ordinal": 2,
+          "body": "changes"
+        },
+        {
+          "ordinal": 3,
+          "body": "shows"
+        },
+        {
+          "ordinal": 4,
+          "body": "thinks about"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q178",
+      "part": 7,
+      "groupId": "g7-11",
+      "ordinal": 78,
+      "prompt": "What is indicated about Kitchen Swifts?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It raised its prices for all customers."
+        },
+        {
+          "ordinal": 2,
+          "body": "It revised its delivery schedule."
+        },
+        {
+          "ordinal": 3,
+          "body": "It offers several meal options."
+        },
+        {
+          "ordinal": 4,
+          "body": "It has a new vice president."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q179",
+      "part": 7,
+      "groupId": "g7-11",
+      "ordinal": 79,
+      "prompt": "What is most likely true about Ms. Guan?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She went to Mr. Cordero's restaurant."
+        },
+        {
+          "ordinal": 2,
+          "body": "She recently went to Sydney for a vacation."
+        },
+        {
+          "ordinal": 3,
+          "body": "She is a colleague of Ms. Chambers."
+        },
+        {
+          "ordinal": 4,
+          "body": "She regularly orders from Kitchen Swifts."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q180",
+      "part": 7,
+      "groupId": "g7-11",
+      "ordinal": 80,
+      "prompt": "What did Ms. Guan suggest about Enriqua's in the review?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It has a limited lunch menu."
+        },
+        {
+          "ordinal": 2,
+          "body": "It takes dinner reservations."
+        },
+        {
+          "ordinal": 3,
+          "body": "It serves bread from a local bakery."
+        },
+        {
+          "ordinal": 4,
+          "body": "It has a location in Hong Kong."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q181",
+      "part": 7,
+      "groupId": "g7-12",
+      "ordinal": 81,
+      "prompt": "What is the purpose of the e-mail?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To finalize a plan"
+        },
+        {
+          "ordinal": 2,
+          "body": "To accept an invitation"
+        },
+        {
+          "ordinal": 3,
+          "body": "To promote a new service"
+        },
+        {
+          "ordinal": 4,
+          "body": "To request feedback on a policy"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q182",
+      "part": 7,
+      "groupId": "g7-12",
+      "ordinal": 82,
+      "prompt": "Why will Mr. Boyle travel from Stranraer to Kirkcolm?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To make a delivery"
+        },
+        {
+          "ordinal": 2,
+          "body": "To attend a meeting"
+        },
+        {
+          "ordinal": 3,
+          "body": "To drop off a rental car"
+        },
+        {
+          "ordinal": 4,
+          "body": "To visit with family members"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q183",
+      "part": 7,
+      "groupId": "g7-12",
+      "ordinal": 83,
+      "prompt": "What is indicated in the e-mail?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Mr. Boyle's sister is a cofounder of Ceoleire Classics."
+        },
+        {
+          "ordinal": 2,
+          "body": "Mr. Boyle has been disappointed by air- and train-freight companies."
+        },
+        {
+          "ordinal": 3,
+          "body": "Ms. Savard has purchased items from Mr. Boyle in the past."
+        },
+        {
+          "ordinal": 4,
+          "body": "Ms. Savard prefers a specific brand of luggage."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q184",
+      "part": 7,
+      "groupId": "g7-12",
+      "ordinal": 84,
+      "prompt": "What is most likely true about Ms. Savard?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She often travels for her job."
+        },
+        {
+          "ordinal": 2,
+          "body": "She paid extra to have items hand delivered."
+        },
+        {
+          "ordinal": 3,
+          "body": "She recently purchased musical instruments."
+        },
+        {
+          "ordinal": 4,
+          "body": "She will meet Mr. Boyle at the rental car office."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q185",
+      "part": 7,
+      "groupId": "g7-12",
+      "ordinal": 85,
+      "prompt": "How is Mr. Boyle traveling to Cairnryan on June 5 ?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "By car"
+        },
+        {
+          "ordinal": 2,
+          "body": "By train"
+        },
+        {
+          "ordinal": 3,
+          "body": "By boat"
+        },
+        {
+          "ordinal": 4,
+          "body": "By plane"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q186",
+      "part": 7,
+      "groupId": "g7-13",
+      "ordinal": 86,
+      "prompt": "What is indicated about TTA?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It was founded by a graphic designer."
+        },
+        {
+          "ordinal": 2,
+          "body": "It publishes its own online newsletter."
+        },
+        {
+          "ordinal": 3,
+          "body": "It offers classes led by industry professionals."
+        },
+        {
+          "ordinal": 4,
+          "body": "It has classroom facilities in cities across West Africa."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q187",
+      "part": 7,
+      "groupId": "g7-13",
+      "ordinal": 87,
+      "prompt": "According to the advertisement, what does TTA provide to students who finish a class?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "A résumé-writing workshop"
+        },
+        {
+          "ordinal": 2,
+          "body": "A discount on a follow-up class"
+        },
+        {
+          "ordinal": 3,
+          "body": "A list of current job postings"
+        },
+        {
+          "ordinal": 4,
+          "body": "A certification document"
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q188",
+      "part": 7,
+      "groupId": "g7-13",
+      "ordinal": 88,
+      "prompt": "What is most likely true about Mr. Egbe?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "He helped design a discussion forum."
+        },
+        {
+          "ordinal": 2,
+          "body": "He has previously taken a TTA class."
+        },
+        {
+          "ordinal": 3,
+          "body": "He develops videoconferencing software."
+        },
+        {
+          "ordinal": 4,
+          "body": "He recently sold a bakery food truck."
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q189",
+      "part": 7,
+      "groupId": "g7-13",
+      "ordinal": 89,
+      "prompt": "What TTA class is Mr. Egbe enrolled in?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Introduction to Social Media Marketing"
+        },
+        {
+          "ordinal": 2,
+          "body": "Become a Successful Freelance Writer"
+        },
+        {
+          "ordinal": 3,
+          "body": "Starting an Internet Radio Station"
+        },
+        {
+          "ordinal": 4,
+          "body": "Basics of Graphic Design"
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q190",
+      "part": 7,
+      "groupId": "g7-13",
+      "ordinal": 90,
+      "prompt": "What section did Mr. Egbe most likely add to the outline after speaking with Mr. Akpan?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Section 1"
+        },
+        {
+          "ordinal": 2,
+          "body": "Section 2"
+        },
+        {
+          "ordinal": 3,
+          "body": "Section 3"
+        },
+        {
+          "ordinal": 4,
+          "body": "Section 4"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q191",
+      "part": 7,
+      "groupId": "g7-14",
+      "ordinal": 91,
+      "prompt": "What does the article mention about Orange Bay Kitchen?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It is currently hiring servers."
+        },
+        {
+          "ordinal": 2,
+          "body": "It is located on a quiet street."
+        },
+        {
+          "ordinal": 3,
+          "body": "It has another location in Jamaica."
+        },
+        {
+          "ordinal": 4,
+          "body": "It opened six months ago."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q192",
+      "part": 7,
+      "groupId": "g7-14",
+      "ordinal": 92,
+      "prompt": "According to the article, what is the most popular menu item at Orange Bay Kitchen?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Red snapper"
+        },
+        {
+          "ordinal": 2,
+          "body": "Oxtail soup"
+        },
+        {
+          "ordinal": 3,
+          "body": "Jerk chicken"
+        },
+        {
+          "ordinal": 4,
+          "body": "Curried goat"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q193",
+      "part": 7,
+      "groupId": "g7-14",
+      "ordinal": 93,
+      "prompt": "What is suggested about Ms. Peterkin's visit to Orange Bay Kitchen?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "She was there on a Friday."
+        },
+        {
+          "ordinal": 2,
+          "body": "She dined alone."
+        },
+        {
+          "ordinal": 3,
+          "body": "She requested extra rice."
+        },
+        {
+          "ordinal": 4,
+          "body": "She ordered dessert."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q194",
+      "part": 7,
+      "groupId": "g7-14",
+      "ordinal": 94,
+      "prompt": "What is a purpose of the e-mail?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "To answer a question"
+        },
+        {
+          "ordinal": 2,
+          "body": "To offer an apology"
+        },
+        {
+          "ordinal": 3,
+          "body": "To ask for feedback"
+        },
+        {
+          "ordinal": 4,
+          "body": "To confirm a reservation"
+        }
+      ],
+      "correctOption": 2
+    },
+    {
+      "id": "q195",
+      "part": 7,
+      "groupId": "g7-14",
+      "ordinal": 95,
+      "prompt": "Whom did Ms. Peterkin meet at Orange Bay Kitchen?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Ms. Roats"
+        },
+        {
+          "ordinal": 2,
+          "body": "Mr. Deslandes"
+        },
+        {
+          "ordinal": 3,
+          "body": "Mr. Brown"
+        },
+        {
+          "ordinal": 4,
+          "body": "Ms. Smith"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q196",
+      "part": 7,
+      "groupId": "g7-15",
+      "ordinal": 96,
+      "prompt": "What does the invoice suggest about Green Canyon?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It does landscaping projects."
+        },
+        {
+          "ordinal": 2,
+          "body": "It designs highways."
+        },
+        {
+          "ordinal": 3,
+          "body": "It repairs old houses."
+        },
+        {
+          "ordinal": 4,
+          "body": "It operates a farm."
+        }
+      ],
+      "correctOption": 1
+    },
+    {
+      "id": "q197",
+      "part": 7,
+      "groupId": "g7-15",
+      "ordinal": 97,
+      "prompt": "Why most likely did Green Canyon receive a discount on its order dated June 10 ?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "It is a charitable organization."
+        },
+        {
+          "ordinal": 2,
+          "body": "It belongs to the Frequent Buyer Club."
+        },
+        {
+          "ordinal": 3,
+          "body": "It spent more than $4,000 on merchandise."
+        },
+        {
+          "ordinal": 4,
+          "body": "It is located near an Orbys Distributors supply center."
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q198",
+      "part": 7,
+      "groupId": "g7-15",
+      "ordinal": 98,
+      "prompt": "According to the notice, what is changing at Orbys Distributors?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Its e-mail address"
+        },
+        {
+          "ordinal": 2,
+          "body": "Its list of incentives"
+        },
+        {
+          "ordinal": 3,
+          "body": "Its invoicing system"
+        },
+        {
+          "ordinal": 4,
+          "body": "Its delivery schedule"
+        }
+      ],
+      "correctOption": 3
+    },
+    {
+      "id": "q199",
+      "part": 7,
+      "groupId": "g7-15",
+      "ordinal": 99,
+      "prompt": "What is suggested about Mr. Tesoriero?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "He asked to meet with Mr. Singh."
+        },
+        {
+          "ordinal": 2,
+          "body": "He is interested in employment at Orbys Distributors."
+        },
+        {
+          "ordinal": 3,
+          "body": "He recently placed an order for some construction machinery."
+        },
+        {
+          "ordinal": 4,
+          "body": "He has been a customer of Orbys Distributors for about twenty years."
+        }
+      ],
+      "correctOption": 4
+    },
+    {
+      "id": "q200",
+      "part": 7,
+      "groupId": "g7-15",
+      "ordinal": 100,
+      "prompt": "What does Mr. Singh ask Ms. Peterson to do?",
+      "options": [
+        {
+          "ordinal": 1,
+          "body": "Make a bill payment"
+        },
+        {
+          "ordinal": 2,
+          "body": "Solve a problem"
+        },
+        {
+          "ordinal": 3,
+          "body": "Confirm an order"
+        },
+        {
+          "ordinal": 4,
+          "body": "Update an account number"
+        }
+      ],
+      "correctOption": 2
+    }
+  ],
+  "media": [],
+  "miniPresets": [
+    {
+      "id": "mini-25",
+      "label": "Mini Reading (25 câu · 18 phút)",
+      "minutes": 18,
+      "questionIds": [
+        "q101",
+        "q102",
+        "q103",
+        "q104",
+        "q105",
+        "q106",
+        "q107",
+        "q108",
+        "q109",
+        "q110",
+        "q131",
+        "q132",
+        "q133",
+        "q134",
+        "q147",
+        "q148",
+        "q149",
+        "q150",
+        "q151",
+        "q152",
+        "q153",
+        "q154",
+        "q155",
+        "q156",
+        "q157"
+      ]
+    }
+  ],
+  "collection": {
+    "slug": "rc-practice-tests",
+    "title": "RC Practice Tests"
+  }
+}

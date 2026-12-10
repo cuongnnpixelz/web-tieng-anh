@@ -1,0 +1,39 @@
+{
+  "schema": {
+    "tables": 46,
+    "foreignKeys": 72,
+    "compositeForeignKeys": 41,
+    "unvalidatedConstraints": 0,
+    "tablesWithRls": 31,
+    "indexes": 88
+  },
+  "roles": [
+    {
+      "app": true,
+      "author": false,
+      "restricted": true,
+      "readAnswerKeys": false,
+      "updateResults": false,
+      "archive": false,
+      "expire": false
+    },
+    {
+      "app": false,
+      "author": true,
+      "restricted": true,
+      "readAnswerKeys": true,
+      "updateResults": false,
+      "archive": true,
+      "expire": false
+    },
+    {
+      "app": false,
+      "author": false,
+      "restricted": true,
+      "readAnswerKeys": false,
+      "updateResults": false,
+      "archive": false,
+      "expire": true
+    }
+  ]
+}

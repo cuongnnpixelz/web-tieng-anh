@@ -1,0 +1,18 @@
+# 01 — Website Comparison: Audio, Timer & Session Engines
+
+> **Task**: `TASK 02.2 – AUDIO ENGINE, TIMER ENGINE & SESSION ENGINE RESEARCH`  
+> **Scope**: Publicly observable rules, configuration UI, storage keys, and API boundaries (unauthenticated per `D-T02.1-01`).  
+> **Evidence Tagging**: `VERIFIED` | `INFERRED` | `NOT VERIFIED` | `NOT AVAILABLE`
+
+---
+
+## 1. Comparison Table (Đậu English vs. ByeTOEIC vs. TOEIC-PRACTICE)
+
+| Chức năng | Đậu English | ByeTOEIC | Hành vi đã quan sát | Ưu điểm | Nhược điểm | Evidence ID | Giải pháp đề xuất cho TOEIC-PRACTICE |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Audio Policy (Full Test vs. Practice)** | `NOT VERIFIED` (sau login); trang chi tiết nêu thi thử vs luyện tập từng Part | `VERIFIED` (mô tả quy tắc công khai) / `NOT VERIFIED` (player thực tế) | ByeTOEIC nêu rõ ở `Hướng dẫn làm bài`: *"Audio sẽ tự phát trong phần Listening, không thể nghe lại"*. | ByeTOEIC công khai quy tắc Full Test trước khi vào thi. | Cả 2 site chặn phòng thi sau login; không quan sát được UI player thực tế. | `EV-01`, `EV-03`, `EV-2.2-01` | Tách rõ `AudioModePolicy`: `full_test`/`mini_test` khóa replay/scrub (hoặc cảnh báo theo cấu hình); `practice` cho phép tua, nghe lại, chỉnh tốc độ. |
+| **Audio Player Controls & Playback** | `NOT VERIFIED (Blocked by Login Gate)` | `NOT VERIFIED (Blocked by Login Gate)` | Không thể vào phòng thi khi chưa đăng nhập. | — | Không kiểm chứng được waveform, speed control hay preloading thực tế. | `EV-02`, `EV-04` | Thiết kế `AudioController` + `AudioPreloadManager` chuẩn HTML5 Audio/Web Audio với lazy load, next-item preload, retry có giới hạn. |
+| **Timer Configuration & Split** | `VERIFIED` (mô tả `120 phút`, `45 / 75 phút`) | `VERIFIED` (`120 phút`, `45p + 75p`, modal `Chọn chế độ`) | Đậu English hiển thị `45 / 75 phút` trên Detail. ByeTOEIC có tab `Luyện thi` (`Thời gian làm bài` mặc định + checkbox `Tự đặt` phút) và tab `Luyện tập` (không có timer). | ByeTOEIC cho phép tự đặt phút khi thi theo Part. | ByeTOEIC `Luyện thi` không có tùy chọn bỏ giới hạn thời gian; `Luyện tập` không có tùy chọn bật đồng hồ. | `EV-01`, `EV-03`, `EV-04` | `TimerEngine` hỗ trợ đếm ngược theo `deadline` (Full/Mini/Timed Practice), đếm xuôi / không giới hạn (Practice), cảnh báo `<= 5 phút`, auto-submit 1 lần. |
+| **Timer Accuracy & Tab/Reload** | `NOT VERIFIED (Blocked by Login Gate)` | `NOT VERIFIED (Blocked by Login Gate)` | Chặn ở cổng đăng nhập. | — | — | `EV-02`, `EV-04` | Tính thời gian còn lại từ `deadline_timestamp - now()` (không dựa vào tích lũy `setInterval`), đồng bộ clock offset với server. |
+| **Session Persistence & Auto-Save** | `VERIFIED` (chỉ cache UI, không có key phiên thi Guest) | `VERIFIED` (mô tả công khai ở tab `Luyện tập`, không có key phiên thi Guest) | ByeTOEIC `Luyện tập` nêu tự động lưu tiến trình; `localStorage` cả 2 site chỉ lưu preferences (`dau-toeic-sound-enabled`, `byetoeic.fontScale`, `rq:last-good:...`). | Giao diện nhẹ, không rác storage trước khi thi. | Không hỗ trợ làm bài Guest không đăng nhập; ép đăng nhập mới lưu tiến trình. | `EV-2.2-01`, `EV-2.2-02` | **Hybrid Session Engine (`D-T02.1-01`)**: Guest lưu `IndexedDB`/`localStorage` theo `guest_session_token`; user đăng nhập lưu local + đồng bộ server idempotent. |
+| **Session Recovery (F5 / Offline / Multi-tab)** | `NOT VERIFIED (Blocked by Login Gate)` | `NOT VERIFIED (Blocked by Login Gate)` | Không kiểm chứng được khi chưa vào phòng thi. | — | — | `EV-02`, `EV-04` | `SessionEngine` kiểm soát `revision`, debounce auto-save, flush on `visibilitychange`, xử lý xung đột local vs server và khóa phiên sau submit. |
