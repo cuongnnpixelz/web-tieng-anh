@@ -32,6 +32,23 @@ describe("version-scoped Reading evidence", () => {
       ["Z", ["second"]],
     ]);
   });
+
+  it("merges rich formatting spans with evidence highlights using NFC offsets", () => {
+    const chunks = markedText(
+      "To: Sam😀",
+      [{ ...ref, id: "ev1", passageId: "p1", blockId: "b1", start: 4, end: 8 }],
+      [
+        { start: 0, end: 3, bold: true },
+        { start: 4, end: 7, italic: true, underline: true },
+      ],
+    );
+    expect(chunks).toEqual([
+      { start: 0, text: "To:", ids: [], bold: true, italic: false, underline: false },
+      { start: 3, text: " ", ids: [], bold: false, italic: false, underline: false },
+      { start: 4, text: "Sam", ids: ["ev1"], bold: false, italic: true, underline: true },
+      { start: 7, text: "😀", ids: ["ev1"], bold: false, italic: false, underline: false },
+    ]);
+  });
   it("accepts multiple passages and rejects off-scope and invalid ranges", () => {
     const next = { ...ref, id: "next", passageId: "b" };
     expect(

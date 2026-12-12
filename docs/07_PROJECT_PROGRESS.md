@@ -210,3 +210,21 @@
 - PO giao rà toàn bộ đề và chuyển các bản quét chữ sang văn bản, giữ hình cần thiết. Đã kiểm kê 27 đề, chuyển thêm 615 khối ảnh trong 23 đề ETS; ba đoạn đã chuyển trước được giữ nguyên và ba ảnh minh họa/sơ đồ còn lại được giữ. Toàn bộ 92 nhóm Part 6 dùng chữ với 368 chỗ trống trong mạch đọc.
 - Đã khôi phục hai đoạn bị cắt thiếu của ETS 2024 Test 06, xử lý thứ tự cột, vị trí chèn câu, ô đánh dấu và các cảnh báo OCR. Đã rà thêm lỗi nhận nhầm dấu câu sau chỗ trống qua ảnh chụp trình duyệt.
 - Xuất bản phiên bản kế nhiệm qua Admin, giữ nguyên 2.300 câu hỏi/khóa đáp án và lịch sử. Kiểm tra chấm đủ 23 đề, Chromium ở 390/1.366 px trên bản sao database. Mức rà soát OCR và bằng chứng chi tiết tại [báo cáo chuyển toàn bộ](implementation/READING_ALL_TEXT_CONVERSION_REPORT.md).
+
+### Phiên 2026-12-12 — CR09 Smart Dictionary (đang nghiệm thu)
+
+- PO giao nghiên cứu trực tiếp ba tab Chrome đã đăng nhập và triển khai hệ thống tra từ. Đã dùng Chrome DevTools MCP autoConnect; ghi nhận API/UI thật, phân biệt VERIFIED/INFERRED/UNKNOWN, không dùng API riêng của đối thủ phục vụ sản phẩm. Dùng kỹ năng Webapp Testing, UI/UX Pro Max, Playwright, Vitest và code-review graph theo phạm vi tác vụ.
+- Đã tích hợp module từ điển vào Practice, Wrong Answer Practice, Review và Vocabulary. Có tra từ/cụm/câu, cache tách biệt, lưu nghĩa cá nhân, bộ từ, tô sáng và lịch ôn. Mock nghiêm túc bị chặn phía API/SQL, kể cả scope library giả.
+- Đã sao lưu tại `D:/TOEIC-BACKUPS/cr09-before-1797084711285`, áp dụng migration bổ sung chín bảng. Số đề27/phiên bản82/lượt78/kết quả45 không đổi. Chưa reset hay đồng bộ GitHub.
+- Checkpoint: TypeScript/lint đạt; Vitest148 đạt,15 bỏ qua; native browser11/12 đạt, còn lỗi popup đóng sau lưu đang xử lý. Chưa tuyên bố nghiệm thu trước khi kiểm thử lại/build/restart. [Hồ sơ CR09](../research/CR09-smart-dictionary/06_SYSTEM_ARCHITECTURE.md).
+
+### CR09 — Đã đưa bản local vào chạy
+
+- Bản production đã build và khởi động tại `http://127.0.0.1:3000`; trang chính, Kho đề và Vocabulary trả200. Native Chromium sau sửa prompt v2 đạt12/12 ca (9 luồng ứng dụng/PostgreSQL riêng +3 kiểm selection DOM), gồm từ/cụm/câu, tranh chấp cache, lưu trùng, đổi tên bộ từ, lịch ôn, popup390px/tối, bảng, evidence và chặn Mock.
+- Đã phát hiện và sửa lỗi Groq giải nghĩa một từ khi chọn cả câu: tách chỉ thị dịch trọn câu, kiểm tra term/lemma và đổi cachev2. Hai lần gọi thật dùng cấu hình Groq free-plan có sẵn; mẫu tự viết sau sửa dịch đầy đủ,956ms, tra lại24ms từ cache. Không suy rộng thành đánh giá chất lượng toàn bộ từ điển.
+- TypeScript, lint, production build và quét23 client assets đạt. Kết quả Vitest cuối và giới hạn tại [báo cáo kiểm thử](../research/CR09-smart-dictionary/09_TEST_REPORT.md). Đã có đủ10 báo cáo CR09 và ảnh bằng chứng DEMO. Không reset dữ liệu, không bật provider trả phí, chưa push GitHub.
+
+### Chốt CR09 — 12/12/2026
+
+- Bản production cuối sau sửa guard nguyên tử đã chạy trên3000; kiểm Chromium Vocabulary1366/390px không lỗi trang/tràn ngang. Native12/12 đạt22,9giây; Vitest150 đạt/15 bỏ qua; TypeScript/lint/build/quét23 client assets đạt. Đã cập nhật lại code-review graph toàn workspace sau sửa source.
+- Đã dừng server thử3159, giữ database thử và bản production3000. [Báo cáo kiểm thử cuối](../research/CR09-smart-dictionary/09_TEST_REPORT.md) là trạng thái bàn giao thay cho các checkpoint đang xử lý phía trên.

@@ -60,3 +60,9 @@ flowchart LR
 ```
 
 Presentation chỉ dùng projection an toàn và trạng thái UI. Application xác thực actor, điều phối transaction và kiểm phân quyền use case. Domain giữ mode, validation theo Part, scoring và lifecycle thuần. Data Access thực thi truy vấn tham số hóa và SQL constraints. Infrastructure quản lý kết nối, Auth, Storage, clock, job runner và telemetry. Không xây lớp trung gian nếu một hàm domain hoặc repository theo feature là đủ. Sơ đồ phụ thuộc module thứ sáu ở [04](04_MODULE_DEPENDENCY_MAP.md).
+
+## CR09 — Smart Dictionary extension (2026-12-12)
+
+The existing React/Next.js/PostgreSQL stack now includes a reusable selection popup and personal vocabulary module under `src/features/dictionary`. It reuses content projections, personal identity, CSRF and provider configuration. Dictionary prompts and three caches are separate from answer-bearing explanations. Nine additive RLS tables preserve existing exam/history/imported vocabulary data. Practice, Wrong Answer Practice and completed Review expose lookup; unexpired serious Mock disables assistance through API/SQL guards, including another library tab. The vocabulary dashboard keeps legacy entries alongside arbitrary personal saves, collections and persisted flashcard progress.
+
+[Actual architecture, flow and limitations](../../research/CR09-smart-dictionary/06_SYSTEM_ARCHITECTURE.md) · [API contract](10_API_SPECIFICATION.md) · [Validation evidence](../../research/CR09-smart-dictionary/09_TEST_REPORT.md). No offline dataset, trusted new IPA/CEFR source or Listening scope is added.

@@ -8,13 +8,50 @@ export type Issue = {
   message: string;
   suggestedFix: string;
 };
-type TextBlock = { kind: "text"; id: string; text: string };
+export type TextSpan = {
+  start: number;
+  end: number;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+};
+export type TextRole =
+  | "heading"
+  | "subheading"
+  | "eyebrow"
+  | "meta"
+  | "body"
+  | "quote"
+  | "signature"
+  | "caption"
+  | "list"
+  | "url"
+  | "nav"
+  | "chat"
+  | "footnote";
+export type TextAlign = "left" | "center" | "right";
+type TextBlock = {
+  kind: "text";
+  id: string;
+  text: string;
+  role?: TextRole;
+  align?: TextAlign;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  dividerBefore?: boolean;
+  spans?: TextSpan[];
+};
 type TableBlock = {
   kind: "table";
   id: string;
   caption?: string;
   headers: string[];
   rows: string[][];
+  hideHeaders?: boolean;
+  variant?: "default" | "receipt" | "form" | "schedule" | "kv";
+  columnAlign?: TextAlign[];
+  dividerBefore?: boolean;
 };
 export type Block =
   | TextBlock
@@ -22,6 +59,19 @@ export type Block =
   | { kind: "image"; id: string; mediaId: string; alt: string }
   | { kind: "blank"; id: string; questionId: string; inlineLabel?: number };
 export type Collection = { slug: string; title: string; description?: string };
+export type PassageKind =
+  | "text"
+  | "email"
+  | "notice"
+  | "advertisement"
+  | "article"
+  | "schedule"
+  | "form"
+  | "letter"
+  | "memo"
+  | "chat"
+  | "receipt"
+  | "webpage";
 export type ContentPackage = {
   schemaVersion: 1;
   collection?: Collection;
@@ -40,14 +90,7 @@ export type ContentPackage = {
     id: string;
     groupId: string;
     order: number;
-    kind:
-      | "text"
-      | "email"
-      | "notice"
-      | "advertisement"
-      | "article"
-      | "schedule"
-      | "form";
+    kind: PassageKind;
     title: string;
     blocks: Block[];
     translationVi?: (TextBlock | TableBlock)[];

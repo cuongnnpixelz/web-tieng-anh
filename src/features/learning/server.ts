@@ -37,6 +37,10 @@ export async function notebookData(
   kind: NotebookKind,
   filters: Filters = {},
 ) {
+  if (kind === "vocabulary" && (await vocabularyBlocked(query)))
+    return { items: [], collections: [] } as PageData<Entry>;
+  if (kind === "vocabulary")
+    await query("SELECT reading.dictionary_assert_allowed()");
   const {
     rows: [row],
   } = await query<{ value: PageData<Entry> }>(
@@ -45,12 +49,26 @@ export async function notebookData(
   );
   return row.value;
 }
+export async function vocabularyBlocked(query: Query) {
+  const {
+    rows: [row],
+  } = await query<{ blocked: boolean }>(
+    "SELECT reading.dictionary_mock_active() AS blocked",
+  );
+  return row.blocked;
+}
 export async function dashboardData(query: Query, filters: Filters = {}) {
   const stats = await analyticsData(query, filters);
   const recent = await historyData(query, { status: "completed" });
   const saved = await notebookData(query, "saved-questions");
   const vocabulary = await notebookData(query, "vocabulary");
-  const {rows:[words]}=await query<{count:number}>("SELECT reading.personal_vocabulary_count() AS count");
+  const words = (await vocabularyBlocked(query))
+    ? { count: 0 }
+    : (
+        await query<{ count: number }>(
+          "SELECT reading.personal_vocabulary_count() AS count",
+        )
+      ).rows[0];
   const { rows } = await query<{ value: ResumableSession }>(
     "SELECT value FROM reading.exam_resumable(NULL) AS value",
   );

@@ -27,6 +27,11 @@ export const newPackage = (): ContentPackage => ({
 const kinds = [
   "text",
   "email",
+  "letter",
+  "memo",
+  "chat",
+  "receipt",
+  "webpage",
   "notice",
   "advertisement",
   "article",

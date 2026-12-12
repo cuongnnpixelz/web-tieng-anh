@@ -24,3 +24,15 @@ API dùng tiền tố `/api/v1`, chạy cùng origin, dùng ISO 8601 UTC, ID UUI
 | 429/503 | RATE_LIMITED kèm Retry-After; TEMPORARILY_UNAVAILABLE cho lỗi hệ thống recoverable, không lộ nội bộ. |
 
 Auth giới hạn đề xuất 10 lần/15 phút theo actor/IP và thêm theo định danh đã băm, không lưu email trong limiter logs. Đọc 120/phút/actor; ghi exam 60/phút/actor + guard active session; Admin 30 ghi/phút và tối đa 2 import đồng thời/admin. Rà theo staging. Idempotency theo actor+operation+key, hash canonical payload, stored reference/dữ liệu ACK an toàn, mặc định 24 giờ; vướng timeout nhưng batch đã ACK thì trả ACK gốc khi cùng key. PK submission vẫn bảo đảm một kết quả sau TTL idempotency. Mutation cần `Origin`/CSRF trước đọc body; signed upload trực tiếp dùng grant một tệp riêng. Protected, auth, preview và result `Cache-Control: private, no-store`; ảnh riêng dùng private cache ngắn nếu policy cho phép.
+
+## CR09 — Smart Dictionary (2026-12-12)
+
+Implemented endpoints use the existing personal actor and CSRF/Origin policy:
+
+- `POST /api/v1/dictionary/lookup`: `{text, context?, kind?:word|phrase|sentence, scope, generate?:boolean}`. Scope is `{scope:library}` or `{scope:practice|result,id:UUID,position:1..100}`. Response `{status:ready|not_found,entry:null|DictionaryEntry,cacheHit:boolean,source:null|DictionarySource}`. Source is server-derived from owned pinned content. No client actor/version override.
+- `GET /api/v1/vocabulary`: same scope encoded in query; `q`, `collectionId`, `due=true`, `year`, `test`, `part`, `limit` (max50), offset `cursor`. Returns `{items,collections,highlights,nextCursor,total}`. This offset cursor is specific to dictionary and does not change the catalog keyset contract.
+- `POST /api/v1/vocabulary`: strict action payload for `save`, `update`, `remove`, `collection`, `membership`, `review`, `highlight`, `remove-highlight`. Review requires `Idempotency-Key`, grade0..3 and current revision; identical retries return the same ID, changed payload/stale revision returns409. Collection rename uses its owned ID; collection deletion preserves saved words.
+
+Selected text/context/notes are bounded at2,000 code points; names80; shared request body cap remains in force. Private/no-store responses. Codes: `INVALID_REQUEST`400, `DICTIONARY_BLOCKED_DURING_MOCK`403, `NOT_FOUND`404, `REVISION_CONFLICT`/`LOOKUP_RUNNING`409, `TEXT_OUTSIDE_SOURCE`/`AMBIGUOUS_SOURCE`422, `RATE_LIMIT`/`QUOTA`429 and provider/unavailable503. During an active unexpired serious Mock, the actor-wide guard also blocks forged library scopes and legacy vocabulary API access. There is no public dictionary endpoint, generation on GET or paid fallback.
+
+[Implemented architecture and limits](../../research/CR09-smart-dictionary/06_SYSTEM_ARCHITECTURE.md) · [Validation](../../research/CR09-smart-dictionary/09_TEST_REPORT.md).

@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-12 Asia/Saigon",
+  "tool": "chrome-devtools-mcp 1.15.0 --autoConnect",
+  "dau": {
+    "metadata": [
+      "## Request https://odlnhfaygiotcyehuysw.supabase.co/functions/v1/dictionary-lookup",
+      "Status: 200",
+      "- content-type:application/json",
+      "- content-type:application/json",
+      "- vary:Accept-Encoding"
+    ],
+    "schema": {
+      "t": "number",
+      "m": "number"
+    },
+    "flags": {},
+    "payloadKeys": [
+      "word",
+      "pick_sense",
+      "context"
+    ]
+  },
+  "bye": {
+    "metadata": [
+      "## Request https://byetoeic.com/rest/v1/rpc/vocab_lookup",
+      "Status: 200",
+      "- content-type:application/json",
+      "- content-type:application/json;charset=UTF-8",
+      "- vary:Origin, Access-Control-Request-Method, Access-Control-Request-Headers, accept-encoding"
+    ],
+    "schema": {
+      "encrypted": "boolean",
+      "data": "string"
+    },
+    "flags": {},
+    "payloadKeys": [
+      "p_word",
+      "p_context"
+    ]
+  },
+  "protoLocal": {
+    "metadata": [
+      "## Request https://protoeic.com/api/vocabulary/dictionary/lookup?word=equipment",
+      "Status: 200",
+      "- content-type:application/json; charset=utf-8",
+      "- etag:W/\"26f-1mK0hKfE5YxOPWv6r9haIgtvxmk\"",
+      "- vary:Origin"
+    ],
+    "schema": {
+      "data": {
+        "found": "boolean",
+        "source": "string",
+        "query": "string",
+        "can_ai": "boolean",
+        "word": {
+          "id": "string",
+          "word": "string",
+          "ipa_us": "string",
+          "ipa_uk": "string",
+          "audio_us_url": "string",
+          "audio_uk_url": "string",
+          "is_ai_generated": "boolean",
+          "meanings": {
+            "array": 1,
+            "item": {
+              "pos": "string",
+              "meaning_vi": "string",
+              "definition_en": "object",
+              "examples": {
+                "array": 1,
+                "item": {
+                  "en": "string",
+                  "vi": "string"
+                }
+              }
+            }
+          },
+          "phrases": {
+            "array": 0,
+            "item": null
+          },
+          "synonyms": {
+            "array": 1,
+            "item": "string"
+          },
+          "word_family": {
+            "array": 0,
+            "item": null
+          },
+          "saved_in_units": {
+            "array": 0,
+            "item": null
+          }
+        }
+      }
+    },
+    "source": "LOCAL",
+    "flags": {},
+    "payloadKeys": []
+  },
+  "protoMissing": {
+    "metadata": [
+      "## Request https://protoeic.com/api/vocabulary/dictionary/lookup?word=booking",
+      "Status: 200",
+      "- content-type:application/json; charset=utf-8",
+      "- etag:W/\"4a-SAPg+3xKnPvaH/uTsH00Ypbf2l4\"",
+      "- vary:Origin"
+    ],
+    "schema": {
+      "data": {
+        "found": "boolean",
+        "source": "string",
+        "query": "string",
+        "can_ai": "boolean"
+      }
+    },
+    "source": "LOCAL",
+    "flags": {},
+    "payloadKeys": []
+  },
+  "protoGoogle": {
+    "metadata": [
+      "## Request https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&q=booking&dt=t&dt=bd&dt=rm&dt=ex&dt=md&dt=rw",
+      "Status: 200",
+      "- cache-control:no-cache, no-store, max-age=0, must-revalidate",
+      "- content-type:application/json; charset=utf-8"
+    ],
+    "schema": {
+      "array": 15,
+      "item": {
+        "array": 2,
+        "item": {
+          "array": 9,
+          "item": "string"
+        }
+      }
+    },
+    "flags": {},
+    "payloadKeys": []
+  }
+}

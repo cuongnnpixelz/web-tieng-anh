@@ -190,4 +190,61 @@ describe("canonical Reading validation", () => {
       expect.objectContaining({ code: "EVIDENCE_REFERENCE" }),
     );
   });
+
+  it("accepts rich passage kinds, text roles/spans, and receipt/kv table options", () => {
+    const data = compact();
+    const passage = data.passages.find((p) => p.id === "p72")!;
+    passage.kind = "receipt";
+    passage.blocks = [
+      {
+        kind: "text",
+        id: "meta1",
+        role: "meta",
+        align: "left",
+        text: "Total: £4.86",
+        spans: [{ start: 0, end: 6, bold: true }],
+      },
+      {
+        kind: "table",
+        id: "tbl1",
+        variant: "receipt",
+        hideHeaders: true,
+        columnAlign: ["left", "right"],
+        headers: ["Item", "Price"],
+        rows: [["VAT Inclusive", "£0.81"], ["Total", "£4.86"]],
+      },
+    ];
+    expect(validate(data).package).toBeDefined();
+  });
+
+  it("rejects out-of-range text spans and mismatched table columnAlign length", () => {
+    const data = compact();
+    const passage = data.passages.find((p) => p.id === "p73")!;
+    passage.blocks = [
+      {
+        kind: "text",
+        id: "meta1",
+        text: "Hello",
+        spans: [{ start: 0, end: 99, bold: true }],
+      },
+    ];
+    expect(validate(data).issues).toContainEqual(
+      expect.objectContaining({ code: "TEXT_SPAN_RANGE" }),
+    );
+
+    const data2 = compact();
+    const p2 = data2.passages.find((p) => p.id === "p73")!;
+    p2.blocks = [
+      {
+        kind: "table",
+        id: "tbl1",
+        headers: ["A", "B"],
+        rows: [["1", "2"]],
+        columnAlign: ["left"],
+      },
+    ];
+    expect(validate(data2).issues).toContainEqual(
+      expect.objectContaining({ code: "TABLE_ALIGN_WIDTH" }),
+    );
+  });
 });

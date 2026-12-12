@@ -191,6 +191,19 @@ export function validateContent(
           "Nhập nội dung văn bản.",
           { groupRef: groupId },
         );
+      if (block.kind === "text" && block.spans?.length) {
+        const length = Array.from(block.text.normalize("NFC")).length;
+        block.spans.forEach((span, si) => {
+          if (span.start < 0 || span.end > length || span.start >= span.end)
+            report(
+              "TEXT_SPAN_RANGE",
+              prefix + "/spans/" + si,
+              "Đoạn định dạng vượt quá độ dài văn bản.",
+              "Dùng vị trí ký tự Unicode hợp lệ trong block.text.",
+              { groupRef: groupId },
+            );
+        });
+      }
       if (
         block.kind === "table" &&
         block.rows.some((row) => row.length !== block.headers.length)
@@ -200,6 +213,18 @@ export function validateContent(
           prefix + "/rows",
           "Số ô khác số cột.",
           "Dùng cùng số cột trên mọi hàng.",
+          { groupRef: groupId },
+        );
+      if (
+        block.kind === "table" &&
+        block.columnAlign &&
+        block.columnAlign.length !== block.headers.length
+      )
+        report(
+          "TABLE_ALIGN_WIDTH",
+          prefix + "/columnAlign",
+          "Số căn lề cột không khớp số cột.",
+          "Dùng cùng số cột với headers.",
           { groupRef: groupId },
         );
       if (!translation && block.kind === "blank") {

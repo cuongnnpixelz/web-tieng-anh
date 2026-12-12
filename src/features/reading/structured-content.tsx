@@ -1,11 +1,13 @@
 "use client";
 
-import { createContext, Fragment, memo, useContext } from "react";
+import { createContext, memo, useContext, type ReactNode } from "react";
 import type { ExamBlock } from "./contract";
 import type { Evidence } from "./result-contract";
 import { markedText } from "./evidence";
 
 export const ActiveQuestion = createContext<string | undefined>(undefined);
+
+type TextBlockItem = Extract<ExamBlock, { kind: "text" }>;
 
 function Blank({
   id,
@@ -33,6 +35,16 @@ function Blank({
   );
 }
 
+function isBodyRunBlock(block: ExamBlock) {
+  return (
+    (block.kind === "text" &&
+      (!block.role || block.role === "body") &&
+      !block.dividerBefore &&
+      !block.align) ||
+    (block.kind === "blank" && block.inlineLabel !== undefined)
+  );
+}
+
 function groupBlocks(blocks: ExamBlock[]) {
   const groups: ExamBlock[][] = [];
   let run: ExamBlock[] = [];
@@ -42,10 +54,7 @@ function groupBlocks(blocks: ExamBlock[]) {
     run = [];
   }
   for (const block of blocks) {
-    if (
-      block.kind === "text" ||
-      (block.kind === "blank" && block.inlineLabel !== undefined)
-    ) {
+    if (isBodyRunBlock(block)) {
       run.push(block);
     } else {
       flush();
@@ -54,6 +63,67 @@ function groupBlocks(blocks: ExamBlock[]) {
   }
   flush();
   return groups;
+}
+
+function wrapSegment(
+  content: ReactNode,
+  bold: boolean,
+  italic: boolean,
+  underline: boolean,
+) {
+  let node = content;
+  if (underline) node = <span className="text-underline">{node}</span>;
+  if (italic) node = <em>{node}</em>;
+  if (bold) node = <strong>{node}</strong>;
+  return node;
+}
+
+function renderRichText(item: TextBlockItem, refs: Evidence[]) {
+  const spans = item.spans ?? [];
+  if (!refs.length && !spans.length) return item.text;
+  return markedText(item.text, refs, spans).map((segment) => {
+    const content = segment.ids.length ? (
+      <mark
+        key={segment.start}
+        tabIndex={-1}
+        data-evidence={segment.ids.join(" ")}
+      >
+        {segment.text}
+      </mark>
+    ) : (
+      segment.text
+    );
+    const styled = wrapSegment(
+      content,
+      segment.bold,
+      segment.italic,
+      segment.underline,
+    );
+    return <span key={segment.start}>{styled}</span>;
+  });
+}
+
+function textClassFor(block: TextBlockItem) {
+  const base = block.role ? `passage-text passage-${block.role}` : "passage-text";
+  const classes = [base];
+  if (block.bold) classes.push("text-bold");
+  if (block.italic) classes.push("text-italic");
+  if (block.underline) classes.push("text-underline");
+  return classes.join(" ");
+}
+
+function renderStandaloneText(block: TextBlockItem, refs: Evidence[]) {
+  const props = {
+    className: textClassFor(block),
+    "data-dictionary-block": block.id,
+    "data-role": block.role,
+    "data-align": block.align,
+    "data-divider": block.dividerBefore ? "true" : undefined,
+  };
+  const body = renderRichText(block, refs);
+  if (block.role === "heading") return <h4 key={block.id} {...props}>{body}</h4>;
+  if (block.role === "subheading") return <h5 key={block.id} {...props}>{body}</h5>;
+  return <p key={block.id} {...props}>{body}</p>;
 }
 
 export function imageSource(
@@ -84,24 +154,10 @@ export const StructuredContent = memo(function StructuredContent({
   return (
     <div className="structured-content">
       {groupBlocks(blocks).map(([block, ...rest]) => {
-        const renderText = (item: Extract<ExamBlock, { kind: "text" }>) => {
+        const renderText = (item: TextBlockItem) => {
           const refs =
             highlights?.filter((ref) => ref.blockId === item.id) ?? [];
-          return refs.length
-            ? markedText(item.text, refs).map((segment) =>
-                segment.ids.length ? (
-                  <mark
-                    key={segment.start}
-                    tabIndex={-1}
-                    data-evidence={segment.ids.join(" ")}
-                  >
-                    {segment.text}
-                  </mark>
-                ) : (
-                  segment.text
-                ),
-              )
-            : item.text;
+          return renderRichText(item, refs);
         };
         const renderBlank = (
           item: Extract<ExamBlock, { kind: "blank" }>,
@@ -129,7 +185,9 @@ export const StructuredContent = memo(function StructuredContent({
             <p className="passage-text" key={block.id}>
               {[block, ...rest].map((item, index, items) =>
                 item.kind === "text" ? (
-                  <Fragment key={item.id}>{renderText(item)}</Fragment>
+                  <span key={item.id} data-dictionary-block={item.id}>
+                    {renderText(item)}
+                  </span>
                 ) : item.kind === "blank" ? (
                   renderBlank(item, items[index + 1])
                 ) : null,
@@ -138,10 +196,9 @@ export const StructuredContent = memo(function StructuredContent({
           );
         switch (block.kind) {
           case "text":
-            return (
-              <p className="passage-text" key={block.id}>
-                {renderText(block)}
-              </p>
+            return renderStandaloneText(
+              block,
+              highlights?.filter((ref) => ref.blockId === block.id) ?? [],
             );
           case "blank":
             return renderBlank(block);
@@ -167,6 +224,9 @@ export const StructuredContent = memo(function StructuredContent({
             return (
               <div
                 key={block.id}
+                data-dictionary-block={block.id}
+                data-variant={block.variant}
+                data-divider={block.dividerBefore ? "true" : undefined}
                 className="table-scroll"
                 tabIndex={0}
                 role="region"
@@ -174,10 +234,17 @@ export const StructuredContent = memo(function StructuredContent({
               >
                 <table>
                   {block.caption && <caption>{block.caption}</caption>}
-                  <thead>
+                  <thead className={block.hideHeaders ? "sr-only" : undefined}>
                     <tr>
                       {block.headers.map((value, index) => (
-                        <th scope="col" key={index}>
+                        <th
+                          scope="col"
+                          key={index}
+                          data-align={block.columnAlign?.[index]}
+                          data-dictionary-row="header"
+                          data-dictionary-column={index}
+                          data-dictionary-field={`table:header:${index}`}
+                        >
                           {value}
                         </th>
                       ))}
@@ -187,7 +254,15 @@ export const StructuredContent = memo(function StructuredContent({
                     {block.rows.map((row, index) => (
                       <tr key={index}>
                         {row.map((value, column) => (
-                          <td key={column}>{value}</td>
+                          <td
+                            key={column}
+                            data-align={block.columnAlign?.[column]}
+                            data-dictionary-row={index}
+                            data-dictionary-column={column}
+                            data-dictionary-field={`table:${index}:${column}`}
+                          >
+                            {value}
+                          </td>
                         ))}
                       </tr>
                     ))}

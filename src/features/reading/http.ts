@@ -104,6 +104,12 @@ export function handle(error: unknown) {
   if (error instanceof ContentError)
     return failure(error.status, error.code, error.message);
   const pg = error as { code?: string; message?: string } | null;
+  if (pg?.code === "P0903")
+    return failure(
+      403,
+      "DICTIONARY_BLOCKED_DURING_MOCK",
+      "Sổ từ vựng đang tắt trong lúc thi thử.",
+    );
   const key = pg?.code?.startsWith("P07") ? pg.message : undefined;
   if (key && Object.hasOwn(errors, key))
     return failure(errors[key].status, key, errors[key].message);
@@ -223,7 +229,12 @@ export async function examRoute(request: Request, segments: string[]) {
     if (rejected) return rejected;
     const input = await body(request);
     if (!input) return invalid();
-    if (request.method === "POST" && id && action === "check-answer" && !extra) {
+    if (
+      request.method === "POST" &&
+      id &&
+      action === "check-answer" &&
+      !extra
+    ) {
       const key = request.headers.get("idempotency-key") ?? "";
       const { writerId, baseRevision, position, option } = input;
       if (
@@ -298,11 +309,7 @@ export async function examRoute(request: Request, segments: string[]) {
         (Object.keys(input).length === 1 && typeof input.retry !== "boolean")
       )
         return invalid();
-      const status = await scorePending(
-        withExam,
-        id,
-        input.retry === true,
-      );
+      const status = await scorePending(withExam, id, input.retry === true);
       return status ? output(status, 202) : notFound();
     }
     if (request.method === "POST" && !id) {
@@ -485,12 +492,14 @@ export async function resultRoute(request: Request, segments: string[]) {
           : request.method === "DELETE" || saved === false
             ? "remove"
             : "save";
-      const response = await withLearning((query) =>
-        query<{ value: { saved: boolean } | null }>(
+      const response = await withLearning(async (query) => {
+        if (kind === "vocabulary")
+          await query("SELECT reading.dictionary_assert_allowed()");
+        return query<{ value: { saved: boolean } | null }>(
           "SELECT reading.learning_bookmark($1,$2,$3,$4,$5) AS value",
           [id, questionId, kind, operation, input],
-        ),
-      );
+        );
+      });
       const value = response?.rows[0].value;
       return value ? output({ accepted: true, ...value }) : notFound();
     }

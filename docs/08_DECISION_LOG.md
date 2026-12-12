@@ -289,3 +289,15 @@
 - PO đã giao triển khai trên toàn bộ kho hiện có. Dùng dữ liệu/PDF đã có local; không lấy câu hỏi từ các website tham khảo và không gọi OCR trả phí. Chỉ giữ ba ảnh có minh họa/sơ đồ; chuyển thêm 615 ảnh quét chữ qua bản nhập có phiên bản.
 - Lượt mới dùng bản chữ mới; lượt đang dở và lịch sử giữ phiên bản đã ghim. Cần bắt đầu lượt mới để xem thay đổi. Chuyển chữ không tự bổ sung các lời giải còn thiếu.
 - Mức kiểm tra gồm toàn bộ cấu trúc và các cảnh báo OCR được đối chiếu; chưa có nghiệm thu biên tập thủ công từng ký tự của toàn bộ đoạn đọc. [Phạm vi và manifest](implementation/READING_ALL_TEXT_CONVERSION_REPORT.md).
+
+### CR09 — Smart Dictionary, 12/12/2026
+
+- PO đã giao thực hiện đầy đủ trong brief CR09. Giữ stack hiện tại, tái sử dụng cấu hình Groq free-plan đã có; không tự bật provider trả phí hay dùng API từ điển riêng của website tham khảo. Nguồn provider phía Đậu/Bye chưa biết; Pro có request Google quan sát được, không suy rộng thành provider AI chung.
+- Chọn local-first với ba cache PostgreSQL tách khỏi lời giải, dữ liệu từ cá nhân tách khỏi nội dung đề có phiên bản. Chưa nhập bộ từ Anh–Việt bên ngoài khi chưa xác minh quyền sử dụng. IPA/CEFR thiếu nguồn để trống; phát âm dùng giọng tổng hợp có trên thiết bị.
+- Áp dụng guard theo actor khi có Mock Full/Mini chưa hết hạn đang làm/tạm dừng. Đây là lựa chọn triển khai bảo thủ để không vòng qua bằng tab library; không ghi nhận thành yêu cầu PO riêng.
+- Migration bổ sung đã áp dụng sau backup, giữ nguyên số đề/phiên bản/lượt/kết quả. Bản CR09 đang hoàn tất kiểm thử; trạng thái thực thi ở [báo cáo09](../research/CR09-smart-dictionary/09_TEST_REPORT.md), kiến trúc thực tế ở [báo cáo06](../research/CR09-smart-dictionary/06_SYSTEM_ARCHITECTURE.md).
+
+### CR09 — Bản local đã chạy, kiểm chứng cuối
+
+- Native browser v2 đạt12/12, production build/restart đạt. Prompt/cachev2 tách nhiệm vụ dịch trọn câu và từ chối provider thay thế text đã chọn; kết quả v1 sai không được dùng lại qua key mới. Một câu tự viết đã kiểm tra thật trên Groq; chưa có benchmark ngôn ngữ diện rộng.
+- Giữ giới hạn đã nêu: chưa có bộ EN–VI ngoại tuyến, IPA/CEFR mới chưa có nguồn tin cậy, highlight phụ thuộc CSS Highlight/anchor, giọng US/UK tùy thiết bị. [Bàn giao](../research/CR09-smart-dictionary/08_IMPLEMENTATION_REPORT.md) · [Kiểm thử](../research/CR09-smart-dictionary/09_TEST_REPORT.md).

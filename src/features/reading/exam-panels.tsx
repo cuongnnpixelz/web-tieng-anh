@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { Button, Tooltip } from "@/components/reading-ui";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import { StructuredContent } from "./structured-content";
@@ -15,9 +15,15 @@ import {
 } from "./contract";
 import type { Evidence } from "./result-contract";
 import type { Part } from "@/features/imports/content-contract";
+import { useDictionaryEnabled } from "@/features/dictionary/dictionary-provider";
 
 const passageTypes: Record<string, string> = {
   email: "Email",
+  letter: "Thư",
+  memo: "Thông báo nội bộ",
+  chat: "Tin nhắn",
+  receipt: "Hóa đơn / Biên lai",
+  webpage: "Trang web",
   notice: "Thông báo",
   advertisement: "Quảng cáo",
   article: "Bài viết",
@@ -86,6 +92,7 @@ export const PassagePanel = memo(function PassagePanel({
           return (
             <article
               className="reading-paper"
+              data-passage-id={passage.id}
               tabIndex={-1}
               key={passage.id}
               ref={(element) => {
@@ -135,6 +142,7 @@ export function QuestionPanel({
   flagged,
   locked,
   isPractice = false,
+  dictionaryEnabled = isPractice,
   checked: practiceCheck,
   checking = false,
   checkError = "",
@@ -149,6 +157,7 @@ export function QuestionPanel({
   flagged: boolean;
   locked: boolean;
   isPractice?: boolean;
+  dictionaryEnabled?: boolean;
   checked?: PracticeCheck;
   checking?: boolean;
   checkError?: string;
@@ -159,9 +168,23 @@ export function QuestionPanel({
   onJumpEvidence?: (evidenceId: string) => void;
 }) {
   const checked = isPractice ? practiceCheck : undefined;
+  const automaticDictionary = useDictionaryEnabled();
   const selected = checked?.selectedOption ?? answer;
   const answerLocked = locked || checking || Boolean(checked);
   const info = checked?.explanation;
+  const pendingChoice = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const optionRoot = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    const cancelForSelection = () => {
+      const selection = window.getSelection();
+      if (!selection?.isCollapsed && selection?.anchorNode && optionRoot.current?.contains(selection.anchorNode)) {
+        if (pendingChoice.current) clearTimeout(pendingChoice.current);
+        pendingChoice.current = null;
+      }
+    };
+    document.addEventListener("selectionchange", cancelForSelection);
+    return () => { document.removeEventListener("selectionchange", cancelForSelection); if (pendingChoice.current) clearTimeout(pendingChoice.current); };
+  }, [question.id]);
   return (
     <section className="stack" aria-labelledby="question-heading">
       <div className="question-top">
@@ -188,10 +211,11 @@ export function QuestionPanel({
           </Button>
         </Tooltip>
       </div>
-      <p className="question-prompt" id="question-prompt">
+      <p className="question-prompt" id="question-prompt" data-dictionary-field="prompt" data-question-id={question.id}>
         {question.prompt}
       </p>
       <fieldset
+        ref={optionRoot}
         className="field-group exam-options"
         aria-labelledby="question-prompt"
         disabled={answerLocked}
@@ -217,6 +241,15 @@ export function QuestionPanel({
               key={item.ordinal}
               data-selected={selected === item.ordinal}
               data-score={scoreState}
+              onClick={(event) => {
+                // The radio and keyboard stay immediate. Delay only a text click
+                // so a second click can select a word without changing answers.
+                if (!dictionaryEnabled || !automaticDictionary || !(event.target instanceof Element) || !event.target.closest(".exam-option-content")) return;
+                event.preventDefault();
+                if (pendingChoice.current) clearTimeout(pendingChoice.current);
+                if (answerLocked || event.detail > 1 || !window.getSelection()?.isCollapsed) return;
+                pendingChoice.current = setTimeout(() => { choose(item.ordinal); pendingChoice.current = null; }, 350);
+              }}
             >
               <input
                 type="radio"
@@ -228,7 +261,7 @@ export function QuestionPanel({
                 {String.fromCharCode(64 + item.ordinal)}
               </span>
               <span className="exam-option-content">
-                <span>{item.body}</span>
+                <span data-dictionary-field={`option:${item.ordinal}`} data-question-id={question.id}>{item.body}</span>
                 {checked && isCorrectOption && (
                   <small className="option-badge">Đáp án đúng</small>
                 )}

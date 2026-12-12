@@ -3,6 +3,7 @@ import { WorkspaceFrame } from "@/components/site-navigation";
 import "./globals.css";
 import "./workspace.css";
 import "./learner.css";
+import "@/features/dictionary/dictionary.css";
 
 export const metadata: Metadata = {
   title: {

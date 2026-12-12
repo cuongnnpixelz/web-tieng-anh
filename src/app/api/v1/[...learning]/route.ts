@@ -7,6 +7,7 @@ import {
   output,
   rejectMutation,
   validKey,
+  failure,
 } from "@/features/reading/http";
 import {
   analyticsData,
@@ -14,6 +15,7 @@ import {
   historyData,
   notebookData,
   withLearning,
+  vocabularyBlocked,
 } from "@/features/learning/server";
 import {
   filtersFrom,
@@ -130,6 +132,8 @@ async function dispatch(
       });
     }
     if (group === "notebook") {
+      if (section === "vocabulary" && await withLearning(vocabularyBlocked))
+        return failure(403, "DICTIONARY_BLOCKED_DURING_MOCK", "Tra từ và sổ từ vựng đang tắt trong lúc thi thử.");
       const page = await withLearning((query) =>
         notebookData(query, section as NotebookKind, filters),
       );

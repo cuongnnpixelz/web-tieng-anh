@@ -20,6 +20,7 @@ import {
 import { ActiveQuestion, StructuredContent } from "./structured-content";
 import { Bookmark } from "@/features/learning/actions";
 import { identityMutation } from "@/features/identity/ui/mutation";
+import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 
 const letter = (option: Option) => "ABCD"[option - 1];
 
@@ -75,7 +76,7 @@ function QuestionReview({
           )}
         </div>
       </div>
-      <p className="question-stem" lang="en">
+      <p className="question-stem" lang="en" data-dictionary-field="prompt" data-question-id={question.id}>
         {question.prompt}
       </p>
       <p className="review-answer-summary">
@@ -104,7 +105,7 @@ function QuestionReview({
             >
               <div className="review-option-line">
                 <strong>{letter(option.ordinal)}</strong>
-                <span lang="en">{option.body}</span>
+                <span lang="en" data-dictionary-field={`option:${option.ordinal}`} data-question-id={question.id}>{option.body}</span>
                 <div className="actions">
                   {correct && <small>Đáp án đúng</small>}
                   {selected && <small>Bạn chọn</small>}
@@ -312,6 +313,7 @@ export function ReviewController({
   }
 
   return (
+    <DictionaryProvider scope={{ scope: "result", id: result.id, position: active?.position }}>
     <div className="result-layout review-layout" data-reading-size={readingSize}>
       <header className="section-title review-heading">
         <div className="stack">
@@ -479,6 +481,7 @@ export function ReviewController({
                 {data.content.passages.map((passage) => (
                   <article
                     className="reading-paper stack"
+                    data-passage-id={passage.id}
                     key={passage.id}
                     id={"review-passage-" + passage.id}
                   >
@@ -591,5 +594,6 @@ export function ReviewController({
         </div>
       )}
     </div>
+    </DictionaryProvider>
   );
 }

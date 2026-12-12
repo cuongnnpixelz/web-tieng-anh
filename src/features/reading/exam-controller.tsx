@@ -18,6 +18,7 @@ import { Navigator, PassagePanel, QuestionPanel } from "./exam-panels";
 import { ActiveQuestion } from "./structured-content";
 import { evidenceFor } from "./evidence";
 import { AiFeedback } from "./ai-ui";
+import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 
 const saveLabels: Record<SaveState, string> = {
   opening: "Đang đồng bộ phiên…",
@@ -296,6 +297,7 @@ export function ExamController({
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (
+        event.defaultPrevented ||
         event.altKey ||
         event.metaKey ||
         event.ctrlKey ||
@@ -308,7 +310,7 @@ export function ExamController({
       if (
         target instanceof HTMLElement &&
         target.closest(
-          "textarea,select,[contenteditable='true'],input:not([type='radio'])",
+          "textarea,select,[contenteditable='true'],input:not([type='radio']),[data-dictionary-ui]",
         )
       )
         return;
@@ -381,6 +383,7 @@ export function ExamController({
   const first = manifest[0]?.position;
   const last = manifest.at(-1)?.position;
   return (
+    <DictionaryProvider scope={{ scope: "practice", id: session.id, position }} enabled={session.mode === "practice" || session.mode === "wrong_retry"}>
     <div
       className="exam-shell"
       data-reading-size={readingSize}
@@ -599,6 +602,7 @@ export function ExamController({
                   flagged={flags.has(position)}
                   locked={locked}
                   isPractice={isPractice}
+                  dictionaryEnabled={session.mode === "practice" || session.mode === "wrong_retry"}
                   checked={activeChecked}
                   checking={checking}
                   checkError={
@@ -773,5 +777,6 @@ export function ExamController({
         <Navigator {...navProps} />
       </dialog>
     </div>
+    </DictionaryProvider>
   );
 }

@@ -771,6 +771,89 @@ main:has(.exam-shell) {
   font: 1.08rem/1.7 var(--font-reading);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  margin: 0;
+}
+.passage-heading {
+  font: 700 1.24rem/1.35 var(--font-reading);
+  color: var(--text);
+}
+.passage-subheading {
+  font: 700 1.08rem/1.4 var(--font-reading);
+  color: var(--text);
+}
+.passage-eyebrow {
+  font: 700 0.85rem/1.4 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-strong);
+}
+.passage-url {
+  font: 0.88rem/1.4 var(--font-mono);
+  color: var(--muted);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.65rem;
+}
+.passage-nav {
+  font: 600 0.88rem/1.5 var(--font-ui);
+  color: var(--primary-strong);
+  background: var(--selected-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.65rem;
+}
+.passage-meta {
+  font: 0.96rem/1.55 var(--font-ui);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+}
+.passage-chat {
+  font: 1.02rem/1.6 var(--font-ui);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+}
+.passage-list {
+  padding-inline-start: 1.15rem;
+}
+.passage-quote {
+  border-inline-start: 3px solid var(--border);
+  padding-inline-start: 0.85rem;
+  font-style: italic;
+}
+.passage-signature {
+  margin-top: 0.25rem;
+}
+.passage-caption,
+.passage-footnote {
+  font: 0.9rem/1.5 var(--font-ui);
+  color: var(--muted);
+}
+.text-bold {
+  font-weight: 700;
+}
+.text-italic {
+  font-style: italic;
+}
+.text-underline {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+[data-align="center"] {
+  text-align: center;
+}
+[data-align="right"] {
+  text-align: right;
+}
+.structured-content [data-divider="true"] {
+  border-top: 1px dashed var(--control-border);
+  padding-top: var(--space-3);
+  margin-top: var(--space-1);
 }
 .structured-content figure {
   margin: 0;
@@ -806,10 +889,35 @@ main:has(.exam-shell) {
   width: 100%;
   min-width: max-content;
 }
+.table-scroll[data-variant="receipt"] table,
+.table-scroll[data-variant="kv"] table,
+.table-scroll[data-variant="form"] table {
+  min-width: 0;
+}
 .table-scroll :is(th, td) {
   text-align: start;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--border);
+  vertical-align: top;
+}
+.table-scroll :is(th, td)[data-align="center"] {
+  text-align: center;
+}
+.table-scroll :is(th, td)[data-align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table-scroll[data-variant="receipt"] :is(th, td),
+.table-scroll[data-variant="kv"] :is(th, td) {
+  border-inline: 0;
+  border-top: 0;
+  border-bottom: 1px dotted var(--border);
+  padding-inline: 0.25rem;
+}
+.table-scroll[data-variant="receipt"] tbody tr:last-child td {
+  border-bottom: 0;
+  border-top: 1px dashed var(--control-border);
+  font-weight: 700;
 }
 .table-scroll th {
   background: var(--selected-soft);

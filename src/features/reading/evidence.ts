@@ -1,3 +1,4 @@
+import type { TextSpan } from "@/features/imports/content-contract";
 import type { ExamPassage } from "./contract";
 import type { Evidence } from "./result-contract";
 
@@ -32,23 +33,37 @@ export function evidenceFor(
   return { valid, invalidCount: refs.length - valid.length };
 }
 
-export function markedText(text: string, refs: Evidence[]) {
+export function markedText(
+  text: string,
+  refs: Evidence[],
+  spans: TextSpan[] = [],
+) {
   const codePoints = Array.from(text.normalize("NFC"));
   const boundaries = [
     ...new Set([
       0,
       codePoints.length,
       ...refs.flatMap(({ start, end }) => [start, end]),
+      ...spans.flatMap(({ start, end }) => [
+        Math.max(0, Math.min(codePoints.length, start)),
+        Math.max(0, Math.min(codePoints.length, end)),
+      ]),
     ]),
   ].sort((a, b) => a - b);
   return boundaries.slice(1).map((end, index) => {
     const start = boundaries[index];
+    const activeSpans = spans.filter(
+      (span) => span.start <= start && span.end >= end,
+    );
     return {
       start,
       text: codePoints.slice(start, end).join(""),
       ids: refs
         .filter((ref) => ref.start <= start && ref.end >= end)
         .map((ref) => ref.id),
+      bold: activeSpans.some((span) => span.bold),
+      italic: activeSpans.some((span) => span.italic),
+      underline: activeSpans.some((span) => span.underline),
     };
   });
 }
