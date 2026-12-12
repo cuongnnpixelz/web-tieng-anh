@@ -34,14 +34,18 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
     <div className="section-space library-layout">
       <header className="library-heading stack">
         <h1>Kho đề Reading</h1>
-        <nav className="library-parts" aria-label="Lọc nhanh theo Part">
-          {[undefined, ...readingParts].map((part) => (
-            <Link key={part ?? "all"} href={href({ ...filters, part })}
-              aria-current={part === filters.part ? "page" : undefined}>
-              {part ? "Part " + part : "Tất cả Part"}
-            </Link>
-          ))}
-        </nav>
+        {years.length > 0 && (
+          <nav className="library-parts" aria-label="Đề thi theo năm">
+            <Link href={href({ ...filters, year: undefined })}
+              aria-current={!filters.year ? "page" : undefined}>Tất cả năm</Link>
+            {years.map((year) => (
+              <Link key={year} href={href({ ...filters, year })}
+                aria-current={year === filters.year ? "page" : undefined}>
+                Năm {year}
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
       <form className="card filter-grid" action="/reading">
         <label className="field">
@@ -56,44 +60,50 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
         </label>
         <label className="field">
           Part
-          <select name="part" defaultValue={filters.part ?? ""}>
+          <select name="part" aria-label="Part" defaultValue={filters.part ?? ""}>
             <option value="">Tất cả</option>
             {readingParts.map((part) => (
-              <option key={part}>{part}</option>
+              <option key={part} value={part}>Part {part}</option>
             ))}
           </select>
         </label>
         <label className="field">
-          Loại đề
-          <select name="kind" defaultValue={filters.kind ?? ""}>
+          Trạng thái
+          <select name="status" aria-label="Trạng thái" defaultValue={filters.status ?? ""}>
             <option value="">Tất cả</option>
-            <option value="full_reading">Full Reading</option>
-            <option value="practice_set">Practice</option>
-          </select>
-        </label>
-        <label className="field">
-          Sắp xếp
-          <select name="sort" defaultValue={filters.sort ?? ""}>
-            <option value="">Mới nhất</option>
-            <option value="oldest">Cũ nhất</option>
-          </select>
-        </label>
-        <label className="field">
-          Bộ đề
-          <select name="collection" defaultValue={filters.collection ?? ""}>
-            <option value="">Tất cả</option>
-            {collections.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          Năm xuất bản
-          <select name="year" defaultValue={filters.year ?? ""}>
-            <option value="">Tất cả</option>
-            {[...new Set([...years, ...(filters.year ? [filters.year] : [])])]
-              .sort((a, b) => b - a).map((year) => <option key={year}>{year}</option>)}
+            <option value="completed">Đã hoàn thành</option>
+            <option value="pending">Chưa hoàn thành</option>
           </select>
         </label>
         <Button type="submit">Áp dụng</Button>
+        {filters.year && <input type="hidden" name="year" value={filters.year} />}
+        <details className="library-more-filters" open={Boolean(filters.kind || filters.sort || filters.collection)}>
+          <summary>Bộ lọc khác</summary>
+          <div className="library-more-fields">
+            <label className="field">
+              Loại đề
+              <select name="kind" defaultValue={filters.kind ?? ""}>
+                <option value="">Tất cả</option>
+                <option value="full_reading">Full Reading</option>
+                <option value="practice_set">Practice</option>
+              </select>
+            </label>
+            <label className="field">
+              Sắp xếp
+              <select name="sort" defaultValue={filters.sort ?? ""}>
+                <option value="">Mới nhất</option>
+                <option value="oldest">Cũ nhất</option>
+              </select>
+            </label>
+            <label className="field">
+              Bộ đề
+              <select name="collection" defaultValue={filters.collection ?? ""}>
+                <option value="">Tất cả</option>
+                {collections.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+              </select>
+            </label>
+          </div>
+        </details>
       </form>
       <section className="stack" aria-label="Danh sách đề">
         <div className="section-title">

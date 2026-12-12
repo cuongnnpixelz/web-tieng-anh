@@ -47,6 +47,7 @@ export default async function DashboardPage() {
           </section>
         )}
       </header>
+      <ResumeList items={data?.resumable} />
       <LearningNav />
       <section className="stack">
         <div className="section-title">
@@ -63,7 +64,6 @@ export default async function DashboardPage() {
           ))}
         </div>
       </section>
-      <ResumeList items={data?.resumable} />
       {data ? (
         <>
           <Overview stats={data.stats} goal={false} />

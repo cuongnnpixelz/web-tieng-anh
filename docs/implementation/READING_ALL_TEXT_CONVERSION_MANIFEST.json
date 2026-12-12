@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local published Reading catalog",
+  "catalogTestsAudited": 27,
+  "etsTestsUpdated": 23,
+  "passages": 621,
+  "convertedImageBlocks": 615,
+  "textPassagesAfterConversion": 618,
+  "retainedImagePassages": 3,
+  "part6Groups": 92,
+  "inlineBlanks": 368,
+  "nativeTables": 10,
+  "manualPassageOverrides": 27,
+  "flaggedWordCorrections": 118,
+  "questions": 2300,
+  "questionDataPreserved": true,
+  "historyUnchanged": true,
+  "perfectScores": "23 x 100/100",
+  "browser": [
+    {
+      "width": 390,
+      "newPublishedVersion": true,
+      "text": true,
+      "inlineBlanks": true,
+      "tables": true,
+      "meaningfulImage": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1366,
+      "newPublishedVersion": true,
+      "text": true,
+      "inlineBlanks": true,
+      "tables": true,
+      "meaningfulImage": true,
+      "pageErrors": []
+    }
+  ],
+  "retainedImages": [
+    {
+      "slug": "ets-2023-reading-test-02",
+      "passage": "p-191-1",
+      "reason": "Roof illustration"
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "passage": "p-191-1",
+      "reason": "Cocoa process diagram"
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "passage": "p-151-1",
+      "reason": "Projector illustration"
+    }
+  ],
+  "backups": {
+    "before": "D:/TOEIC-BACKUPS/before-all-passage-text-20261212",
+    "final": "D:/TOEIC-BACKUPS/verified-all-passage-text-20261212"
+  },
+  "editorialLimit": "Full inventory and structural checks, targeted source comparisons and OCR corrections; not a complete manual character-by-character proofreading.",
+  "tests": [
+    {
+      "slug": "ets-2023-reading-test-01",
+      "testId": "46818460-d172-48c4-b3a4-ca131cf6c56d",
+      "versionId": "635de738-d856-49ac-9a3b-becf3086fa12",
+      "priorVersion": "3059bb65-ea75-4e6a-a416-d740efdfdf4b",
+      "sha256": "70ac4153339386e88c6a9d7364a3eaa06b94d5a39b2ce3cdfeecb0311fc87b71",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-02",
+      "testId": "eea16cdf-4954-4f08-9cb6-3d00d6bf8393",
+      "versionId": "d313817a-ecc3-4c4f-8ca2-92b67dbf3165",
+      "priorVersion": "a07ab9f2-f9c3-43c8-af1c-739983c8a1f4",
+      "sha256": "eb756f99de43d216718295e76961b7c3ef472ef1b530ead7327838630991582a",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [
+        "p-191-1"
+      ],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "testId": "0430830c-77ba-4082-8ed6-d2b886ea90e0",
+      "versionId": "cb23d7a4-47a6-473e-ad19-5bb5de15f26b",
+      "priorVersion": "73f7e5e2-cd21-463c-be48-a71adbd0e703",
+      "sha256": "68d9067657275de0594b7598644066caaf3bdbc72a59a5fa9fff9b06ccd25db3",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "testId": "0fc70681-be58-45df-9b82-f228101d56cf",
+      "versionId": "29f887e5-8c61-44a0-b03c-83ffb980c266",
+      "priorVersion": "5d74c03e-4059-4930-ba38-edf87b4db8c0",
+      "sha256": "73b30ce2f5650e46a44df4828e86beab7d584663834c8dd9d001e50b010dc0f3",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [
+        "p-191-1"
+      ],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "testId": "ad67f577-eedf-4bd9-a1a8-34be9b5fd0e6",
+      "versionId": "ba1b3868-dfe6-4efc-b196-67b5ed81fe58",
+      "priorVersion": "4c94b541-74a5-4948-98f7-10635280ae71",
+      "sha256": "911fe4360dd21323083eeaf145c0ffecdb6c4d4001687770f03c1d3f9cd73878",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [
+        "p-151-1"
+      ],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "testId": "34578c1b-326f-4f29-8dd0-36f0c6fb04e9",
+      "versionId": "bc0abafa-2361-4dca-90c0-5ec2d97a312b",
+      "priorVersion": "3971bab8-146b-4faf-bcce-e8a002da68ff",
+      "sha256": "c5214731b560c55b7e49d01055484d8ba754b69e18c91f11ec712044bfd70b50",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "testId": "1c6200b4-d069-4751-a2c5-3709ca1a6cf3",
+      "versionId": "e35e41f3-a0ff-4dc1-859c-7073ff52c564",
+      "priorVersion": "0ccef6d1-c598-41fd-aa4e-256a1834a99d",
+      "sha256": "f4b0f18fc85a8bc537cfca3577daeab4dd2eca2e70bca8e499a2fbfe66a0cd7a",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "testId": "e7561afe-c562-4b9e-b411-6717b9d35a00",
+      "versionId": "17b0e259-8c9e-42cc-a508-585968f8d83c",
+      "priorVersion": "aa83654e-d6b9-4eb3-a7ab-e49473180cd2",
+      "sha256": "a5eec83ecf3b92327cf40362d7622c101bd52835d6eef671ecf3dc94aab39261",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "testId": "efa170ee-9384-408d-8253-b7b8a62bc6d8",
+      "versionId": "7c422339-3913-4bde-a775-91c8f3ff2508",
+      "priorVersion": "2087ad62-703d-4efe-bfb6-9d52b764cb10",
+      "sha256": "b9bc48caec9e3e600c4fa54f38dba82609aced17628f1e5a5ee838d5ebb6ce55",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "testId": "388619ea-d916-41bd-a1cc-94fd503e499a",
+      "versionId": "7c2da85b-0a97-4917-9e4e-f96bff3df955",
+      "priorVersion": "0b4c1047-ee63-4fd2-9b81-5a84561efc35",
+      "sha256": "1d3d2cccecc9d8014156f673e32ef8ff19a4edc3f74769fdac96fcd35eb4a5d0",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "testId": "e7dfd3e5-66e6-44b5-8460-0b741b3959dc",
+      "versionId": "00a5f4f3-2939-4c74-920a-5cb4fdeaf7c4",
+      "priorVersion": "9513f395-3d48-49cf-9c34-cb9477bc0c5e",
+      "sha256": "a8ea2c4c8b5d2768c8723697c53ebdd801e94d65ce811fd68538e519e3bda1d6",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "testId": "f91e5a3d-9cbb-46af-927c-4fed60516529",
+      "versionId": "9ea2ba84-1ee5-4e67-9749-4629c88bd0b1",
+      "priorVersion": "0e06cab9-cad4-4152-9c7d-c86358b9c5a3",
+      "sha256": "50db787a2311f80dc20e69290cdb8f1386fc4d227f7254b6d389adedec2e8e91",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "testId": "0a05ac56-1e5e-4875-acbf-0bd8f9a0034f",
+      "versionId": "6f01426b-9ae3-48ff-a79c-4e3d3f2ef1f3",
+      "priorVersion": "bc60b280-e36e-4947-ae42-9ebd6ed97db4",
+      "sha256": "269aea70ff8740277d17214ddafdfd1aac671fd9314cb42ce703103ee2d60345",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "testId": "70ff2fec-888c-4702-8bf3-9fe65ba8caee",
+      "versionId": "1d1538d2-333c-49d5-ac85-115fbc567b1d",
+      "priorVersion": "4b8669b6-a1f5-4836-8c66-632886c042e0",
+      "sha256": "634f88d052038031c2dc512014559aada9968ac802920da1de830a070f671f4a",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "testId": "3bd38feb-62d9-4041-a4eb-a7e4801c328d",
+      "versionId": "1fa1093c-8e7f-4cbc-8448-39660d0137c1",
+      "priorVersion": "1ae9eab7-0507-44b2-aad5-6b3c6672029b",
+      "sha256": "db7d5c828f326164329856beac7591da7a3ce05bc1ac7a616dcb513feda5206d",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "testId": "3579b6d1-5d07-4926-99f4-c4a107ed1121",
+      "versionId": "2474a5d8-0005-4e7a-bb98-226c9f74e7d5",
+      "priorVersion": "b451bc63-4f10-4f51-882f-6fb7c037d39f",
+      "sha256": "46df1dddc83ed4f599871c49a6a73f6fcb2ac8ff9ba70da3b5997e1b1fa283ac",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-07",
+      "testId": "fdde7eb9-4968-47ef-8958-7cce57f19b5e",
+      "versionId": "a459840a-407d-444a-91aa-d5eaa3c510e2",
+      "priorVersion": "035c0c06-11e2-45d0-87a8-69dbe89fabf7",
+      "sha256": "7cfc9268eac8b46e6056ac5da6c6a389db23618b50e72dbbb9d0e026ae0bbaff",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "testId": "8d1cc55f-472d-4ccf-9a13-2d2a5e341d43",
+      "versionId": "ce485a36-f30e-4a15-a2d2-15256f1a3927",
+      "priorVersion": "591aa316-0b1e-4521-9b4b-afbcfcd815a7",
+      "sha256": "dc39a585c6e63cf4e1ae432574909ff9463dbf8120f6367c41f867a0c43fe6b7",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "testId": "c224667e-a042-4d1c-9a4a-564a6972dd64",
+      "versionId": "91bbf5ad-3ff1-47eb-9a3e-a76a3b1f221d",
+      "priorVersion": "645a5045-9b50-4d41-8c31-ce56cf13c945",
+      "sha256": "cfe4fef9b75393553f93516390874fcc4158952e202da995c8c96dee679dbcc8",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2024-reading-test-10",
+      "testId": "27ae0a74-6617-4daf-9f6e-702f8a5e4c2b",
+      "versionId": "b7a6c35b-c76a-4fc2-9e3b-75b69fe67052",
+      "priorVersion": "96a07e33-9f12-4ad8-9cd9-09ba9b1e5676",
+      "sha256": "8e4ff2cc7c3712f774b4d02bde43389c992f61b6a1ed6e6cc2e4cfe9064436ad",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 2
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "testId": "39ddd373-2397-4987-abe1-e186559c092f",
+      "versionId": "47511073-28c0-4066-bdb7-e94344bcccdb",
+      "priorVersion": "46c4a7df-a36b-46c6-8dea-5e5f8c04915b",
+      "sha256": "542e7ab86b8d93158cea395e4075cba47a7211d9de559d380b3f741e75e64504",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 7
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "testId": "6479cb2a-27f4-497d-9e27-7f5ba91d9121",
+      "versionId": "0b7655ca-a0d0-4d6b-be61-9bf444aec003",
+      "priorVersion": "c6abc5d1-458a-45e5-b10c-187da9777d4d",
+      "sha256": "263975f7c26e09a8847ec8cc64bbcff17fcb0247b4f991dae91a5d6a5216e188",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 0
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "testId": "2bdfd68e-3acc-4a54-acc4-f5d5edc8c653",
+      "versionId": "6b26e8b3-2746-49c6-838e-584ef5d19166",
+      "priorVersion": "1c9bfc3c-5209-41d3-9d08-f8496fd7643b",
+      "sha256": "db339a75915c13f394c3e913de7df8fc7520e78fe3d7b5a630476417eb0e9663",
+      "questions": 100,
+      "perfectScore": 100,
+      "passages": 27,
+      "images": [],
+      "tables": 1
+    }
+  ],
+  "unicodeSymbolsVerified": true
+}

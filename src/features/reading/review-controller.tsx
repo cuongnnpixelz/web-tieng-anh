@@ -1,6 +1,7 @@
 "use client";
+import { AiFeedback, ResultAiBatch } from "./ai-ui";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink, ReadingSkeleton } from "@/components/reading-ui";
 import { loadReview } from "./client";
 import { modeLabels, type ExamQuestion, type Option } from "./contract";
@@ -47,10 +48,12 @@ function QuestionReview({
   info,
   translated,
   bookmark,
+  evidence,
 }: {
   question: ExamQuestion;
   info: Explanation;
   translated: boolean;
+  evidence?: ReactNode;
   bookmark?: { id: string; questions: string[]; vocabulary: string[] };
 }) {
   return (
@@ -115,59 +118,63 @@ function QuestionReview({
           );
         })}
       </ol>
-      <section className="review-enrichment stack">
-        <h3>Lời giải</h3>
-        <p>{info.explanation || "Chưa có lời giải cho câu này."}</p>
-        {info.grammar && (
-          <>
-            <h3>Ngữ pháp và cấu trúc</h3>
-            <p>{info.grammar}</p>
-          </>
-        )}
-        {info.vocabulary.length > 0 && (
-          <>
-            <h3>Từ vựng</h3>
-            <dl className="review-vocabulary">
-              {info.vocabulary.map((item) => (
-                <div key={item.id}>
-                  <dt>
-                    <strong lang="en">{item.term}</strong>
-                    {item.partOfSpeech && <i> · {item.partOfSpeech}</i>}
-                  </dt>
-                  <dd>{item.meaningVi || "Chưa có nghĩa tiếng Việt."}</dd>
-                  {item.example && <dd lang="en">{item.example}</dd>}
-                  {item.context && <dd>{item.context}</dd>}
-                  {bookmark && (
-                    <dd>
-                      <Bookmark
-                        resultId={bookmark.id}
-                        id={item.id}
-                        vocabulary
-                        initialSaved={bookmark.vocabulary.includes(item.id)}
-                      />
-                    </dd>
-                  )}
-                </div>
-              ))}
-            </dl>
-          </>
-        )}
-        {translated && (
-          <section
-            id="review-question-translation"
-            className="review-translation stack"
-          >
-            <h3>Dịch câu hỏi</h3>
-            <p>{info.translationVi || "Chưa có bản dịch câu hỏi."}</p>
-            {info.explanationTranslationVi && (
-              <>
-                <h3>Dịch lời giải</h3>
-                <p>{info.explanationTranslationVi}</p>
-              </>
-            )}
-          </section>
-        )}
-      </section>
+      <details className="review-enrichment" key={question.id} open>
+        <summary>Giải thích</summary>
+        <div className="stack review-explanation-content">
+          {evidence}
+          <p>{info.explanation || "Chưa có lời giải biên soạn cho câu này."}</p>
+          {info.grammar && (
+            <>
+              <h3>Ngữ pháp và cấu trúc</h3>
+              <p>{info.grammar}</p>
+            </>
+          )}
+          {info.vocabulary.length > 0 && (
+            <details className="review-supplement">
+              <summary>Từ vựng</summary>
+              <dl className="review-vocabulary">
+                {info.vocabulary.map((item) => (
+                  <div key={item.id}>
+                    <dt>
+                      <strong lang="en">{item.term}</strong>
+                      {item.partOfSpeech && <i> · {item.partOfSpeech}</i>}
+                    </dt>
+                    <dd>{item.meaningVi || "Chưa có nghĩa tiếng Việt."}</dd>
+                    {item.example && <dd lang="en">{item.example}</dd>}
+                    {item.context && <dd>{item.context}</dd>}
+                    {bookmark && (
+                      <dd>
+                        <Bookmark
+                          resultId={bookmark.id}
+                          id={item.id}
+                          vocabulary
+                          initialSaved={bookmark.vocabulary.includes(item.id)}
+                        />
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+          {translated && (info.translationVi || info.explanationTranslationVi) && (
+            <section id="review-question-translation" className="review-translation stack">
+              {info.translationVi && (
+                <>
+                  <h3>Dịch câu hỏi</h3>
+                  <p>{info.translationVi}</p>
+                </>
+              )}
+              {info.explanationTranslationVi && (
+                <>
+                  <h3>Dịch lời giải</h3>
+                  <p>{info.explanationTranslationVi}</p>
+                </>
+              )}
+            </section>
+          )}
+        </div>
+      </details>
     </div>
   );
 }
@@ -540,39 +547,40 @@ export function ReviewController({
                 Câu tiếp →
               </Button>
             </div>
-            {q.part !== 5 && (
-              <div className="review-evidence">
-                <h3>Dẫn chứng</h3>
-                {evidence.valid.length > 0 && (
-                  <div className="actions">
-                    {evidence.valid.map((ref, index) => (
-                      <Button
-                        variant="outline"
-                        key={ref.id}
-                        onClick={() => jumpEvidence(ref.id)}
-                      >
-                        Dẫn chứng {index + 1}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-                {evidence.invalidCount > 0 ? (
-                  <p className="muted">
-                    Một số dẫn chứng chưa xác minh được vị trí.
-                  </p>
-                ) : (
-                  !evidence.valid.length && (
-                    <p className="muted">Chưa có dẫn chứng cho câu này.</p>
-                  )
-                )}
-              </div>
-            )}
             <QuestionReview
               question={q}
               info={info}
               translated={translated}
               bookmark={bookmarks ? { id: result.id, ...bookmarks } : undefined}
+              evidence={q.part !== 5 && (evidence.valid.length > 0 || evidence.invalidCount > 0) ? (
+                <div className="review-evidence">
+                  <h3>Dẫn chứng</h3>
+                  {evidence.valid.map((ref, index) => {
+                    const block = data.content.passages.find(({ id }) => id === ref.passageId)
+                      ?.blocks.find(({ id }) => id === ref.blockId);
+                    const quote = block?.kind === "text"
+                      ? Array.from(block.text.normalize("NFC")).slice(ref.start, ref.end).join("")
+                      : "";
+                    return (
+                      <Button
+                        variant="outline"
+                        key={ref.id}
+                        aria-label={`Dẫn chứng ${index + 1}`}
+                        onClick={() => jumpEvidence(ref.id)}
+                      >
+                        <span className="review-evidence-label">Dẫn chứng {index + 1}</span>
+                        <span lang="en">{quote}</span>
+                      </Button>
+                    );
+                  })}
+                  {evidence.invalidCount > 0 && <p className="muted">Một số dẫn chứng chưa xác minh được vị trí.</p>}
+                </div>
+              ) : undefined}
             />
+            {!info.explanation?.trim() && !info.explanationTranslationVi?.trim() && (
+              <AiFeedback key={q.id} scope="result" id={result.id} position={q.position} />
+            )}
+            <ResultAiBatch id={result.id} />
             {bookmarks&&<PersonalCorrection key={q.id} result={result} question={q}/>}
             {translated && data.content.passages.length > 0 && (
               <a className="text-link" href="#review-passage-translation">

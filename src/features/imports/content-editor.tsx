@@ -285,6 +285,24 @@ export function ContentEditor({
           }
         />
         <label className="field">
+          Năm đề thi
+          <input
+            type="number"
+            min={1900}
+            max={9999}
+            step={1}
+            placeholder="Ví dụ: 2024"
+            value={value.test.examYear ?? ""}
+            onChange={(e) => {
+              const year = e.currentTarget.value;
+              change((d) => {
+                if (year === "") delete d.test.examYear;
+                else d.test.examYear = Number(year);
+              });
+            }}
+          />
+        </label>
+        <label className="field">
           Chế độ
           <select
             value={value.test.kind}

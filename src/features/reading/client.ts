@@ -1,5 +1,11 @@
-import type { ExamWindow, Session, StartRequest } from "./contract";
-import type { Ack, Flight, Writer, WriterAction } from "./sync-contract";
+import type { ExamWindow, Option, Session, StartRequest } from "./contract";
+import type {
+  Ack,
+  CheckAnswerAck,
+  Flight,
+  Writer,
+  WriterAction,
+} from "./sync-contract";
 import type { ReviewWindow, SubmissionStatus } from "./result-contract";
 
 const endpoint = "/api/v1/exam-sessions";
@@ -38,6 +44,7 @@ export async function mutation<T>(
   key?: string,
   retry = true,
   base = endpoint,
+  timeout = 8000,
 ): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -50,7 +57,7 @@ export async function mutation<T>(
         method,
         headers,
         body: JSON.stringify(data),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(timeout),
       }),
     );
   } catch (exception) {
@@ -60,7 +67,7 @@ export async function mutation<T>(
       exception.code === "CSRF_FAILED"
     ) {
       csrf = undefined;
-      return mutation(path, method, data, key, false, base);
+      return mutation(path, method, data, key, false, base, timeout);
     }
     throw exception;
   }
@@ -76,6 +83,21 @@ export function submitExam(
     "/" + id + "/submit",
     "POST",
     { writerId, baseRevision },
+    key,
+  );
+}
+export function checkAnswer(
+  id: string,
+  writerId: string,
+  baseRevision: number,
+  position: number,
+  option: Option,
+  key: string,
+) {
+  return mutation<CheckAnswerAck>(
+    "/" + id + "/check-answer",
+    "POST",
+    { writerId, baseRevision, position, option },
     key,
   );
 }

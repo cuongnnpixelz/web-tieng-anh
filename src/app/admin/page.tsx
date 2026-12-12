@@ -9,6 +9,7 @@ export default async function AdminPage({searchParams}:PageProps<"/admin">) {
   return (
     <section className="admin-layout section-space">
       <header className="page-heading"><h1>Quản lý ngân hàng đề</h1></header>
+      <Link href="/admin/ai-explanations">Studio lời giải AI</Link>
       <AdminContent editVersion={typeof query.version==="string"?query.version:undefined}
         editQuestion={typeof query.question==="string"?Number(query.question):undefined} />
       <Link href="/dashboard">Về tổng quan</Link>

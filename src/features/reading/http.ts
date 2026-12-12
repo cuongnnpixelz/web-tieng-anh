@@ -5,9 +5,14 @@ import { NextResponse } from "next/server";
 import { issueCsrfToken, validCsrf } from "@/features/identity/server/csrf";
 import { ContentError } from "@/features/imports/content-service";
 import { withLearning } from "@/features/learning/server";
-import { isPosition, isUuid, parseStart } from "./contract";
+import { isOption, isPosition, isUuid, parseStart } from "./contract";
 import { resultData, scorePending } from "./result-server";
-import { parseSync, type Ack, type Writer } from "./sync-contract";
+import {
+  parseSync,
+  type Ack,
+  type CheckAnswerAck,
+  type Writer,
+} from "./sync-contract";
 import {
   examCsrfCookie,
   examSecurity,
@@ -65,6 +70,14 @@ const errors: Record<string, { status: number; message: string }> = {
   SESSION_PAUSED: {
     status: 409,
     message: "Hãy tiếp tục phiên trước khi trả lời.",
+  },
+  ANSWER_LOCKED: {
+    status: 409,
+    message: "Đáp án đã được kiểm tra và khóa trong lượt luyện này.",
+  },
+  CHECK_ONLY_IN_PRACTICE: {
+    status: 403,
+    message: "Chỉ chế độ Luyện tập mới hỗ trợ kiểm tra từng câu.",
   },
   INVALID_TRANSITION: {
     status: 409,
@@ -210,6 +223,53 @@ export async function examRoute(request: Request, segments: string[]) {
     if (rejected) return rejected;
     const input = await body(request);
     if (!input) return invalid();
+    if (request.method === "POST" && id && action === "check-answer" && !extra) {
+      const key = request.headers.get("idempotency-key") ?? "";
+      const { writerId, baseRevision, position, option } = input;
+      if (
+        !isUuid(key) ||
+        !isUuid(writerId) ||
+        typeof baseRevision !== "number" ||
+        !Number.isSafeInteger(baseRevision) ||
+        baseRevision < 0 ||
+        !isPosition(position) ||
+        !isOption(option) ||
+        Object.keys(input).length !== 4
+      )
+        return invalid();
+      const {
+        rows: [row],
+      } = await withExam((query) =>
+        query<{
+          value: CheckAnswerAck | { error: string; revision?: number } | null;
+        }>("SELECT reading.exam_check_answer($1,$2,$3,$4,$5,$6) AS value", [
+          id,
+          writerId,
+          baseRevision,
+          key.toLowerCase(),
+          position,
+          option,
+        ]),
+      );
+      if (!row.value) return notFound();
+      if ("error" in row.value) {
+        const error = errors[row.value.error];
+        return error
+          ? output(
+              {
+                code: row.value.error,
+                message: error.message,
+                requestId: randomUUID(),
+                ...(row.value.revision !== undefined
+                  ? { currentRevision: row.value.revision }
+                  : {}),
+              },
+              error.status,
+            )
+          : invalid();
+      }
+      return output(row.value);
+    }
     if (request.method === "POST" && id && action === "submit" && !extra) {
       const key = request.headers.get("idempotency-key") ?? "";
       const { writerId, baseRevision } = input;

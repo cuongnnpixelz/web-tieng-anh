@@ -1,4 +1,5 @@
 import type { Block, Part } from "@/features/imports/content-contract";
+import type { Explanation } from "./result-contract";
 
 export const readingParts = [5, 6, 7] as const;
 export const practiceMinutes = [15, 30, 45, 60, 90, 120] as const;
@@ -16,6 +17,7 @@ export type TestSummary = {
   accessTier: "public" | "account";
   durationMinutes: number | null;
   publishedAt: string;
+  examYear?: number | null;
   questionCount: number;
   partCounts: Partial<Record<Part, number>>;
   presets: {
@@ -71,6 +73,23 @@ export type Session = {
   manifest: ManifestEntry[];
   answers: Record<number, Option>;
   flags: number[];
+  checked?: PracticeCheck[];
+  practicePassageTranslations?: PassageTranslation[];
+};
+
+export type PassageTranslation = {
+  passageId: string;
+  blocks: Extract<ExamBlock, { kind: "text" | "table" }>[];
+};
+
+export type PracticeCheck = {
+  position: number;
+  questionId: string;
+  selectedOption: Option;
+  correctOption: Option;
+  firstAttemptCorrect: boolean;
+  checkedAt: string;
+  explanation: Explanation;
 };
 
 export type ResumableSession = Pick<

@@ -37,6 +37,18 @@ const strokes = {
       <circle cx="12" cy="12" r="1" />
     </>
   ),
+  checkCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12.2 2.3 2.3 4.7-5" />
+    </>
+  ),
+  xCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m9.5 9.5 5 5m0-5-5 5" />
+    </>
+  ),
 } as const;
 
 export function WorkspaceIcon({ name }: { name: keyof typeof strokes }) {

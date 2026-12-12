@@ -1,11 +1,12 @@
 import {
+  checkAnswer as checkAnswerRequest,
   ExamRequestError,
   loadSession,
   syncSession,
   submitExam,
   updateWriter,
 } from "./client";
-import type { Session } from "./contract";
+import type { Option, PracticeCheck, Session } from "./contract";
 import {
   acquireDraft,
   DraftOwnershipError,
@@ -21,6 +22,7 @@ import {
   fieldConflict,
   hasPatch,
   pendingPatch,
+  withoutCheckedChoices,
   type Draft,
   type Patch,
   type Timing,
@@ -54,6 +56,10 @@ export function initialView(session: Session) {
   return {
     answers: session.answers,
     flags: new Set(session.flags),
+    checked: new Map(
+      (session.checked ?? []).map((item) => [item.position, item]),
+    ),
+    passageTranslations: session.practicePassageTranslations ?? [],
     position: session.cursorPosition,
     clock: sampleClock(session),
   };
@@ -93,6 +99,13 @@ function fromServer(
 export class SessionSync {
   private draftLoaded = false;
   private submitAttempt?: { revision: number; key: string };
+  private checkAttempt?: {
+    position: number;
+    option: Option;
+    revision: number;
+    key: string;
+  };
+  private checkTask?: Promise<PracticeCheck>;
   private readonly key: string;
   private snapshot: Session;
   private clock: ClockSample;
@@ -255,7 +268,10 @@ export class SessionSync {
     );
   }
   private emit() {
-    const patch = pendingPatch(this.draft);
+    const patch = withoutCheckedChoices(
+      pendingPatch(this.draft),
+      this.snapshot,
+    );
     const unsent = hasPatch(patch);
     const shown = applyPatch(
       this.locked || !this.owned
@@ -276,6 +292,10 @@ export class SessionSync {
     else if (this.clock.timing.lastSavedAt) state = "synced";
     this.onView({
       ...shown,
+      checked: new Map(
+        (this.snapshot.checked ?? []).map((item) => [item.position, item]),
+      ),
+      passageTranslations: this.snapshot.practicePassageTranslations ?? [],
       clock: this.clock,
       state,
       conflict: this.conflict,
@@ -307,6 +327,8 @@ export class SessionSync {
 
   refresh(action: WriterAction = "claim"): Promise<void> {
     if (this.stop || this.terminal || this.offline) return Promise.resolve();
+    if (this.checkTask)
+      return this.checkTask.catch(() => {}).then(() => this.refresh(action));
     if (this.refreshTask)
       return action === "claim"
         ? this.refreshTask
@@ -443,6 +465,7 @@ export class SessionSync {
     if (
       this.stop ||
       this.task ||
+      this.checkTask ||
       this.offline ||
       this.locked ||
       this.conflict ||
@@ -461,9 +484,14 @@ export class SessionSync {
     this.timer = setTimeout(() => void this.flush(), delay);
   }
 
-  flush(): Promise<void> {
+  flush(forCheck = false): Promise<void> {
     clearTimeout(this.timer);
     if (this.task) return this.task;
+    if (this.checkTask && !forCheck)
+      return this.checkTask.then(
+        () => {},
+        () => {},
+      );
     if (
       this.offline ||
       !this.owned ||
@@ -563,7 +591,7 @@ export class SessionSync {
     } catch (error) {
       if (
         error instanceof ExamRequestError &&
-        error.code === "REVISION_CONFLICT"
+        ["REVISION_CONFLICT", "ANSWER_LOCKED"].includes(error.code)
       ) {
         try {
           await this.reconcile(await this.authoritative());
@@ -587,7 +615,7 @@ export class SessionSync {
   }
 
   private async reconcile(session: Session) {
-    const patch = pendingPatch(this.draft);
+    const patch = withoutCheckedChoices(pendingPatch(this.draft), session);
     if (this.locked) return;
     if (fieldConflict(this.draft, session, patch)) {
       this.conflict = true;
@@ -605,7 +633,7 @@ export class SessionSync {
         this.emit();
         return;
       }
-      const patch = pendingPatch(this.draft);
+      const patch = withoutCheckedChoices(pendingPatch(this.draft), latest);
       if (
         latest.deadlineAt ||
         (patch.transition === "pause" && latest.status === "paused") ||
@@ -636,7 +664,141 @@ export class SessionSync {
     return { pending, durable: this.durable };
   }
 
+  checkAnswer(position: number, option: Option): Promise<PracticeCheck> {
+    if (this.checkTask) return this.checkTask;
+    const task = this.performCheck(position, option).finally(() => {
+      this.checkTask = undefined;
+      if (!this.stop) {
+        this.emit();
+        this.schedule();
+      }
+    });
+    this.checkTask = task;
+    return task;
+  }
+
+  private async performCheck(position: number, option: Option) {
+    if (this.refreshTask) await this.refreshTask;
+    for (let batch = 0; batch < 2 && this.hasSendableDraft(); batch++) {
+      await this.flush(true);
+      if (this.message) break;
+    }
+    const confirmed = this.snapshot.checked?.find(
+      (item) => item.position === position,
+    );
+    if (confirmed) return confirmed;
+    if (
+      hasPatch(pendingPatch(this.draft)) ||
+      this.conflict ||
+      this.offline ||
+      !this.owned ||
+      this.locked ||
+      this.snapshot.status !== "in_progress" ||
+      this.snapshot.mode !== "practice" ||
+      this.snapshot.answers[position] !== option
+    ) {
+      throw new Error(
+        "Còn thay đổi chưa được máy chủ xác nhận hoặc tab đã mất quyền ghi. Hãy đồng bộ trước khi kiểm tra.",
+      );
+    }
+    const revision = this.snapshot.revision;
+    if (
+      this.checkAttempt?.revision !== revision ||
+      this.checkAttempt.position !== position ||
+      this.checkAttempt.option !== option
+    )
+      this.checkAttempt = {
+        revision,
+        position,
+        option,
+        key: crypto.randomUUID(),
+      };
+    const started = performance.now();
+    let ack: Awaited<ReturnType<typeof checkAnswerRequest>>;
+    try {
+      ack = await checkAnswerRequest(
+        this.session.id,
+        this.writer,
+        revision,
+        position,
+        option,
+        this.checkAttempt.key,
+      );
+    } catch (error) {
+      if (this.stop) throw error;
+      try {
+        const latest = await this.authoritative();
+        if (latest.revision !== this.draft.revision)
+          await this.reconcile(latest);
+        const recovered = latest.checked?.find(
+          (item) => item.position === position,
+        );
+        if (recovered) {
+          this.checkAttempt = undefined;
+          return recovered;
+        }
+      } catch (refreshError) {
+        this.handle(refreshError);
+      }
+      if (error instanceof ExamRequestError && error.code === "WRITER_CONFLICT")
+        this.handle(error);
+      throw error;
+    }
+    this.checkAttempt = undefined;
+    const { check, acceptedAt, practicePassageTranslations, ...timing } = ack;
+    void acceptedAt;
+    if (this.stop) return check;
+    if (!this.owned || timing.revision < this.snapshot.revision) {
+      const latest = await this.authoritative();
+      if (this.owned) await this.reconcile(latest);
+      return (
+        latest.checked?.find((item) => item.position === position) ?? check
+      );
+    }
+    const translations = new Map(
+      (this.snapshot.practicePassageTranslations ?? []).map((item) => [
+        item.passageId,
+        item,
+      ]),
+    );
+    for (const item of practicePassageTranslations ?? [])
+      translations.set(item.passageId, item);
+    this.snapshot = {
+      ...this.snapshot,
+      ...timing,
+      answers: {
+        ...this.snapshot.answers,
+        [position]: check.selectedOption,
+      },
+      checked: [
+        ...(this.snapshot.checked ?? []).filter(
+          (item) => item.position !== position,
+        ),
+        check,
+      ].sort((a, b) => a.position - b.position),
+      practicePassageTranslations: [...translations.values()],
+    };
+    this.draft = {
+      ...this.draft,
+      revision: timing.revision,
+      baseline: {
+        ...this.draft.baseline,
+        [position]: check.selectedOption,
+      },
+      pending: withoutCheckedChoices(this.draft.pending, this.snapshot),
+    };
+    if (
+      !this.clockExpired &&
+      Date.parse(timing.serverNow) >= Date.parse(this.clock.timing.serverNow)
+    )
+      this.anchor(timing, started);
+    await this.persist(this.draft).catch(() => {});
+    this.emit();
+    return check;
+  }
+
   async submit() {
+    if (this.checkTask) await this.checkTask.catch(() => {});
     if (this.refreshTask) await this.refreshTask;
     // At most the in-flight batch and the queued edits remain once the dialog opens.
     for (let batch = 0; batch < 2 && this.hasSendableDraft(); batch++) {
@@ -706,6 +868,8 @@ export class SessionSync {
           "SESSION_PAUSED",
           "INVALID_TRANSITION",
           "IDEMPOTENCY_MISMATCH",
+          "ANSWER_LOCKED",
+          "CHECK_ONLY_IN_PRACTICE",
         ].includes(error.code)
       ) {
         this.conflict = true;

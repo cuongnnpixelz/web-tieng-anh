@@ -16,6 +16,8 @@ import {
 import { move, progress, windowKey } from "./exam-state";
 import { Navigator, PassagePanel, QuestionPanel } from "./exam-panels";
 import { ActiveQuestion } from "./structured-content";
+import { evidenceFor } from "./evidence";
+import { AiFeedback } from "./ai-ui";
 
 const saveLabels: Record<SaveState, string> = {
   opening: "Đang đồng bộ phiên…",
@@ -76,6 +78,11 @@ export function ExamController({
   const [windowRetry, retryWindow] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [exitWarning, setExitWarning] = useState("");
+  const [checking, setChecking] = useState(false);
+  const [checkError, setCheckError] = useState<{
+    position: number;
+    message: string;
+  }>();
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -113,6 +120,38 @@ export function ExamController({
   const question = activeWindow?.questions.find(
     (item) => item.position === position,
   );
+  const isPractice = session.mode === "practice";
+  const activeChecked = isPractice ? sync.checked.get(position) : undefined;
+  const activeEvidence = useMemo(
+    () =>
+      activeWindow && activeChecked
+        ? evidenceFor(
+            activeWindow.passages,
+            activeChecked.explanation.evidence,
+            session.versionId,
+          )
+        : undefined,
+    [activeWindow, activeChecked, session.versionId],
+  );
+  const filledBlanks = useMemo(() => {
+    if (!isPractice || !activeWindow) return undefined;
+    const map = new Map<string, string>();
+    for (const item of activeWindow.questions) {
+      if (item.part !== 6) continue;
+      const checkedItem = sync.checked.get(item.position);
+      if (!checkedItem) continue;
+      const option = item.options.find(
+        (opt) => opt.ordinal === checkedItem.correctOption,
+      );
+      if (option) {
+        map.set(
+          item.id,
+          `${String.fromCharCode(64 + checkedItem.correctOption)}. ${option.body}`,
+        );
+      }
+    }
+    return map.size ? map : undefined;
+  }, [isPractice, activeWindow, sync.checked]);
   const totals = useMemo(
     () => progress(manifest, answers),
     [manifest, answers],
@@ -184,6 +223,7 @@ export function ExamController({
       focusQuestion.current = true;
       navigator.current?.close();
       setWindowError(undefined);
+      setCheckError(undefined);
       setSelectedPosition(target);
       if (sync.state === "opening") openingCursor.current = target;
       else {
@@ -198,15 +238,54 @@ export function ExamController({
     (option: Option | null) => {
       if (
         locked ||
+        checking ||
+        activeChecked ||
         !question ||
         (option !== null &&
           !question.options.some((item) => item.ordinal === option))
       )
         return;
+      setCheckError(undefined);
       engine.current?.edit({ changes: [{ position, option }] });
     },
-    [locked, position, question],
+    [activeChecked, checking, locked, position, question],
   );
+  const handleCheck = useCallback(async () => {
+    const selected = answers[position];
+    if (
+      !isPractice ||
+      locked ||
+      activeChecked ||
+      selected === undefined ||
+      checking ||
+      !engine.current
+    )
+      return;
+    setChecking(true);
+    setCheckError(undefined);
+    try {
+      await engine.current.checkAnswer(position, selected);
+    } catch (error) {
+      setCheckError({
+        position,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Chưa kiểm tra được đáp án. Hãy thử lại.",
+      });
+    } finally {
+      setChecking(false);
+    }
+  }, [activeChecked, answers, checking, isPractice, locked, position]);
+  const jumpToEvidence = useCallback((evidenceId: string) => {
+    const container = document.getElementById("exam-passages");
+    const target = container?.querySelector<HTMLElement>(
+      `mark[data-evidence~="${evidenceId}"]`,
+    );
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.focus({ preventScroll: true });
+  }, []);
   const toggle = useCallback(() => {
     if (!locked)
       engine.current?.edit({
@@ -239,7 +318,7 @@ export function ExamController({
       } else if (event.key === "]" && next) {
         event.preventDefault();
         navigate(next);
-      } else if (!locked && /^[a-d]$/i.test(event.key)) {
+      } else if (!locked && !activeChecked && /^[a-d]$/i.test(event.key)) {
         const option = event.key.toLowerCase().charCodeAt(0) - 96;
         if (isOption(option)) {
           event.preventDefault();
@@ -252,7 +331,7 @@ export function ExamController({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [choose, locked, navigate, next, previous, toggle]);
+  }, [activeChecked, choose, locked, navigate, next, previous, toggle]);
 
   async function exit(force = false) {
     setExiting(true);
@@ -293,6 +372,8 @@ export function ExamController({
     manifest,
     active: position,
     answers,
+    checked: sync.checked,
+    isPractice,
     flags,
     totals: totals.parts,
     jump: navigate,
@@ -300,7 +381,12 @@ export function ExamController({
   const first = manifest[0]?.position;
   const last = manifest.at(-1)?.position;
   return (
-    <div className="exam-shell" data-reading-size={readingSize} data-focus={focusMode} data-wide-passage={widePassage}>
+    <div
+      className="exam-shell"
+      data-reading-size={readingSize}
+      data-focus={focusMode}
+      data-wide-passage={widePassage}
+    >
       <header className="exam-header">
         <div className="exam-heading">
           <p>
@@ -330,14 +416,6 @@ export function ExamController({
         <div className="actions exam-actions">
           <Button
             variant="outline"
-            className="open-navigator"
-            ref={navigatorButton}
-            onClick={() => navigator.current?.showModal()}
-          >
-            Danh sách câu
-          </Button>
-          <Button
-            variant="outline"
             onClick={() => void exit()}
             disabled={exiting}
           >
@@ -349,7 +427,7 @@ export function ExamController({
             sync.state !== "locked" && (
               <Button
                 variant="outline"
-                disabled={sync.offline}
+                disabled={sync.offline || checking}
                 onClick={() => {
                   engine.current?.edit({
                     changes: [],
@@ -372,7 +450,12 @@ export function ExamController({
             </ButtonLink>
           ) : (
             <Button
-              disabled={!sync.owned || sync.conflict || sync.state === "locked"}
+              disabled={
+                !sync.owned ||
+                sync.conflict ||
+                sync.state === "locked" ||
+                checking
+              }
               onClick={() => {
                 setSubmitError("");
                 submitDialog.current?.showModal();
@@ -385,21 +468,33 @@ export function ExamController({
         </div>
       </header>
       <div className="reading-tools" aria-label="Tùy chỉnh đọc">
-        <label>Cỡ chữ
-          <select aria-label="Cỡ chữ khi làm bài" value={readingSize}
-            onChange={(event) => setReadingSize(event.target.value)}>
+        <label>
+          Cỡ chữ
+          <select
+            aria-label="Cỡ chữ khi làm bài"
+            value={readingSize}
+            onChange={(event) => setReadingSize(event.target.value)}
+          >
             <option value="standard">Chuẩn</option>
             <option value="large">Lớn</option>
           </select>
         </label>
         {entry.groupId !== null && (
-          <Button variant="outline" className="wide-passage-control"
-            aria-pressed={widePassage} onClick={() => setWidePassage(!widePassage)}>
+          <Button
+            variant="outline"
+            className="wide-passage-control"
+            aria-pressed={widePassage}
+            onClick={() => setWidePassage(!widePassage)}
+          >
             Đoạn văn rộng
           </Button>
         )}
-        <Button variant="outline" className="focus-control"
-          aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>
+        <Button
+          variant="outline"
+          className="focus-control"
+          aria-pressed={focusMode}
+          onClick={() => setFocusMode(!focusMode)}
+        >
           Tập trung
         </Button>
       </div>
@@ -475,7 +570,13 @@ export function ExamController({
       <div className="exam-body" data-has-passage={entry.groupId !== null}>
         {activeWindow?.passages.length ? (
           <ActiveQuestion.Provider value={entry.questionId}>
-            <PassagePanel key={activeKey} passages={activeWindow.passages} />
+            <PassagePanel
+              key={activeKey}
+              passages={activeWindow.passages}
+              highlights={activeEvidence?.valid}
+              filledBlanks={filledBlanks}
+              translations={isPractice ? sync.passageTranslations : undefined}
+            />
           </ActiveQuestion.Provider>
         ) : null}
         <section
@@ -497,9 +598,24 @@ export function ExamController({
                   answer={answers[position]}
                   flagged={flags.has(position)}
                   locked={locked}
+                  isPractice={isPractice}
+                  checked={activeChecked}
+                  checking={checking}
+                  checkError={
+                    checkError?.position === position
+                      ? checkError.message
+                      : undefined
+                  }
+                  evidence={activeEvidence}
                   choose={choose}
                   flag={toggle}
+                  onCheck={() => void handleCheck()}
+                  onJumpEvidence={jumpToEvidence}
                 />
+                {activeChecked && !activeChecked.explanation.explanation?.trim() &&
+                  !activeChecked.explanation.explanationTranslationVi?.trim() && (
+                  <AiFeedback key={position} scope="practice" id={session.id} position={position} autoGenerate />
+                )}
               </>
             ) : windowError === activeKey ? (
               <div className="stack">
@@ -519,25 +635,6 @@ export function ExamController({
             ) : (
               <ReadingSkeleton label="Đang tải câu hỏi" />
             )}
-            <div className="exam-step-controls" aria-label="Điều hướng câu">
-              <Button
-                variant="outline"
-                disabled={!previous}
-                onClick={() => previous && navigate(previous)}
-              >
-                ← Câu trước
-              </Button>
-              <p>
-                {position} / {manifest.length}
-              </p>
-              <Button
-                variant="outline"
-                disabled={!next}
-                onClick={() => next && navigate(next)}
-              >
-                Câu tiếp →
-              </Button>
-            </div>
             <div className="actions exam-extra">
               <Button
                 variant="outline"
@@ -572,14 +669,18 @@ export function ExamController({
             </details>
           </div>
         </section>
-        <aside
-          className="exam-pane desktop-navigator"
-          aria-label="Danh sách câu"
-        >
-          <h2>Danh sách câu</h2>
-          <Navigator {...navProps} />
-        </aside>
       </div>
+      <nav className="exam-footer" aria-label="Điều hướng câu">
+        <Button variant="outline" disabled={!previous} onClick={() => previous && navigate(previous)}>
+          ← Câu trước
+        </Button>
+        <Button variant="outline" ref={navigatorButton} aria-haspopup="dialog" onClick={() => navigator.current?.showModal()}>
+          Danh sách câu <span className="exam-position" aria-hidden="true">{position}/{manifest.length}</span>
+        </Button>
+        <Button variant="outline" disabled={!next} onClick={() => next && navigate(next)}>
+          Câu tiếp →
+        </Button>
+      </nav>
       <dialog
         className="native-dialog stack"
         ref={submitDialog}

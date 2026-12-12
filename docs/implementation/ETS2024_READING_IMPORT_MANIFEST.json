@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-11",
+  "examYear": 2024,
+  "sourceFolder": "1hyFi9tty9d5gq-AZPY6A9RjemPyoOawo",
+  "readingFolder": "152bvAQxQPnG_UJAMCZv1nO9gyUSc3yjI",
+  "sources": [
+    {
+      "test": 1,
+      "driveId": "1WnJrSms2S-AxRT-fKhmbEBqO3zJqeYum",
+      "size": 19452799,
+      "sha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020"
+    },
+    {
+      "test": 2,
+      "driveId": "1gwQNv4z1XMkFW76CY_pueE9cPmmi1Hps",
+      "size": 20430793,
+      "sha256": "6edd4f4815b1db10aa14bbff68e9806275d68bae835a02999dc2d98e4483fe15"
+    },
+    {
+      "test": 3,
+      "driveId": "1_Bm5Ia8Q9d0FnJk1RmK5Onm8gxyzDvH-",
+      "size": 20585429,
+      "sha256": "3e2f065a6b5b675c980039194ccb9c1774537fbd359a65b394c119f04e1f8cea"
+    },
+    {
+      "test": 4,
+      "driveId": "1qPfzg9hkPbAXoCaKNxJnWz4Yz13fPwv5",
+      "size": 20286874,
+      "sha256": "355561b188c22179847eeaa4ee43608d3ca03f1cb814cc8708507e644c7f4477"
+    },
+    {
+      "test": 5,
+      "driveId": "1O66rZ6rVblSLYtOY_WzuAdEocqEA4_tl",
+      "size": 20807010,
+      "sha256": "b54379466f10265a480fa21fb819eddd35983086bec63d82e969d59aa9491383"
+    },
+    {
+      "test": 6,
+      "driveId": "1T15nPvYDmJDHFyghKcP0hWq-GTX7EfGL",
+      "size": 20949545,
+      "sha256": "5ac3f5315781242942eb721e11b6536561391a8e06340dd85e3c79e315a68bc2"
+    },
+    {
+      "test": 7,
+      "driveId": "138shW83r1Jbsp8r5--L7uFN2l3bmZBlW",
+      "size": 20336824,
+      "sha256": "8f7c8a35b863ab24a7e7b842649d6a065c53ba052186dff22a575a4a9c3578e1"
+    },
+    {
+      "test": 8,
+      "driveId": "1qRCTWP74FIxgPNV2JofUvwJPI1FwEuNQ",
+      "size": 20345128,
+      "sha256": "01b0250faaffe68a655eaddec2869de61d5734367ee2d1ab61c75e55c4c0f3e8"
+    },
+    {
+      "test": 9,
+      "driveId": "105iOZWodgopBmNylnyWB_uVFsy0PnuzL",
+      "size": 20529659,
+      "sha256": "2502fe0bbdbd02ec7c896e5c435eeaaee916a0567576d8f6b7b78854513b1c38"
+    },
+    {
+      "test": 10,
+      "driveId": "1FFYaJErvulk1DEuoJO8GoSGQAaqhJQvl",
+      "size": 20751374,
+      "sha256": "18b449101bc70dd65e2a020bfe4236d535904092378248cb3d03ec995ef21998"
+    },
+    {
+      "kind": "RC answer key",
+      "driveId": "1uSom7F2m0EpZvEFhziBVSPl0PkuaB1zI",
+      "size": 254576,
+      "sha256": "b33e751bfb8b1244ac6c70099a454053ad1bce77c1dc966fb146a6a7d2c64920"
+    }
+  ],
+  "versions": [
+    {
+      "testId": "e7dfd3e5-66e6-44b5-8460-0b741b3959dc",
+      "versionId": "cb655272-37ee-4da7-9b24-6ba26ea52a4e",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 01",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "77fbefe603018086e48185149980dcd742eac6c8b6adbc5dfa9d99e2465a43c3"
+    },
+    {
+      "testId": "f91e5a3d-9cbb-46af-927c-4fed60516529",
+      "versionId": "514cafb6-3888-4ab7-9b47-29bc9bfa2b7b",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 02",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "d0dbe7a12d1ebfcf82df424b4988a446d2606cc23826787b733d66f2d8ae732c"
+    },
+    {
+      "testId": "0a05ac56-1e5e-4875-acbf-0bd8f9a0034f",
+      "versionId": "ec001200-d9f1-49f7-a9d5-3822506c0525",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 03",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "7a897c1b78e8ace4e93cc378fa1a6dd88be43c0d425f6bd16695fef12f35f2b3"
+    },
+    {
+      "testId": "70ff2fec-888c-4702-8bf3-9fe65ba8caee",
+      "versionId": "1c175609-5298-4dfb-b2bd-ce1100dda1d0",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 04",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "fc79ac6ab3f73c6283fc2482571b13a0b033d2331d5c7a224b26cf600526dae5"
+    },
+    {
+      "testId": "3bd38feb-62d9-4041-a4eb-a7e4801c328d",
+      "versionId": "f7651378-d777-44de-821a-35e023511cab",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 05",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "c8f1738cc665551daf84f1cbb1716812b8e0cd691c470bb62c3a3a08815256b8"
+    },
+    {
+      "testId": "3579b6d1-5d07-4926-99f4-c4a107ed1121",
+      "versionId": "a148b409-b20f-4cd6-a850-5a2db6a1143a",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 06",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "6eeda586d8dcdf9599d1004f0e668152e04920e1fcf450912b984e353a058fa8"
+    },
+    {
+      "testId": "fdde7eb9-4968-47ef-8958-7cce57f19b5e",
+      "versionId": "df95a6b7-4fba-4ce0-a06b-e6571b3407cd",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 07",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "c1a4a53d7ef7f5d9f9426c8f0af8b189aac25e5cb0ee2bebdd3cdfbb54eea7aa"
+    },
+    {
+      "testId": "8d1cc55f-472d-4ccf-9a13-2d2a5e341d43",
+      "versionId": "edaaec27-5456-413a-b57e-1e1dee716892",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 08",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "0fe7fa9e8358d4ad85f26db94702ca9eddc2c938a14ccb34de26d515ca087640"
+    },
+    {
+      "testId": "c224667e-a042-4d1c-9a4a-564a6972dd64",
+      "versionId": "0094aba5-7798-40ab-873f-1092e95d3669",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 09",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "313bd08fa069c628254edb33f2f713f7c9791e4377bacecf29d08b4b96cc5caa"
+    },
+    {
+      "testId": "27ae0a74-6617-4daf-9f6e-702f8a5e4c2b",
+      "versionId": "763a86e4-59e9-47b6-9d25-3f068368b4b2",
+      "status": "published",
+      "title": "ETS 2024 Reading — Test 10",
+      "examYear": 2024,
+      "questions": 100,
+      "fingerprint": "750a88cd06e74ddf0c10bf4d9dbae767c2c5d1078053dae1372e7f273aa0f310"
+    }
+  ],
+  "verification": {
+    "tests": [
+      {
+        "test": 1,
+        "versionId": "cb655272-37ee-4da7-9b24-6ba26ea52a4e",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 2,
+        "versionId": "514cafb6-3888-4ab7-9b47-29bc9bfa2b7b",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 3,
+        "versionId": "ec001200-d9f1-49f7-a9d5-3822506c0525",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 4,
+        "versionId": "1c175609-5298-4dfb-b2bd-ce1100dda1d0",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 5,
+        "versionId": "f7651378-d777-44de-821a-35e023511cab",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 6,
+        "versionId": "a148b409-b20f-4cd6-a850-5a2db6a1143a",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 7,
+        "versionId": "df95a6b7-4fba-4ce0-a06b-e6571b3407cd",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 8,
+        "versionId": "edaaec27-5456-413a-b57e-1e1dee716892",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 9,
+        "versionId": "0094aba5-7798-40ab-873f-1092e95d3669",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      },
+      {
+        "test": 10,
+        "versionId": "763a86e4-59e9-47b6-9d25-3f068368b4b2",
+        "questions": 100,
+        "answerKeysMatched": 100,
+        "perfectScore": 100,
+        "fullMinutes": 75,
+        "media": 27
+      }
+    ],
+    "mediaVerified": 270,
+    "historyUnchanged": true
+  },
+  "ui": {
+    "catalog": 10,
+    "examYear": 2024,
+    "practiceCheck": true,
+    "part6Blanks": 4,
+    "part7Image": true,
+    "mockAnswersHidden": true,
+    "submission": true,
+    "mobileOverflow": false,
+    "pageErrors": [],
+    "isolatedDatabase": true
+  }
+}

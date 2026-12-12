@@ -15,10 +15,11 @@ export type Filters = {
   part?: Part;
   kind?: TestSummary["kind"];
   sort?: "oldest";
+  status?: "completed" | "pending";
 };
 type Search = Record<string, string | string[] | undefined>;
 export function readFilters(search: Search): Filters {
-  const { q, collection, part, kind, sort, year } = search;
+  const { q, collection, part, kind, sort, year, status } = search;
   const numericPart = typeof part === "string" ? Number(part) : undefined;
   return {
     year:
@@ -30,6 +31,7 @@ export function readFilters(search: Search): Filters {
     part: isPart(numericPart) ? numericPart : undefined,
     kind: kind === "full_reading" || kind === "practice_set" ? kind : undefined,
     sort: sort === "oldest" ? sort : undefined,
+    status: status === "completed" || status === "pending" ? status : undefined,
   };
 }
 function cursorFor(raw: unknown, filters: Filters) {
@@ -61,24 +63,26 @@ export async function catalogTests(
   const { items, progress, hasNext } = await withContentDb(
     "app",
     async (query) => {
-      const page = await query<{ item: TestSummary }>(
-        "SELECT item FROM reading.reading_library($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) AS item",
-        [
-          testId ?? null,
-          filters.collection ?? null,
-          filters.q || null,
-          filters.part ?? null,
-          filters.kind ?? null,
-          filters.sort === "oldest",
-          size + 1,
-          token?.time ?? null,
-          token?.id ?? null,
-          filters.year ?? null,
-        ],
-      );
-      const items = page.rows.slice(0, size).map((row) => row.item);
-      const progress =
-        !testId && items.length
+      const loadPage = async (limit: number, after: typeof token) => {
+        const page = await query<{ item: TestSummary }>(
+          "SELECT item FROM reading.reading_library($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) AS item",
+          [
+            testId ?? null,
+            filters.collection ?? null,
+            filters.q || null,
+            filters.part ?? null,
+            filters.kind ?? null,
+            filters.sort === "oldest",
+            limit,
+            after?.time ?? null,
+            after?.id ?? null,
+            filters.year ?? null,
+          ],
+        );
+        return page.rows.map((row) => row.item);
+      };
+      const loadProgress = async (items: TestSummary[]) =>
+        items.length && !testId
           ? (
               await query<LibraryProgress>(
                 "SELECT * FROM reading.reading_library_progress($1)",
@@ -86,7 +90,43 @@ export async function catalogTests(
               )
             ).rows
           : [];
-      return { items, progress, hasNext: page.rows.length > size };
+
+      if (!filters.status || testId) {
+        const page = await loadPage(size + 1, token);
+        const items = page.slice(0, size);
+        return {
+          items,
+          progress: await loadProgress(items),
+          hasNext: page.length > size,
+        };
+      }
+
+      // Filter the existing catalog batches before committing to a page boundary.
+      const matches: TestSummary[] = [];
+      const progress: LibraryProgress[] = [];
+      const batchSize = 50;
+      let after = token;
+      while (matches.length <= size) {
+        const batch = await loadPage(batchSize, after);
+        const completed = await loadProgress(batch);
+        const ids = new Set(completed.map(({ test_id }) => test_id));
+        matches.push(
+          ...batch.filter(
+            ({ id }) => ids.has(id) === (filters.status === "completed"),
+          ),
+        );
+        progress.push(...completed);
+        if (batch.length < batchSize) break;
+        const last = batch[batch.length - 1];
+        after = { time: last.publishedAt, id: last.id };
+      }
+      const items = matches.slice(0, size);
+      const itemIds = new Set(items.map(({ id }) => id));
+      return {
+        items,
+        progress: progress.filter(({ test_id }) => itemIds.has(test_id)),
+        hasNext: matches.length > size,
+      };
     },
   );
   const last = items.at(-1);

@@ -12,6 +12,7 @@ import {
   fieldConflict,
   parseSync,
   pendingPatch,
+  withoutCheckedChoices,
   type Draft,
 } from "@/features/reading/sync-contract";
 import type { Session } from "@/features/reading/contract";
@@ -44,6 +45,51 @@ const clock: ClockSample = {
 };
 
 describe("08R exam synchronization", () => {
+  it("drops only selections superseded by a Practice check when rebasing", () => {
+    const patch = {
+      changes: [
+        { position: 1, option: null, flagged: true },
+        { position: 2, option: 2 as const },
+      ],
+      cursor: 2,
+    };
+    const checked: NonNullable<Session["checked"]> = [
+      {
+        position: 1,
+        questionId: writerId,
+        selectedOption: 1,
+        correctOption: 1,
+        firstAttemptCorrect: true,
+        checkedAt: stamp,
+        explanation: {
+          questionId: writerId,
+          selectedOption: 1,
+          correctOption: 1,
+          state: "correct",
+          explanation: null,
+          grammar: null,
+          translationVi: null,
+          explanationTranslationVi: null,
+          optionExplanations: [],
+          evidence: [],
+          vocabulary: [],
+        },
+      },
+    ];
+    expect(withoutCheckedChoices(patch, { mode: "practice", checked })).toEqual(
+      {
+        changes: [
+          { position: 1, flagged: true },
+          { position: 2, option: 2 },
+        ],
+        cursor: 2,
+      },
+    );
+    expect(
+      withoutCheckedChoices(patch, { mode: "full_reading", checked }),
+    ).toBe(patch);
+  });
+
   it("accepts only bounded, distinct position changes and a safe revision", () => {
     expect(
       parseSync({

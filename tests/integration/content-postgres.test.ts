@@ -714,6 +714,74 @@ describe.skipIf(!connection)("Reading pipeline on native PostgreSQL", () => {
     ).toBeNull();
   });
 
+  it("keeps the first Practice check, preserves atomic batches and honors pause", async () => {
+    const data = sample();
+    data.test.slug = "demo-cr062-practice";
+    const fixture = await openFixture(data);
+    const { id, writer } = await openExam({
+      ...fixture,
+      mode: "practice",
+      partNumbers: [5],
+      durationMinutes: null,
+    });
+    const state = () => exam<Session>("exam_session_state", [id]);
+    const sync = (revision: number, patch: object) =>
+      exam<Session>("exam_sync", [id, writer, revision, randomUUID(), patch]);
+    const saved = await sync((await state()).revision, {
+      changes: [{ position: 2, option: 2 }],
+    });
+    expect((await state()).checked).toEqual([]);
+    const paused = await sync(saved.revision, { transition: "pause" });
+    expect(
+      await exam("exam_check_answer", [
+        id,
+        writer,
+        paused.revision,
+        randomUUID(),
+        2,
+        2,
+      ]),
+    ).toEqual({ error: "SESSION_PAUSED" });
+    const resumed = await sync(paused.revision, { transition: "resume" });
+    const args = [id, writer, resumed.revision, randomUUID(), 2, 2];
+    const firstCheck = await exam("exam_check_answer", args);
+    expect(firstCheck).toMatchObject({
+      check: {
+        position: 2,
+        selectedOption: 2,
+        correctOption: 1,
+        firstAttemptCorrect: false,
+      },
+    });
+    expect(await exam("exam_check_answer", args)).toEqual(firstCheck);
+    const before = await state();
+    expect(
+      await sync(before.revision, {
+        changes: [
+          { position: 1, option: 1, flagged: true },
+          { position: 2, option: null },
+        ],
+        cursor: 2,
+      }),
+    ).toEqual({ error: "ANSWER_LOCKED" });
+    expect(await state()).toMatchObject({
+      revision: before.revision,
+      answers: { 2: 2 },
+      flags: [],
+      cursorPosition: 1,
+      checked: before.checked,
+    });
+    expect((await state()).answers[1]).toBeUndefined();
+    const flagged = await sync(before.revision, {
+      changes: [{ position: 2, flagged: true }],
+    });
+    expect(flagged.revision).toBe(before.revision + 1);
+    expect((await state()).flags).toEqual([2]);
+    expect(await exam("learning_analytics", [{}])).toMatchObject({
+      practice_stats: { checked: 1, incorrect: 1 },
+    });
+  });
+
   it("scores the known 100-question vector, locks duplicates and pins approved conversion", async () => {
     const data = sample("tests/fixtures/reading-full-demo.json");
     data.test.slug = "demo-09r-scoring-full";
@@ -1237,15 +1305,15 @@ describe.skipIf(!connection)("Reading pipeline on native PostgreSQL", () => {
     );
     const original = await runExam<Result>("exam_result", practiceId);
     expect(await runExam("learning_analytics", {})).toMatchObject({
-      attempts: 2,
-      answered: 113,
-      average: 76.5,
+      attempts: 1,
+      answered: 95,
+      average: 78,
       counts: {
-        total: 120,
-        correct: 93,
-        incorrect: 20,
-        unanswered: 7,
-        accuracyPct: 77.5,
+        total: 100,
+        correct: 78,
+        incorrect: 17,
+        unanswered: 5,
+        accuracyPct: 78,
       },
     });
     expect(
@@ -1385,8 +1453,8 @@ describe.skipIf(!connection)("Reading pipeline on native PostgreSQL", () => {
       items: [{ id: item.questionId, occurrence_count: 1 }],
     });
     expect(await runExam("learning_analytics", {})).toMatchObject({
-      attempts: 2,
-      counts: { accuracyPct: 77.5 },
+      attempts: 1,
+      counts: { accuracyPct: 78 },
     });
     expect(
       await runExam("learning_analytics", { mode: "wrong_retry" }),
@@ -1654,4 +1722,31 @@ describe.skipIf(!connection)("Reading pipeline on native PostgreSQL", () => {
     },
     25000,
   );
+  it("filters by source exam year without exposing answer-bearing packages", async () => {
+    const data = sample();
+    data.collection = { slug: "year-source", title: "Year source DEMO" };
+    data.test.slug = "year-source";
+    data.test.accessTier = "public";
+    data.test.examYear = 2024;
+    const version = await openFixture(data);
+    const catalog = (year: number | null) => app((query) => query<{ item: { id: string; examYear: number } }>(
+      "SELECT item FROM reading.reading_library($1,NULL,NULL,NULL,NULL,false,12,NULL,NULL,$2) item",
+      [version.testId, year],
+    ));
+    expect((await catalog(2024)).rows[0].item.examYear).toBe(2024);
+    expect((await catalog(2026)).rows).toEqual([]);
+    const years = await app((query) => query<{ year: number }>("SELECT year FROM reading.reading_library_years() year"));
+    expect(years.rows.map((row) => row.year)).toContain(2024);
+    await expect(app((query) => query("SELECT payload FROM reading.content_packages"))).rejects.toThrow();
+    const unknown = sample();
+    unknown.collection = { slug: "year-unknown", title: "Unknown year DEMO" };
+    unknown.test.slug = "year-unknown";
+    unknown.test.accessTier = "public";
+    const old = await openFixture(unknown);
+    const result = await app((query) => query<{ item: { examYear: null } }>(
+      "SELECT item FROM reading.reading_library($1,NULL,NULL,NULL,NULL,false,12,NULL,NULL,NULL) item", [old.testId],
+    ));
+    expect(result.rows[0].item.examYear).toBeNull();
+  });
+
 });

@@ -480,14 +480,6 @@ textarea {
   border-color: var(--control-border);
   gap: 0.6rem;
 }
-.exam-option:has(input:checked) .option-letter,
-.navigator-item[aria-current] {
-  color: var(--on-primary);
-}
-.option-letter {
-  background: var(--selected-soft);
-  color: var(--primary-strong);
-}
 .exam-option :last-child {
   line-height: 1.5;
 }
@@ -520,43 +512,12 @@ textarea {
 .navigator-item {
   border-color: var(--border);
 }
-.desktop-navigator .navigator-grid {
-  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-}
 .mobile-jump {
   min-height: 40px;
   align-content: center;
 }
 
 @media (min-width: 1051px) {
-  .exam-body[data-has-passage="true"] {
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) minmax(
-        12.5rem,
-        0.51fr
-      );
-  }
-  [data-wide-passage="true"] .exam-body[data-has-passage="true"] {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(
-        12.5rem,
-        0.51fr
-      );
-  }
-  [data-focus="true"] .exam-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-focus="true"] .exam-body[data-has-passage="true"] {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  }
-  [data-focus="true"][data-wide-passage="true"]
-    .exam-body[data-has-passage="true"] {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  }
-  [data-focus="true"] .desktop-navigator {
-    display: none;
-  }
-  [data-focus="true"] .exam-actions .open-navigator {
-    display: inline-flex;
-  }
   .exam-pane {
     max-height: max(25rem, calc(100dvh - 9.5rem));
     overscroll-behavior: contain;
@@ -587,9 +548,6 @@ textarea {
     max-height: max(26rem, calc(100dvh - 12rem));
     overflow-y: auto;
     overscroll-behavior: contain;
-  }
-  [data-wide-passage="true"] .exam-body[data-has-passage="true"] {
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
   }
 }
 @media (max-width: 1050px) {

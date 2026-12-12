@@ -38,6 +38,25 @@ describe("canonical Reading validation", () => {
     expect(validate(full()).package?.questions).toHaveLength(100);
   });
 
+  it("preserves email headers and inline blank labels while rejecting markup", () => {
+    const data = compact();
+    const passage = data.passages.find((item) => item.id === "p6")!;
+    const text = passage.blocks.find((block) => block.kind === "text")!;
+    const blank = passage.blocks.find((block) => block.kind === "blank")!;
+    text.text = "To: Alex <alex@example.com>\n\nWe ";
+    blank.inlineLabel = 131;
+    const result = validate(data);
+    expect(
+      result.package?.passages.find((item) => item.id === "p6")?.blocks,
+    ).toEqual(passage.blocks);
+    text.text += "<img src=x onerror=alert(1)>";
+    expect(validate(data).issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ code: "UNSAFE_TEXT" }),
+      ]),
+    );
+  });
+
   const invalidCases: Array<[string, (data: ContentPackage) => void]> = [
     [
       "SCHEMA_REQUIRED",

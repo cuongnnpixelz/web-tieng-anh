@@ -40,6 +40,7 @@ export default async function ReadingDetail({
         <h1>{test.title}</h1>
         <p className="muted">
           {test.questionCount} câu · Phiên bản V{test.versionNo}
+          {test.examYear ? " · Năm đề thi " + test.examYear : " · Chưa rõ năm đề"}
         </p>
       </div>
       <div className="configure-grid">

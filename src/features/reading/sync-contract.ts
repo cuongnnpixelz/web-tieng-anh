@@ -3,6 +3,8 @@ import {
   isPosition,
   isUuid,
   type Option,
+  type PassageTranslation,
+  type PracticeCheck,
   type Session,
 } from "./contract";
 
@@ -19,6 +21,10 @@ export type Timing = Pick<
 export type WriterAction = "claim" | "takeover" | "release";
 export type Writer = Timing & { owned: boolean; epoch: number };
 export type Ack = Timing & { acceptedAt: string };
+export type CheckAnswerAck = Ack & {
+  check: PracticeCheck;
+  practicePassageTranslations?: PassageTranslation[];
+};
 export type Change = {
   position: number;
   option?: Option | null;
@@ -138,6 +144,22 @@ export const hasPatch = (patch: Patch) =>
   patch.transition !== undefined;
 export const pendingPatch = (draft: Draft) =>
   combine(draft.flight?.patch ?? { changes: [] }, draft.pending);
+
+export function withoutCheckedChoices(
+  patch: Patch,
+  session: Pick<Session, "mode" | "checked">,
+): Patch {
+  if (session.mode !== "practice" || !session.checked?.length) return patch;
+  const checked = new Set(session.checked.map(({ position }) => position));
+  return {
+    ...patch,
+    changes: patch.changes.flatMap((change) => {
+      if (!checked.has(change.position)) return [change];
+      const { position, flagged } = change;
+      return flagged === undefined ? [] : [{ position, flagged }];
+    }),
+  };
+}
 export function fieldConflict(
   draft: Draft,
   session: Pick<Session, "answers" | "flags" | "cursorPosition">,

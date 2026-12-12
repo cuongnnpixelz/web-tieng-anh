@@ -20,7 +20,7 @@ export type Block =
   | TextBlock
   | TableBlock
   | { kind: "image"; id: string; mediaId: string; alt: string }
-  | { kind: "blank"; id: string; questionId: string };
+  | { kind: "blank"; id: string; questionId: string; inlineLabel?: number };
 export type Collection = { slug: string; title: string; description?: string };
 export type ContentPackage = {
   schemaVersion: 1;
@@ -31,6 +31,7 @@ export type ContentPackage = {
     kind: "full_reading" | "practice_set";
     accessTier: "public" | "account";
     isDemo: boolean;
+    examYear?: number;
     durationMinutes?: number;
   };
   version?: { id: string; revision: number; mode: "replace" | "supersede" };

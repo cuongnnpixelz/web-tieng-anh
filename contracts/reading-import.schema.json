@@ -29,6 +29,11 @@
         "isDemo": {
           "type": "boolean"
         },
+        "examYear": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 9999
+        },
         "slug": {
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
@@ -265,6 +270,11 @@
             "questionId": {
               "type": "string",
               "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+            },
+            "inlineLabel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999
             }
           },
           "required": [

@@ -1,25 +1,59 @@
 "use client";
 
-import { createContext, memo, useContext } from "react";
+import { createContext, Fragment, memo, useContext } from "react";
 import type { ExamBlock } from "./contract";
 import type { Evidence } from "./result-contract";
 import { markedText } from "./evidence";
 
 export const ActiveQuestion = createContext<string | undefined>(undefined);
 
-function Blank({ id, filled }: { id: string; filled?: string }) {
+function Blank({
+  id,
+  filled,
+  label,
+}: {
+  id: string;
+  filled?: string;
+  label?: number;
+}) {
   const active = useContext(ActiveQuestion) === id;
   return (
     <span
       className="blank-marker"
       data-active={active}
+      data-inline={label !== undefined && !filled ? true : undefined}
       aria-label={
-        filled ? undefined : active ? "Chỗ trống đang làm" : "Chỗ trống"
+        filled
+          ? undefined
+          : `${active ? "Chỗ trống đang làm" : "Chỗ trống"}${label === undefined ? "" : ` ${label}`}`
       }
     >
-      {filled ?? "_____"}
+      {filled ?? (label === undefined ? "_____" : `____ [${label}]`)}
     </span>
   );
+}
+
+function groupBlocks(blocks: ExamBlock[]) {
+  const groups: ExamBlock[][] = [];
+  let run: ExamBlock[] = [];
+  function flush() {
+    if (run.some((block) => block.kind === "blank")) groups.push(run);
+    else for (const block of run) groups.push([block]);
+    run = [];
+  }
+  for (const block of blocks) {
+    if (
+      block.kind === "text" ||
+      (block.kind === "blank" && block.inlineLabel !== undefined)
+    ) {
+      run.push(block);
+    } else {
+      flush();
+      groups.push([block]);
+    }
+  }
+  flush();
+  return groups;
 }
 
 export function imageSource(
@@ -49,39 +83,68 @@ export const StructuredContent = memo(function StructuredContent({
 }) {
   return (
     <div className="structured-content">
-      {blocks.map((block) => {
+      {groupBlocks(blocks).map(([block, ...rest]) => {
+        const renderText = (item: Extract<ExamBlock, { kind: "text" }>) => {
+          const refs =
+            highlights?.filter((ref) => ref.blockId === item.id) ?? [];
+          return refs.length
+            ? markedText(item.text, refs).map((segment) =>
+                segment.ids.length ? (
+                  <mark
+                    key={segment.start}
+                    tabIndex={-1}
+                    data-evidence={segment.ids.join(" ")}
+                  >
+                    {segment.text}
+                  </mark>
+                ) : (
+                  segment.text
+                ),
+              )
+            : item.text;
+        };
+        const renderBlank = (
+          item: Extract<ExamBlock, { kind: "blank" }>,
+          next?: ExamBlock,
+        ) => {
+          const filled = filledBlanks?.get(item.questionId);
+          const sharesPeriod =
+            filled?.endsWith(".") &&
+            next?.kind === "text" &&
+            next.text.startsWith(".");
+          return (
+            <Blank
+              key={item.id}
+              id={item.questionId}
+              label={item.inlineLabel}
+              filled={sharesPeriod ? filled?.slice(0, -1) : filled}
+            />
+          );
+        };
+        if (
+          rest.length ||
+          (block.kind === "blank" && block.inlineLabel !== undefined)
+        )
+          return (
+            <p className="passage-text" key={block.id}>
+              {[block, ...rest].map((item, index, items) =>
+                item.kind === "text" ? (
+                  <Fragment key={item.id}>{renderText(item)}</Fragment>
+                ) : item.kind === "blank" ? (
+                  renderBlank(item, items[index + 1])
+                ) : null,
+              )}
+            </p>
+          );
         switch (block.kind) {
-          case "text": {
-            const refs =
-              highlights?.filter((ref) => ref.blockId === block.id) ?? [];
+          case "text":
             return (
               <p className="passage-text" key={block.id}>
-                {refs.length
-                  ? markedText(block.text, refs).map((segment) =>
-                      segment.ids.length ? (
-                        <mark
-                          key={segment.start}
-                          tabIndex={-1}
-                          data-evidence={segment.ids.join(" ")}
-                        >
-                          {segment.text}
-                        </mark>
-                      ) : (
-                        segment.text
-                      ),
-                    )
-                  : block.text}
+                {renderText(block)}
               </p>
             );
-          }
           case "blank":
-            return (
-              <Blank
-                key={block.id}
-                id={block.questionId}
-                filled={filledBlanks?.get(block.questionId)}
-              />
-            );
+            return renderBlank(block);
           case "image": {
             const src = imageSource(block, admin);
             return (

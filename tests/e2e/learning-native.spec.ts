@@ -96,6 +96,7 @@ test.beforeAll(async () => {
   await publishDemo(true);
 });
 async function shot(page: Page, name: string) {
+  if (process.env.E2E_READING_NO_ARTIFACTS === "1") return;
   await mkdir("artifacts/13R/screenshots", { recursive: true });
   await page.screenshot({
     path: "artifacts/13R/screenshots/" + name + ".png",

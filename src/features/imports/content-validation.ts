@@ -12,6 +12,7 @@ const editableLabels = new Set([
 ]);
 const unsafeText =
   /<\s*\/?\s*[a-z][^<>]*>|(?:javascript|vbscript)\s*:|\bon[a-z]+\s*=\s*["']|[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/iu;
+const bracketedEmail = /<([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})>/gi;
 const escapePointer = (key: string) =>
   key.replaceAll("~", "~0").replaceAll("/", "~1");
 
@@ -87,7 +88,10 @@ export function validateContent(
       );
       return;
     }
-    if (typeof value === "string" && unsafeText.test(value))
+    if (
+      typeof value === "string" &&
+      unsafeText.test(value.replace(bracketedEmail, "$1"))
+    )
       report(
         "UNSAFE_TEXT",
         path,

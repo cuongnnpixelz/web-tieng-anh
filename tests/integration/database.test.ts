@@ -30,7 +30,12 @@ describe("disposable PostgreSQL engine — Foundation migrations", () => {
     const result = await db.query<{ count: number }>(
       "SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema = 'reading' AND table_type = 'BASE TABLE'",
     );
-    expect(result.rows[0]?.count).toBe(47);
+    expect(result.rows[0]?.count).toBe(51);
+    expect(
+      (await db.query<{ name: string }>(
+        "SELECT to_regclass('reading.practice_checks')::text AS name",
+      )).rows[0]?.name,
+    ).toBe("reading.practice_checks");
   });
 
   it("creates a single personal actor on an empty database", async () => {

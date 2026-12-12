@@ -3,10 +3,6 @@ import { Badge, ButtonLink } from "@/components/reading-ui";
 import type { LibraryProgress } from "./catalog";
 import { fullReady, readingParts, type TestSummary } from "./contract";
 
-const year = new Intl.DateTimeFormat("vi-VN", {
-  year: "numeric",
-  timeZone: "Asia/Ho_Chi_Minh",
-});
 const percent = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
 
 export function TestCard({
@@ -22,7 +18,7 @@ export function TestCard({
     <article className="card test-card stack">
       <div className="section-title">
         <p className="muted">
-          {test.collectionTitle} · {year.format(new Date(test.publishedAt))}
+          {test.collectionTitle} · {test.examYear ? "Năm " + test.examYear : "Chưa rõ năm đề"}
         </p>
         {test.isDemo && <Badge tone="demo">DEMO</Badge>}
       </div>

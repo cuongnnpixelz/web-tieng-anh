@@ -61,6 +61,7 @@ async function publishDemo(review = false, full = false) {
     if (!full) {
       data.test.title = review ? reviewTitle : newTitle;
       data.test.slug = review ? "demo-10r-reading-review" : "demo-07r-workshop";
+      data.questions[1].translationVi = "Một nhân viên sẽ đón khách mới ở cửa chính.";
       const schedule = data.passages.find(
         (passage) => passage.id === "p71single",
       )!;
@@ -91,7 +92,19 @@ async function publishDemo(review = false, full = false) {
         ],
       ];
       if (review) {
+        const partSix = data.passages.find((item) => item.id === "p6")!;
+        partSix.translationVi = [{
+          kind: "text",
+          id: "review-part6-vi",
+          text: "Thư viện sẽ mở cửa trở lại vào thứ Hai.",
+        }];
         const question = data.questions.at(-1)!;
+        question.translationVi = "Các thành viên nên sử dụng lối vào nào?";
+        question.vocabulary = [{ term: "entrance", meaningVi: "lối vào" }];
+        question.evidence = question.evidence?.map((ref) => ({
+          ...ref,
+          confirmed: true,
+        }));
         const passage = data.passages.find((item) => item.id === "p71")!;
         if (passage.blocks[0].kind !== "text")
           throw Error("Expected a text block");
@@ -111,6 +124,7 @@ async function publishDemo(review = false, full = false) {
           blockId: passage.blocks[0].id,
           start: Array.from(prefix).length,
           end: Array.from(prefix + route).length,
+          confirmed: true,
         });
         question.options[0].translationVi = "Lối vào phía bắc";
       }
@@ -184,6 +198,357 @@ test.beforeAll(async () => {
   await publishDemo();
   await publishDemo(false, true);
 });
+
+async function captureModes(page: Page, name: string) {
+  const directory = "artifacts/CR06.2";
+  await mkdir(directory, { recursive: true });
+  await page.screenshot({
+    path: directory + "/" + name + ".png",
+    animations: "disabled",
+  });
+}
+
+test("CR-07 persists one mock generation and shows it after approval and replay", async ({ page }) => {
+  test.skip(process.env.AI_EXPLANATION_MOCK !== "1", "Requires the local mock provider.");
+  test.setTimeout(55000);
+  const endpoint = "/api/v1/ai-explanations";
+  const directory = "artifacts/CR07";
+  await mkdir(directory, { recursive: true });
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto("/reading");
+  const start = async () => {
+    await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+    await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+    await expect(page.locator(".practice-feedback")).toContainText("Lời giải");
+    await expect(page.getByRole("button", { name: "Giải thích bằng AI" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Câu tiếp →" }).click();
+    await page.getByRole("radio").first().check();
+    await expect(page.getByRole("button", { name: "Giải thích bằng AI" })).toHaveCount(0);
+    const id = new URL(page.url()).pathname.split("/").at(-1);
+    expect((await page.request.get(endpoint + "?scope=practice&id=" + id + "&position=2")).status()).toBe(404);
+    await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+    await expect(page.locator(".practice-feedback")).toContainText("Chính xác");
+    return id;
+  };
+  const id = await start();
+  const examPath = new URL(page.url()).pathname;
+  const session = await (await page.request.get("/api/v1/exam-sessions/" + id)).json() as Session;
+  const item = session.manifest[1];
+  await expect(page.getByText("Lời giải đang chờ duyệt trong Studio.")).toBeVisible();
+  await page.screenshot({ path: directory + "/practice-before.png" });
+  const csrf = await (await page.request.get("/api/v1/exam-sessions/csrf")).json();
+  const headers = { origin: new URL(page.url()).origin, "x-csrf-token": csrf.csrfToken };
+  const generate = (position: number) => page.request.post(endpoint, {
+    headers, data: { scope: "practice", action: "generate", id, position },
+  });
+  expect(await (await generate(1)).json()).toMatchObject({ status: "official" });
+  const results = await Promise.all([generate(2), generate(2)]);
+  for (const result of results)
+    expect(["running", "pending_review"]).toContain((await result.json()).status);
+  await page.reload();
+  await expect(page.getByText("Lời giải đang chờ duyệt trong Studio.")).toBeVisible();
+
+  await page.goto("/admin/ai-explanations");
+  await page.getByRole("combobox", { name: "Đề", exact: true }).selectOption(session.versionId, { timeout: 5000 });
+  await page.getByRole("combobox", { name: "Câu", exact: true }).selectOption(item.questionId, { timeout: 5000 });
+  await expect(page.getByRole("heading", { name: "Xem trước" })).toBeVisible();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.screenshot({ path: directory + "/studio-dark.png", fullPage: true });
+  await page.getByRole("button", { name: "Duyệt lời giải" }).click();
+  await expect(page.getByText("Đã duyệt lời giải.")).toBeVisible();
+  await page.getByRole("combobox", { name: "Part", exact: true }).selectOption("5");
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("button", { name: "Tạo hàng đợi" }).click();
+  await page.getByRole("button", { name: "Chạy hoặc tiếp tục" }).click();
+  await expect(page.getByText("1/1 câu", { exact: false })).toBeVisible();
+  await page.goto(examPath);
+  await expect(page.getByRole("heading", { name: "Lời giải AI", exact: true })).toBeVisible();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByText("Lời giải mô phỏng để kiểm thử quy trình.", { exact: true }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: directory + "/practice-approved.png" });
+  await page.goto("/reading");
+  await page.getByRole("link", { name: fullLink }).click();
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  await page.waitForURL("**/exam/**");
+  const mockId = new URL(page.url()).pathname.split("/").at(-1);
+  await expect(page.getByRole("button", { name: "Giải thích bằng AI" })).toHaveCount(0);
+  expect((await page.request.get(endpoint + "?scope=result&id=" + mockId + "&position=1")).status()).toBe(404);
+  await page.goto("/reading");
+  await start();
+  await expect(page.getByRole("heading", { name: "Lời giải AI", exact: true })).toBeVisible();
+  const studio = await (await page.request.get(endpoint + "?scope=studio")).json();
+  expect(studio.usage.find((row: { period: string; provider: string }) => row.period === "day" && row.provider === "mock"))
+    .toMatchObject({ misses: 1, failures: 0 });
+});
+
+test("CR-07 keeps Practice usable when an AI request reports quota", async ({ page }) => {
+  test.skip(process.env.AI_EXPLANATION_MOCK !== "1", "Requires the local mock setup.");
+  await page.goto("/reading");
+  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  await page.getByRole("button", { name: "Đến Part 6" }).click();
+  await page.getByRole("radio").first().check();
+  await page.route("**/api/v1/ai-explanations", (route) => route.fulfill({
+    status: 429,
+    json: { code: "QUOTA", message: "Provider đã báo hết hạn mức." },
+  }), { times: 1 });
+  await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+  await expect(page.getByText("Provider đã báo hết hạn mức.")).toBeVisible();
+  await page.getByRole("button", { name: "Câu tiếp →" }).click();
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await page.getByRole("button", { name: "Xác nhận nộp bài", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Kết quả theo Part" })).toBeVisible();
+});
+
+test("CR-06.2 Practice checks Parts 5–7 and recovers feedback after navigation or a lost response", async ({
+  page,
+}) => {
+  await publishDemo(true);
+  const demo = JSON.parse(
+    await readFile("templates/reading-import-example.json", "utf8"),
+  ) as ContentPackage;
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/reading");
+  await page.getByRole("link", { name: "Chọn đề " + reviewTitle }).click();
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  const options = page.locator(".exam-option");
+  const check = page.getByRole("button", { name: "Kiểm tra", exact: true });
+  const next = page.getByRole("button", { name: "Câu tiếp →" });
+  const feedback = page.locator(".practice-feedback");
+
+  await expect(check).toBeDisabled();
+  await options
+    .nth(demo.questions[0].correctOption - 1)
+    .getByRole("radio")
+    .check();
+  await expect(feedback).toHaveCount(0);
+  await expect(page.locator(".exam-option[data-score]")).toHaveCount(0);
+  await captureModes(page, "practice-before-check");
+  await check.click();
+  await expect(feedback).toContainText("Chính xác!");
+  await expect(
+    page.locator(".exam-option[data-score=correct] svg"),
+  ).toBeVisible();
+  await expect(page.getByRole("radio").first()).toBeDisabled();
+  await captureModes(page, "practice-correct-light");
+
+  await next.click();
+  await expect(
+    page.getByRole("heading", { name: "Câu 2", exact: true }),
+  ).toBeVisible();
+  const wrong = demo.questions[1].correctOption % 4;
+  await options.nth(wrong).getByRole("radio").check();
+  await page.route(
+    "**/check-answer",
+    async (route) => {
+      const accepted = await route.fetch();
+      expect(accepted.ok()).toBeTruthy();
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  await check.click();
+  await expect(feedback).toContainText("Chưa đúng");
+  await expect(options.nth(wrong)).toHaveAttribute("data-score", "incorrect");
+  await expect(
+    page.locator(".exam-option[data-score=incorrect] svg"),
+  ).toBeVisible();
+  await expect(page.locator(".exam-option:not([data-score])")).toHaveCount(2);
+  await expect(feedback).toContainText("Chưa có lời giải");
+  await expect(feedback).toContainText(
+    "Một nhân viên sẽ đón khách mới ở cửa chính.",
+  );
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.getByRole("button", { name: "Danh sách câu", exact: true }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Danh sách câu" }).locator(".navigator-item[aria-current]"),
+  ).toHaveCSS("color", "rgb(248, 113, 113)");
+  await page.keyboard.press("Escape");
+  await captureModes(page, "practice-incorrect-dark");
+
+  await page.getByRole("button", { name: "← Câu trước" }).click();
+  await expect(feedback).toContainText("Chính xác!");
+  const sessionUrl =
+    "/api/v1/exam-sessions/" + new URL(page.url()).pathname.split("/").at(-1);
+  await expect
+    .poll(
+      async () =>
+        (await (await page.request.get(sessionUrl)).json()).cursorPosition,
+    )
+    .toBe(1);
+  await page.reload();
+  await expect(feedback).toContainText("Chính xác!");
+  await next.click();
+  await expect(feedback).toContainText("Chưa đúng");
+
+  for (const question of demo.questions.slice(2)) {
+    await next.click();
+    await expect(
+      page.getByRole("heading", {
+        name: "Câu " + question.ordinal,
+        exact: true,
+      }),
+    ).toBeVisible();
+    if (question.part === 6)
+      await expect(
+        page.getByText("Bản dịch đoạn văn", { exact: true }),
+      ).toHaveCount(0);
+    await options
+      .nth(question.correctOption - 1)
+      .getByRole("radio")
+      .check();
+    await expect(feedback).toHaveCount(0);
+    await check.click();
+    await expect(feedback).toContainText("Chính xác!");
+    if (question.part === 6)
+      await expect(
+        page.locator(".blank-marker[data-active=true]"),
+      ).toContainText("A.");
+    if (question.ordinal === 6) {
+      await page.getByText("Bản dịch đoạn văn", { exact: true }).click();
+      await expect(
+        page.locator("details.review-translation[open] .structured-content"),
+      ).toBeVisible();
+      await expect(
+        page.locator("details.review-translation[open]"),
+      ).toContainText("Thư viện sẽ mở cửa trở lại vào thứ Hai.");
+      await captureModes(page, "practice-part6-dark");
+    }
+  }
+  await expect(
+    page
+      .locator("#exam-passages mark")
+      .filter({ hasText: "use the north entrance" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator("#exam-passages article")
+      .filter({ has: page.getByRole("heading", { name: "Schedule", exact: true }) })
+      .locator("mark"),
+  ).toHaveCount(0);
+  await feedback
+    .getByRole("button", { name: /Xem dẫn chứng/ })
+    .last()
+    .click();
+  await expect(page.locator("#exam-passages mark:focus")).toBeVisible();
+  await page.reload();
+  await expect(feedback).toContainText("Chính xác!");
+  await page.getByText("Bản dịch đoạn văn", { exact: true }).click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await captureModes(page, "practice-part7-light");
+});
+
+for (const mode of ["full", "mini"] as const) {
+  test(
+    "CR-06.2 Mock " +
+      mode +
+      " keeps feedback out of the exam and opens Review after submission",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height: 900 });
+      await page.emulateMedia({
+        colorScheme: mode === "mini" ? "dark" : "light",
+      });
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Network.enable");
+      const examDocuments: string[] = [];
+      const examPayloads: Promise<string>[] = [];
+      cdp.on("Network.responseReceived", ({ response }) => {
+        if (new URL(response.url).pathname.startsWith("/exam/"))
+          examDocuments.push(response.url);
+      });
+      page.on("response", (response) => {
+        const { pathname } = new URL(response.url());
+        if (
+          response.ok() &&
+          (pathname.startsWith("/exam/") ||
+            pathname.startsWith("/api/v1/exam-sessions"))
+        )
+          examPayloads.push(response.text().catch(() => ""));
+      });
+      await page.goto("/reading");
+      await page
+        .getByRole("link", {
+          name: mode === "mini" ? "Chọn đề " + newTitle : fullLink,
+        })
+        .click();
+      if (mode === "mini")
+        await page.getByRole("tab", { name: /Mini/ }).click();
+      await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+      const radios = page.getByRole("radio");
+      await radios.nth(0).check();
+      await radios.nth(1).check();
+      await expect(radios.nth(1)).toBeChecked();
+      await expect(
+        page.getByRole("button", { name: "Kiểm tra", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.locator(".exam-option[data-score], .practice-feedback"),
+      ).toHaveCount(0);
+      await expect(page.locator(".exam-option").nth(1)).toHaveCSS(
+        "border-top-color",
+        mode === "mini" ? "rgb(135, 214, 164)" : "rgb(23, 99, 61)",
+      );
+      await expect(radios.nth(1)).toHaveCSS(
+        "accent-color",
+        mode === "mini" ? "rgb(135, 214, 164)" : "rgb(23, 99, 61)",
+      );
+      await page.getByRole("button", { name: "Danh sách câu", exact: true }).click();
+      await expect(
+        page.getByRole("dialog", { name: "Danh sách câu" }).locator(".navigator-item[aria-current]"),
+      ).toHaveCSS(
+        "color",
+        mode === "mini" ? "rgb(135, 214, 164)" : "rgb(23, 99, 61)",
+      );
+      await page.keyboard.press("Escape");
+      const examPath = new URL(page.url()).pathname;
+      const id = examPath.split("/").at(-1);
+      const session = "/api/v1/exam-sessions/" + id;
+      const result = "/api/v1/results/" + id;
+      for (const url of [
+        examPath,
+        session,
+        session + "/content?position=1",
+        session + "/submission",
+      ]) {
+        const response = await page.request.get(url);
+        expect(response.ok()).toBeTruthy();
+        expect(await response.text()).not.toMatch(withheld);
+      }
+      expect(
+        (await page.request.get(result + "/review?position=1")).status(),
+      ).toBe(404);
+      await page.reload();
+      await expect(radios.nth(1)).toBeChecked();
+      expect(examDocuments).toEqual(
+        expect.arrayContaining([expect.stringContaining(examPath)]),
+      );
+      const payloads = await Promise.all(examPayloads);
+      expect(payloads.some((body) => body.includes("manifest"))).toBeTruthy();
+      for (const body of payloads) expect(body).not.toMatch(withheld);
+      await captureModes(page, "mock-" + mode + "-during");
+      await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Xác nhận nộp bài", exact: true })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Kết quả theo Part" }),
+      ).toBeVisible();
+      await page.getByRole("link", { name: "Chữa toàn bộ đề" }).click();
+      await expect(
+        page.getByText("Đáp án đúng", { exact: true }),
+      ).toBeVisible();
+      const review = await page.request.get(result + "/review?position=1");
+      expect(review.ok()).toBeTruthy();
+      expect(await review.text()).toContain("correctOption");
+      await captureModes(page, "mock-" + mode + "-review");
+      await cdp.detach();
+    },
+  );
+}
 
 test("08R restores IndexedDB changes, fences tabs and queues exactly one deadline handoff", async ({
   page,
@@ -613,15 +978,20 @@ test("newly Published content drives practice, supports five viewports and stays
   await page.getByRole("radio").first().check();
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Đánh dấu", exact: true }).click();
+  const questionList = page.getByRole("button", { name: "Danh sách câu", exact: true });
+  await questionList.click();
   await expect(
-    page.getByRole("button", { name: "Câu 1, đã trả lời, đã đánh dấu" }),
+    page.getByRole("button", { name: "Câu 1, đã chọn, đã đánh dấu" }),
   ).toHaveAttribute("aria-current", "step");
+  await page.keyboard.press("Escape");
   await expect(page.getByText("Đã lưu vào máy chủ")).toBeVisible();
   await snapshot(page, "04-part5-1366");
   await page.getByRole("button", { name: "Bỏ chọn đáp án" }).click();
+  await questionList.click();
   await expect(
     page.getByRole("button", { name: "Câu 1, chưa trả lời, đã đánh dấu" }),
   ).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Đến Part 6" }).click();
   await expect(
     page.getByRole("heading", { name: "Câu 3", exact: true }),
@@ -831,7 +1201,7 @@ test("Full Reading exposes 100 questions and measures warm interaction and paylo
 }) => {
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto("/reading?kind=full_reading");
+  await page.goto("/reading?kind=full_reading&q=Full+Reading+structure+fixture");
   await page.getByRole("link", { name: fullLink }).click();
   await expect(page.getByRole("tab", { name: "Full Reading" })).toHaveAttribute(
     "aria-selected",
@@ -842,9 +1212,9 @@ test("Full Reading exposes 100 questions and measures warm interaction and paylo
   await expect(
     page.getByRole("heading", { name: "Câu 1", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".desktop-navigator .navigator-item")).toHaveCount(
-    100,
-  );
+  await page.getByRole("button", { name: "Danh sách câu", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Danh sách câu" }).locator(".navigator-item")).toHaveCount(100);
+  await page.keyboard.press("Escape");
   const sessionId = page.url().split("/").at(-1)!;
   await expect(page.getByLabel("Thời gian còn lại")).toHaveText(
     /^\d{1,3}:\d\d$/,
@@ -1253,7 +1623,7 @@ test("10R exercises freshly imported content from the library to single, double 
       ...document.querySelectorAll<HTMLButtonElement>(
         "#review-question button",
       ),
-    ].filter((button) => /^Dẫn chứng \d+$/.test(button.innerText.trim()));
+    ].filter((button) => /^Dẫn chứng \d+$/.test(button.getAttribute("aria-label") ?? ""));
     const deltas = Array.from({ length: 30 }, (_, index) => {
       const start = performance.now();
       buttons[index % 2].click();

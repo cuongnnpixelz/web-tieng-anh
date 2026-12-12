@@ -175,9 +175,22 @@ button.result-number {
   background: var(--disabled-soft);
 }
 .result-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   border-radius: 2rem;
   padding: 0.25rem 0.75rem;
   font-weight: 650;
+}
+.result-tag[data-score="correct"] {
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+}
+.result-tag[data-score="incorrect"] {
+  color: var(--error);
+  background: var(--error-soft);
+  border: 1px solid var(--error-border);
 }
 .review-controls {
   display: flex;
@@ -241,13 +254,36 @@ button.result-number {
   border: 1px solid var(--border);
   background: var(--surface);
 }
-.review-passages mark {
+.review-passages mark,
+.passage-pane mark {
   background: var(--accent);
   color: var(--on-accent);
   border-radius: 2px;
 }
-.review-passages mark:focus {
+.review-passages mark:focus,
+.passage-pane mark:focus {
   outline: 2px solid var(--primary);
+}
+.exam-option-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.option-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.option-note {
+  font-size: 0.92rem;
+}
+.practice-feedback {
+  gap: var(--space-3);
+  background: var(--surface);
 }
 @media (min-width: 901px) {
   .review-split[data-passage="true"] {
@@ -618,9 +654,6 @@ button.result-number {
 }
 
 /* Reading exam */
-body:has(.exam-shell) > :is(.site-header, .site-footer) {
-  display: none;
-}
 main:has(.exam-shell) {
   width: min(96vw, 104rem);
   padding: var(--space-4) 0;
@@ -761,6 +794,9 @@ main:has(.exam-shell) {
   color: var(--warning);
   font-weight: 700;
 }
+.blank-marker[data-inline="true"] {
+  white-space: nowrap;
+}
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -825,14 +861,15 @@ main:has(.exam-shell) {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
-.exam-option:has(input:checked) {
+.exam-option:not([data-score]):has(input:checked) {
   border-color: var(--selected);
   background: var(--selected-soft);
 }
 .exam-option:has(input:disabled) {
   cursor: default;
 }
-.exam-option input {
+.exam-option input[type="radio"] {
+  accent-color: var(--selected);
   flex: 0 0 auto;
 }
 .option-letter {
@@ -845,9 +882,44 @@ main:has(.exam-shell) {
   color: var(--secondary);
   font-weight: 700;
 }
-.exam-option:has(input:checked) .option-letter {
-  background: var(--primary);
-  color: var(--surface);
+.exam-option:not([data-score]):has(input:checked) .option-letter {
+  background: var(--selected);
+  color: var(--on-primary);
+}
+.exam-option[data-score="correct"] {
+  border-color: var(--success-border);
+  background: var(--success-soft);
+  color: var(--text);
+}
+.exam-option[data-score="correct"] .option-letter {
+  background: var(--success);
+  color: var(--on-primary);
+}
+.exam-option[data-score="correct"] .option-badge {
+  color: var(--success);
+}
+.exam-option[data-score="incorrect"] {
+  border-color: var(--error-border);
+  background: var(--error-soft);
+  color: var(--text);
+}
+.exam-option[data-score="incorrect"] .option-letter {
+  background: var(--error);
+  color: var(--on-primary);
+}
+.exam-option[data-score="incorrect"] .option-badge {
+  color: var(--error);
+}
+.option-status-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.exam-option[data-score="correct"] .option-status-icon {
+  color: var(--success);
+}
+.exam-option[data-score="incorrect"] .option-status-icon {
+  color: var(--error);
 }
 .clear-answer {
   justify-self: start;
@@ -905,13 +977,28 @@ main:has(.exam-shell) {
   cursor: pointer;
 }
 .navigator-item[data-answered="true"] {
-  background: var(--answered-soft);
-  border-color: var(--answered);
-  color: var(--answered);
+  background: var(--selected-soft);
+  border-color: var(--selected);
+  color: var(--selected);
+}
+.navigator-item[data-score="correct"] {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+.navigator-item[data-score="incorrect"] {
+  background: var(--error-soft);
+  border-color: var(--error-border);
+  color: var(--error);
 }
 .navigator-item[aria-current] {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  font-weight: 750;
+}
+.navigator-item[aria-current]:not([data-score]):not([data-answered="true"]) {
   background: var(--primary);
-  color: var(--surface);
+  color: var(--on-primary);
   border-color: var(--primary-strong);
 }
 .flag-dot {
@@ -943,16 +1030,25 @@ main:has(.exam-shell) {
 }
 .navigator-legend .legend-now {
   background: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
 }
 .navigator-legend .legend-answered {
-  background: var(--answered-soft);
-  border-color: var(--answered);
+  background: var(--selected-soft);
+  border-color: var(--selected);
+}
+.navigator-legend .legend-correct {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+}
+.navigator-legend .legend-incorrect {
+  background: var(--error-soft);
+  border-color: var(--error-border);
 }
 .navigator-legend .legend-flagged {
   background: var(--accent);
   border-color: var(--flagged);
 }
-.exam-actions .open-navigator,
 .mobile-jump {
   display: none;
 }
@@ -971,12 +1067,6 @@ main:has(.exam-shell) {
   }
   .exam-body[data-has-passage="true"] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .desktop-navigator {
-    display: none;
-  }
-  .exam-actions .open-navigator {
-    display: inline-flex;
   }
 }
 @media (max-width: 700px) {
@@ -1014,4 +1104,11 @@ main:has(.exam-shell) {
     border-end-start-radius: 0;
     border-end-end-radius: 0;
   }
+}
+.ai-draft-editor textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  resize: vertical;
 }

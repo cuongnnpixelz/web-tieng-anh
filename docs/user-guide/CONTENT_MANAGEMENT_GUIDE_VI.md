@@ -34,6 +34,7 @@ Mẫu chứa ví dụ DEMO. Thay nội dung mẫu bằng đề của bạn trư�
 
 - Excel có `ThongTin`, `CauHoi` và `DoanVan` khi cần. Giữ nguyên tiêu đề cột, điền các mã tham chiếu ngắn. Đáp án dùng A–D. Với Part 6, viết `[mã câu]` vào đúng chỗ trống trong đoạn. Full Reading cần đủ 30/16/54 câu và dùng 75 phút.
 - Nhập tệp XLSX thuần tối đa 2 MiB. Trình nhập báo worksheet, dòng và cột khi có thể định vị. Dùng trình soạn để bổ sung khối bảng, ảnh hoặc dẫn chứng sau khi nhập. Import JSON nhận đủ cấu trúc canonical.
+- **Năm đề thi**: nhập năm gốc trong trình soạn, `test.examYear` trong JSON, hoặc thêm dòng `NamDeThi` vào worksheet `ThongTin` của Excel. Năm là số nguyên 1900–9999; bỏ trống nếu chưa biết. Kho đề lọc theo năm này, độc lập với ngày xuất bản lên website.
 - **Xuất JSON** chứa dữ liệu đề của phiên bản được chọn. **Xuất JSON kèm ảnh** mang ảnh đã xác minh checksum, giới hạn phần ảnh thô 6 MiB. Khi nhập lại vào cùng kho để tạo bản sao, đổi mã đề hoặc dùng **Nhân bản đề**.
 - Kho ảnh hiển thị số phiên bản tham chiếu. Xóa ảnh chỉ được thực hiện khi không còn tham chiếu từ phiên bản và gói đang chờ lưu.
 - Với Full Reading đã xuất bản, chỉ nhập bảng quy đổi có nguồn được PO xác nhận. Cần 101 giá trị cho điểm thô 0–100, không giảm dần, mỗi giá trị từ 5 đến 495 theo bội số 5. Kết quả cũ giữ bảng đã dùng.

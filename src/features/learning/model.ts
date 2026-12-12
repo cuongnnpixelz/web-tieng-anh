@@ -38,6 +38,13 @@ export type Activity = {
   estimate: number | null;
   parts: { part: number; accuracy: number }[];
 };
+export type PracticeStats = {
+  checked: number;
+  correct: number;
+  incorrect: number;
+  accuracyPct: number | null;
+  duration_ms: number;
+};
 export type Analytics = {
   counts: Counts;
   attempts: number;
@@ -54,6 +61,7 @@ export type Analytics = {
   repeated_wrong: number;
   parts: { part: number; attempts: number; counts: Counts; latest: number }[];
   activity: Activity[];
+  practice_stats?: PracticeStats;
 };
 export type NotebookKind = "wrong-answers" | "saved-questions" | "vocabulary";
 export type Entry = {

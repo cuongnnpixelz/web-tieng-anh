@@ -141,6 +141,7 @@ export async function parseWorkbook(bytes: Buffer) {
       slug,
       title,
       isDemo: meta.get("DEMO") === "1",
+      ...(meta.get("NamDeThi") ? { examYear: Number(meta.get("NamDeThi")) } : {}),
       kind: full ? "full_reading" : "practice_set",
       accessTier: "account",
       ...(full ? { durationMinutes: 75 } : {}),

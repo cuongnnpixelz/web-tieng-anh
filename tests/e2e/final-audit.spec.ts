@@ -87,6 +87,7 @@ test("13R fresh database to Full Reading, portable V2 and pinned V1", async ({
   };
   fixture.test.slug = "full-" + suffix;
   fixture.test.title = "DEMO Full Reading " + suffix;
+  fixture.test.examYear = 2024;
   const collection = await page.request.post("/api/v1/admin/collections", {
     headers: jsonHeaders(),
     data: fixture.collection,
@@ -339,11 +340,8 @@ test("13R fresh database to Full Reading, portable V2 and pinned V1", async ({
   await page.screenshot({ path: dir + "/full-review-version-1.png" });
 
   await page.goto("/reading");
-  const year = page.getByLabel("Năm xuất bản");
-  const publishedYear = new Intl.DateTimeFormat("vi-VN", {
-    year: "numeric", timeZone: "Asia/Ho_Chi_Minh",
-  }).format(new Date());
-  await year.selectOption(publishedYear);
+  const year = page.getByLabel("Năm đề thi");
+  await year.selectOption("2024");
   await page.getByRole("button", { name: "Áp dụng" }).click();
   await expect(page.getByText(/1 lượt hoàn thành/)).toBeVisible();
   await page.getByRole("link", { name: "Luyện Part 7 · " + fixture.test.title }).click();

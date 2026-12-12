@@ -54,6 +54,10 @@ Follow [TOKEN_OPTIMIZATION_POLICY.md](docs/tools/TOKEN_OPTIMIZATION_POLICY.md):
 
 - Phase 1 delivers Reading Part 5–7, Full Reading 100 questions / 75 minutes, Practice, and Mini Reading. Phase 2 holds Listening, audio, Full L&R, and total score 990. See [Reading First Scope](docs/product/READING_FIRST_SCOPE.md) and the [roadmap](docs/product/READING_IMPLEMENTATION_ROADMAP.md).
 
+## 7. GitHub Sync Workflow
+
+- **Trigger `"up github"`**: Whenever the user says `"up github"` (case-insensitive), inspect `git status` and `git diff` to verify no secrets, `.env*` (other than `.env.example`), or `.local-run/` files are staged, then run `git add -A`, `git commit` with a concise descriptive message, and `git push origin main` to `https://github.com/cuongnnpixelz/web-tieng-anh`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

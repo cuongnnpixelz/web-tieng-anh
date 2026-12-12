@@ -14,9 +14,16 @@ const needles = [
   "reading.answer_keys",
   "reading.exam_score_claim",
   "reading.exam_review_window",
+  "reading.ai_explanations",
+  "api.groq.com",
+  "api.deepseek.com",
+  "generativelanguage.googleapis.com",
   "The clause uses a comparative followed by than.",
   "Full Reading structure fixture",
-  ...["CSRF_SECRET", "AUTH_CSRF_SECRET", "FOUNDATION_BUNDLE_CANARY"]
+  ...[
+    "CSRF_SECRET", "AUTH_CSRF_SECRET", "FOUNDATION_BUNDLE_CANARY",
+    "AI_GROQ_API_KEY", "AI_DEEPSEEK_API_KEY", "AI_GEMINI_API_KEY",
+  ]
     .map((name) => process.env[name])
     .filter((value) => value && value.length >= 12),
 ];

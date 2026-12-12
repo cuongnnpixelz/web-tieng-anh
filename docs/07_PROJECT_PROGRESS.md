@@ -141,3 +141,72 @@
 
 - Đã chỉnh Dashboard, kho, cấu hình, phòng thi, kết quả, chữa đề và quản lý ngân hàng đề. Ưu tiên khung đọc Part 7 và đối chiếu dẫn chứng. Năm xuất bản và tiến độ từng đề lấy từ PostgreSQL.
 - Đã kiểm production build với 61 ca unit/integration, 15 ca E2E và 37 cặp ảnh năm viewport. Căn cứ so sánh bên ngoài là ảnh công khai đã lưu. Các màn hình tham khảo sau đăng nhập chờ ảnh được phép chia sẻ. [Redesign](design/CR05_REDESIGN_REPORT.md) · [Kiểm thử](implementation/CR05_TEST_REPORT.md)
+
+### Phiên 2026-12-10 — CR-06
+
+- Triển khai **Practice Mode** (nút Kiểm tra, khóa đáp án sau kiểm tra trong `reading.practice_checks`, hiển thị đáp án/lời giải/ngữ pháp/dịch/từ vựng/dẫn chứng ngay dưới câu hỏi, Part 6 chỉ điền chỗ trống đã kiểm tra, Part 7 chỉ highlight dẫn chứng câu đã kiểm tra) và **Mock Test Mode** (ẩn hoàn toàn kiểm tra/màu/lời giải trong lúc thi, chặn `check-answer` 403 phía server, mở Review sau khi nộp).
+- Bổ sung migration non-destructive `20261210150000_reading_practice_checks.sql`, tách thống kê Practice (`practice_stats`) khỏi năng lực Thi thử trong `learning_analytics`.
+- Đã kiểm `tsc --noEmit`, `eslint`, 43/43 unit tests, `next build`, Playwright E2E + API và lưu 7 ảnh kiểm thử tại `artifacts/CR06/`. [Báo cáo CR-06](implementation/CR06_PRACTICE_MOCK_REPORT.md) · [Kiểm thử CR-06](implementation/CR06_TEST_REPORT.md)
+
+### Phiên 2026-12-11 — CR-06.2
+
+- Practice kiểm tra lựa chọn đã được máy chủ xác nhận, lưu kết quả lần đầu và đối soát khi mất ACK. Batch autosave có lựa chọn đã khóa được từ chối trước khi ghi. Dẫn chứng khớp passage, block và version. Bản dịch đoạn xuất hiện khi cả nhóm đã kiểm tra.
+- Full/Mini dùng trạng thái lựa chọn xanh dương trong giao diện sáng và tối. API phòng thi giữ đáp án và lời giải trong Review sau khi chấm xong. [Ảnh kiểm thử CR-06.2](../artifacts/CR06.2/)
+- Build, TypeScript, ESLint và kiểm client bundle đạt. Vitest đạt 64 ca. Bản build cuối đạt 17 ca Playwright trên PostgreSQL thử. Ca benchmark Full và worker tự nộp khi trình duyệt đã đóng đạt ở lượt hồi quy trước.
+
+### Phiên 2026-12-11 — CR-07
+
+- Thêm Studio lời giải AI, adapter Groq, DeepSeek, Gemini và chế độ mock. Practice mở tính năng sau Kiểm tra. Mock mở trong Review sau khi chấm xong.
+- Cache PostgreSQL ghim theo nội dung và phiên bản, giữ bản nháp và bản duyệt riêng. Claim và dự phòng ngân sách ngăn tạo trùng và vượt giới hạn cấu hình. Kiểm nghiệm bằng fixture DEMO trên PostgreSQL thử. [Báo cáo triển khai](implementation/CR07_AI_EXPLANATION_REPORT.md) · [Kiểm thử](implementation/CR07_TEST_REPORT.md)
+- Vitest đạt 72 ca. Playwright xác nhận 12 ca qua hai lượt, gồm khôi phục cache, quota và hồi quy Reading. API thật chờ quyền xử lý nội dung, API key và ngân sách.
+
+
+### Phi?n 2026-12-11 ? N?i dung ETS 2024 Reading v? ph?n lo?i n?m
+
+- PO giao nh?p 10 ?? Reading 2024 v? ??p ?n RC t? Drive, sau ?? ph? duy?t th?c thi k? ho?ch. ?? xu?t b?n Test 01?10: 1.000 c?u / 1.000 ??p ?n, 270 ?nh ?o?n ??c. Ch? x? l? RC.
+- B? sung metadata n?m g?c qua Admin/JSON/Excel v? m?c N?m 2024 t?i kho ??. Kh?ng d?ng ng?y nh?p l?m n?m ??.
+- ??i chi?u 1.000 ??p ?n, ch?m 10 ?? ??u 100/100 trong transaction rollback, x?c minh 270 checksum. Chromium tr?n database ri?ng ??t lu?ng kho/n?m, Practice, Part 6/7, Mock n?p b?i v? mobile; 0 pageerror. Build, TypeScript, ESLint v? client bundle ??t.
+- ?? sao l?u tr??c/sau nh?p. ?o?n ??c gi? scan g?c; marker Part 6 ??t d??i ?nh, ch?a c? ch?n ch?/highlight cho scan. [B?n giao](implementation/ETS2024_READING_IMPORT_REPORT.md) ? [Manifest](implementation/ETS2024_READING_IMPORT_MANIFEST.json). Kh?ng m? Listening/hosting ho?c ??ng b? GitHub.
+
+
+### Phiên 2026-12-11 — CR-08 ETS Reading 2023 và 2025
+
+- Đã xuất bản 10 đề ETS Reading 2023 và 3 đề ETS Reading 2025, đủ 1.300 câu và 1.300 đáp án RC. Kho đề tự hiện mục theo năm.
+- Đã xác minh 13 lượt chấm đúng toàn bộ đều 100/100, 351 checksum ảnh và điều hướng kho đề trên Chromium. Đã sao lưu trước và sau nhập. [Checkpoint và kết quả](implementation/CR08_HANDOFF.md).
+
+### Phiên 2026-12-11 — Thiết kế cải tiến lời giải Reading
+
+- Đã lập thiết kế phản hồi theo phương án, câu áp dụng và ôn cách quãng, kèm kế hoạch đo token và kết quả học. [Thiết kế](design/READING_EXPLANATION_LEARNING_DESIGN.md).
+
+### Phiên 2026-12-12 — Đề xuất chuyển Part 6–7 sang văn bản
+
+- Đối chiếu hồ sơ công khai của Đậu English, ByeTOEIC và đề mẫu ETS. Đã đề xuất giữ nguyên nội dung đề có nghĩa, vị trí chỗ trống và cấu trúc tài liệu, cùng bản thử trên hai nhóm gặp lỗi. Đề xuất chờ duyệt. [Đề xuất](design/READING_PART_6_7_TEXT_CONVERSION_PROPOSAL.md)
+
+### Phiên 2026-12-12 — Bản thử văn bản Part 6–7 đã xuất bản local
+
+- Đã quan sát cách trình bày Part 6–7 trong phiên Đậu English, ByeTOEIC và ProTOEIC. Đã đối chiếu ảnh nguồn và xuất bản kế nhiệm cho ETS 2025 Test 03 câu 131–134 và ETS 2023 Test 10 câu 149–150 qua Admin. Có sáu lời giải biên soạn và ba vị trí dẫn chứng Part 7.
+- Kiểm Chromium ở 390 và 1.366 px trên bản sao database. Hai đề chấm 100/100 và phiên đang làm giữ bản đề cũ trên cả database thử và database local. Đã sao lưu trước và sau. [Báo cáo triển khai](implementation/READING_TEXT_PILOT_REPORT.md)
+
+### Phiên 2026-12-12 — Giao diện người học xanh lá
+
+- Đã đưa khung điều hướng mới lên bản chạy local cho Tổng quan, Kho đề, Cấu hình, Làm bài, Kết quả và Chữa bài. Kho đề có bộ lọc theo trạng thái hoàn thành. Phòng thi có thanh điều hướng câu ở dưới. Màn chữa hiển thị trích đoạn dẫn chứng có thể bấm để cuộn và tô sáng.
+- Đã kiểm luồng người học trên Chromium ở 390, 768, 1.024 và 1.440 px với chế độ sáng và tối. Đã xác minh tiếp tục bài đang dở, phản hồi Practice, nộp Mock và mở lời giải.
+
+### Phiên 2026-12-12 — Chuyển bảng chỉ dẫn ETS 2024 Test 10 sang chữ
+
+- Đã đối chiếu ảnh nguồn và xuất bản V2 cho nhóm Part 7 câu 147–148, gồm năm khối chữ, hai lời giải và bốn dẫn chứng. Cả mười đề ETS 2024 chấm 100/100 bằng khóa đáp án đã xác minh.
+
+### Phiên 2026-12-12 — Kiểm tra lời giải ba website
+
+- Theo yêu cầu PO, đã thử phản hồi Practice Part 5 trên Đậu English và ByeTOEIC, cùng Review Part 6 của bài đã hoàn thành trên ProTOEIC. Cả ba hiện lời giải trong luồng đã kiểm tra, không cần nút tạo AI riêng. Chưa xác minh nguồn biên soạn hoặc cơ chế tạo/cache phía server. [Bằng chứng và giới hạn](../research/authenticated-audit/07_EXPLANATION_AVAILABILITY_CHECK.md)
+
+### Phiên 2026-12-12 — Lời giải AI tự hiện sau Kiểm tra
+
+- PO chọn hiện ngay lời giải hợp lệ. Practice Part 5–7 đã tự tạo khi thiếu lời giải, dùng lại cache, có trạng thái chờ/lỗi và thử lại. Giữ bản có lỗi để rà soát; Review vẫn gọi thủ công. TypeScript, 59 ca Vitest và 10 kịch bản Chromium component với API giả lập đạt. Provider thật và toàn bộ native E2E chưa chạy trong đợt này. [Chi tiết](implementation/CR07_AI_EXPLANATION_REPORT.md)
+
+
+### Phiên 2026-12-12 — Chuyển toàn bộ đoạn Reading sang văn bản
+
+- PO giao rà toàn bộ đề và chuyển các bản quét chữ sang văn bản, giữ hình cần thiết. Đã kiểm kê 27 đề, chuyển thêm 615 khối ảnh trong 23 đề ETS; ba đoạn đã chuyển trước được giữ nguyên và ba ảnh minh họa/sơ đồ còn lại được giữ. Toàn bộ 92 nhóm Part 6 dùng chữ với 368 chỗ trống trong mạch đọc.
+- Đã khôi phục hai đoạn bị cắt thiếu của ETS 2024 Test 06, xử lý thứ tự cột, vị trí chèn câu, ô đánh dấu và các cảnh báo OCR. Đã rà thêm lỗi nhận nhầm dấu câu sau chỗ trống qua ảnh chụp trình duyệt.
+- Xuất bản phiên bản kế nhiệm qua Admin, giữ nguyên 2.300 câu hỏi/khóa đáp án và lịch sử. Kiểm tra chấm đủ 23 đề, Chromium ở 390/1.366 px trên bản sao database. Mức rà soát OCR và bằng chứng chi tiết tại [báo cáo chuyển toàn bộ](implementation/READING_ALL_TEXT_CONVERSION_REPORT.md).

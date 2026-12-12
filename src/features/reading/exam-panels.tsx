@@ -2,6 +2,7 @@
 
 import { memo, useRef } from "react";
 import { Button, Tooltip } from "@/components/reading-ui";
+import { WorkspaceIcon } from "@/components/workspace-icon";
 import { StructuredContent } from "./structured-content";
 import {
   readingParts,
@@ -9,7 +10,10 @@ import {
   type ExamQuestion,
   type ManifestEntry,
   type Option,
+  type PassageTranslation,
+  type PracticeCheck,
 } from "./contract";
+import type { Evidence } from "./result-contract";
 import type { Part } from "@/features/imports/content-contract";
 
 const passageTypes: Record<string, string> = {
@@ -24,8 +28,14 @@ const passageTypes: Record<string, string> = {
 
 export const PassagePanel = memo(function PassagePanel({
   passages,
+  highlights,
+  filledBlanks,
+  translations,
 }: {
   passages: ExamPassage[];
+  highlights?: Evidence[];
+  filledBlanks?: ReadonlyMap<string, string>;
+  translations?: PassageTranslation[];
 }) {
   const targetIds = useRef<Map<string, HTMLElement>>(new Map());
   const panel = useRef<HTMLElement>(null);
@@ -69,24 +79,41 @@ export const PassagePanel = memo(function PassagePanel({
             ))}
           </nav>
         )}
-        {passages.map((passage) => (
-          <article
-            className="reading-paper"
-            tabIndex={-1}
-            key={passage.id}
-            ref={(element) => {
-              if (element) targetIds.current.set(passage.id, element);
-              else targetIds.current.delete(passage.id);
-            }}
-          >
-            <p className="eyebrow">
-              {passageTypes[passage.kind] ?? "Văn bản"}
-              {passages.length > 1 && " · " + passage.order}
-            </p>
-            <h3>{passage.title}</h3>
-            <StructuredContent blocks={passage.blocks} />
-          </article>
-        ))}
+        {passages.map((passage) => {
+          const translation = translations?.find(
+            (item) => item.passageId === passage.id,
+          );
+          return (
+            <article
+              className="reading-paper"
+              tabIndex={-1}
+              key={passage.id}
+              ref={(element) => {
+                if (element) targetIds.current.set(passage.id, element);
+                else targetIds.current.delete(passage.id);
+              }}
+            >
+              <p className="eyebrow">
+                {passageTypes[passage.kind] ?? "Văn bản"}
+                {passages.length > 1 && " · " + passage.order}
+              </p>
+              <h3>{passage.title}</h3>
+              <StructuredContent
+                blocks={passage.blocks}
+                highlights={highlights?.filter(
+                  (ref) => ref.passageId === passage.id,
+                )}
+                filledBlanks={filledBlanks}
+              />
+              {translation && (
+                <details className="review-translation">
+                  <summary>Bản dịch đoạn văn</summary>
+                  <StructuredContent blocks={translation.blocks} />
+                </details>
+              )}
+            </article>
+          );
+        })}
         <a className="mobile-jump text-link" href="#exam-question">
           Đến câu hỏi ↓
         </a>
@@ -100,21 +127,41 @@ const completionLabels = {
   phrase: "Điền cụm từ",
   sentence: "Điền câu",
 };
+const optionLetter = (option: Option) => "ABCD"[option - 1];
+
 export function QuestionPanel({
   question,
   answer,
   flagged,
   locked,
+  isPractice = false,
+  checked: practiceCheck,
+  checking = false,
+  checkError = "",
+  evidence,
   choose,
   flag,
+  onCheck,
+  onJumpEvidence,
 }: {
   question: ExamQuestion;
   answer: Option | undefined;
   flagged: boolean;
   locked: boolean;
+  isPractice?: boolean;
+  checked?: PracticeCheck;
+  checking?: boolean;
+  checkError?: string;
+  evidence?: { valid: Evidence[]; invalidCount: number };
   choose: (option: Option | null) => void;
   flag: () => void;
+  onCheck?: () => void;
+  onJumpEvidence?: (evidenceId: string) => void;
 }) {
+  const checked = isPractice ? practiceCheck : undefined;
+  const selected = checked?.selectedOption ?? answer;
+  const answerLocked = locked || checking || Boolean(checked);
+  const info = checked?.explanation;
   return (
     <section className="stack" aria-labelledby="question-heading">
       <div className="question-top">
@@ -147,37 +194,173 @@ export function QuestionPanel({
       <fieldset
         className="field-group exam-options"
         aria-labelledby="question-prompt"
-        disabled={locked}
+        disabled={answerLocked}
       >
         <legend className="sr-only">Chọn đáp án</legend>
-        {question.options.map((item) => (
-          <label
-            className="exam-option"
-            key={item.ordinal}
-            data-selected={answer === item.ordinal}
-          >
-            <input
-              type="radio"
-              name={"question-" + question.id}
-              checked={answer === item.ordinal}
-              onChange={() => choose(item.ordinal)}
-            />
-            <span className="option-letter" aria-hidden="true">
-              {String.fromCharCode(64 + item.ordinal)}
-            </span>
-            <span>{item.body}</span>
-          </label>
-        ))}
+        {question.options.map((item) => {
+          const isCorrectOption = checked?.correctOption === item.ordinal;
+          const isWrongSelected =
+            checked !== undefined &&
+            checked.selectedOption === item.ordinal &&
+            checked.selectedOption !== checked.correctOption;
+          const scoreState = isCorrectOption
+            ? "correct"
+            : isWrongSelected
+              ? "incorrect"
+              : undefined;
+          const extra = info?.optionExplanations.find(
+            (opt) => opt.ordinal === item.ordinal,
+          );
+          return (
+            <label
+              className="exam-option"
+              key={item.ordinal}
+              data-selected={selected === item.ordinal}
+              data-score={scoreState}
+            >
+              <input
+                type="radio"
+                name={"question-" + question.id}
+                checked={selected === item.ordinal}
+                onChange={() => choose(item.ordinal)}
+              />
+              <span className="option-letter" aria-hidden="true">
+                {String.fromCharCode(64 + item.ordinal)}
+              </span>
+              <span className="exam-option-content">
+                <span>{item.body}</span>
+                {checked && isCorrectOption && (
+                  <small className="option-badge">Đáp án đúng</small>
+                )}
+                {checked &&
+                  checked.selectedOption === item.ordinal &&
+                  (isCorrectOption ? (
+                    <small className="option-badge">Bạn chọn</small>
+                  ) : (
+                    <small className="option-badge">Bạn chọn – Sai</small>
+                  ))}
+                {checked && extra?.text && (
+                  <span className="option-note">{extra.text}</span>
+                )}
+                {checked && extra?.translationVi && (
+                  <span className="option-note muted">
+                    {extra.translationVi}
+                  </span>
+                )}
+              </span>
+              {checked && (isCorrectOption || isWrongSelected) && (
+                <span className="option-status-icon" aria-hidden="true">
+                  <WorkspaceIcon
+                    name={isCorrectOption ? "checkCircle" : "xCircle"}
+                  />
+                </span>
+              )}
+            </label>
+          );
+        })}
       </fieldset>
-      {answer !== undefined && (
-        <Button
-          variant="outline"
-          className="clear-answer"
-          disabled={locked}
-          onClick={() => choose(null)}
+      <div className="actions">
+        {isPractice && !checked && onCheck && (
+          <Button
+            onClick={onCheck}
+            disabled={answer === undefined || locked || checking}
+          >
+            {checking ? "Đang kiểm tra…" : "Kiểm tra"}
+          </Button>
+        )}
+        {answer !== undefined && !checked && (
+          <Button
+            variant="outline"
+            className="clear-answer"
+            disabled={locked || checking}
+            onClick={() => choose(null)}
+          >
+            Bỏ chọn đáp án
+          </Button>
+        )}
+      </div>
+      {checkError && (
+        <p className="notice error" role="alert">
+          {checkError}
+        </p>
+      )}
+      {isPractice && checked && info && (
+        <section
+          className="card practice-feedback review-enrichment stack"
+          aria-live="polite"
         >
-          Bỏ chọn đáp án
-        </Button>
+          <div className="section-title">
+            <span
+              className="result-tag"
+              data-score={checked.firstAttemptCorrect ? "correct" : "incorrect"}
+            >
+              <WorkspaceIcon
+                name={checked.firstAttemptCorrect ? "checkCircle" : "xCircle"}
+              />
+              {checked.firstAttemptCorrect ? "Chính xác!" : "Chưa đúng"}
+            </span>
+            <p className="review-answer-summary">
+              Bạn chọn <strong>{optionLetter(checked.selectedOption)}</strong>
+              {" · "}Đáp án đúng{" "}
+              <strong>{optionLetter(checked.correctOption)}</strong>
+            </p>
+          </div>
+          <div>
+            <h3>Lời giải</h3>
+            <p>{info.explanation || "Chưa có lời giải biên soạn cho câu này."}</p>
+            {info.explanationTranslationVi && (
+              <p className="muted">{info.explanationTranslationVi}</p>
+            )}
+          </div>
+          {info.grammar && (
+            <div>
+              <h3>Ngữ pháp và cấu trúc</h3>
+              <p>{info.grammar}</p>
+            </div>
+          )}
+          {info.translationVi && (
+            <div>
+              <h3>Dịch câu hỏi</h3>
+              <p>{info.translationVi}</p>
+            </div>
+          )}
+          {info.vocabulary.length > 0 && (
+            <div>
+              <h3>Từ vựng</h3>
+              <dl className="review-vocabulary">
+                {info.vocabulary.map((item) => (
+                  <div key={item.id}>
+                    <dt>
+                      <strong lang="en">{item.term}</strong>
+                      {item.partOfSpeech && <i> · {item.partOfSpeech}</i>}
+                    </dt>
+                    <dd>{item.meaningVi || "Chưa có nghĩa tiếng Việt."}</dd>
+                    {item.example && <dd lang="en">{item.example}</dd>}
+                    {item.context && <dd>{item.context}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          {!!evidence?.valid.length && onJumpEvidence && (
+            <div className="actions">
+              {evidence.valid.map((ref, index) => (
+                <Button
+                  key={ref.id}
+                  variant="outline"
+                  onClick={() => onJumpEvidence(ref.id)}
+                >
+                  {evidence.valid.length > 1
+                    ? `Xem dẫn chứng ${index + 1}`
+                    : "Xem dẫn chứng"}
+                </Button>
+              ))}
+            </div>
+          )}
+          {!!evidence?.invalidCount && (
+            <p className="muted">Một số dẫn chứng chưa thể hiển thị.</p>
+          )}
+        </section>
       )}
     </section>
   );
@@ -188,6 +371,7 @@ const NavigatorItem = memo(function NavigatorItem({
   ordinal,
   current,
   answered,
+  scoreState,
   flagged,
   jump,
 }: {
@@ -195,17 +379,27 @@ const NavigatorItem = memo(function NavigatorItem({
   ordinal: number;
   current: boolean;
   answered: boolean;
+  scoreState?: "correct" | "incorrect";
   flagged: boolean;
   jump: (position: number) => void;
 }) {
+  const statusLabel =
+    scoreState === "correct"
+      ? "đúng"
+      : scoreState === "incorrect"
+        ? "sai"
+        : answered
+          ? "đã chọn"
+          : "chưa trả lời";
   return (
     <button
       type="button"
       className="navigator-item"
       data-answered={answered}
+      data-score={scoreState}
       data-flagged={flagged}
       aria-current={current ? "step" : undefined}
-      aria-label={`Câu ${ordinal}, ${answered ? "đã trả lời" : "chưa trả lời"}${flagged ? ", đã đánh dấu" : ""}`}
+      aria-label={`Câu ${ordinal}, ${statusLabel}${flagged ? ", đã đánh dấu" : ""}`}
       onClick={() => jump(position)}
     >
       {ordinal}
@@ -218,6 +412,8 @@ export function Navigator({
   manifest,
   active,
   answers,
+  checked,
+  isPractice = false,
   flags,
   totals,
   jump,
@@ -225,6 +421,8 @@ export function Navigator({
   manifest: ManifestEntry[];
   active: number;
   answers: Record<number, Option>;
+  checked?: ReadonlyMap<number, PracticeCheck>;
+  isPractice?: boolean;
   flags: ReadonlySet<number>;
   totals: Record<Part, { answered: number; total: number }>;
   jump: (position: number) => void;
@@ -251,17 +449,29 @@ export function Navigator({
               <div className="navigator-grid">
                 {manifest
                   .filter((entry) => entry.part === part)
-                  .map((entry) => (
-                    <NavigatorItem
-                      key={entry.position}
-                      position={entry.position}
-                      ordinal={entry.ordinal}
-                      current={entry.position === active}
-                      answered={answers[entry.position] !== undefined}
-                      flagged={flags.has(entry.position)}
-                      jump={jump}
-                    />
-                  ))}
+                  .map((entry) => {
+                    const checkedItem = isPractice
+                      ? checked?.get(entry.position)
+                      : undefined;
+                    return (
+                      <NavigatorItem
+                        key={entry.position}
+                        position={entry.position}
+                        ordinal={entry.ordinal}
+                        current={entry.position === active}
+                        answered={answers[entry.position] !== undefined}
+                        scoreState={
+                          checkedItem
+                            ? checkedItem.firstAttemptCorrect
+                              ? "correct"
+                              : "incorrect"
+                            : undefined
+                        }
+                        flagged={flags.has(entry.position)}
+                        jump={jump}
+                      />
+                    );
+                  })}
               </div>
             )}
           </section>
@@ -272,9 +482,21 @@ export function Navigator({
           <i className="legend-now" />
           Đang xem
         </span>
+        {isPractice && (
+          <>
+            <span>
+              <i className="legend-correct" />
+              Đúng
+            </span>
+            <span>
+              <i className="legend-incorrect" />
+              Sai
+            </span>
+          </>
+        )}
         <span>
           <i className="legend-answered" />
-          Đã trả lời
+          Đã chọn
         </span>
         <span>
           <i />

@@ -211,3 +211,81 @@
 | D-CR05-03 | Đã kiểm thử | Giữ truy cập trực tiếp, quy trình import, phiên thi, tính điểm và lưu tiến độ hiện có. Ảnh tham khảo công khai dùng để đối chiếu bố cục. |
 
 [Báo cáo redesign](design/CR05_REDESIGN_REPORT.md) · [Hồi quy](implementation/CR05_TEST_REPORT.md)
+
+## 19. CR-06 — Practice Mode & Mock Test Mode
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-CR06-01 | PO giao · Đã triển khai | Tái sử dụng Unified Reading Engine: Practice Mode (`mode='practice'`) có nút **Kiểm tra** gọi `POST /api/v1/exam-sessions/{id}/check-answer` (atomic, idempotent, khóa đáp án sau kiểm tra trong `reading.practice_checks`), Mock Test Mode (`full_reading`, `mini_reading`) chỉ mở đáp án và lời giải sau khi nộp bài. |
+| D-CR06-02 | Đã triển khai | Feedback Policy do server quyết định từ DB: chặn `exam_sync` ghi đè đáp án đã kiểm tra (`ANSWER_LOCKED`), từ chối `check-answer` trong Mock Test (`403 CHECK_ONLY_IN_PRACTICE`), tách `practice_stats` khỏi thống kê năng lực thi thử trong `learning_analytics`. |
+
+[Báo cáo CR-06](implementation/CR06_PRACTICE_MOCK_REPORT.md) · [Kiểm thử CR-06](implementation/CR06_TEST_REPORT.md)
+
+## 20. CR-06.2 — Nhất quán Practice và Mock Exam
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-CR062-01 | Đã triển khai | Check mới dùng lựa chọn đã được autosave xác nhận, ghi một lần khi đang làm bài. Giữ idempotency key khi thử lại cùng thao tác. Đối soát phiên khi thiếu ACK và giữ các thay đổi độc lập với câu đã khóa. |
+| D-CR062-02 | Đã triển khai | Mở bản dịch cấp câu sau Kiểm tra, bản dịch cả đoạn sau khi mọi câu trong nhóm của phiên đã được kiểm tra. Full/Mini mở Review theo trạng thái hoàn tất của chính phiên thi. |
+
+## 21. CR-07 — Lời giải AI và cache bền vững
+
+| Mã | Trạng thái | Nội dung |
+| --- | --- | --- |
+| D-CR07-01 | Đã triển khai | Lưu lời giải AI dưới dạng bản ghi bổ sung. Cache theo phiên bản, nội dung đã ghim, đáp án, ngôn ngữ và phiên bản prompt/schema. Người học xem bản đã duyệt. |
+| D-CR07-02 | Đã triển khai | Mặc định tắt provider thật và ngân sách bằng 0. Hàng đợi lưu vị trí trong PostgreSQL. Studio gửi từng lượt khi người dùng chọn chạy hoặc tiếp tục. |
+| D-CR07-03 | Chờ cấu hình thật | Đợt thử 20 câu trên provider thật cần API key, quyền gửi nội dung và ngân sách đã xác nhận. |
+
+
+## 22. N?i dung ETS 2024 Reading v? n?m ?? thi
+
+| M? | Tr?ng th?i | N?i dung |
+| --- | --- | --- |
+| D-ETS2024-01 | PO giao v? ph? duy?t th?c thi | Nh?p ??ng 10 ?? RC c?ng ??p ?n RC t? th? m?c Drive m?i. Kh?ng nh?p LC, audio, transcript ho?c ebook l?i gi?i. |
+| D-ETS2024-02 | ?? tri?n khai | Metadata n?m g?c `test.examYear` n?m trong g?i n?i dung ghim theo phi?n b?n; catalog ch? l?y tr??ng n?y. Ng?y xu?t b?n gi? ri?ng; ?? ch?a bi?t n?m kh?ng suy t? ng?y nh?p. |
+| D-ETS2024-03 | ?? xu?t b?n v? ki?m local | 10 Test, 1.000 c?u/??p ?n, 270 ?nh. 10 l??t ch?m ??ng h?t ??t 100/100 b?ng rollback; UI ki?m tr?n database sao ch?p. B?n sao l?u ??y ?? tr??c/sau nh?p. |
+| D-ETS2024-04 | Gi?i h?n d? li?u ?? ghi nh?n | ?o?n ??c d?ng ?nh g?c; Part 6 c? marker d??i ?nh, kh?ng c? ch?n ch?/highlight tr?n scan. Kh?ng t? sinh l?i gi?i, d?ch ho?c quy ??i ?i?m. Ch?a ??i so?t th? c?ng t?ng k? t? OCR. |
+
+[B?o c?o v? b?ng ch?ng](implementation/ETS2024_READING_IMPORT_REPORT.md)
+
+
+## 23. CR-08 — ETS Reading 2023 và 2025
+
+| Mã | Trạng thái | Quyết định |
+| --- | --- | --- |
+| D-CR08-01 | Đã thực hiện | Sol phân tích nguồn và nghiệm thu. Luna hỗ trợ kiểm kê, OCR và sửa lỗi xác định được từ nguồn. Tesseract và script local xử lý các thao tác lặp lại. |
+| D-CR08-02 | Đã xuất bản local | Nhập 10 đề RC 2023 và 3 đề RC 2025 có khóa đáp án đối chiếu được. Giữ năm gốc theo phiên bản và dùng pipeline Admin hiện có. |
+
+[Checkpoint CR-08](implementation/CR08_HANDOFF.md).
+
+### Đề xuất cải tiến lời giải Reading
+
+- Chờ duyệt thiết kế dùng chung bản lời giải, chọn mục phản hồi theo phiên và dùng ngân hàng câu đã duyệt để luyện lại. [Căn cứ và cách đo](design/READING_EXPLANATION_LEARNING_DESIGN.md).
+
+### Đề xuất chuyển Part 6–7 sang văn bản
+
+- Chờ Product Owner duyệt bản chữ làm mặc định cho đoạn đã rà soát. Giữ nguyên văn, vị trí chỗ trống và cấu trúc có ý nghĩa, giữ ảnh khi ảnh mang dữ kiện. Bản thử dùng hai nhóm câu đã gặp vấn đề cùng một mẫu DEMO có bảng và nhiều tài liệu. [Tiêu chí và căn cứ](design/READING_PART_6_7_TEXT_CONVERSION_PROPOSAL.md)
+- Product Owner giao triển khai bản thử. Đã thêm trường tùy chọn `inlineLabel` vào khối chỗ trống, dùng lời giải biên soạn qua bộ nhập, xuất bản phiên bản kế nhiệm trên local sau khi kiểm tra bằng bản sao. Hai nhóm đạt nghiệm thu. Mở rộng các đề còn lại và định vị dẫn chứng theo ô bảng thuộc bước tiếp theo. [Báo cáo triển khai](implementation/READING_TEXT_PILOT_REPORT.md)
+
+### Giao diện người học xanh lá
+
+- Product Owner chọn toàn bộ luồng người học. Dùng điều hướng bên trái, bố cục đọc hai cột và lời giải dưới từng câu với nhận diện TOEIC Practice. Màu tối theo thiết lập hệ thống. Trạng thái trong kho đề dựa trên việc đề đã có lượt hoàn thành hay chưa. [Bộ màu và bố cục](../src/app/learner.css)
+
+### Bảng chỉ dẫn ETS 2024 Test 10
+
+- Đã chuyển nhóm câu 147–148 sang văn bản theo từng tòa nhà và nội quy, kèm lời giải có dẫn chứng. V2 được dùng cho lượt mới. Lượt đã mở đọc phiên bản đã ghim.
+
+### Kiểm chứng lời giải ba website — 12/12/2026
+
+- PO yêu cầu truy cập và kiểm thử Đậu English, ByeTOEIC, ProTOEIC. Đã xác nhận lời giải hiển thị trực tiếp ở các mẫu Practice/Review; chưa kết luận nội dung do người viết hay AI, hoặc được lưu trước hay sinh ngầm. Đây là ghi nhận nghiên cứu, không mở task triển khai hoặc thay đổi gate. [Chi tiết kiểm tra](../research/authenticated-audit/07_EXPLANATION_AVAILABILITY_CHECK.md)
+
+### Tự tạo lời giải Practice — 12/12/2026
+
+- PO chọn lời giải AI hiện ngay sau kiểm tra tự động ở Part 5–7. Dùng lời giải sẵn trước, chỉ tạo khi thiếu, lưu theo cache/version hiện có. Áp dụng cấu hình local `AI_AUTO_APPROVE=1`; bản có lỗi không tự công bố. Không mở thêm phạm vi Mock đang làm, OCR ảnh hoặc tạo hàng loạt. [Triển khai và kiểm thử](implementation/CR07_AI_EXPLANATION_REPORT.md)
+
+
+### Chuyển toàn bộ đoạn Reading sang văn bản
+
+- PO đã giao triển khai trên toàn bộ kho hiện có. Dùng dữ liệu/PDF đã có local; không lấy câu hỏi từ các website tham khảo và không gọi OCR trả phí. Chỉ giữ ba ảnh có minh họa/sơ đồ; chuyển thêm 615 ảnh quét chữ qua bản nhập có phiên bản.
+- Lượt mới dùng bản chữ mới; lượt đang dở và lịch sử giữ phiên bản đã ghim. Cần bắt đầu lượt mới để xem thay đổi. Chuyển chữ không tự bổ sung các lời giải còn thiếu.
+- Mức kiểm tra gồm toàn bộ cấu trúc và các cảnh báo OCR được đối chiếu; chưa có nghiệm thu biên tập thủ công từng ký tự của toàn bộ đoạn đọc. [Phạm vi và manifest](implementation/READING_ALL_TEXT_CONVERSION_REPORT.md).

@@ -73,6 +73,36 @@ export function Overview({
           </div>
         ))}
       </dl>
+      {stats.practice_stats && (
+        <section className="card stack" aria-label="Thống kê Luyện tập">
+          <div className="section-title">
+            <h3>Luyện tập (Kiểm tra từng câu)</h3>
+            <p className="muted">Tách riêng khỏi năng lực Thi thử</p>
+          </div>
+          <dl className="learning-metrics">
+            <div className="card">
+              <dt>Số câu đã kiểm tra</dt>
+              <dd>{stats.practice_stats.checked}</dd>
+            </div>
+            <div className="card">
+              <dt>Đúng lần đầu</dt>
+              <dd>{stats.practice_stats.correct}</dd>
+            </div>
+            <div className="card">
+              <dt>Sai lần đầu</dt>
+              <dd>{stats.practice_stats.incorrect}</dd>
+            </div>
+            <div className="card">
+              <dt>Độ chính xác lần đầu</dt>
+              <dd>{pct(stats.practice_stats.accuracyPct)}</dd>
+            </div>
+            <div className="card">
+              <dt>Thời gian luyện tập</dt>
+              <dd>{duration(stats.practice_stats.duration_ms)}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
       {goal && (
         <section className="card stack">
           <h2>Mục tiêu Reading</h2>
