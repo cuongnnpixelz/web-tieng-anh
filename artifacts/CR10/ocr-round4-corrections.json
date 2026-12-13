@@ -1,0 +1,86 @@
+{
+  "format": "cr10-content-correction-plan-v1",
+  "catalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
+  "status": "PREPARED_OFFLINE_NOT_IMPORTED_NOT_PUBLISHED",
+  "reviewedSpecificationSha256": "ff7c49e981ebf48407b991ffcec7b544c6f8803c07953e67258771fe897ceaae",
+  "tests": 2,
+  "passages": 1,
+  "questionTextCorrections": 1,
+  "verification": "Import JSON Schema and offline structure checks passed. Admin/API validation and publication have not run.",
+  "preconditions": [
+    "Re-export the current catalog read-only and match sourceVersionId, revision and sourcePayloadSha256 before importing.",
+    "Review the private packages beside the identified source crops/PDFs.",
+    "Use the existing Admin supersede/import validation workflow under the current user authorization after backup/copy checks; never update published rows in place."
+  ],
+  "prepared": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "sourceVersionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+      "sourceRevision": 1,
+      "sourceVersionNumber": 8,
+      "sourcePayloadSha256": "d198d17af18e9aab7250697dc85c8e0f8194cb9824cd64cffcf17e4c590d276c",
+      "mode": "supersede",
+      "privatePackage": ".local-run/cr10-ocr/round4/corrections/ets-2024-reading-test-01.json",
+      "packageSha256": "e994a2eda4033e36e472fd195b384f52bd45275dab7219dbd0f4d1b7bcc73a05",
+      "questionsUnchanged": false,
+      "reviewedPromptChanges": 1,
+      "unreviewedQuestionsUnchanged": true,
+      "optionsAndKeysUnchanged": true,
+      "mediaAndGroupsUnchanged": true,
+      "unreviewedPassagesUnchanged": true,
+      "anchoredPassagesChanged": false,
+      "schemaValid": true,
+      "structuralErrors": 0,
+      "changes": [
+        {
+          "questionId": "q-167",
+          "field": "prompt",
+          "code": "QUESTION_PROPER_NAME_OCR",
+          "kind": "replaceQuestionText",
+          "edits": 1,
+          "beforeTextSha256": "d85ab9c8253795a6ebfd055f2751edee8c0ddd9bb62c98541c8e67b7f1b0015f",
+          "afterTextSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
+          "sourceCrop": ".local-run/import-2024/test-1/p16.jpg",
+          "sourceCropSha256": "fe5f33e63f65c6f486908d5bcac0f8de637365dee4f330ab70cb4aa604ae0d24",
+          "sourcePdf": ".local-run/import-2024/test-1.pdf",
+          "sourcePdfSha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020"
+        }
+      ]
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "sourceVersionId": "104c9a8e-2afc-4114-a625-06ed900d99dc",
+      "sourceRevision": 1,
+      "sourceVersionNumber": 6,
+      "sourcePayloadSha256": "ecb8727aaae6c784904d0493e3b9770b4d78c033905863865d25a485cc791c80",
+      "mode": "supersede",
+      "privatePackage": ".local-run/cr10-ocr/round4/corrections/ets-2025-reading-test-01.json",
+      "packageSha256": "82000e7367855d28f661e2f3f24f954b0bc11cd8b265446ff3b5e607f7ba5eeb",
+      "questionsUnchanged": true,
+      "reviewedPromptChanges": 0,
+      "unreviewedQuestionsUnchanged": true,
+      "optionsAndKeysUnchanged": true,
+      "mediaAndGroupsUnchanged": true,
+      "unreviewedPassagesUnchanged": true,
+      "anchoredPassagesChanged": false,
+      "schemaValid": true,
+      "structuralErrors": 0,
+      "changes": [
+        {
+          "passageId": "p-147-1",
+          "code": "SOURCE_CONFIRMED_DATE_FIELD_REGRESSION",
+          "kind": "editBlocks",
+          "edits": 1,
+          "beforeBlocksSha256": "f184e5fb5a9197ccb89de1e1680fe57f34e4767f990d2b6f87b77e8851286965",
+          "afterBlocksSha256": "a7e1e29d1d9f3eaf05f3c2e639cbe8770483adc89f3f416af1cf2b0061ceb599",
+          "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-147-1-p-147-1.jpg",
+          "sourceCropSha256": "fe3b2119ff48693c669d9885c5eeff5eb5fa768ef611a56ba2ae90e98ee82d17",
+          "sourcePdf": ".local-run/cr08/pilot25.pdf",
+          "sourcePdfSha256": "0c58848d806237128ae3e67eddd681af9469bef27f0ee48f9cb4d332746886d5",
+          "beforeBlockCount": 2,
+          "afterBlockCount": 2
+        }
+      ]
+    }
+  ]
+}

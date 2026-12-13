@@ -1,0 +1,59 @@
+{
+  "format": "cr10-content-correction-plan-v1",
+  "catalogFingerprint": "a311c03337cfef84d2640efdbfce9ede72cc370907b2593456933b1dfe7cab4c",
+  "status": "PUBLISHED_LOCAL_VERIFIED",
+  "reviewedSpecificationSha256": "7d81c134469ac3323eff165dd4cda0b6137659dc3035eba9d419fb9282eba31e",
+  "tests": 1,
+  "passages": 0,
+  "questionTextCorrections": 1,
+  "verification": "Existing Admin import/validate/publish completed on an isolated restored copy and the local personal DB. Successor content, unchanged options/keys, rollback scoring and pinned historical packages passed; see copyValidationEvidence and publicationEvidence. This does not certify manual proofreading of every character.",
+  "preconditions": [
+    "Re-export the current catalog read-only and match sourceVersionId, revision and sourcePayloadSha256 before importing.",
+    "Review the private packages beside the identified source crops/PDFs.",
+    "Use the existing Admin supersede/import validation workflow under the current user authorization after backup/copy checks; never update published rows in place."
+  ],
+  "prepared": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "sourceVersionId": "3e9ba92c-5c76-420d-81d4-e2897ae0d5b9",
+      "sourceRevision": 1,
+      "sourceVersionNumber": 6,
+      "sourcePayloadSha256": "3c1de7e2eb3a1e8c84f5f89b47abc6d2211dc331a99f47895b2ae8455dd09e5a",
+      "mode": "supersede",
+      "privatePackage": ".local-run/cr10-ocr/round3/corrections/ets-2024-reading-test-01.json",
+      "packageSha256": "134bbe34d8cfbcc939bf7865ffc0342f8dae0eb121fac77149cd65f566e96305",
+      "questionsUnchanged": false,
+      "reviewedPromptChanges": 1,
+      "unreviewedQuestionsUnchanged": true,
+      "optionsAndKeysUnchanged": true,
+      "mediaAndGroupsUnchanged": true,
+      "unreviewedPassagesUnchanged": true,
+      "anchoredPassagesChanged": false,
+      "schemaValid": true,
+      "structuralErrors": 0,
+      "changes": [
+        {
+          "questionId": "q-167",
+          "field": "prompt",
+          "code": "QUESTION_PROPER_NAME_OCR",
+          "kind": "replaceQuestionText",
+          "edits": 1,
+          "beforeTextSha256": "d85ab9c8253795a6ebfd055f2751edee8c0ddd9bb62c98541c8e67b7f1b0015f",
+          "afterTextSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
+          "sourceCrop": ".local-run/import-2024/test-1/p16.jpg",
+          "sourceCropSha256": "fe5f33e63f65c6f486908d5bcac0f8de637365dee4f330ab70cb4aa604ae0d24",
+          "sourcePdf": ".local-run/import-2024/test-1.pdf",
+          "sourcePdfSha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020"
+        }
+      ],
+      "publishedVersionId": "1e733fb5-6caf-4dd9-89ab-2b7348f27b34",
+      "currentVersionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+      "receiptVersionState": "SUPERSEDED_BY_LATER_VERSION"
+    }
+  ],
+  "publicationEvidence": "artifacts/CR10/ocr-round3-publication.json",
+  "copyValidationEvidence": "artifacts/CR10/ocr-round3-copy-validation.json",
+  "localReceiptScope": "All prepared packages in this correction round; source fingerprints and backup matched before publication.",
+  "currentCatalogEvidence": "Latest ignored local read-only snapshot; sanitized comparison in artifacts/CR10/ocr-current-state.json when different from the audit checkpoint.",
+  "receiptVersionNote": "Receipt versions document this completed release. A receipt version may now be superseded by a later OCR round; currentVersionId identifies the latest catalog version."
+}

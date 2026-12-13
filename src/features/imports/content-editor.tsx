@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/reading-ui";
+import { readingNumber } from "@/features/reading/question-number";
 import {
   ActiveQuestion,
   StructuredContent,
@@ -480,7 +481,7 @@ export function ContentEditor({
               .filter((x) => x.part === (q?.part ?? part))
               .map((x) => (
                 <option value={x.id} key={x.id}>
-                  Câu {x.ordinal}
+                  Câu {readingNumber(x.ordinal)}
                 </option>
               ))}
           </select>
@@ -492,10 +493,10 @@ export function ContentEditor({
       {q && (
         <fieldset className="stack">
           <legend>
-            Câu {q.ordinal} · Part {q.part}
+            Câu {readingNumber(q.ordinal)} · Part {q.part}
           </legend>
           <label className="field">
-            Số thứ tự
+            Số thứ tự trong Reading (1–100)
             <input
               type="number"
               min={1}
@@ -882,7 +883,7 @@ export function ContentEditor({
                       .filter((x) => x.groupId === p.groupId && x.part === 6)
                       .map((x) => (
                         <option key={x.id} value={x.id}>
-                          Câu {x.ordinal}
+                          Câu {readingNumber(x.ordinal)}
                         </option>
                       ))}
                   </select>
@@ -1088,7 +1089,8 @@ export function ContentEditor({
       {preview && q && (
         <section className="card stack" aria-label="Xem trước nội dung">
           <h3>
-            Câu {q.ordinal} · {preview === "exam" ? "Làm bài" : "Chữa bài"}
+            Câu {readingNumber(q.ordinal)} ·{" "}
+            {preview === "exam" ? "Làm bài" : "Chữa bài"}
           </h3>
           {value.passages
             .filter((x) => x.groupId === q.groupId)

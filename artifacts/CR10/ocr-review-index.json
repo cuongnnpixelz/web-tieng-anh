@@ -1,0 +1,2632 @@
+{
+  "entries": [
+    {
+      "reviewId": "L000",
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "passageId": "p-131-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 15.03,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-01/p-131-1-p-131-1.clean.tsv",
+      "box": [
+        707,
+        261,
+        111,
+        31
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-01/p-131-1-p-131-1.jpg",
+      "sourceCropSha256": "0446dffc28ea7902029653a275f6ef2831c813f55c1625ea175cea707f2d62bf"
+    },
+    {
+      "reviewId": "L001",
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "passageId": "p-162-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 25.25,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-01/p-162-1-p-162-1.v3.tsv",
+      "box": [
+        165,
+        258,
+        180,
+        47
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-01/p-162-1-p-162-1.jpg",
+      "sourceCropSha256": "ccbe1bd37b20384795778fbf7df8cbf1ef46bdc62aeb536b0aa390466a6554b9"
+    },
+    {
+      "reviewId": "L002",
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 45.58,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-01/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        544,
+        346,
+        64,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-01/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "89d437bc4a83e78e7f93f0c5cb5429ab087bb9344657cb8985c018f53fe75a99"
+    },
+    {
+      "reviewId": "L003",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-135-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 31.17,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-135-1-p-135-1.clean.tsv",
+      "box": [
+        217,
+        624,
+        111,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-135-1-p-135-1.jpg",
+      "sourceCropSha256": "20c48ae504dfa6b008d157eac5290a0d27634789bd0ca3f670c84b30c0ddfe6c"
+    },
+    {
+      "reviewId": "L004",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-139-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 15.28,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-139-1-p-139-1.clean.tsv",
+      "box": [
+        208,
+        444,
+        92,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-139-1-p-139-1.jpg",
+      "sourceCropSha256": "304db2caf6d4af6cc31199e28e6322ffb1d95119fe0c2bcedc451c4bbb60913d"
+    },
+    {
+      "reviewId": "L005",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-139-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 4.83,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-139-1-p-139-1.clean.tsv",
+      "box": [
+        727,
+        444,
+        122,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-139-1-p-139-1.jpg",
+      "sourceCropSha256": "304db2caf6d4af6cc31199e28e6322ffb1d95119fe0c2bcedc451c4bbb60913d"
+    },
+    {
+      "reviewId": "L006",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-155-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.95,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-155-1-p-155-1.v3.tsv",
+      "box": [
+        982,
+        163,
+        115,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-155-1-p-155-1.jpg",
+      "sourceCropSha256": "341e6e5ffd370243c87fe6ebb5a50283c81fdaacf0fcc13eb939ea1298bac503"
+    },
+    {
+      "reviewId": "L007",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-155-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-155-1-p-155-1.v3.tsv",
+      "box": [
+        509,
+        566,
+        125,
+        31
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-155-1-p-155-1.jpg",
+      "sourceCropSha256": "341e6e5ffd370243c87fe6ebb5a50283c81fdaacf0fcc13eb939ea1298bac503"
+    },
+    {
+      "reviewId": "L008",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 43.58,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-176-1-p-176-1.v3.tsv",
+      "box": [
+        352,
+        617,
+        172,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "6e5807295986c7157d063d1b2d318d34ef90f6dcf865b582e0190b6fc667a427"
+    },
+    {
+      "reviewId": "L009",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 33.68,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-02/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        482,
+        294,
+        156,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "eb4c3c01535f08b765540f719bf92ed603be7bea73b25965dea38fc4dae8d09c"
+    },
+    {
+      "reviewId": "L010",
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-03/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        693,
+        1128,
+        40,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-03/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "c1246730302c25b8fa1a5c318496ddf3c19cb87c7fa5648e2b0a2ca5fc4078c8"
+    },
+    {
+      "reviewId": "L011",
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "passageId": "p-181-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 3.03,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-03/p-181-2-p-181-2.v3.tsv",
+      "box": [
+        855,
+        356,
+        140,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-03/p-181-2-p-181-2.jpg",
+      "sourceCropSha256": "542077a36b5f1536d6b7bce28de216bf4419463b47c53ee046144bbdb724cbf4"
+    },
+    {
+      "reviewId": "L012",
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 39.65,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-03/p-186-2-p-186-2.v3.tsv",
+      "box": [
+        381,
+        310,
+        247,
+        34
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-03/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "89da3fe3fcf1ec2e91ca98509bf765f291d22ea2079790e4e17ac60295004935"
+    },
+    {
+      "reviewId": "L013",
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "passageId": "p-191-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.57,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-03/p-191-1-p-191-1.v3.tsv",
+      "box": [
+        287,
+        446,
+        205,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-03/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "af969c7247624f7e1f38811e693d0505f4d916b9f94e2b88f70be7813c44d1f7"
+    },
+    {
+      "reviewId": "L014",
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "passageId": "p-196-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 32.12,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-03/p-196-3-p-196-3.v3.tsv",
+      "box": [
+        817,
+        432,
+        164,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-03/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "c236534d843c7ed5360d4c23ebf3cd1554b533fabad62ccc22b35975369027f8"
+    },
+    {
+      "reviewId": "L015",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 43.36,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        1268,
+        382,
+        69,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "e44423140a5f957f09d89ceed4afffbbbd5bb733affd1654306018850114c003"
+    },
+    {
+      "reviewId": "L016",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 53.13,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        840,
+        332,
+        116,
+        41
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "0443d474c337703c6c0b2fe2307dcefc481ce6fcb601f3d5d9f36f59938d69cb"
+    },
+    {
+      "reviewId": "L017",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 43.61,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        1170,
+        471,
+        131,
+        33
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "0443d474c337703c6c0b2fe2307dcefc481ce6fcb601f3d5d9f36f59938d69cb"
+    },
+    {
+      "reviewId": "L018",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 11.29,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        755,
+        594,
+        142,
+        33
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "0443d474c337703c6c0b2fe2307dcefc481ce6fcb601f3d5d9f36f59938d69cb"
+    },
+    {
+      "reviewId": "L019",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-181-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-181-2-p-181-2.v3.tsv",
+      "box": [
+        233,
+        451,
+        98,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-181-2-p-181-2.jpg",
+      "sourceCropSha256": "1249f6a3b2b7b16666c84802be8bd0d1c90b3be626185d9ecde7cae788ea92f1"
+    },
+    {
+      "reviewId": "L020",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-181-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.33,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-04/p-181-2-p-181-2.v3.tsv",
+      "box": [
+        833,
+        449,
+        203,
+        40
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-181-2-p-181-2.jpg",
+      "sourceCropSha256": "1249f6a3b2b7b16666c84802be8bd0d1c90b3be626185d9ecde7cae788ea92f1"
+    },
+    {
+      "reviewId": "L021",
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "passageId": "p-139-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 59.86,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-05/p-139-1-p-139-1.clean.tsv",
+      "box": [
+        573,
+        1011,
+        95,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-05/p-139-1-p-139-1.jpg",
+      "sourceCropSha256": "7ba3bc2a4b7fa2300259644a74095c5c552a29df6ddd42847225ecc8dfe3920a"
+    },
+    {
+      "reviewId": "L022",
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "passageId": "p-191-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 7.86,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-05/p-191-2-p-191-2.v3.tsv",
+      "box": [
+        265,
+        542,
+        64,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-05/p-191-2-p-191-2.jpg",
+      "sourceCropSha256": "e617e5f95b12a58bfff7397f1a6289ae45f6aecf61c84f0d98674efe755266a4"
+    },
+    {
+      "reviewId": "L023",
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 43.75,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-05/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        605,
+        36,
+        142,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-05/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "222cb52e95e5b099edae8fb3ec934a4fd91c737976ef4dc1ca23cec1817d6d02"
+    },
+    {
+      "reviewId": "L024",
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "passageId": "p-147-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 55.94,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-06/p-147-1-p-147-1.v3.tsv",
+      "box": [
+        812,
+        520,
+        91,
+        21
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-06/p-147-1-p-147-1.jpg",
+      "sourceCropSha256": "4812415195a5d835e2b2663baf679a819bb22b2854388afa52474f7fa96b0e59"
+    },
+    {
+      "reviewId": "L025",
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "passageId": "p-157-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 38.85,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-06/p-157-1-p-157-1.v3.tsv",
+      "box": [
+        832,
+        788,
+        65,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-06/p-157-1-p-157-1.jpg",
+      "sourceCropSha256": "c5616aca3ba92ac0cc3c0ae55e8a20aa0c645da7d7ec286c8a642651eb88e67d"
+    },
+    {
+      "reviewId": "L026",
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "passageId": "p-159-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 54.58,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-06/p-159-1-p-159-1.v3.tsv",
+      "box": [
+        393,
+        132,
+        209,
+        37
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-06/p-159-1-p-159-1.jpg",
+      "sourceCropSha256": "16df583c87b92bb1732a602bd8d7b2c90e529323c224f6c7a7d18d0f442a328b"
+    },
+    {
+      "reviewId": "L027",
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "passageId": "p-191-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-06/p-191-1-p-191-1.v6.tsv",
+      "box": [
+        948,
+        148,
+        102,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-06/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "8754544494faca92c6df9c93178f9c7faca3c7097f6686392d8d26907bee71e6"
+    },
+    {
+      "reviewId": "L028",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-155-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 59.92,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-07/p-155-1-p-155-1.v3.tsv",
+      "box": [
+        819,
+        43,
+        48,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-155-1-p-155-1.jpg",
+      "sourceCropSha256": "3a1e2a35a101d2ef5b860c06286a8d68f4950e2cb751ab92f580e6c82e061200"
+    },
+    {
+      "reviewId": "L029",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 51.84,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-07/p-186-2-p-186-2.tsv",
+      "box": [
+        436,
+        201,
+        78,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "f36e752cffeb4c48698113390c6585f489b6b411910d5ae0a875474b16b8fe52"
+    },
+    {
+      "reviewId": "L030",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-186-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 46.55,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-07/p-186-3-p-186-3.v3.tsv",
+      "box": [
+        475,
+        35,
+        302,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-186-3-p-186-3.jpg",
+      "sourceCropSha256": "071a06f9c2f4f499d3b515c2bedadf6ccc818bd43b6d0cbbb5a8acbc1b9cf46b"
+    },
+    {
+      "reviewId": "L031",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-186-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 35.8,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-07/p-186-3-p-186-3.tsv",
+      "box": [
+        393,
+        87,
+        107,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-186-3-p-186-3.jpg",
+      "sourceCropSha256": "071a06f9c2f4f499d3b515c2bedadf6ccc818bd43b6d0cbbb5a8acbc1b9cf46b"
+    },
+    {
+      "reviewId": "L032",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.71,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-07/p-196-1-p-196-1.v6.tsv",
+      "box": [
+        440,
+        228,
+        759,
+        35
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "425843356906a13615479a5b8cceb454597387b439ea752aa3c36e1f054f1b63"
+    },
+    {
+      "reviewId": "L033",
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "passageId": "p-135-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 13.47,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-08/p-135-1-p-135-1.clean.tsv",
+      "box": [
+        137,
+        682,
+        85,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-08/p-135-1-p-135-1.jpg",
+      "sourceCropSha256": "1d099c4276a2f91c657cd87868b215312fa356ef8566e28070cc500f7714a315"
+    },
+    {
+      "reviewId": "L034",
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "passageId": "p-168-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 39.08,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-08/p-168-1-p-168-1.v6.tsv",
+      "box": [
+        862,
+        421,
+        86,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-08/p-168-1-p-168-1.jpg",
+      "sourceCropSha256": "fac334340a7b2c0685692e02bb5939bbc68ce53a425f0c384dc88d4b2728a692"
+    },
+    {
+      "reviewId": "L035",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-143-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 9.16,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-143-1-p-143-1.clean.tsv",
+      "box": [
+        1221,
+        210,
+        161,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "0ee1821a1fa2e7c406ccfbd18f7d0a68a0d843309caba10b907f7a6bd6f6c0bf"
+    },
+    {
+      "reviewId": "L036",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-143-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 27.18,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-143-1-p-143-1.tsv",
+      "box": [
+        1309,
+        378,
+        121,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "0ee1821a1fa2e7c406ccfbd18f7d0a68a0d843309caba10b907f7a6bd6f6c0bf"
+    },
+    {
+      "reviewId": "L037",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-165-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-165-1-p-165-1.v6.tsv",
+      "box": [
+        429,
+        131,
+        60,
+        37
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-165-1-p-165-1.jpg",
+      "sourceCropSha256": "97d0f45a2f01a9bc4524bda04aa4f4b0d81a377c46f66eea5b41e04c31934f6e"
+    },
+    {
+      "reviewId": "L038",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 52.54,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        614,
+        577,
+        55,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "428b90cc6ebc18f73f5872422a21786b430ee30a5d916d362e6fdc1bc7d8028b"
+    },
+    {
+      "reviewId": "L039",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 56.82,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        703,
+        577,
+        89,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "428b90cc6ebc18f73f5872422a21786b430ee30a5d916d362e6fdc1bc7d8028b"
+    },
+    {
+      "reviewId": "L040",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 58.62,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        342,
+        749,
+        99,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "428b90cc6ebc18f73f5872422a21786b430ee30a5d916d362e6fdc1bc7d8028b"
+    },
+    {
+      "reviewId": "L041",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 45.12,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        661,
+        75,
+        145,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "70c61e7e0eb3ec8657b2bc8989d830cf5d9c86041a688a5016ab266e6816a4c6"
+    },
+    {
+      "reviewId": "L042",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 28.26,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-09/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        1172,
+        609,
+        27,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "82d9eeb81e46af961c7ae1f67bb19f39ab047a8ed4ef86b8858ea470a5cd145b"
+    },
+    {
+      "reviewId": "L043",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-135-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-135-1-p-135-1.clean.tsv",
+      "box": [
+        778,
+        487,
+        161,
+        31
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-135-1-p-135-1.jpg",
+      "sourceCropSha256": "3687b83876b54489b5ea86318916aa87058d001e19983be446bae735c57b846f"
+    },
+    {
+      "reviewId": "L044",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 36.01,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        930,
+        680,
+        29,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "c6cc408816894a57583a9a3a873ad376eacce5e19cb16fd9a868dd3c6e10bf30"
+    },
+    {
+      "reviewId": "L045",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-168-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 33.5,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-168-1-p-168-1.v3.tsv",
+      "box": [
+        695,
+        967,
+        39,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-168-1-p-168-1.jpg",
+      "sourceCropSha256": "7ed81c20ab0511b8fa11af81dd2cf94d40d49a57c6229f756cc73784ddae4995"
+    },
+    {
+      "reviewId": "L046",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 26.3,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-172-1-p-172-1.tsv",
+      "box": [
+        644,
+        90,
+        121,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "01ae7f3a796de837bcc1453b76198d7ca5b1909992cfc644671ab0b661a89c22"
+    },
+    {
+      "reviewId": "L047",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 21.95,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-176-1-p-176-1.v3.tsv",
+      "box": [
+        1217,
+        649,
+        98,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "d3f5056add05401871eab7df6e26b3cad79d4b76693c7b09b07b9954cfedb9ee"
+    },
+    {
+      "reviewId": "L048",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-181-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 24.92,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-181-2-p-181-2.tsv",
+      "box": [
+        640,
+        97,
+        121,
+        38
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-181-2-p-181-2.jpg",
+      "sourceCropSha256": "bc66adeb0c72ae45fce5acc67cff8ef7f29d27faea4782c1d53d88f474dc9906"
+    },
+    {
+      "reviewId": "L049",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-186-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 38.54,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-186-3-p-186-3.tsv",
+      "box": [
+        533,
+        36,
+        101,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-186-3-p-186-3.jpg",
+      "sourceCropSha256": "0c5083ab9530db47782f871fdf4ca84b70bac94daf92bf37909b096dcbf19970"
+    },
+    {
+      "reviewId": "L050",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 37.55,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        295,
+        292,
+        74,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "11f60c7d8a3ba6aedcbf0e8263f59a6307ea767e3cdde464540c254517500c32"
+    },
+    {
+      "reviewId": "L051",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        430,
+        616,
+        111,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "11f60c7d8a3ba6aedcbf0e8263f59a6307ea767e3cdde464540c254517500c32"
+    },
+    {
+      "reviewId": "L052",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 58.47,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-196-1-p-196-1.tsv",
+      "box": [
+        204,
+        493,
+        116,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "6d3d67329285e3a8eeeac15ef0a3757614d3f1c5836373738fb1e110b7aaf1c2"
+    },
+    {
+      "reviewId": "L053",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-196-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 38.25,
+      "tsv": ".local-run/text-all/ets-2023-reading-test-10/p-196-2-p-196-2.tsv",
+      "box": [
+        825,
+        156,
+        427,
+        46
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-196-2-p-196-2.jpg",
+      "sourceCropSha256": "0ab28a70e64d5eceeebee31f8fe02f9b746054bc4660bfb74558442606bbc222"
+    },
+    {
+      "reviewId": "L054",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-135-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 15.54,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-01/p-135-1-p-135-1.clean.tsv",
+      "box": [
+        1257,
+        553,
+        110,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-135-1-p-135-1.jpg",
+      "sourceCropSha256": "eb61f3361f03ba56178c6bb6313cfa18e784aef69867d958fa69fef9b7d7b82f"
+    },
+    {
+      "reviewId": "L055",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-161-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 36.69,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.tsv",
+      "box": [
+        603,
+        171,
+        138,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.jpg",
+      "sourceCropSha256": "3e7755f8f67be4ea5411ff5ae752619ede3b3ee4d4a578df38d6949311cd5ae1"
+    },
+    {
+      "reviewId": "L056",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.v3.tsv",
+      "box": [
+        508,
+        274,
+        143,
+        36
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "f2f94b39a6058819de5f457d0967c05de7c9cf7c9fe9d301883cc5d84e76ceca"
+    },
+    {
+      "reviewId": "L057",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 32.63,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.v3.tsv",
+      "box": [
+        272,
+        521,
+        123,
+        28
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "4e8ef2bacbb0e2e80485c2820a8df445812430e79217e263b9dad156978b51c5"
+    },
+    {
+      "reviewId": "L058",
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "passageId": "p-164-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 37.72,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-02/p-164-1-p-164-1.tsv",
+      "box": [
+        564,
+        122,
+        243,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-02/p-164-1-p-164-1.jpg",
+      "sourceCropSha256": "8395160b25fa2b641f1bc0153fead932ef912e7c39b17568642dc3ba00c1fa18"
+    },
+    {
+      "reviewId": "L059",
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "passageId": "p-168-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 48.64,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-02/p-168-1-p-168-1.v6.tsv",
+      "box": [
+        460,
+        721,
+        135,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-02/p-168-1-p-168-1.jpg",
+      "sourceCropSha256": "6b3e1578d7c02223fb33c888b55e471b2a90a3460d5f4e7be9ee00080860027f"
+    },
+    {
+      "reviewId": "L060",
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 44.71,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-02/p-176-1-p-176-1.v3.tsv",
+      "box": [
+        441,
+        429,
+        86,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-02/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "9e94b2dc1ca76fccc87adc0ed77b6e931159db5b5e2742fefed773433730c7d6"
+    },
+    {
+      "reviewId": "L061",
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-02/p-176-1-p-176-1.tsv",
+      "box": [
+        154,
+        270,
+        195,
+        54
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-02/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "9e94b2dc1ca76fccc87adc0ed77b6e931159db5b5e2742fefed773433730c7d6"
+    },
+    {
+      "reviewId": "L062",
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "passageId": "p-191-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-02/p-191-1-p-191-1.v6.tsv",
+      "box": [
+        519,
+        129,
+        123,
+        41
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-02/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "2fcb8d70e655a3f2ee161b73d1b8607364970dec6e76e82ba415fac58cf06b51"
+    },
+    {
+      "reviewId": "L063",
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "passageId": "p-131-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 30.69,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-03/p-131-1-p-131-1.clean.tsv",
+      "box": [
+        140,
+        804,
+        125,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-03/p-131-1-p-131-1.jpg",
+      "sourceCropSha256": "03ea9e932164e5c1609b12238133497d6dbf6566710281aaa730db02b0eaaf8d"
+    },
+    {
+      "reviewId": "L064",
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "passageId": "p-143-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 9.49,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-03/p-143-1-p-143-1.clean.tsv",
+      "box": [
+        589,
+        504,
+        170,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-03/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "c9d6ba14c5e21a3e4083abccfccb6f10fdaa9fe751ad7c2b141f57ff15bca532"
+    },
+    {
+      "reviewId": "L065",
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 40.19,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-03/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        808,
+        797,
+        142,
+        28
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-03/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "601aba7167685d7d979f724debe25aa4bf12a7475382fdee6e37a0ab04ed91a4"
+    },
+    {
+      "reviewId": "L066",
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "passageId": "p-161-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 53.28,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-03/p-161-1-p-161-1.v3.tsv",
+      "box": [
+        986,
+        771,
+        107,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-03/p-161-1-p-161-1.jpg",
+      "sourceCropSha256": "23e6cfa22e1c83a5d97d7ef950b29721969e47c1d0d2f0d85927e172e28b33a2"
+    },
+    {
+      "reviewId": "L067",
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "passageId": "p-191-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 46.81,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-03/p-191-1-p-191-1.tsv",
+      "box": [
+        671,
+        107,
+        103,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-03/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "1cca070c4f186e15808812ba12ef15bb360d432aa84a87d76b332fccf9d40e67"
+    },
+    {
+      "reviewId": "L068",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-151-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 55.35,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-151-1-p-151-1.tsv",
+      "box": [
+        1140,
+        965,
+        29,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-151-1-p-151-1.jpg",
+      "sourceCropSha256": "5c788aed21b07398e1e3c864697a1c95c70c5591d24af872616dfcf2f7abf9cc"
+    },
+    {
+      "reviewId": "L069",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-168-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 53.95,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-168-1-p-168-1.v3.tsv",
+      "box": [
+        855,
+        347,
+        71,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-168-1-p-168-1.jpg",
+      "sourceCropSha256": "647a4f59e08310226bbf447bff329f35db6fcc44142228bc68d3d73aa6ca1eea"
+    },
+    {
+      "reviewId": "L070",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.79,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-176-1-p-176-1.v3.tsv",
+      "box": [
+        748,
+        111,
+        316,
+        31
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "c5d6eb1136bf5efae5ddd8923abc7574523a382dc9b7e17244ec3e0fdb58e628"
+    },
+    {
+      "reviewId": "L071",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 51.25,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        837,
+        193,
+        219,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "45265469df91dca38bf99658ff96f4f516b7f7921f9adfc65324c8567586317b"
+    },
+    {
+      "reviewId": "L072",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 43.9,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-196-1-p-196-1.v3.tsv",
+      "box": [
+        1312,
+        648,
+        96,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "a5938bb1ba6f4fa35e49c6828ea07cd3258421abf767b662ba21a70a1c2028fa"
+    },
+    {
+      "reviewId": "L073",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-196-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 23.47,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-196-2-p-196-2.v3.tsv",
+      "box": [
+        929,
+        589,
+        82,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-196-2-p-196-2.jpg",
+      "sourceCropSha256": "a37facb0da2eb4527eecad829716aae5efdcaaeb0461c01185c2e8fbb469e207"
+    },
+    {
+      "reviewId": "L074",
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "passageId": "p-196-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 23.47,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-04/p-196-2-p-196-2.v3.tsv",
+      "box": [
+        1039,
+        588,
+        90,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-04/p-196-2-p-196-2.jpg",
+      "sourceCropSha256": "a37facb0da2eb4527eecad829716aae5efdcaaeb0461c01185c2e8fbb469e207"
+    },
+    {
+      "reviewId": "L075",
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 28.46,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-05/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        384,
+        454,
+        81,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-05/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "a0a1dfd45186eb11fa2a94111a8446b7ced455d1b1e0d07c6fef373dd5199b50"
+    },
+    {
+      "reviewId": "L076",
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 44.26,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-05/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        518,
+        450,
+        145,
+        33
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-05/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "a0a1dfd45186eb11fa2a94111a8446b7ced455d1b1e0d07c6fef373dd5199b50"
+    },
+    {
+      "reviewId": "L077",
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-05/p-186-2-p-186-2.tsv",
+      "box": [
+        146,
+        282,
+        195,
+        54
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-05/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "bef36e50b3ecc04c9da60beeb0959cc636b28e1e3f467113434cbedf8aa3d99c"
+    },
+    {
+      "reviewId": "L078",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-149-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 44.65,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-149-1-p-149-1.tsv",
+      "box": [
+        424,
+        110,
+        396,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-149-1-p-149-1.jpg",
+      "sourceCropSha256": "cd1312c83b200c7a92d9cf771f031ce245a71e4c4a8aa6d1603f10a138d9646a"
+    },
+    {
+      "reviewId": "L079",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 37.96,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        342,
+        556,
+        82,
+        33
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "7fed80e2a4ab5bb293b4d9369f3c576a448b779a2d81b0ca1603bb8c36c17cac"
+    },
+    {
+      "reviewId": "L080",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-156-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 54.74,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-156-1-p-156-1.v3.tsv",
+      "box": [
+        375,
+        307,
+        104,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-156-1-p-156-1.jpg",
+      "sourceCropSha256": "9fdb343f09dcecd103ca47ffcbaa4fb5c5ef177d9182ad94b3d5bc3f5a9270ae"
+    },
+    {
+      "reviewId": "L081",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-156-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 4.25,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-156-1-p-156-1.v3.tsv",
+      "box": [
+        905,
+        122,
+        75,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-156-1-p-156-1.jpg",
+      "sourceCropSha256": "9fdb343f09dcecd103ca47ffcbaa4fb5c5ef177d9182ad94b3d5bc3f5a9270ae"
+    },
+    {
+      "reviewId": "L082",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.8,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        629,
+        1231,
+        79,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "dabb2e57f36bce430bc238abdc58c4fc6eba6d0d6c888a734996f50c64f31835"
+    },
+    {
+      "reviewId": "L083",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 55.84,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-176-2-p-176-2.v3.tsv",
+      "box": [
+        586,
+        92,
+        221,
+        44
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "bad773fa25d83bc41f5816ba1fa7c1c5fc5aeba282755e848bf88ddcd168236f"
+    },
+    {
+      "reviewId": "L084",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-186-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 39.97,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-186-1-p-186-1.v3.tsv",
+      "box": [
+        890,
+        621,
+        128,
+        33
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "3ba58109317ade015e795c6760940f9f42d1a1fa905866708b26fecbdacf303f"
+    },
+    {
+      "reviewId": "L085",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-191-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 44.65,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-191-2-p-191-2.v6.tsv",
+      "box": [
+        619,
+        66,
+        172,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-191-2-p-191-2.jpg",
+      "sourceCropSha256": "796861f8893cbdfdac787cf98c43dada0f03893ee08a37acc71cd388bacaf2af"
+    },
+    {
+      "reviewId": "L086",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-196-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 55.5,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-196-2-p-196-2.v6.tsv",
+      "box": [
+        612,
+        99,
+        255,
+        46
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-196-2-p-196-2.jpg",
+      "sourceCropSha256": "2640b90b47ff96ef8d423d8d2188a054dbb1f74e0c238e5517d034e10163ff51"
+    },
+    {
+      "reviewId": "L087",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-196-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 4.57,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-06/p-196-3-p-196-3.v3.tsv",
+      "box": [
+        225,
+        737,
+        80,
+        29
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "81f9ebdc061b1aca8c2f994a98e414c1bd1e42479a75dd543ac6c8c964b314e5"
+    },
+    {
+      "reviewId": "L088",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 41.86,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        447,
+        82,
+        93,
+        51
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "8862a4a86118bc7abd05158ff9e04c18edcd4d87a0dd1af6b72325c18a9cfa8b"
+    },
+    {
+      "reviewId": "L089",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-161-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 47.49,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-161-1-p-161-1.v3.tsv",
+      "box": [
+        740,
+        188,
+        150,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-161-1-p-161-1.jpg",
+      "sourceCropSha256": "82530261634ccbd91f6a0e26404119f128f3b6619c6d376f62271b5ca282863f"
+    },
+    {
+      "reviewId": "L090",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-176-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 45.89,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-176-1-p-176-1.v3.tsv",
+      "box": [
+        886,
+        522,
+        89,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-176-1-p-176-1.jpg",
+      "sourceCropSha256": "c9e6d28bea5ee276189a4b15bd9c2ec8b50775df6347d123c81d920941218bc4"
+    },
+    {
+      "reviewId": "L091",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-176-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 41.48,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-176-2-p-176-2.tsv",
+      "box": [
+        418,
+        56,
+        214,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-176-2-p-176-2.jpg",
+      "sourceCropSha256": "b939cddff76708e62f78684fc4cefd4d5713960822ebe9196b173edf5dc8ea84"
+    },
+    {
+      "reviewId": "L092",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 58.6,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-186-2-p-186-2.v3.tsv",
+      "box": [
+        319,
+        101,
+        96,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "489a05e9bc7c8f2b36b1ccccf19a1a6a61dc8b6a4eedf5a9bd71cbe393f514d1"
+    },
+    {
+      "reviewId": "L093",
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "passageId": "p-196-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 39.86,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-07/p-196-3-p-196-3.tsv",
+      "box": [
+        610,
+        68,
+        104,
+        38
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-07/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "cac954ee2eb9cc1de1a92fb04e48c04af78aaf9c83b6d7a0f2eaeb5be31f6885"
+    },
+    {
+      "reviewId": "L094",
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "passageId": "p-143-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.76,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-08/p-143-1-p-143-1.clean.tsv",
+      "box": [
+        1047,
+        231,
+        87,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-08/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "730734d716646ffbbc8ad4c95408a3dc9cac11f57d7578a52c9ba4f4775b283a"
+    },
+    {
+      "reviewId": "L095",
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 50.09,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-08/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        497,
+        590,
+        35,
+        25
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-08/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "4789b338f6d2d46c41b35d8026c9434a9077026a5e50d5f2dda94516a0d78cd7"
+    },
+    {
+      "reviewId": "L096",
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "passageId": "p-196-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 55.33,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-08/p-196-3-p-196-3.v3.tsv",
+      "box": [
+        639,
+        412,
+        148,
+        26
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-08/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "1f3aab2d61bf87bfe374262f8f1241a158cb50c562e7fbded08d2988241fb993"
+    },
+    {
+      "reviewId": "L097",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-151-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 54.4,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-09/p-151-1-p-151-1.v3.tsv",
+      "box": [
+        412,
+        270,
+        41,
+        19
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-151-1-p-151-1.jpg",
+      "sourceCropSha256": "01310fa2308bcf14bb0e1f35d2d451a5269b45487c8de185173b9edc865f141b"
+    },
+    {
+      "reviewId": "L098",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-151-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 51.94,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-09/p-151-1-p-151-1.v3.tsv",
+      "box": [
+        791,
+        1069,
+        97,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-151-1-p-151-1.jpg",
+      "sourceCropSha256": "01310fa2308bcf14bb0e1f35d2d451a5269b45487c8de185173b9edc865f141b"
+    },
+    {
+      "reviewId": "L099",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-09/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        835,
+        351,
+        158,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "bd2848a54d6873b532f803810f4494f48fc8b1a7bc8deecde21e9c55098048fd"
+    },
+    {
+      "reviewId": "L100",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-181-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-09/p-181-2-p-181-2.tsv",
+      "box": [
+        184,
+        266,
+        184,
+        51
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-181-2-p-181-2.jpg",
+      "sourceCropSha256": "f26ede59dbf62e6df81733917bb9ffe0f35159790b7efaa3a356c1a62b5853d0"
+    },
+    {
+      "reviewId": "L101",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-196-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 46.58,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-09/p-196-3-p-196-3.tsv",
+      "box": [
+        796,
+        142,
+        319,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "1c59d8cc23a6475ab71067398a96221539c468233c7a6c595d8e549042972fad"
+    },
+    {
+      "reviewId": "L102",
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "passageId": "p-149-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 5.3,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-10/p-149-1-p-149-1.v3.tsv",
+      "box": [
+        965,
+        1088,
+        33,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-10/p-149-1-p-149-1.jpg",
+      "sourceCropSha256": "b8f39f3d2eac47ca9b4f8ab8cba7d613439406fc01f047ffc26f68bf5e55f2db"
+    },
+    {
+      "reviewId": "L103",
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "passageId": "p-191-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 53.53,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-10/p-191-1-p-191-1.v3.tsv",
+      "box": [
+        648,
+        119,
+        122,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-10/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "f95366093d07a36d4f3aae28fca107831e28c23c545b060c7960b59be7737d04"
+    },
+    {
+      "reviewId": "L104",
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "passageId": "p-191-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 40.97,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-10/p-191-2-p-191-2.v3.tsv",
+      "box": [
+        634,
+        123,
+        123,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-10/p-191-2-p-191-2.jpg",
+      "sourceCropSha256": "9b5b400baf46f9cb85871f23f8e06475fe7e1fcc0eab6dd35fc78aacfade84ca"
+    },
+    {
+      "reviewId": "L105",
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.62,
+      "tsv": ".local-run/text-all/ets-2024-reading-test-10/p-196-1-p-196-1.v3.tsv",
+      "box": [
+        964,
+        842,
+        90,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-10/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "9af0daf7439610b966404fc620e3d8c6ed07eb304280b02013b9a8247230f7cd"
+    },
+    {
+      "reviewId": "L106",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-135-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 59.97,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-135-1-p-135-1.clean.tsv",
+      "box": [
+        1330,
+        258,
+        112,
+        32
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-135-1-p-135-1.jpg",
+      "sourceCropSha256": "9c8b93a5ef4e1cc3d8216f4dfa294f8a74fb217db596726bacb90f35953a3394"
+    },
+    {
+      "reviewId": "L107",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-147-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 34.67,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-147-1-p-147-1.v3.tsv",
+      "box": [
+        313,
+        211,
+        145,
+        58
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-147-1-p-147-1.jpg",
+      "sourceCropSha256": "fe3b2119ff48693c669d9885c5eeff5eb5fa768ef611a56ba2ae90e98ee82d17"
+    },
+    {
+      "reviewId": "L108",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-151-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-151-1-p-151-1.v3.tsv",
+      "box": [
+        1040,
+        526,
+        77,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-151-1-p-151-1.jpg",
+      "sourceCropSha256": "c65323f7f6d94b8f87cf8be2fe34209f27d4f5c71c12457569eca4577580125f"
+    },
+    {
+      "reviewId": "L109",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-156-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 54.54,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-156-1-p-156-1.v3.tsv",
+      "box": [
+        329,
+        396,
+        85,
+        36
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-156-1-p-156-1.jpg",
+      "sourceCropSha256": "611302eb99124e9eb0dc1a9b99e3ca93259b2b4b081cd3a164d950fe30b6524f"
+    },
+    {
+      "reviewId": "L110",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-181-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 56.46,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-181-1-p-181-1.tsv",
+      "box": [
+        519,
+        724,
+        92,
+        22
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-181-1-p-181-1.jpg",
+      "sourceCropSha256": "60b47f026967666d34e8859677489a1bfff704f2c0f084a78b002f2594e89f4e"
+    },
+    {
+      "reviewId": "L111",
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "passageId": "p-186-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 57.02,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-01/p-186-1-p-186-1.v6.tsv",
+      "box": [
+        588,
+        143,
+        64,
+        34
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "c2b1c81f7d992b9b070ba6cd0c69a25553f033019621ad19b2effa5b7e46fe84"
+    },
+    {
+      "reviewId": "L112",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-131-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 52.91,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-131-1-p-131-1.clean.tsv",
+      "box": [
+        599,
+        177,
+        67,
+        28
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-131-1-p-131-1.jpg",
+      "sourceCropSha256": "ad10a5b8ddd8172cd5c7019663a16a395c61a455595fb25164b865f16fffa7bc"
+    },
+    {
+      "reviewId": "L113",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-143-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 17.54,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-143-1-p-143-1.clean.tsv",
+      "box": [
+        895,
+        596,
+        72,
+        30
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "9a7b4ed1145c1e24ec5dec705fee2667a638a2abf209770b686043d21d8fe833"
+    },
+    {
+      "reviewId": "L114",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 44.9,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        1002,
+        239,
+        82,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "1e6d2d9b57f47eac9946eb8644ec277cd2a3469de05314978012791cb6a9091d"
+    },
+    {
+      "reviewId": "L115",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 59.29,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-172-1-p-172-1.v3.tsv",
+      "box": [
+        502,
+        404,
+        77,
+        28
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "0972507aa6f0da86b69574dc0b0b66847e8d07ab9303c37265dd50bd6b77a1a8"
+    },
+    {
+      "reviewId": "L116",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-186-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 47.32,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-186-1-p-186-1.v6.tsv",
+      "box": [
+        167,
+        197,
+        185,
+        41
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "e18af47a4f32275d31ae611ec05ae0f40281da2ddad2498e0b67396c11bafeb9"
+    },
+    {
+      "reviewId": "L117",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-191-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 57.02,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-191-2-p-191-2.v3.tsv",
+      "box": [
+        213,
+        588,
+        88,
+        27
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-191-2-p-191-2.jpg",
+      "sourceCropSha256": "2c30de0b2bc8bd37cccef066d2b4abe246570b2735e7270c1c11d5aa82e2870d"
+    },
+    {
+      "reviewId": "L118",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-191-3",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 0.0,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-191-3-p-191-3.v3.tsv",
+      "box": [
+        367,
+        188,
+        73,
+        31
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "d8444cffac274c3561055e8b092cacf9cca61f76bf0fe649c4401d13b0804eac"
+    },
+    {
+      "reviewId": "L119",
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "passageId": "p-196-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 12.27,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-02/p-196-1-p-196-1.v3.tsv",
+      "box": [
+        977,
+        686,
+        110,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-02/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "f99515602c835810c8eb884b5e3aaf871d3b59c1e070babc0cbe36584cf385e3"
+    },
+    {
+      "reviewId": "L120",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-139-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 45.13,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-139-1-p-139-1.clean.tsv",
+      "box": [
+        1192,
+        536,
+        151,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-139-1-p-139-1.jpg",
+      "sourceCropSha256": "b2d21a3622f0e5dc23007fc5a68aad9f0cfc116dcd7313c3c4e9bca43a29a6ea"
+    },
+    {
+      "reviewId": "L121",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-151-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 47.76,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-151-1-p-151-1.v3.tsv",
+      "box": [
+        501,
+        1251,
+        78,
+        21
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-151-1-p-151-1.jpg",
+      "sourceCropSha256": "0714a8a3991d4e43247fad0aba30192ee1dc05e334dff7c646fdcf59c7a85f06"
+    },
+    {
+      "reviewId": "L122",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 16.36,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        605,
+        818,
+        81,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "ffae63760234623fd6705b5b7c339aa57b0c7a5c4ec52311e6d95281ffafc7ff"
+    },
+    {
+      "reviewId": "L123",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-153-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 38.32,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-153-1-p-153-1.v3.tsv",
+      "box": [
+        1342,
+        410,
+        62,
+        24
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-153-1-p-153-1.jpg",
+      "sourceCropSha256": "ffae63760234623fd6705b5b7c339aa57b0c7a5c4ec52311e6d95281ffafc7ff"
+    },
+    {
+      "reviewId": "L124",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-172-1",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 45.04,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-172-1-p-172-1.tsv",
+      "box": [
+        828,
+        168,
+        66,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-172-1-p-172-1.jpg",
+      "sourceCropSha256": "f08829477cff9301efc1f28c6f9466528f9eacefefe14d19633db83278b17709"
+    },
+    {
+      "reviewId": "L125",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-186-2",
+      "code": "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS",
+      "severity": "source_review",
+      "confidence": 9.18,
+      "tsv": ".local-run/text-all/ets-2025-reading-test-03/p-186-2-p-186-2.v3.tsv",
+      "box": [
+        265,
+        201,
+        76,
+        23
+      ],
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-186-2-p-186-2.jpg",
+      "sourceCropSha256": "b5f4d3e6486fb5992e7d1a6cc0a9802c9e0ce3e113e0b588a966123f47775409"
+    },
+    {
+      "reviewId": "N000",
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "passageId": "p-186-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
+      "removedTokens": 9,
+      "addedTokens": 11,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-01/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "f5ed53f2c63f6ba7982ce75a4138980a1c3a35304fa78addf9bfceda7baa5a29"
+    },
+    {
+      "reviewId": "N001",
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "passageId": "p-191-3",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
+      "removedTokens": 2,
+      "addedTokens": 4,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 4,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-02/p-191-3-p-191-3.jpg",
+      "sourceCropSha256": "eb4c3c01535f08b765540f719bf92ed603be7bea73b25965dea38fc4dae8d09c"
+    },
+    {
+      "reviewId": "N002",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-181-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
+      "removedTokens": 6,
+      "addedTokens": 9,
+      "removedNumericTokens": 0,
+      "addedNumericTokens": 2,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-181-1-p-181-1.jpg",
+      "sourceCropSha256": "c61bb5cedeb6a464179949c18d60acdcc743a7f2d9fdd1506a60839e83de9d0c"
+    },
+    {
+      "reviewId": "N003",
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "passageId": "p-196-3",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
+      "removedTokens": 4,
+      "addedTokens": 9,
+      "removedNumericTokens": 3,
+      "addedNumericTokens": 4,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-04/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "5b4d240547d42f61ab307042380f507d2a1ba4608e426f0101fe3af0e5962807"
+    },
+    {
+      "reviewId": "N004",
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "passageId": "p-186-3",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
+      "removedTokens": 2,
+      "addedTokens": 4,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 2,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-05/p-186-3-p-186-3.jpg",
+      "sourceCropSha256": "fab4b6d5ff763b211a4257c8767ed5903a1681f64e9ebc3fff161aaf0c4bf416"
+    },
+    {
+      "reviewId": "N005",
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "passageId": "p-157-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
+      "removedTokens": 6,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-06/p-157-1-p-157-1.jpg",
+      "sourceCropSha256": "c5616aca3ba92ac0cc3c0ae55e8a20aa0c645da7d7ec286c8a642651eb88e67d"
+    },
+    {
+      "reviewId": "N006",
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "passageId": "p-147-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
+      "removedTokens": 6,
+      "addedTokens": 3,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 2,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-07/p-147-1-p-147-1.jpg",
+      "sourceCropSha256": "e892a8c0473cc5ac97329bd53ac0f15140390d75205b78dc572b9dfe0a8a1dba"
+    },
+    {
+      "reviewId": "N007",
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "passageId": "p-164-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
+      "removedTokens": 9,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-08/p-164-1-p-164-1.jpg",
+      "sourceCropSha256": "6992b49a7162e2f18611b3789808e54e1c5f161a5067790ffbacce23b373bd4e"
+    },
+    {
+      "reviewId": "N008",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-147-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
+      "removedTokens": 1,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-147-1-p-147-1.jpg",
+      "sourceCropSha256": "24461587137b53e42a247881e939ba02de8d0c7c284c49548ded5e5ad224bbb7"
+    },
+    {
+      "reviewId": "N009",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-155-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
+      "removedTokens": 1,
+      "addedTokens": 2,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-155-1-p-155-1.jpg",
+      "sourceCropSha256": "60289c59d083de1cdd90556731c7396f0611cb96e9c5014df9123226ef1ee370"
+    },
+    {
+      "reviewId": "N010",
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "passageId": "p-196-3",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
+      "removedTokens": 3,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-09/p-196-3-p-196-3.jpg",
+      "sourceCropSha256": "45b0957cb603f78091cfe3170a25d819c3c73dc896e6a7b791c59665509f16ac"
+    },
+    {
+      "reviewId": "N011",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-181-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
+      "removedTokens": 3,
+      "addedTokens": 1,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-181-1-p-181-1.jpg",
+      "sourceCropSha256": "4562b47a969aebe64922c64c15f2b960f388dd1cc94cb985bb245c95e7ee7d11"
+    },
+    {
+      "reviewId": "N012",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-191-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
+      "removedTokens": 7,
+      "addedTokens": 1,
+      "removedNumericTokens": 0,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "1af904f53d16ed9d12a05f82a3c2b9bf28c11030ebb59c71877a285843293b1c"
+    },
+    {
+      "reviewId": "N013",
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "passageId": "p-196-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
+      "removedTokens": 1,
+      "addedTokens": 1,
+      "removedNumericTokens": 0,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2023-reading-test-10/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "6d3d67329285e3a8eeeac15ef0a3757614d3f1c5836373738fb1e110b7aaf1c2"
+    },
+    {
+      "reviewId": "N014",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-143-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
+      "removedTokens": 7,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-143-1-p-143-1.jpg",
+      "sourceCropSha256": "a424a20df55b595b3f26b44bf66be36e50ec27d7810a5a78663cffbed021bf1b"
+    },
+    {
+      "reviewId": "N015",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-149-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
+      "removedTokens": 11,
+      "addedTokens": 43,
+      "removedNumericTokens": 9,
+      "addedNumericTokens": 19,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-149-1-p-149-1.jpg",
+      "sourceCropSha256": "f53da0a3bb2740b3a67924864baf5da4afe3ce9a21a2e2b9681ed85d21dbbfe8"
+    },
+    {
+      "reviewId": "N016",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-191-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
+      "removedTokens": 2,
+      "addedTokens": 3,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-191-1-p-191-1.jpg",
+      "sourceCropSha256": "09e47869ec988d740d975ec68a7a5cd28b73172d65561fe2bce48ad55c8fde95"
+    },
+    {
+      "reviewId": "N017",
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "passageId": "p-196-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
+      "removedTokens": 1,
+      "addedTokens": 1,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.jpg",
+      "sourceCropSha256": "4e8ef2bacbb0e2e80485c2820a8df445812430e79217e263b9dad156978b51c5"
+    },
+    {
+      "reviewId": "N018",
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "passageId": "p-181-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
+      "removedTokens": 4,
+      "addedTokens": 7,
+      "removedNumericTokens": 0,
+      "addedNumericTokens": 4,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-05/p-181-1-p-181-1.jpg",
+      "sourceCropSha256": "df26585dddcb8bdd38ac0699d9b8e8391f19a86f3dde17f366f86db54b63f5a1"
+    },
+    {
+      "reviewId": "N019",
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "passageId": "p-186-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
+      "removedTokens": 1,
+      "addedTokens": 2,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 2,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-05/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "57b27fe3f0709db7124cfb4aa0d84391f7601e70659ebf0b8f716f48c10d7aa0"
+    },
+    {
+      "reviewId": "N020",
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "passageId": "p-159-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
+      "removedTokens": 3,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-06/p-159-1-p-159-1.jpg",
+      "sourceCropSha256": "91724633167c06c6ee6f18f1dc6b9c363b0fe39f0991ed00df1fa8aa0f27619a"
+    },
+    {
+      "reviewId": "N021",
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "passageId": "p-164-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
+      "removedTokens": 10,
+      "addedTokens": 0,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 0,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-09/p-164-1-p-164-1.jpg",
+      "sourceCropSha256": "a60e0cd72d08687ad2cdce0e60ee4d9ee1307e1715dfadbc7131c69a69b73d65"
+    },
+    {
+      "reviewId": "N022",
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "passageId": "p-186-1",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
+      "removedTokens": 2,
+      "addedTokens": 1,
+      "removedNumericTokens": 0,
+      "addedNumericTokens": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-10/p-186-1-p-186-1.jpg",
+      "sourceCropSha256": "4d5eda6957307d8516b63590ac57a778003c0c3048c3f02f39c4c8a70a44f06a"
+    },
+    {
+      "reviewId": "N023",
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "passageId": "p-186-3",
+      "code": "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR",
+      "severity": "source_review",
+      "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
+      "removedTokens": 8,
+      "addedTokens": 3,
+      "removedNumericTokens": 1,
+      "addedNumericTokens": 2,
+      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-03/p-186-3-p-186-3.jpg",
+      "sourceCropSha256": "a62ed38d88d09f0889af2a9417c3cdf075596955f510a65f35ecc111a0c5e57a"
+    }
+  ]
+}

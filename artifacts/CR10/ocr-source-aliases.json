@@ -1,0 +1,1051 @@
+{
+  "format": "cr10-source-alias-v1",
+  "sourceTest": "test-1-rc",
+  "sourceVersion": "2be263eb-b0ea-4773-89f9-c678421dcb5e",
+  "mappedTest": "ets-2024-reading-test-01",
+  "mappedVersion": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+  "sourceStatus": "LOCAL_SOURCE_IDENTITY_RECOVERED",
+  "pdf": ".local-run/import-2024/test-1.pdf",
+  "pdfSha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020",
+  "evidence": {
+    "questionsInSameOrderAndPart": 100,
+    "matchingOptionBodiesIgnoringCaseAndPunctuation": 400,
+    "matchingAnswerKeys": 100,
+    "matchingNonPart6Prompts": 83,
+    "nonPart6PromptsCompared": 84,
+    "promptDifferences": [
+      {
+        "legacyQuestionId": "q167",
+        "mappedQuestionId": "q-167",
+        "ordinal": 67
+      }
+    ],
+    "passagesMapped": 27,
+    "minimumPassageWordSetSimilarity": 0.91011
+  },
+  "mappings": [
+    {
+      "passageId": "p6-1",
+      "mappedPassageId": "p-131-1",
+      "groupFirstOrdinal": 31,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-131-1-p-131-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-131-1-p-131-1.clean.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-131-1-p-131-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p6-2",
+      "mappedPassageId": "p-135-1",
+      "groupFirstOrdinal": 35,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-135-1-p-135-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-135-1-p-135-1.clean.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-135-1-p-135-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p6-3",
+      "mappedPassageId": "p-139-1",
+      "groupFirstOrdinal": 39,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-139-1-p-139-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-139-1-p-139-1.clean.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-139-1-p-139-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p6-4",
+      "mappedPassageId": "p-143-1",
+      "groupFirstOrdinal": 43,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-143-1-p-143-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-143-1-p-143-1.clean.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-143-1-p-143-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-1",
+      "mappedPassageId": "p-147-1",
+      "groupFirstOrdinal": 47,
+      "order": 1,
+      "wordSetSimilarity": 0.95313,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-147-1-p-147-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-147-1-p-147-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-147-1-p-147-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-147-1-p-147-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-10",
+      "mappedPassageId": "p-172-1",
+      "groupFirstOrdinal": 72,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-172-1-p-172-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-172-1-p-172-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-172-1-p-172-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-172-1-p-172-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-11a",
+      "mappedPassageId": "p-176-1",
+      "groupFirstOrdinal": 76,
+      "order": 1,
+      "wordSetSimilarity": 0.99123,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-176-1-p-176-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-1-p-176-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-1-p-176-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-1-p-176-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-11b",
+      "mappedPassageId": "p-176-2",
+      "groupFirstOrdinal": 76,
+      "order": 2,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-176-2-p-176-2.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-2-p-176-2.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-2-p-176-2.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-176-2-p-176-2.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-12a",
+      "mappedPassageId": "p-181-1",
+      "groupFirstOrdinal": 81,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-181-1-p-181-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-1-p-181-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-1-p-181-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-1-p-181-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-12b",
+      "mappedPassageId": "p-181-2",
+      "groupFirstOrdinal": 81,
+      "order": 2,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-181-2-p-181-2.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-2-p-181-2.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-2-p-181-2.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-181-2-p-181-2.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-13a",
+      "mappedPassageId": "p-186-1",
+      "groupFirstOrdinal": 86,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-186-1-p-186-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-1-p-186-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-1-p-186-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-1-p-186-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-13b",
+      "mappedPassageId": "p-186-2",
+      "groupFirstOrdinal": 86,
+      "order": 2,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-2-p-186-2.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-13c",
+      "mappedPassageId": "p-186-3",
+      "groupFirstOrdinal": 86,
+      "order": 3,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-186-3-p-186-3.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-3-p-186-3.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-3-p-186-3.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-186-3-p-186-3.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-14a",
+      "mappedPassageId": "p-191-1",
+      "groupFirstOrdinal": 91,
+      "order": 1,
+      "wordSetSimilarity": 0.98851,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-191-1-p-191-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-1-p-191-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-1-p-191-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-1-p-191-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-14b",
+      "mappedPassageId": "p-191-2",
+      "groupFirstOrdinal": 91,
+      "order": 2,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-191-2-p-191-2.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-2-p-191-2.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-2-p-191-2.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-2-p-191-2.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-14c",
+      "mappedPassageId": "p-191-3",
+      "groupFirstOrdinal": 91,
+      "order": 3,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-191-3-p-191-3.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-3-p-191-3.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-3-p-191-3.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-191-3-p-191-3.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-15a",
+      "mappedPassageId": "p-196-1",
+      "groupFirstOrdinal": 96,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-1-p-196-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-15b",
+      "mappedPassageId": "p-196-2",
+      "groupFirstOrdinal": 96,
+      "order": 2,
+      "wordSetSimilarity": 0.91011,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-196-2-p-196-2.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-2-p-196-2.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-2-p-196-2.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-2-p-196-2.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-15c",
+      "mappedPassageId": "p-196-3",
+      "groupFirstOrdinal": 96,
+      "order": 3,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-196-3-p-196-3.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-3-p-196-3.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-3-p-196-3.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-196-3-p-196-3.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-2",
+      "mappedPassageId": "p-149-1",
+      "groupFirstOrdinal": 49,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-149-1-p-149-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-149-1-p-149-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-149-1-p-149-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-149-1-p-149-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-3",
+      "mappedPassageId": "p-151-1",
+      "groupFirstOrdinal": 51,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-151-1-p-151-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-151-1-p-151-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-151-1-p-151-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-151-1-p-151-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-4",
+      "mappedPassageId": "p-153-1",
+      "groupFirstOrdinal": 53,
+      "order": 1,
+      "wordSetSimilarity": 0.95745,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-153-1-p-153-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-153-1-p-153-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-153-1-p-153-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-153-1-p-153-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-5",
+      "mappedPassageId": "p-155-1",
+      "groupFirstOrdinal": 55,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-155-1-p-155-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-155-1-p-155-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-155-1-p-155-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-155-1-p-155-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-6",
+      "mappedPassageId": "p-158-1",
+      "groupFirstOrdinal": 58,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-158-1-p-158-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-158-1-p-158-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-158-1-p-158-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-158-1-p-158-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-7",
+      "mappedPassageId": "p-161-1",
+      "groupFirstOrdinal": 61,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-161-1-p-161-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-8",
+      "mappedPassageId": "p-165-1",
+      "groupFirstOrdinal": 65,
+      "order": 1,
+      "wordSetSimilarity": 0.98701,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-165-1-p-165-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-165-1-p-165-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-165-1-p-165-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-165-1-p-165-1.tsv"
+      ]
+    },
+    {
+      "passageId": "p7-9",
+      "mappedPassageId": "p-168-1",
+      "groupFirstOrdinal": 68,
+      "order": 1,
+      "wordSetSimilarity": 1,
+      "sourceCrop": ".local-run/text-all/ets-2024-reading-test-01/p-168-1-p-168-1.jpg",
+      "tsv": [
+        ".local-run/text-all/ets-2024-reading-test-01/p-168-1-p-168-1.v3.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-168-1-p-168-1.v6.tsv",
+        ".local-run/text-all/ets-2024-reading-test-01/p-168-1-p-168-1.tsv"
+      ]
+    }
+  ],
+  "limitation": "Legacy original upload file is not retained. Local ETS 2024 Test 01 PDF supports the same exam content. Metadata/year is not changed by this source recovery.",
+  "baselineCandidateComparisons": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1bc16caf-66b6-49c7-a0df-7c0007c24220",
+      "matchingNonPart6Prompts": 83,
+      "matchingOptions": 400,
+      "matchingKeys": 100,
+      "normalizedQuestionOptionKeyFingerprint": "c65754f73ce5ed59b2a8f45d894ad44612363924bbcbc93a0fd8d234744a54e5",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 9,
+      "matchingKeys": 24,
+      "normalizedQuestionOptionKeyFingerprint": "57776070c478e3f44b164d5279c3c210e78d75d6f8c8a618555b0ce61a818aa8",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 28,
+      "normalizedQuestionOptionKeyFingerprint": "ab0852c2cd478069021c268aa2b36898dd7f822020b86657c47fb664b4dc5d7d",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "ac41d7b8c930fb1235e6b5f646d4f822ae557ac10d113252fa662ff63d9abb2a",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 19,
+      "normalizedQuestionOptionKeyFingerprint": "4617f4670a5278227d76d87c4f36f2d25b7a0c2b87dd695a7355c402783de7e2",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 20,
+      "normalizedQuestionOptionKeyFingerprint": "f70b290051dd7fd079efa9af2dca8180c3a543aaf3c88ef5b000e739fc972f67",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 22,
+      "normalizedQuestionOptionKeyFingerprint": "2a5e39f3168fef4bc4228e21294cc207c529ab896813395ab4448621deb86efd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "9bb3b1420651cd20b50db7dc3ebf697ec9887269c110790fa2f2caf46d723fb9",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "a1958c29a26f25e7b9f8b74e9013872d5c5362389c25b6802d2984659d656d21",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "bc2c5e592376eca8a156efb699d467ac587181d022ca04cf7faa35c36aa08684",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 21,
+      "normalizedQuestionOptionKeyFingerprint": "a3d0c7a5302433a11365bd64ead78c5b075a342692496b5da7f1c772bd1808dd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 25,
+      "normalizedQuestionOptionKeyFingerprint": "8025e5c55ecb4de428dbab290ecc456c2ae56d76a8e7db2bcd1664340d66f485",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "77387399-92df-4c11-8a64-1a2c823ed394",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 33,
+      "normalizedQuestionOptionKeyFingerprint": "b33ca96776a1259d139ffdaddd4089598dd9f6a8d01fabbab11faf622bfa5704",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "eb83e1e0d69894adf5b981f0173b141281d6034fc52e34cfc614edfba1ffc6db",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "4ddd9088-0c6f-484d-869d-62bd373f4208",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "ac308f1798d6e15e928593bc5619159e82327ac1694c014a94f98be5a09013b7",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 18,
+      "normalizedQuestionOptionKeyFingerprint": "7b5608900f714f8af03e06a266fd9cb4369992a8526af85a74244d704283cdcd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 17,
+      "normalizedQuestionOptionKeyFingerprint": "186e62aea0e357c7a78b6c19bc2357722830eb87a9b00dc5ddfd2e22d57e34ae",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "94ecf48991518e19374e8d7a135c48d4942d1b847201f75fbb2fb845bdf70937",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c7a9ff15-0c2f-401c-9c17-f2afa2a87931",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "1644c9be7b178d92303fbbd28be2f160e2b8046fc4222918a4cc79155a4d3222",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "21aaa938cb79335b2dfafb3d24cbb1f745ae37b4883c85f4902f757fc2252706",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 32,
+      "normalizedQuestionOptionKeyFingerprint": "ec206f0d595144138cb0e9261eeda90c4625c9652d1f07757e1e7173c5206f66",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "08897d93bf4b160990a2f9ddb48210355880d1f631e39d9fff4e9f761acc00eb",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "b325234b8a662f9ee267d2e1ef7dad59184e5190778ddc0572fd937522a5a78a",
+      "exactNormalizedIdentity": false
+    }
+  ],
+  "verifiedReleaseCandidateComparisons": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+      "matchingNonPart6Prompts": 84,
+      "matchingOptions": 400,
+      "matchingKeys": 100,
+      "normalizedQuestionOptionKeyFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
+      "exactNormalizedIdentity": true
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 9,
+      "matchingKeys": 24,
+      "normalizedQuestionOptionKeyFingerprint": "57776070c478e3f44b164d5279c3c210e78d75d6f8c8a618555b0ce61a818aa8",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 28,
+      "normalizedQuestionOptionKeyFingerprint": "ab0852c2cd478069021c268aa2b36898dd7f822020b86657c47fb664b4dc5d7d",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "ac41d7b8c930fb1235e6b5f646d4f822ae557ac10d113252fa662ff63d9abb2a",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 19,
+      "normalizedQuestionOptionKeyFingerprint": "4617f4670a5278227d76d87c4f36f2d25b7a0c2b87dd695a7355c402783de7e2",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 20,
+      "normalizedQuestionOptionKeyFingerprint": "f70b290051dd7fd079efa9af2dca8180c3a543aaf3c88ef5b000e739fc972f67",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 22,
+      "normalizedQuestionOptionKeyFingerprint": "2a5e39f3168fef4bc4228e21294cc207c529ab896813395ab4448621deb86efd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "9bb3b1420651cd20b50db7dc3ebf697ec9887269c110790fa2f2caf46d723fb9",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "a1958c29a26f25e7b9f8b74e9013872d5c5362389c25b6802d2984659d656d21",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "bc2c5e592376eca8a156efb699d467ac587181d022ca04cf7faa35c36aa08684",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 21,
+      "normalizedQuestionOptionKeyFingerprint": "a3d0c7a5302433a11365bd64ead78c5b075a342692496b5da7f1c772bd1808dd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 25,
+      "normalizedQuestionOptionKeyFingerprint": "8025e5c55ecb4de428dbab290ecc456c2ae56d76a8e7db2bcd1664340d66f485",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 33,
+      "normalizedQuestionOptionKeyFingerprint": "b33ca96776a1259d139ffdaddd4089598dd9f6a8d01fabbab11faf622bfa5704",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "eb83e1e0d69894adf5b981f0173b141281d6034fc52e34cfc614edfba1ffc6db",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "3d3b54ca45a7fd051dfb00f2f08ce02ee2064b110ce895caae8f140cac608082",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 18,
+      "normalizedQuestionOptionKeyFingerprint": "eb3d3692da1f182681d87a8c07247e4a9c0246e38e40857136cc823136ec5e78",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 17,
+      "normalizedQuestionOptionKeyFingerprint": "186e62aea0e357c7a78b6c19bc2357722830eb87a9b00dc5ddfd2e22d57e34ae",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "94ecf48991518e19374e8d7a135c48d4942d1b847201f75fbb2fb845bdf70937",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "1644c9be7b178d92303fbbd28be2f160e2b8046fc4222918a4cc79155a4d3222",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "21aaa938cb79335b2dfafb3d24cbb1f745ae37b4883c85f4902f757fc2252706",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 32,
+      "normalizedQuestionOptionKeyFingerprint": "ec206f0d595144138cb0e9261eeda90c4625c9652d1f07757e1e7173c5206f66",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "08897d93bf4b160990a2f9ddb48210355880d1f631e39d9fff4e9f761acc00eb",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "b325234b8a662f9ee267d2e1ef7dad59184e5190778ddc0572fd937522a5a78a",
+      "exactNormalizedIdentity": false
+    }
+  ],
+  "verifiedReleaseContentIdentity": {
+    "slug": "ets-2024-reading-test-01",
+    "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+    "matchingNonPart6Prompts": 84,
+    "matchingOptions": 400,
+    "matchingKeys": 100,
+    "normalizedQuestionOptionKeyFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
+    "exactNormalizedIdentity": true
+  },
+  "currentCandidateComparisons": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+      "matchingNonPart6Prompts": 83,
+      "matchingOptions": 400,
+      "matchingKeys": 100,
+      "normalizedQuestionOptionKeyFingerprint": "c65754f73ce5ed59b2a8f45d894ad44612363924bbcbc93a0fd8d234744a54e5",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "33fbb027-c573-4f3c-92bf-0f7b19dc8007",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 9,
+      "matchingKeys": 24,
+      "normalizedQuestionOptionKeyFingerprint": "57776070c478e3f44b164d5279c3c210e78d75d6f8c8a618555b0ce61a818aa8",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-10",
+      "versionId": "a586b46d-40d2-477f-891f-455476630af8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 28,
+      "normalizedQuestionOptionKeyFingerprint": "ab0852c2cd478069021c268aa2b36898dd7f822020b86657c47fb664b4dc5d7d",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "9c642ee1-d4b9-4d1d-982b-359df1c6ab72",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "ac41d7b8c930fb1235e6b5f646d4f822ae557ac10d113252fa662ff63d9abb2a",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "f9df9de6-d6ae-4be8-97a2-9c71a649b798",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 8,
+      "matchingKeys": 19,
+      "normalizedQuestionOptionKeyFingerprint": "bd000d246c27f492bd679fdca31007ff7258d64c693c0584b77442db38da0442",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-01",
+      "versionId": "3b531dd8-dd25-4c40-b451-5b37fa9e3266",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 20,
+      "normalizedQuestionOptionKeyFingerprint": "91320c26eb8e41bb69966da919aa5f58612b47239a8e1f06912a2816683b2185",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "ac0052d3-d179-4142-8b57-a4425f47f80a",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 22,
+      "normalizedQuestionOptionKeyFingerprint": "fc988886d3aca032a61dd9c73c247cae4af63853b3d685007e992eb33dcf39e7",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "81c94303-c0b6-4804-a550-6fbd98821d54",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "9bb3b1420651cd20b50db7dc3ebf697ec9887269c110790fa2f2caf46d723fb9",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "a61a2e22-88be-4a86-95f0-d88bafa47322",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "a1958c29a26f25e7b9f8b74e9013872d5c5362389c25b6802d2984659d656d21",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "8dc0cc06-8d93-40da-a6dd-0d7697faa27a",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 26,
+      "normalizedQuestionOptionKeyFingerprint": "bc2c5e592376eca8a156efb699d467ac587181d022ca04cf7faa35c36aa08684",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "26691c20-3f60-462a-9ed1-1124e291bda8",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 21,
+      "normalizedQuestionOptionKeyFingerprint": "a3d0c7a5302433a11365bd64ead78c5b075a342692496b5da7f1c772bd1808dd",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "104c9a8e-2afc-4114-a625-06ed900d99dc",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 4,
+      "matchingKeys": 25,
+      "normalizedQuestionOptionKeyFingerprint": "8025e5c55ecb4de428dbab290ecc456c2ae56d76a8e7db2bcd1664340d66f485",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "cc61778a-8f06-4305-8093-211b09c32f8b",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 33,
+      "normalizedQuestionOptionKeyFingerprint": "b33ca96776a1259d139ffdaddd4089598dd9f6a8d01fabbab11faf622bfa5704",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-07",
+      "versionId": "638753fa-bb50-4e24-9d42-09a9db333ed4",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 1,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "eb83e1e0d69894adf5b981f0173b141281d6034fc52e34cfc614edfba1ffc6db",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "1cd5fed6-94b2-4d72-be6b-75c0571c1ed4",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 23,
+      "normalizedQuestionOptionKeyFingerprint": "3d3b54ca45a7fd051dfb00f2f08ce02ee2064b110ce895caae8f140cac608082",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "a6f434db-4878-45b8-b3cc-eb98b7496508",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 18,
+      "normalizedQuestionOptionKeyFingerprint": "eb3d3692da1f182681d87a8c07247e4a9c0246e38e40857136cc823136ec5e78",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "versionId": "9451d9ea-a38d-4046-a8ce-10deb8134203",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 17,
+      "normalizedQuestionOptionKeyFingerprint": "186e62aea0e357c7a78b6c19bc2357722830eb87a9b00dc5ddfd2e22d57e34ae",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "3a98dc2a-2a1e-4bfd-9aef-ccff48da1f60",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "94ecf48991518e19374e8d7a135c48d4942d1b847201f75fbb2fb845bdf70937",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "36a5accc-04dc-41f7-9443-861c31c65705",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 31,
+      "normalizedQuestionOptionKeyFingerprint": "1644c9be7b178d92303fbbd28be2f160e2b8046fc4222918a4cc79155a4d3222",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "53d21c30-2280-47b1-a9d2-5254dd810f8c",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "21aaa938cb79335b2dfafb3d24cbb1f745ae37b4883c85f4902f757fc2252706",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "182d71ee-d40c-4fc8-b6bf-bf3b4146b856",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 32,
+      "normalizedQuestionOptionKeyFingerprint": "ec206f0d595144138cb0e9261eeda90c4625c9652d1f07757e1e7173c5206f66",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "b41231f4-1258-4001-a937-f24005b7285f",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 27,
+      "normalizedQuestionOptionKeyFingerprint": "08897d93bf4b160990a2f9ddb48210355880d1f631e39d9fff4e9f761acc00eb",
+      "exactNormalizedIdentity": false
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "61ba2fd2-9a06-4fb2-a721-96eff11c6bc7",
+      "matchingNonPart6Prompts": 0,
+      "matchingOptions": 0,
+      "matchingKeys": 30,
+      "normalizedQuestionOptionKeyFingerprint": "b325234b8a662f9ee267d2e1ef7dad59184e5190778ddc0572fd937522a5a78a",
+      "exactNormalizedIdentity": false
+    }
+  ],
+  "currentLegacyNormalizedFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
+  "currentContentIdentity": {
+    "slug": "ets-2024-reading-test-01",
+    "versionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+    "matchingNonPart6Prompts": 83,
+    "matchingOptions": 400,
+    "matchingKeys": 100,
+    "normalizedQuestionOptionKeyFingerprint": "c65754f73ce5ed59b2a8f45d894ad44612363924bbcbc93a0fd8d234744a54e5",
+    "exactNormalizedIdentity": false,
+    "normalization": "Question order/Part, all 400 option bodies and all 100 answer ordinals; case/punctuation ignored, Part 6 generated prompt wording excluded. All 23 ETS candidate fingerprints compared.",
+    "scope": "Verified release checkpoint establishes exact normalized identity. Current catalog may contain later successor prompt corrections; current comparison records any differences without changing legacy metadata or keys."
+  },
+  "localFileIdentity": {
+    "file": ".local-run/import-2024/test-1.pdf",
+    "bytes": 19452799,
+    "sha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020",
+    "md5": "c7f0a70f2e094ca56f83caa06c6788af"
+  },
+  "parentProvidedDriveCandidate": {
+    "id": "1WnJrSms2S-AxRT-fKhmbEBqO3zJqeYum",
+    "name": "TEST 1 RC_.pdf",
+    "bytes": 19452799,
+    "parent": "152bvAQxQPnG_UJAMCZv1nO9gyUSc3yjI",
+    "metadataAuthority": "Parent task/user supplied",
+    "sameByteSize": true,
+    "remoteChecksumAvailable": false,
+    "identityLimit": "Equal byte size and matching exam content support provenance; remote byte-for-byte identity cannot be asserted without a remote checksum."
+  },
+  "visualFirstQuestionVerification": {
+    "ordinal": 1,
+    "pdfPageOneBased": 2,
+    "sourcePageImage": ".local-run/import-2024/test-1/p02.jpg",
+    "sourcePageImageSha256": "2446ac0e973b7d0109d310fe7e9ce343026417d8014b3e1ae97b5f1d64d8a597",
+    "reviewCrop": ".local-run/cr10-ocr/round2/legacy-first-question-source.jpg",
+    "reviewCropSha256": "2cfd573b2fbb7ee88498a31a5f3162f31915e872b61f428281e28eec31322eed",
+    "promptMatchesBothPackages": true,
+    "allFourChoicesMatchBothPackages": true,
+    "sourceImageVisuallyInspected": true
+  }
+}

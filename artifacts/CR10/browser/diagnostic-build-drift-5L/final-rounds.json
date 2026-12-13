@@ -1,0 +1,115 @@
+[
+  {
+    "round": 1,
+    "status": "passed",
+    "code": 0,
+    "durationMs": 203461,
+    "buildId": "_5LTrX2-4hbEUHZlwuyVz",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7e20e3c5dc00aa31ed78736ab53a46f2b58aa3702ce6c977b37e88bf6547ab9c",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 113755,
+        "log": "artifacts/CR10/browser/round-1-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 77932,
+        "log": "artifacts/CR10/browser/round-1-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 3882,
+        "log": "artifacts/CR10/browser/round-1-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 5656,
+        "log": "artifacts/CR10/browser/round-1-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 226,
+        "log": "artifacts/CR10/browser/round-1-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 133,
+        "log": "artifacts/CR10/browser/round-1-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 260,
+      "failed": 0,
+      "skipped": 0
+    },
+    "teardown": {
+      "code": 0,
+      "durationMs": 6
+    }
+  },
+  {
+    "round": 2,
+    "status": "failed",
+    "code": 1,
+    "durationMs": 192605,
+    "buildId": "_5LTrX2-4hbEUHZlwuyVz",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7e20e3c5dc00aa31ed78736ab53a46f2b58aa3702ce6c977b37e88bf6547ab9c",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 105645,
+        "log": "artifacts/CR10/browser/round-2-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 74926,
+        "log": "artifacts/CR10/browser/round-2-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 3712,
+        "log": "artifacts/CR10/browser/round-2-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 5833,
+        "log": "artifacts/CR10/browser/round-2-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 327,
+        "log": "artifacts/CR10/browser/round-2-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 151,
+        "log": "artifacts/CR10/browser/round-2-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 260,
+      "failed": 0,
+      "skipped": 0
+    },
+    "error": "ENOENT: no such file or directory, open 'D:\\TOEIC-PRACTICE\\.next\\BUILD_ID'",
+    "teardown": {
+      "code": 0,
+      "durationMs": 7
+    }
+  }
+]

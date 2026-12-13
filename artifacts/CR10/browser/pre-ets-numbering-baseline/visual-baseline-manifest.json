@@ -1,0 +1,69 @@
+{
+  "buildId": "bT8Zy7NKNWG1IsBlvSivb",
+  "snapshots": [
+    {
+      "filename": "part6-1440-dark.png",
+      "sha256": "afa3d7771c2eed19b5f24d8cfb14c01cef395a40e7631b25f513133151ba262e"
+    },
+    {
+      "filename": "part6-1440-light.png",
+      "sha256": "b3bba1c1bde18e30daed78defcb0329cd8f7824e753c83afb8fd2c63fc9e5c86"
+    },
+    {
+      "filename": "part6-390-dark-questions.png",
+      "sha256": "a6e6132d9b86413102bcedea4dff553906548907be78e5b4759aa35136cd3313"
+    },
+    {
+      "filename": "part6-390-dark.png",
+      "sha256": "ae748de2cdd5f95bc544fa5e52c570fe298cf327bd2582cf66030a6103cb4e28"
+    },
+    {
+      "filename": "part6-390-light-questions.png",
+      "sha256": "6f099e409752b379445e96f92dfb91cc41071de287948fedb7609487f913e6c7"
+    },
+    {
+      "filename": "part6-390-light.png",
+      "sha256": "b2ea64a2a14b9f46131c3d20f2f9b0dd5945f600c73723a4ffd72492e52978cd"
+    },
+    {
+      "filename": "part6-768-dark.png",
+      "sha256": "00e3c8ac472faee613a7f144e29414b119c0c4044a1760f7b74f9d1e6bda660b"
+    },
+    {
+      "filename": "part6-768-light.png",
+      "sha256": "a76ea3121240c8eec4f11876c2da74c0d4b7f813d19ef9ec58adf51c6361861e"
+    },
+    {
+      "filename": "part7-1440-dark.png",
+      "sha256": "a94c6fd80755bb58d270e680e76bb9340ace0121a9ad8b537a13c1d2a9bad8d3"
+    },
+    {
+      "filename": "part7-1440-light.png",
+      "sha256": "152b1f566d74abcd175896ccb4cfd7eb9fd693fb1871179a059c3550238ce458"
+    },
+    {
+      "filename": "part7-390-dark-questions.png",
+      "sha256": "c52be5f61149bb0ab34668906c1a4b9576b39624322f6d076f96aead9fce23e2"
+    },
+    {
+      "filename": "part7-390-dark.png",
+      "sha256": "593cbc2e8a5dbc8fa99c08f634be3e83655e8e02e6006396fac040281abcf9b1"
+    },
+    {
+      "filename": "part7-390-light-questions.png",
+      "sha256": "3808e48d767d0c98ac2d5c6a4bf349469fadda517f181099e2b8cc84cd1fd8cd"
+    },
+    {
+      "filename": "part7-390-light.png",
+      "sha256": "cea8586fb5ec0a6a4253dde8dcfd404f47a2d8dc16cb27be04aad55ac3ff6be0"
+    },
+    {
+      "filename": "part7-768-dark.png",
+      "sha256": "c0ed0933474492156145deddf641de6f2d09bd02105b7bd555a45856a76e784a"
+    },
+    {
+      "filename": "part7-768-light.png",
+      "sha256": "78efe8566b85dec65384e8e46c16056866190ed3811decbc10c0967bdb52afa9"
+    }
+  ]
+}

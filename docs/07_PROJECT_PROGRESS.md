@@ -1,11 +1,13 @@
 # 07 — Project Progress Tracker
 
 > **ĐIỂM VÀO BẮT BUỘC CHO MỌI PHIÊN AI AGENT MỚI**: Đọc file này ngay sau `AGENTS.md` (cùng với `docs/08_DECISION_LOG.md`) để nắm trạng thái dự án mà không cần đọc lại lịch sử hội thoại cũ.
-> Cập nhật lần cuối: **2026-12-10 (bàn giao Windows, nghiệm thu Supabase local còn chờ runtime)**.
+> Cập nhật lần cuối: **2026-12-13 (CR10 Reading feature parity đang nghiệm thu production; xem checkpoint cuối file)**.
 
 ---
 
 ## 1. Trạng thái hiện tại
+
+- **Đang thực hiện CR10 mới theo chỉ thị PO ngày 13/12:** chỉ luyện đề, thi thử và chữa Reading Part5–7. Brief mới thay phạm vi CR10 trước; không mở các module học tiếng Anh tổng quát. [Nghiên cứu](../research/CR10-feature-parity/01_REFERENCE_RESEARCH.md) · [Ma trận parity](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md) · [Kế hoạch](../research/CR10-feature-parity/03_IMPLEMENTATION_PLAN.md). Nghiệm thu toàn diện còn chờ hai vòng cuối, không suy từ checkpoint CR09.
 
 - CR-02 đã cập nhật hồ sơ Reading First. Phase 1 gồm Full Reading 100 câu/75 phút, Mini Reading, Practice Part 5–7, Analytics và Admin.
 - Hồ sơ TASK 02.1–02.4 hoàn tất, G2.4 chờ xác nhận. Hồ sơ TASK 03 đã bàn giao, G3 chưa có ghi nhận phê duyệt. CR-02 cập nhật PRD mà không xác nhận thay PO.

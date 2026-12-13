@@ -147,4 +147,31 @@ describe("exam interactions", () => {
     expect(rendered).toContain('scope="col"');
     expect(rendered).not.toContain("example.com");
   });
+
+  it("uses ETS labels for a source blank and preserves an existing ETS inline label", () => {
+    const blocks = [
+      {
+        kind: "blank",
+        id: "demo-blank",
+        questionId: "demo-question",
+        inlineLabel: 3,
+      },
+      {
+        kind: "blank",
+        id: "ets-blank",
+        questionId: "ets-question",
+        inlineLabel: 131,
+      },
+    ] as const;
+    const original = JSON.stringify(blocks);
+    const html = renderToStaticMarkup(
+      createElement(StructuredContent, { blocks: [...blocks] }),
+    );
+    expect(html).toContain('aria-label="Chỗ trống 103"');
+    expect(html).toContain("____ [103]");
+    expect(html).toContain('aria-label="Chỗ trống 131"');
+    expect(html).toContain("____ [131]");
+    expect(html).not.toContain("____ [231]");
+    expect(JSON.stringify(blocks)).toBe(original);
+  });
 });

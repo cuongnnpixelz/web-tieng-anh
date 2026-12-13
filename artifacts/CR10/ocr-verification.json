@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_CURRENT_CATALOG_CHANGED",
+  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "currentCatalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
+  "historicalReleaseCheckpoint": "artifacts/CR10/ocr-verified-release-checkpoint.json",
+  "currentCatalogEvidence": "artifacts/CR10/ocr-current-state.json",
+  "sourceIdentityEvidence": "artifacts/CR10/ocr-source-aliases.json",
+  "confirmedSourceCorrectionRegressions": 2,
+  "targetedRecoveryReceipt": "artifacts/CR10/ocr-round3-independent-verification.json",
+  "preparedRecoveryPackage": "artifacts/CR10/ocr-round4-corrections.json",
+  "scope": "Previous release verification passed at its recorded checkpoint. Later published content requires reconciliation and source review; no current-catalog all-clear is asserted.",
+  "noProviderCalls": true,
+  "noMigrationsOrReset": true
+}

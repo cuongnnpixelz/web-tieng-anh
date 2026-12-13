@@ -1,11 +1,21 @@
 "use client";
 
-import { createContext, memo, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  Fragment,
+  memo,
+  useContext,
+  type ReactNode,
+} from "react";
 import type { ExamBlock } from "./contract";
 import type { Evidence } from "./result-contract";
 import { markedText } from "./evidence";
+import { readingNumber } from "./question-number";
 
 export const ActiveQuestion = createContext<string | undefined>(undefined);
+export const SelectQuestion = createContext<((id: string) => void) | undefined>(
+  undefined,
+);
 
 type TextBlockItem = Extract<ExamBlock, { kind: "text" }>;
 
@@ -19,6 +29,24 @@ function Blank({
   label?: number;
 }) {
   const active = useContext(ActiveQuestion) === id;
+  const select = useContext(SelectQuestion);
+  const content =
+    filled ??
+    (label === undefined ? "_____" : `____ [${readingNumber(label)}]`);
+  if (select)
+    return (
+      <button
+        type="button"
+        className="blank-marker blank-jump"
+        data-active={active}
+        data-inline={label !== undefined && !filled ? true : undefined}
+        aria-label={`Đến câu ${label === undefined ? "có chỗ trống" : readingNumber(label)}`}
+        aria-pressed={active}
+        onClick={() => select(id)}
+      >
+        {content}
+      </button>
+    );
   return (
     <span
       className="blank-marker"
@@ -27,10 +55,10 @@ function Blank({
       aria-label={
         filled
           ? undefined
-          : `${active ? "Chỗ trống đang làm" : "Chỗ trống"}${label === undefined ? "" : ` ${label}`}`
+          : `${active ? "Chỗ trống đang làm" : "Chỗ trống"}${label === undefined ? "" : ` ${readingNumber(label)}`}`
       }
     >
-      {filled ?? (label === undefined ? "_____" : `____ [${label}]`)}
+      {content}
     </span>
   );
 }
@@ -55,6 +83,8 @@ function groupBlocks(blocks: ExamBlock[]) {
   }
   for (const block of blocks) {
     if (isBodyRunBlock(block)) {
+      // Each text block is a paragraph unless a blank joins its two fragments.
+      if (block.kind === "text" && run.at(-1)?.kind === "text") flush();
       run.push(block);
     } else {
       flush();
@@ -104,7 +134,9 @@ function renderRichText(item: TextBlockItem, refs: Evidence[]) {
 }
 
 function textClassFor(block: TextBlockItem) {
-  const base = block.role ? `passage-text passage-${block.role}` : "passage-text";
+  const base = block.role
+    ? `passage-text passage-${block.role}`
+    : "passage-text";
   const classes = [base];
   if (block.bold) classes.push("text-bold");
   if (block.italic) classes.push("text-italic");
@@ -121,9 +153,23 @@ function renderStandaloneText(block: TextBlockItem, refs: Evidence[]) {
     "data-divider": block.dividerBefore ? "true" : undefined,
   };
   const body = renderRichText(block, refs);
-  if (block.role === "heading") return <h4 key={block.id} {...props}>{body}</h4>;
-  if (block.role === "subheading") return <h5 key={block.id} {...props}>{body}</h5>;
-  return <p key={block.id} {...props}>{body}</p>;
+  if (block.role === "heading")
+    return (
+      <h4 key={block.id} {...props}>
+        {body}
+      </h4>
+    );
+  if (block.role === "subheading")
+    return (
+      <h5 key={block.id} {...props}>
+        {body}
+      </h5>
+    );
+  return (
+    <p key={block.id} {...props}>
+      {body}
+    </p>
+  );
 }
 
 export function imageSource(
@@ -162,6 +208,7 @@ export const StructuredContent = memo(function StructuredContent({
         const renderBlank = (
           item: Extract<ExamBlock, { kind: "blank" }>,
           next?: ExamBlock,
+          previous?: ExamBlock,
         ) => {
           const filled = filledBlanks?.get(item.questionId);
           const sharesPeriod =
@@ -169,12 +216,23 @@ export const StructuredContent = memo(function StructuredContent({
             next?.kind === "text" &&
             next.text.startsWith(".");
           return (
-            <Blank
-              key={item.id}
-              id={item.questionId}
-              label={item.inlineLabel}
-              filled={sharesPeriod ? filled?.slice(0, -1) : filled}
-            />
+            <Fragment key={item.id}>
+              {previous?.kind === "text" &&
+              previous.text &&
+              !/[\s([“"'-]$/u.test(previous.text)
+                ? " "
+                : null}
+              <Blank
+                id={item.questionId}
+                label={item.inlineLabel}
+                filled={sharesPeriod ? filled?.slice(0, -1) : filled}
+              />
+              {next?.kind === "text" &&
+              next.text &&
+              !/^[\s,.;:!?)\]”"'-]/u.test(next.text)
+                ? " "
+                : null}
+            </Fragment>
           );
         };
         if (
@@ -189,7 +247,7 @@ export const StructuredContent = memo(function StructuredContent({
                     {renderText(item)}
                   </span>
                 ) : item.kind === "blank" ? (
-                  renderBlank(item, items[index + 1])
+                  renderBlank(item, items[index + 1], items[index - 1])
                 ) : null,
               )}
             </p>
@@ -220,7 +278,14 @@ export const StructuredContent = memo(function StructuredContent({
               </figure>
             );
           }
-          case "table":
+          case "table": {
+            const cellText = (text: string, field: string) =>
+              renderRichText(
+                { id: block.id, kind: "text", text },
+                highlights?.filter(
+                  (ref) => ref.blockId === block.id && ref.field === field,
+                ) ?? [],
+              );
             return (
               <div
                 key={block.id}
@@ -233,7 +298,11 @@ export const StructuredContent = memo(function StructuredContent({
                 aria-label={block.caption || "Bảng trong đoạn văn"}
               >
                 <table>
-                  {block.caption && <caption>{block.caption}</caption>}
+                  {block.caption && (
+                    <caption data-dictionary-field="table:caption">
+                      {cellText(block.caption, "table:caption")}
+                    </caption>
+                  )}
                   <thead className={block.hideHeaders ? "sr-only" : undefined}>
                     <tr>
                       {block.headers.map((value, index) => (
@@ -245,7 +314,7 @@ export const StructuredContent = memo(function StructuredContent({
                           data-dictionary-column={index}
                           data-dictionary-field={`table:header:${index}`}
                         >
-                          {value}
+                          {cellText(value, `table:header:${index}`)}
                         </th>
                       ))}
                     </tr>
@@ -261,7 +330,7 @@ export const StructuredContent = memo(function StructuredContent({
                             data-dictionary-column={column}
                             data-dictionary-field={`table:${index}:${column}`}
                           >
-                            {value}
+                            {cellText(value, `table:${index}:${column}`)}
                           </td>
                         ))}
                       </tr>
@@ -270,6 +339,7 @@ export const StructuredContent = memo(function StructuredContent({
                 </table>
               </div>
             );
+          }
           default:
             return (
               <p className="notice" key={String((block as { id?: string }).id)}>

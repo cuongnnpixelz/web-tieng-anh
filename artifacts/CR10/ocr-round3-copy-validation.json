@@ -1,0 +1,18 @@
+{
+  "database": "reading_cr10_ocr_1797131934243",
+  "tests": 1,
+  "scores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "14faab84-c42f-4da3-9caa-afb8d65eb7e7",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "sentinelSessionsPinned": 1,
+  "passed": true
+}

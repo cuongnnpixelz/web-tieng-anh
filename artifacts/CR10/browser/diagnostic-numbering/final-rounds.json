@@ -1,0 +1,58 @@
+[
+  {
+    "round": 1,
+    "code": 1,
+    "durationMs": 184905,
+    "buildId": "bT8Zy7NKNWG1IsBlvSivb",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7d134a641da2e56aa9aac9de5ee5f7ef22162d1f539683a36379baa1ca0807be",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 104633,
+        "log": "artifacts/CR10/browser/round-1-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 66275,
+        "log": "artifacts/CR10/browser/round-1-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 4298,
+        "log": "artifacts/CR10/browser/round-1-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 6992,
+        "log": "artifacts/CR10/browser/round-1-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 357,
+        "log": "artifacts/CR10/browser/round-1-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 213,
+        "log": "artifacts/CR10/browser/round-1-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 254,
+      "failed": 0,
+      "skipped": 0
+    },
+    "error": "Build changed during final checks",
+    "teardown": {
+      "code": 0,
+      "durationMs": 18
+    }
+  }
+]

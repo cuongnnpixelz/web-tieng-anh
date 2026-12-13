@@ -4,6 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import { Button, Tooltip } from "@/components/reading-ui";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import { StructuredContent } from "./structured-content";
+import { readingNumber } from "./question-number";
 import {
   readingParts,
   type ExamPassage,
@@ -151,6 +152,7 @@ export function QuestionPanel({
   flag,
   onCheck,
   onJumpEvidence,
+  headingId = "question-heading",
 }: {
   question: ExamQuestion;
   answer: Option | undefined;
@@ -166,6 +168,7 @@ export function QuestionPanel({
   flag: () => void;
   onCheck?: () => void;
   onJumpEvidence?: (evidenceId: string) => void;
+  headingId?: string;
 }) {
   const checked = isPractice ? practiceCheck : undefined;
   const automaticDictionary = useDictionaryEnabled();
@@ -177,16 +180,23 @@ export function QuestionPanel({
   useEffect(() => {
     const cancelForSelection = () => {
       const selection = window.getSelection();
-      if (!selection?.isCollapsed && selection?.anchorNode && optionRoot.current?.contains(selection.anchorNode)) {
+      if (
+        !selection?.isCollapsed &&
+        selection?.anchorNode &&
+        optionRoot.current?.contains(selection.anchorNode)
+      ) {
         if (pendingChoice.current) clearTimeout(pendingChoice.current);
         pendingChoice.current = null;
       }
     };
     document.addEventListener("selectionchange", cancelForSelection);
-    return () => { document.removeEventListener("selectionchange", cancelForSelection); if (pendingChoice.current) clearTimeout(pendingChoice.current); };
+    return () => {
+      document.removeEventListener("selectionchange", cancelForSelection);
+      if (pendingChoice.current) clearTimeout(pendingChoice.current);
+    };
   }, [question.id]);
   return (
-    <section className="stack" aria-labelledby="question-heading">
+    <section className="stack" aria-labelledby={headingId}>
       <div className="question-top">
         <div>
           <p className="eyebrow">
@@ -194,8 +204,8 @@ export function QuestionPanel({
             {question.completionKind &&
               " · " + completionLabels[question.completionKind]}
           </p>
-          <h2 id="question-heading" tabIndex={-1}>
-            Câu {question.ordinal}
+          <h2 id={headingId} tabIndex={-1}>
+            Câu {readingNumber(question.ordinal)}
           </h2>
         </div>
         <Tooltip id="flag-shortcut" text="Phím F">
@@ -211,13 +221,18 @@ export function QuestionPanel({
           </Button>
         </Tooltip>
       </div>
-      <p className="question-prompt" id="question-prompt" data-dictionary-field="prompt" data-question-id={question.id}>
+      <p
+        className="question-prompt"
+        id={headingId + "-prompt"}
+        data-dictionary-field="prompt"
+        data-question-id={question.id}
+      >
         {question.prompt}
       </p>
       <fieldset
         ref={optionRoot}
         className="field-group exam-options"
-        aria-labelledby="question-prompt"
+        aria-labelledby={headingId + "-prompt"}
         disabled={answerLocked}
       >
         <legend className="sr-only">Chọn đáp án</legend>
@@ -244,11 +259,25 @@ export function QuestionPanel({
               onClick={(event) => {
                 // The radio and keyboard stay immediate. Delay only a text click
                 // so a second click can select a word without changing answers.
-                if (!dictionaryEnabled || !automaticDictionary || !(event.target instanceof Element) || !event.target.closest(".exam-option-content")) return;
+                if (
+                  !dictionaryEnabled ||
+                  !automaticDictionary ||
+                  !(event.target instanceof Element) ||
+                  !event.target.closest(".exam-option-content")
+                )
+                  return;
                 event.preventDefault();
                 if (pendingChoice.current) clearTimeout(pendingChoice.current);
-                if (answerLocked || event.detail > 1 || !window.getSelection()?.isCollapsed) return;
-                pendingChoice.current = setTimeout(() => { choose(item.ordinal); pendingChoice.current = null; }, 350);
+                if (
+                  answerLocked ||
+                  event.detail > 1 ||
+                  !window.getSelection()?.isCollapsed
+                )
+                  return;
+                pendingChoice.current = setTimeout(() => {
+                  choose(item.ordinal);
+                  pendingChoice.current = null;
+                }, 350);
               }}
             >
               <input
@@ -261,7 +290,12 @@ export function QuestionPanel({
                 {String.fromCharCode(64 + item.ordinal)}
               </span>
               <span className="exam-option-content">
-                <span data-dictionary-field={`option:${item.ordinal}`} data-question-id={question.id}>{item.body}</span>
+                <span
+                  data-dictionary-field={`option:${item.ordinal}`}
+                  data-question-id={question.id}
+                >
+                  {item.body}
+                </span>
                 {checked && isCorrectOption && (
                   <small className="option-badge">Đáp án đúng</small>
                 )}
@@ -340,7 +374,9 @@ export function QuestionPanel({
           </div>
           <div>
             <h3>Lời giải</h3>
-            <p>{info.explanation || "Chưa có lời giải biên soạn cho câu này."}</p>
+            <p>
+              {info.explanation || "Chưa có lời giải biên soạn cho câu này."}
+            </p>
             {info.explanationTranslationVi && (
               <p className="muted">{info.explanationTranslationVi}</p>
             )}
@@ -432,10 +468,10 @@ const NavigatorItem = memo(function NavigatorItem({
       data-score={scoreState}
       data-flagged={flagged}
       aria-current={current ? "step" : undefined}
-      aria-label={`Câu ${ordinal}, ${statusLabel}${flagged ? ", đã đánh dấu" : ""}`}
+      aria-label={`Câu ${readingNumber(ordinal)}, ${statusLabel}${flagged ? ", đã đánh dấu" : ""}`}
       onClick={() => jump(position)}
     >
-      {ordinal}
+      {readingNumber(ordinal)}
       {flagged && <span aria-hidden="true" className="flag-dot" />}
     </button>
   );

@@ -1,0 +1,153 @@
+{
+  "database": "reading_cr05_engine_final",
+  "tests": 7,
+  "scores": [
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "passed": true,
+  "status": "PUBLISHED_LOCAL_VERIFIED",
+  "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797130458503",
+  "backupDumpSha256": "7d13eb56382523646d3e3ccee34cb08a86a0fc3783d57eb541bdd08c6e418d5c",
+  "backupMediaFiles": 621,
+  "copyDatabase": "reading_cr10_ocr_1797130641762",
+  "historyTableChecks": {
+    "exam_sessions": {
+      "rows": 81,
+      "sha256": "e471289d5170e8648010fb96e4c68747afb3eeaeef2069d1927d452150a54d6f"
+    },
+    "session_questions": {
+      "rows": 4963,
+      "sha256": "c6740514c6acf7e94818f9cca52a98de690f427de73f647e44f7bd7b2fd94412"
+    },
+    "user_answers": {
+      "rows": 3089,
+      "sha256": "276b29044a3fb23753e1328e4a9a28ec9d595e093dbe979245a2ff11196f0ad2"
+    },
+    "question_flags": {
+      "rows": 5,
+      "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+    },
+    "exam_submissions": {
+      "rows": 45,
+      "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+    },
+    "exam_results": {
+      "rows": 45,
+      "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+    },
+    "part_results": {
+      "rows": 123,
+      "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+    },
+    "question_results": {
+      "rows": 3867,
+      "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+    },
+    "practice_checks": {
+      "rows": 53,
+      "sha256": "5991a237c2b4c3da3c4e28a56b14c76ab0501168fb8baa5e60f9d1ae6562b0bf"
+    },
+    "saved_questions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "user_vocabulary": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrong_answer_records": {
+      "rows": 49,
+      "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+    }
+  },
+  "published": [
+    {
+      "versionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "testId": "0430830c-77ba-4082-8ed6-d2b886ea90e0",
+      "fingerprint": "9339be8f3f91bab1af486c2fa4ae856d1c356b7ffcf9328ce7f6941f4aedba79",
+      "status": "published"
+    },
+    {
+      "versionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "testId": "0fc70681-be58-45df-9b82-f228101d56cf",
+      "fingerprint": "752bc643878f3afcd9893e74d0bc53eb5d4f5a93bf2de34e8411d03790a50e63",
+      "status": "published"
+    },
+    {
+      "versionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "testId": "34578c1b-326f-4f29-8dd0-36f0c6fb04e9",
+      "fingerprint": "07b3731da586774257782a384a8fad7b76c15017fc0738047070bcec0a3f0271",
+      "status": "published"
+    },
+    {
+      "versionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "testId": "e7561afe-c562-4b9e-b411-6717b9d35a00",
+      "fingerprint": "474c0acc66528bd117042ee60406b573b5d276bd3d68620c2485bf825cc5f9c7",
+      "status": "published"
+    },
+    {
+      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "testId": "efa170ee-9384-408d-8253-b7b8a62bc6d8",
+      "fingerprint": "77632e6cefb5ca53714f2bbd3025580eed41c4ee651f9183b3b91cbef6f83dc6",
+      "status": "published"
+    },
+    {
+      "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+      "testId": "e7dfd3e5-66e6-44b5-8460-0b741b3959dc",
+      "fingerprint": "6d1c57695ac5cce37a15cef0b9566f7df6381e451c06cced03dce1845a607fef",
+      "status": "published"
+    },
+    {
+      "versionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
+      "testId": "39ddd373-2397-4987-abe1-e186559c092f",
+      "fingerprint": "02fb4f97e0f935c35e2724773e4305df506037c42a277d466b1bae8b182fff4b",
+      "status": "published"
+    }
+  ],
+  "sourceCatalogFingerprint": "fcb79fe96c9f5de249897eb2c82be67448299c794ea1bc154b5ce91c86818558"
+}

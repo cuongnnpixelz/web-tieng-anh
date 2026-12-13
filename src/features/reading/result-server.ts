@@ -8,6 +8,7 @@ import type {
   ReviewWindow,
 } from "./result-contract";
 import type { ExamScope } from "./server";
+import { assertStudyAllowed } from "./server";
 
 const projections = {
   submission: "exam_submission_status",
@@ -30,6 +31,8 @@ export async function resultData<K extends keyof Projections>(
   id: string,
   position?: number,
 ) {
+  const assistance = projection === "review" || projection === "questions";
+  if (assistance) await assertStudyAllowed(query);
   const args = position === undefined ? [id] : [id, position];
   const {
     rows: [row],
@@ -40,6 +43,7 @@ export async function resultData<K extends keyof Projections>(
       " AS value",
     args,
   );
+  if (assistance) await assertStudyAllowed(query);
   return row.value;
 }
 

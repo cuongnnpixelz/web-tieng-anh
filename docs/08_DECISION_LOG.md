@@ -301,3 +301,12 @@
 
 - Native browser v2 đạt12/12, production build/restart đạt. Prompt/cachev2 tách nhiệm vụ dịch trọn câu và từ chối provider thay thế text đã chọn; kết quả v1 sai không được dùng lại qua key mới. Một câu tự viết đã kiểm tra thật trên Groq; chưa có benchmark ngôn ngữ diện rộng.
 - Giữ giới hạn đã nêu: chưa có bộ EN–VI ngoại tuyến, IPA/CEFR mới chưa có nguồn tin cậy, highlight phụ thuộc CSS Highlight/anchor, giọng US/UK tùy thiết bị. [Bàn giao](../research/CR09-smart-dictionary/08_IMPLEMENTATION_REPORT.md) · [Kiểm thử](../research/CR09-smart-dictionary/09_TEST_REPORT.md).
+
+### CR10 mới — Reading Practice & Mock Feature Parity, 13/12/2026
+
+- PO giao brief mới thay phạm vi CR10 trước: chỉ hoàn thiện kho/cấu hình, Practice, Full/Mini Mock, Part5–7, Result/Review và công cụ hỗ trợ trực tiếp. Chỉ thị này cho phép audit/research/implement/test/fix liên tục trong CR10; không mở Listening, FSRS, Tutor, thanh toán, cộng đồng hoặc đa người dùng. Không tự phê duyệt gate ngoài tác vụ.
+- Kế thừa stack/engine/CR09. Giữ timer, scoring theo khóa chuẩn, lease/revision, autosave và version pinning. Part6–7 hiện nhóm mặc định; kiểm nhóm chạy tuần tự qua ACK/idempotency hiện có. Hiện đáp án ngay là opt-in; không tự tạo AI hàng loạt.
+- Mở rộng schema AI tương thích cache cũ. Chỉ phản hồi mới bắt buộc đủ bước/mẹo/bản dịch được yêu cầu; bản thiếu vào needs_review. Cache hợp lệ cũ không bị tạo lại hoặc đổi key chỉ để thêm mục. Mock chặn các đường hỗ trợ cross-scope, cả Admin export/source/preview và media không thuộc phiên.
+- Ghi chú/bookmark/annotator mới ở Practice lưu trên thiết bị theo version/câu, có sổ tra lại và xuất JSON; sổ server Review hiện hữu giữ nguyên. Không coi device notes là dữ liệu đã được backup DB/media, chưa có nhập lại JSON.
+- Rà toàn catalog READ ONLY, chỉ sửa nội dung có nguồn local xác minh; backup DB/media và thử bản sao trước supersede/publish. Các phiên/lịch sử giữ nguyên bản đã ghim. Không reset/migration trong CR10, không provider thật/paid hoặc push main. [OCR](implementation/CR10_OCR_AUDIT.md) · [Security](implementation/CR10_SECURITY_AUDIT.md) · [Matrix](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md).
+- Nghiệm thu đang chờ hai vòng production cuối với visual baseline đã xem, native browser/PostgreSQL, unit/integration/security, typecheck/lint/bundle. Không tính các lượt thăm dò hoặc baseline là hai vòng cuối.

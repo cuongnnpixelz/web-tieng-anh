@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { StateCard } from "@/components/reading-ui";
 import { VocabularyBasket } from "@/features/dictionary/vocabulary-basket";
+import { StudyNotebook } from "@/features/reading/study-notebook";
 import {
   AnalyticsPanel,
   History,
@@ -64,6 +65,7 @@ export default async function LearningSection({
       <h1>{title}</h1>
       <LearningNav />
       {section === "vocabulary" && <VocabularyBasket />}
+      {section === "saved-questions" && <StudyNotebook />}
       {content ?? (
         <StateCard title="Chưa tải được dữ liệu" error>
           Kiểm tra bộ lọc hoặc tải lại trang.

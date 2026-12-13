@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ContentPackage, Issue } from "./content-contract";
 import { ContentEditor, newPackage } from "./content-editor";
 import { StructuredContent } from "@/features/reading/structured-content";
+import { readingNumber } from "@/features/reading/question-number";
 import type { ContentPreview, VersionSummary } from "./content-service";
 
 type Collection = { id: string; title: string };
@@ -33,7 +34,9 @@ async function request<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) {
-    const csrf = await fetch("/api/v1/exam-sessions/csrf", { cache: "no-store" });
+    const csrf = await fetch("/api/v1/exam-sessions/csrf", {
+      cache: "no-store",
+    });
     if (!csrf.ok) throw new Error("Xác thực local chưa sẵn sàng.");
     headers["X-CSRF-Token"] = (await csrf.json()).csrfToken;
     headers["Content-Type"] = type;
@@ -253,7 +256,7 @@ export function AdminContent({
                   note.ordinal
                 }
               >
-                Câu {note.ordinal}
+                Câu {readingNumber(note.ordinal)}
               </a>{" "}
               · {note.description}
             </p>

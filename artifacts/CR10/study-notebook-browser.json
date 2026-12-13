@@ -1,0 +1,71 @@
+{
+    "schemaVersion":  1,
+    "scope":  "Isolated StudyNotebook Chromium component tests, including parsed JSON download; no live Next server, database or provider",
+    "testFile":  "tests/e2e/cr10-study-notebook.spec.ts",
+    "runner":  "Playwright Chromium",
+    "stats":  {
+                  "startTime":  "2026-12-13T02:49:25.328Z",
+                  "duration":  17047.587,
+                  "expected":  3,
+                  "skipped":  0,
+                  "unexpected":  0,
+                  "flaky":  0
+              },
+    "tests":  [
+                  {
+                      "title":  "retrieves local items, filters them and responds to same-tab/cross-tab updates without overwriting",
+                      "ok":  true,
+                      "tests":  [
+                                    {
+                                        "expectedStatus":  "passed",
+                                        "status":  "expected",
+                                        "results":  [
+                                                        {
+                                                            "status":  "passed",
+                                                            "duration":  13061,
+                                                            "retry":  0,
+                                                            "startTime":  "2026-12-13T02:49:26.409Z"
+                                                        }
+                                                    ]
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "handles denied storage without losing the recoverable UI",
+                      "ok":  true,
+                      "tests":  [
+                                    {
+                                        "expectedStatus":  "passed",
+                                        "status":  "expected",
+                                        "results":  [
+                                                        {
+                                                            "status":  "passed",
+                                                            "duration":  571,
+                                                            "retry":  0,
+                                                            "startTime":  "2026-12-13T02:49:40.611Z"
+                                                        }
+                                                    ]
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "wraps long notes at mobile width in dark mode",
+                      "ok":  true,
+                      "tests":  [
+                                    {
+                                        "expectedStatus":  "passed",
+                                        "status":  "expected",
+                                        "results":  [
+                                                        {
+                                                            "status":  "passed",
+                                                            "duration":  515,
+                                                            "retry":  0,
+                                                            "startTime":  "2026-12-13T02:49:41.198Z"
+                                                        }
+                                                    ]
+                                    }
+                                ]
+                  }
+              ],
+    "sanitization":  "Configuration, environment, absolute paths, stdout/stderr and attachment paths omitted"
+}

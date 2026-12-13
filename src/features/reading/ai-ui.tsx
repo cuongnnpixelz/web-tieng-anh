@@ -29,16 +29,43 @@ export async function readAi<T>(
 export const postAi = <T,>(data: Record<string, unknown>) =>
   mutation<T>("", "POST", data, undefined, true, path, 32000);
 
-export function ExplanationText({ content }: { content: AiExplanation }) {
+export function ExplanationText({
+  content,
+  onJumpEvidence,
+}: {
+  content: AiExplanation;
+  onJumpEvidence?: (index: number) => void;
+}) {
   return (
     <div className="stack">
       <p className="muted">{content.questionType}</p>
       <p>{content.explanation}</p>
+      {!!content.analysisSteps?.length && (
+        <section>
+          <h4>Phân tích từng bước</h4>
+          <ol>
+            {content.analysisSteps.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      )}
       <dl className="review-vocabulary">
         {content.optionExplanations.map(({ ordinal, text }) => (
           <div key={ordinal}>
             <dt>{"ABCD"[ordinal - 1]}</dt>
             <dd>{text}</dd>
+            {content.optionTranslations?.find(
+              (item) => item.ordinal === ordinal,
+            )?.translationVi && (
+              <dd className="muted">
+                {
+                  content.optionTranslations.find(
+                    (item) => item.ordinal === ordinal,
+                  )?.translationVi
+                }
+              </dd>
+            )}
           </div>
         ))}
       </dl>
@@ -60,6 +87,24 @@ export function ExplanationText({ content }: { content: AiExplanation }) {
           <p>{content.paraphrase}</p>
         </div>
       )}
+      {!!content.passageTranslations?.length && (
+        <details className="review-translation">
+          <summary>Dịch đoạn văn</summary>
+          {content.passageTranslations.map((item) => (
+            <p key={item.passageId}>{item.translationVi}</p>
+          ))}
+        </details>
+      )}
+      {!!content.testTips?.length && (
+        <section>
+          <h4>Mẹo làm bài</h4>
+          <ul>
+            {content.testTips.map((tip, index) => (
+              <li key={index}>{tip}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {!!content.vocabulary.length && (
         <dl className="review-vocabulary">
           {content.vocabulary.map((item, index) => (
@@ -71,7 +116,14 @@ export function ExplanationText({ content }: { content: AiExplanation }) {
         </dl>
       )}
       {content.evidence.map(({ quote }, index) => (
-        <blockquote key={index}>{quote}</blockquote>
+        <blockquote key={index}>
+          {quote}
+          {onJumpEvidence && (
+            <Button variant="outline" onClick={() => onJumpEvidence(index)}>
+              Xem dẫn chứng {index + 1}
+            </Button>
+          )}
+        </blockquote>
       ))}
     </div>
   );
@@ -82,16 +134,30 @@ export function AiFeedback({
   id,
   position,
   autoGenerate = false,
+  onEvidence,
+  onJumpEvidence,
 }: {
   scope: "practice" | "result";
   id: string;
   position: number;
   autoGenerate?: boolean;
+  onEvidence?: (position: number, value: VerifiedExplanation) => void;
+  onJumpEvidence?: (index: number) => void;
 }) {
   const [value, setValue] = useState<AiStatus | null>(null);
   const [busy, setBusy] = useState(autoGenerate);
   const [error, setError] = useState("");
   const [requestSequence, setRequestSequence] = useState(0);
+  useEffect(() => {
+    if (
+      onEvidence &&
+      value?.explanation &&
+      Array.isArray(value.explanation.issues) &&
+      Array.isArray(value.explanation.evidenceOffsets) &&
+      !value.explanation.issues.length
+    )
+      onEvidence?.(position, value.explanation);
+  }, [value?.explanation, position, onEvidence]);
   const pending =
     value?.status === "running" || value?.status === "pending_review";
   useEffect(() => {
@@ -150,7 +216,10 @@ export function AiFeedback({
     return (
       <section className="card stack">
         <h3>Lời giải AI</h3>
-        <ExplanationText content={value.explanation.content} />
+        <ExplanationText
+          content={value.explanation.content}
+          onJumpEvidence={onJumpEvidence}
+        />
       </section>
     );
 

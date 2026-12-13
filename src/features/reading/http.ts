@@ -14,6 +14,7 @@ import {
   type Writer,
 } from "./sync-contract";
 import {
+  assertStudyAllowed,
   examCsrfCookie,
   examSecurity,
   examWindow,
@@ -250,8 +251,9 @@ export async function examRoute(request: Request, segments: string[]) {
         return invalid();
       const {
         rows: [row],
-      } = await withExam((query) =>
-        query<{
+      } = await withExam(async (query) => {
+        await assertStudyAllowed(query);
+        return query<{
           value: CheckAnswerAck | { error: string; revision?: number } | null;
         }>("SELECT reading.exam_check_answer($1,$2,$3,$4,$5,$6) AS value", [
           id,
@@ -260,8 +262,8 @@ export async function examRoute(request: Request, segments: string[]) {
           key.toLowerCase(),
           position,
           option,
-        ]),
-      );
+        ]);
+      });
       if (!row.value) return notFound();
       if ("error" in row.value) {
         const error = errors[row.value.error];

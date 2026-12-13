@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/reading-ui";
 import { ExplanationText, postAi, readAi, type AiStatus } from "./ai-ui";
+import { readingNumber } from "./question-number";
 
 type Question = {
   id: string;
@@ -326,7 +327,7 @@ export function AiStudio({ initialBatch }: { initialBatch: string }) {
             <option value="">Chọn câu</option>
             {questions.map((q) => (
               <option key={q.id} value={q.id}>
-                Câu {q.ordinal} · {q.prompt.slice(0, 75)}
+                Câu {readingNumber(q.ordinal)} · {q.prompt.slice(0, 75)}
               </option>
             ))}
           </select>

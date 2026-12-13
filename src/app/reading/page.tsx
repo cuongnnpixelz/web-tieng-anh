@@ -29,18 +29,27 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
     return "/reading" + (query.size ? "?" + query.toString() : "");
   };
   const [collections, page, years] = data ?? [[], undefined, []];
-  const progress = new Map(page?.progress.map((entry) => [entry.test_id, entry]));
+  const progress = new Map(
+    page?.progress.map((entry) => [entry.test_id, entry]),
+  );
   return (
     <div className="section-space library-layout">
       <header className="library-heading stack">
         <h1>Kho đề Reading</h1>
         {years.length > 0 && (
           <nav className="library-parts" aria-label="Đề thi theo năm">
-            <Link href={href({ ...filters, year: undefined })}
-              aria-current={!filters.year ? "page" : undefined}>Tất cả năm</Link>
+            <Link
+              href={href({ ...filters, year: undefined })}
+              aria-current={!filters.year ? "page" : undefined}
+            >
+              Tất cả năm
+            </Link>
             {years.map((year) => (
-              <Link key={year} href={href({ ...filters, year })}
-                aria-current={year === filters.year ? "page" : undefined}>
+              <Link
+                key={year}
+                href={href({ ...filters, year })}
+                aria-current={year === filters.year ? "page" : undefined}
+              >
                 Năm {year}
               </Link>
             ))}
@@ -60,24 +69,41 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
         </label>
         <label className="field">
           Part
-          <select name="part" aria-label="Part" defaultValue={filters.part ?? ""}>
+          <select
+            name="part"
+            aria-label="Part"
+            defaultValue={filters.part ?? ""}
+          >
             <option value="">Tất cả</option>
             {readingParts.map((part) => (
-              <option key={part} value={part}>Part {part}</option>
+              <option key={part} value={part}>
+                Part {part}
+              </option>
             ))}
           </select>
         </label>
         <label className="field">
           Trạng thái
-          <select name="status" aria-label="Trạng thái" defaultValue={filters.status ?? ""}>
+          <select
+            name="status"
+            aria-label="Trạng thái"
+            defaultValue={filters.status ?? ""}
+          >
             <option value="">Tất cả</option>
+            <option value="unstarted">Chưa làm</option>
+            <option value="in_progress">Đang làm</option>
             <option value="completed">Đã hoàn thành</option>
             <option value="pending">Chưa hoàn thành</option>
           </select>
         </label>
         <Button type="submit">Áp dụng</Button>
-        {filters.year && <input type="hidden" name="year" value={filters.year} />}
-        <details className="library-more-filters" open={Boolean(filters.kind || filters.sort || filters.collection)}>
+        {filters.year && (
+          <input type="hidden" name="year" value={filters.year} />
+        )}
+        <details
+          className="library-more-filters"
+          open={Boolean(filters.kind || filters.sort || filters.collection)}
+        >
           <summary>Bộ lọc khác</summary>
           <div className="library-more-fields">
             <label className="field">
@@ -99,7 +125,11 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
               Bộ đề
               <select name="collection" defaultValue={filters.collection ?? ""}>
                 <option value="">Tất cả</option>
-                {collections.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+                {collections.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
@@ -119,7 +149,12 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
         ) : page.items.length > 0 ? (
           <div className="cards">
             {page.items.map((test) => (
-              <TestCard test={test} progress={progress.get(test.id)} key={test.id} />
+              <TestCard
+                test={test}
+                progress={progress.get(test.id)}
+                sessions={page.sessions}
+                key={test.id}
+              />
             ))}
           </div>
         ) : (

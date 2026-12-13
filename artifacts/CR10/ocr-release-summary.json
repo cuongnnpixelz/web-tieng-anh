@@ -1,0 +1,108 @@
+{
+  "status": "PUBLISHED_LOCAL_VERIFIED",
+  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "totals": {
+    "distinctTests": 15,
+    "publishedVersions": 18,
+    "passages": 18,
+    "prompts": 3
+  },
+  "releases": [
+    {
+      "round": "initial",
+      "tests": 11,
+      "passages": 14,
+      "promptCorrections": 0,
+      "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797129117853",
+      "backupMediaFiles": 621,
+      "copyValidation": "artifacts/CR10/ocr-copy-validation.json",
+      "publication": "artifacts/CR10/ocr-publication.json"
+    },
+    {
+      "round": "round2",
+      "tests": 7,
+      "passages": 4,
+      "promptCorrections": 3,
+      "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797130458503",
+      "backupMediaFiles": 621,
+      "copyValidation": "artifacts/CR10/ocr-round2-copy-validation.json",
+      "publication": "artifacts/CR10/ocr-round2-publication.json"
+    }
+  ],
+  "latestVersions": [
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1"
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425"
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "a099c43c-084c-4244-a556-2d81583a146e"
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d"
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107"
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5"
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4"
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d"
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2"
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112"
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e"
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "679ad279-dfca-41d2-ab84-e4f042564a3a"
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f"
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6"
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47"
+    }
+  ],
+  "historyUnchanged": true,
+  "sourceClassification": {
+    "baselineQueueClassified": 150,
+    "questionRisksClassified": 141,
+    "unclassified": 0
+  },
+  "limitation": "Completed source-risk classification and confirmed corrections; not a manual every-character proofreading certificate.",
+  "currentCatalogScope": {
+    "status": "CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE",
+    "evidence": "artifacts/CR10/ocr-current-state.json",
+    "scope": "Counts, publication receipts and source classifications in this artifact apply to its recorded catalogFingerprint. Later successors are not certified by this checkpoint.",
+    "currentCatalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
+    "confirmedRegressions": 2
+  }
+}

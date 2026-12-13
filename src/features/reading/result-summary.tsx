@@ -8,6 +8,7 @@ import {
   type Result,
 } from "./result-contract";
 import { RepeatActions } from "./result-actions";
+import { readingNumber } from "./question-number";
 
 const percent = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
 const date = new Intl.DateTimeFormat("vi-VN", {
@@ -135,13 +136,13 @@ export function ResultSummary({
               href={review + "?position=" + item.position}
               aria-label={
                 "Câu " +
-                item.ordinal +
+                readingNumber(item.ordinal) +
                 ", " +
                 scoreLabels[item.state] +
                 (item.flagged ? ", đã đánh dấu" : "")
               }
             >
-              {item.ordinal}{" "}
+              {readingNumber(item.ordinal)}{" "}
               <span aria-hidden="true">
                 {item.state === "correct"
                   ? "✓"

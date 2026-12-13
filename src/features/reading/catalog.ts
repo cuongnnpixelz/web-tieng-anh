@@ -4,6 +4,7 @@ import {
   isPart,
   isUuid,
   type CollectionSummary,
+  type ResumableSession,
   type TestSummary,
 } from "./contract";
 import type { Part } from "@/features/imports/content-contract";
@@ -15,7 +16,7 @@ export type Filters = {
   part?: Part;
   kind?: TestSummary["kind"];
   sort?: "oldest";
-  status?: "completed" | "pending";
+  status?: "completed" | "pending" | "unstarted" | "in_progress";
 };
 type Search = Record<string, string | string[] | undefined>;
 export function readFilters(search: Search): Filters {
@@ -31,7 +32,13 @@ export function readFilters(search: Search): Filters {
     part: isPart(numericPart) ? numericPart : undefined,
     kind: kind === "full_reading" || kind === "practice_set" ? kind : undefined,
     sort: sort === "oldest" ? sort : undefined,
-    status: status === "completed" || status === "pending" ? status : undefined,
+    status:
+      status === "completed" ||
+      status === "pending" ||
+      status === "unstarted" ||
+      status === "in_progress"
+        ? status
+        : undefined,
   };
 }
 function cursorFor(raw: unknown, filters: Filters) {
@@ -59,8 +66,9 @@ export async function catalogTests(
   size = 12,
   testId?: string,
 ) {
+  size = Number.isInteger(size) ? Math.max(1, Math.min(size, 50)) : 12;
   const token = cursorFor(cursor, filters);
-  const { items, progress, hasNext } = await withContentDb(
+  const { items, progress, sessions, hasNext } = await withContentDb(
     "app",
     async (query) => {
       const loadPage = async (limit: number, after: typeof token) => {
@@ -81,22 +89,31 @@ export async function catalogTests(
         );
         return page.rows.map((row) => row.item);
       };
-      const loadProgress = async (items: TestSummary[]) =>
-        items.length && !testId
-          ? (
-              await query<LibraryProgress>(
-                "SELECT * FROM reading.reading_library_progress($1)",
-                [items.map((item) => item.id)],
-              )
-            ).rows
-          : [];
+      const loadProgress = async (items: TestSummary[]) => {
+        if (!items.length) return { progress: [], sessions: [] };
+        const ids = items.map((item) => item.id);
+        const progress = await query<LibraryProgress>(
+          "SELECT * FROM reading.reading_library_progress($1)",
+          [ids],
+        );
+        // The global resume list is capped at eight. Query each visible test
+        // through the existing actor-scoped projection so its status is exact.
+        const sessions = await query<{ value: ResumableSession }>(
+          "SELECT value FROM unnest($1::uuid[]) AS requested(test_id) CROSS JOIN LATERAL reading.exam_resumable(requested.test_id) AS value",
+          [ids],
+        );
+        return {
+          progress: progress.rows,
+          sessions: sessions.rows.map(({ value }) => value),
+        };
+      };
 
       if (!filters.status || testId) {
         const page = await loadPage(size + 1, token);
         const items = page.slice(0, size);
         return {
           items,
-          progress: await loadProgress(items),
+          ...(await loadProgress(items)),
           hasNext: page.length > size,
         };
       }
@@ -104,18 +121,37 @@ export async function catalogTests(
       // Filter the existing catalog batches before committing to a page boundary.
       const matches: TestSummary[] = [];
       const progress: LibraryProgress[] = [];
+      const sessions: ResumableSession[] = [];
       const batchSize = 50;
       let after = token;
       while (matches.length <= size) {
         const batch = await loadPage(batchSize, after);
-        const completed = await loadProgress(batch);
-        const ids = new Set(completed.map(({ test_id }) => test_id));
+        const context = await loadProgress(batch);
+        const completed = new Set(
+          context.progress
+            .filter((item) => item.completed > 0)
+            .map(({ test_id }) => test_id),
+        );
+        const started = new Set(context.sessions.map(({ testId }) => testId));
+        const active = new Set(
+          context.sessions
+            .filter(
+              (item) =>
+                item.status === "in_progress" || item.status === "paused",
+            )
+            .map(({ testId }) => testId),
+        );
         matches.push(
-          ...batch.filter(
-            ({ id }) => ids.has(id) === (filters.status === "completed"),
+          ...batch.filter(({ id }) =>
+            filters.status === "in_progress"
+              ? active.has(id)
+              : filters.status === "unstarted"
+                ? !completed.has(id) && !started.has(id)
+                : completed.has(id) === (filters.status === "completed"),
           ),
         );
-        progress.push(...completed);
+        progress.push(...context.progress);
+        sessions.push(...context.sessions);
         if (batch.length < batchSize) break;
         const last = batch[batch.length - 1];
         after = { time: last.publishedAt, id: last.id };
@@ -125,6 +161,7 @@ export async function catalogTests(
       return {
         items,
         progress: progress.filter(({ test_id }) => itemIds.has(test_id)),
+        sessions: sessions.filter(({ testId }) => itemIds.has(testId)),
         hasNext: matches.length > size,
       };
     },
@@ -133,6 +170,7 @@ export async function catalogTests(
   return {
     items,
     progress,
+    sessions,
     next:
       last && hasNext
         ? Buffer.from(

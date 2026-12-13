@@ -1,0 +1,851 @@
+{
+  "before": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "width": 1440,
+      "height": 1814
+    },
+    "nodes": [
+      {
+        "selector": "body",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": "main",
+        "rect": {
+          "x": 16,
+          "y": 0,
+          "width": 1408,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1424,
+          "bottom": 1119.515625,
+          "left": 16
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".learner-frame",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".exam-shell",
+        "rect": {
+          "x": 16,
+          "y": 71.84375,
+          "width": 1408,
+          "height": 951.671875,
+          "top": 71.84375,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 952,
+        "clientHeight": 952,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".exam-body",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 1408,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".passage-pane",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 767.796875,
+          "height": 800,
+          "top": 223.515625,
+          "right": 783.796875,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 798,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      },
+      {
+        "selector": ".question-pane",
+        "rect": {
+          "x": 795.796875,
+          "y": 223.515625,
+          "width": 628.203125,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 795.796875
+        },
+        "scrollHeight": 2089,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      }
+    ],
+    "outliers": [
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1285.671875,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1285.671875,
+          "right": 1397.890625,
+          "bottom": 1318.515625,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1360.578125,
+          "width": 1,
+          "height": 1,
+          "top": 1360.578125,
+          "right": 822.90625,
+          "bottom": 1361.578125,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      },
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1738.453125,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1738.453125,
+          "right": 1397.890625,
+          "bottom": 1771.296875,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1813.359375,
+          "width": 1,
+          "height": 1,
+          "top": 1813.359375,
+          "right": 822.90625,
+          "bottom": 1814.359375,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      }
+    ]
+  },
+  "after": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "width": 1440,
+      "height": 1814
+    },
+    "nodes": [
+      {
+        "selector": "body",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": "main",
+        "rect": {
+          "x": 16,
+          "y": 0,
+          "width": 1408,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1424,
+          "bottom": 1119.515625,
+          "left": 16
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".learner-frame",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".exam-shell",
+        "rect": {
+          "x": 16,
+          "y": 71.84375,
+          "width": 1408,
+          "height": 951.671875,
+          "top": 71.84375,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 952,
+        "clientHeight": 952,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".exam-body",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 1408,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".passage-pane",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 767.796875,
+          "height": 800,
+          "top": 223.515625,
+          "right": 783.796875,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 798,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      },
+      {
+        "selector": ".question-pane",
+        "rect": {
+          "x": 795.796875,
+          "y": 223.515625,
+          "width": 628.203125,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 795.796875
+        },
+        "scrollHeight": 2089,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      }
+    ],
+    "outliers": [
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1285.671875,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1285.671875,
+          "right": 1397.890625,
+          "bottom": 1318.515625,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1360.578125,
+          "width": 1,
+          "height": 1,
+          "top": 1360.578125,
+          "right": 822.90625,
+          "bottom": 1361.578125,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      },
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1738.453125,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1738.453125,
+          "right": 1397.890625,
+          "bottom": 1771.296875,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1813.359375,
+          "width": 1,
+          "height": 1,
+          "top": 1813.359375,
+          "right": 822.90625,
+          "bottom": 1814.359375,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      }
+    ]
+  },
+  "relativeFieldset": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "width": 1440,
+      "height": 1120
+    },
+    "nodes": [
+      {
+        "selector": "body",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": "main",
+        "rect": {
+          "x": 16,
+          "y": 0,
+          "width": 1408,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1424,
+          "bottom": 1119.515625,
+          "left": 16
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".learner-frame",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".exam-shell",
+        "rect": {
+          "x": 16,
+          "y": 71.84375,
+          "width": 1408,
+          "height": 951.671875,
+          "top": 71.84375,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 952,
+        "clientHeight": 952,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".exam-body",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 1408,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".passage-pane",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 767.796875,
+          "height": 800,
+          "top": 223.515625,
+          "right": 783.796875,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 798,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      },
+      {
+        "selector": ".question-pane",
+        "rect": {
+          "x": 795.796875,
+          "y": 223.515625,
+          "width": 628.203125,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 795.796875
+        },
+        "scrollHeight": 2089,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      }
+    ],
+    "outliers": [
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1285.671875,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1285.671875,
+          "right": 1397.890625,
+          "bottom": 1318.515625,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1360.578125,
+          "width": 1,
+          "height": 1,
+          "top": 1360.578125,
+          "right": 822.90625,
+          "bottom": 1361.578125,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      },
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1738.453125,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1738.453125,
+          "right": 1397.890625,
+          "bottom": 1771.296875,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1813.359375,
+          "width": 1,
+          "height": 1,
+          "top": 1813.359375,
+          "right": 822.90625,
+          "bottom": 1814.359375,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      }
+    ]
+  },
+  "containment": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "width": 1440,
+      "height": 1120
+    },
+    "nodes": [
+      {
+        "selector": "body",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": "main",
+        "rect": {
+          "x": 16,
+          "y": 0,
+          "width": 1408,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1424,
+          "bottom": 1119.515625,
+          "left": 16
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".learner-frame",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1119.515625,
+          "top": 0,
+          "right": 1440,
+          "bottom": 1119.515625,
+          "left": 0
+        },
+        "scrollHeight": 1120,
+        "clientHeight": 1120,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "block"
+      },
+      {
+        "selector": ".exam-shell",
+        "rect": {
+          "x": 16,
+          "y": 71.84375,
+          "width": 1408,
+          "height": 951.671875,
+          "top": 71.84375,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 952,
+        "clientHeight": 952,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".exam-body",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 1408,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "overflowY": "visible",
+        "maxHeight": "none",
+        "display": "grid"
+      },
+      {
+        "selector": ".passage-pane",
+        "rect": {
+          "x": 16,
+          "y": 223.515625,
+          "width": 767.796875,
+          "height": 800,
+          "top": 223.515625,
+          "right": 783.796875,
+          "bottom": 1023.515625,
+          "left": 16
+        },
+        "scrollHeight": 798,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      },
+      {
+        "selector": ".question-pane",
+        "rect": {
+          "x": 795.796875,
+          "y": 223.515625,
+          "width": 628.203125,
+          "height": 800,
+          "top": 223.515625,
+          "right": 1424,
+          "bottom": 1023.515625,
+          "left": 795.796875
+        },
+        "scrollHeight": 2089,
+        "clientHeight": 798,
+        "overflowY": "auto",
+        "maxHeight": "800px",
+        "display": "block"
+      }
+    ],
+    "outliers": [
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1285.671875,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1285.671875,
+          "right": 1397.890625,
+          "bottom": 1318.515625,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1360.578125,
+          "width": 1,
+          "height": 1,
+          "top": 1360.578125,
+          "right": 822.90625,
+          "bottom": 1361.578125,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      },
+      {
+        "tag": "SPAN",
+        "class": "tooltip",
+        "id": "flag-shortcut",
+        "rect": {
+          "x": 1335.40625,
+          "y": 1738.453125,
+          "width": 62.484375,
+          "height": 32.84375,
+          "top": 1738.453125,
+          "right": 1397.890625,
+          "bottom": 1771.296875,
+          "left": 1335.40625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Phím F"
+      },
+      {
+        "tag": "LEGEND",
+        "class": "sr-only",
+        "id": "",
+        "rect": {
+          "x": 821.90625,
+          "y": 1813.359375,
+          "width": 1,
+          "height": 1,
+          "top": 1813.359375,
+          "right": 822.90625,
+          "bottom": 1814.359375,
+          "left": 821.90625
+        },
+        "position": "absolute",
+        "visibility": "visible",
+        "text": "Chọn đáp án"
+      }
+    ]
+  },
+  "ownPaneScroll": 1000
+}

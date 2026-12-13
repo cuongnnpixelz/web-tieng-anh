@@ -22,7 +22,23 @@ import {
 } from "./ai-providers";
 
 export const aiDb = <T>(work: (query: Query) => Promise<T>) =>
-  withContentDb("author", (query) => work(query));
+  withContentDb("author", async (query) => {
+    // Reuse the actor lock shared with exam_start: changing browser scope must
+    // never unlock assistance while a Full/Mini mock is still answerable.
+    const assertAllowed = async () => {
+      try {
+        await query("SELECT reading.dictionary_assert_allowed()");
+      } catch (error) {
+        if ((error as { code?: string })?.code === "P0903")
+          throw new Error("AI_BLOCKED_DURING_MOCK");
+        throw error;
+      }
+    };
+    await assertAllowed();
+    const value = await work(query);
+    await assertAllowed();
+    return value;
+  });
 
 export async function loadAiQuestion(
   query: Query,
@@ -59,13 +75,53 @@ type Entry = {
   issues: string[];
 };
 
-export async function readExplanation(query: Query, key: string) {
-  return (
+export async function readExplanation(
+  query: Query,
+  key: string,
+  source: AiSource,
+) {
+  const entry = (
     await query<Entry>(
       "SELECT state,draft,approved,issues,(state='running' AND updated_at<now()-interval '2 minutes') AS expired FROM reading.ai_explanations WHERE cache_key=$1",
       [key],
     )
   ).rows[0];
+  if (!entry) return entry;
+  // Persisted flags are not validation. Recompute against the pinned answer
+  // and passages before publishing either a cached approval or a pending draft.
+  const validate = (value: VerifiedExplanation | null) => {
+    if (!value) return null;
+    try {
+      return verifyExplanation(source, value.content);
+    } catch {
+      return null;
+    }
+  };
+  const approved = validate(entry.approved);
+  const draft = validate(entry.draft);
+  const approvedInvalid =
+    (entry.approved !== null && (!approved || approved.issues.length > 0)) ||
+    (entry.state === "approved" && !approved);
+  const draftInvalid =
+    entry.state === "pending_review" && (!draft || draft.issues.length > 0);
+  return {
+    ...entry,
+    approved: approved && !approved.issues.length ? approved : null,
+    draft,
+    ...(approvedInvalid || draftInvalid
+      ? {
+          state: "needs_review" as const,
+          issues: [
+            ...new Set([
+              ...entry.issues,
+              ...(approved?.issues ?? []),
+              ...(draft?.issues ?? []),
+              "INVALID_CACHED_EXPLANATION",
+            ]),
+          ],
+        }
+      : {}),
+  };
 }
 
 export async function promotePendingExplanation(
@@ -86,10 +142,11 @@ export async function promotePendingExplanation(
     rows: [updated],
   } = await query<Entry>(
     `UPDATE reading.ai_explanations
-    SET state='approved', approved=draft, updated_at=now()
+    SET state='approved', draft=$2, approved=$2, updated_at=now()
     WHERE cache_key=$1 AND state='pending_review' AND draft IS NOT NULL AND cardinality(issues)=0
+      AND draft->'content'=$2::jsonb->'content'
     RETURNING state,draft,approved,issues`,
-    [key],
+    [key, entry.draft],
   );
   return updated ?? entry;
 }
@@ -130,7 +187,6 @@ export async function runExplanation(
   model?: string,
   retry = false,
 ) {
-  const config = providerConfig(provider, model);
   const id = randomUUID();
   const claim = await aiDb(async (query) => {
     const { source, key, official } = await loadAiQuestion(
@@ -140,7 +196,7 @@ export async function runExplanation(
     );
     if (official) return { status: "official" } as const;
     await query("SELECT pg_advisory_xact_lock(1842830771)");
-    const rawEntry = await readExplanation(query, key);
+    const rawEntry = await readExplanation(query, key, source);
     const entry = !regenerate
       ? await promotePendingExplanation(query, key, rawEntry)
       : rawEntry;
@@ -184,13 +240,15 @@ export async function runExplanation(
         status: "failed",
         code: entry.issues[0] ?? "PROVIDER_ERROR",
       } as const;
+    // Provider/model configuration is irrelevant when usable content exists.
+    const config = providerConfig(provider, model);
     if (!config.enabled) throw new Error("PROVIDER_DISABLED");
     const prompt =
       explanationPrompt(source) +
       (sections
         ? "\nInclude only these optional enrichment fields: " +
           JSON.stringify(sections) +
-          ". Keep the required explanation, options, answer and any mandatory evidence."
+          ". Always keep the required explanation, options, answer, question translation, analysisSteps, testTips, optionTranslations, translations for every source passage in Parts 6/7, and any mandatory evidence."
         : "");
     const inputBound = Buffer.byteLength(prompt) + 1024;
     if (inputBound > 32000) throw new Error("INPUT_TOO_LARGE");
@@ -240,9 +298,10 @@ export async function runExplanation(
         entry?.state === "failed" ? 1 : 0,
       ],
     );
-    return { source, key, prompt };
+    return { source, key, prompt, config };
   });
   if ("status" in claim) return claim;
+  const config = claim.config;
 
   let usage: Awaited<ReturnType<typeof generateExplanation>> | undefined;
   let verified: VerifiedExplanation | undefined;
@@ -255,7 +314,9 @@ export async function runExplanation(
     } catch {
       throw new Error("INVALID_JSON");
     }
-    verified = verifyExplanation(claim.source, data);
+    verified = verifyExplanation(claim.source, data, {
+      requireCompleteness: true,
+    });
   } catch (error) {
     code = error instanceof Error ? error.message : "PROVIDER_ERROR";
   }

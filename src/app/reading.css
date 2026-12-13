@@ -887,18 +887,20 @@ main:has(.exam-shell) {
 .table-scroll table {
   border-collapse: collapse;
   width: 100%;
-  min-width: max-content;
-}
-.table-scroll[data-variant="receipt"] table,
-.table-scroll[data-variant="kv"] table,
-.table-scroll[data-variant="form"] table {
   min-width: 0;
+}
+@media (max-width: 640px) {
+  .table-scroll:has(th:nth-child(5)) table {
+    min-width: max-content;
+  }
 }
 .table-scroll :is(th, td) {
   text-align: start;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--border);
   vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .table-scroll :is(th, td)[data-align="center"] {
   text-align: center;

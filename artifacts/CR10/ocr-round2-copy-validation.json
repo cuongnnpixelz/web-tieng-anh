@@ -1,0 +1,54 @@
+{
+  "database": "reading_cr10_ocr_1797130641762",
+  "tests": 7,
+  "scores": [
+    {
+      "slug": "ets-2023-reading-test-03",
+      "versionId": "c4dc6ff2-dc63-43a1-9c36-16867ae3c090",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "89b5de77-cc48-47ae-8b9a-00abbc506096",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "versionId": "cb37e121-f370-45c8-beed-885e9773ad1b",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "9edeba69-91cf-4afe-b410-66a69feaa5a6",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "c074b814-cf04-42af-aed3-323969081da4",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "4398e5c2-0913-47be-a36d-1ca695ec155f",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "3861bda7-d072-4750-9d22-3af905c8133c",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "sentinelSessionsPinned": 7,
+  "passed": true
+}

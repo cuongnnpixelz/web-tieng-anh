@@ -1,0 +1,15 @@
+.study-notebook .study-notebook-text,
+.study-notebook .study-notebook-quote p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.study-notebook h3 {
+  overflow-wrap: anywhere;
+}
+
+.study-notebook .study-notebook-quote {
+  margin: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--border);
+}

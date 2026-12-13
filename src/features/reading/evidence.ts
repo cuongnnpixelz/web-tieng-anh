@@ -1,6 +1,24 @@
 import type { TextSpan } from "@/features/imports/content-contract";
 import type { ExamPassage } from "./contract";
 import type { Evidence } from "./result-contract";
+import type { VerifiedExplanation } from "./ai-content";
+
+export const aiEvidenceId = (position: number, index: number) =>
+  `ai-${position}-${index}`;
+export function aiEvidence(
+  value: VerifiedExplanation,
+  versionId: string,
+  position: number,
+): Evidence[] {
+  return value.issues.length
+    ? []
+    : value.evidenceOffsets.map((ref, index) => ({
+        ...ref,
+        id: aiEvidenceId(position, index),
+        versionId,
+        needsReview: false,
+      }));
+}
 
 export function evidenceFor(
   passages: ExamPassage[],
@@ -12,13 +30,37 @@ export function evidenceFor(
     for (const block of passage.blocks) {
       if (block.kind === "text")
         texts.set(
-          passage.id + "/" + block.id,
+          passage.id + "/" + block.id + "/",
           Array.from(block.text.normalize("NFC")).length,
         );
+      if (block.kind === "table") {
+        const prefix = passage.id + "/" + block.id + "/";
+        if (block.caption)
+          texts.set(
+            prefix + "table:caption",
+            Array.from(block.caption.normalize("NFC")).length,
+          );
+        block.headers.forEach((text, column) =>
+          texts.set(
+            prefix + `table:header:${column}`,
+            Array.from(text.normalize("NFC")).length,
+          ),
+        );
+        block.rows.forEach((row, index) =>
+          row.forEach((text, column) =>
+            texts.set(
+              prefix + `table:${index}:${column}`,
+              Array.from(text.normalize("NFC")).length,
+            ),
+          ),
+        );
+      }
     }
   }
   const valid = refs.filter((ref) => {
-    const length = texts.get(ref.passageId + "/" + ref.blockId);
+    const length = texts.get(
+      ref.passageId + "/" + ref.blockId + "/" + (ref.field ?? ""),
+    );
     return (
       !ref.needsReview &&
       ref.versionId === versionId &&

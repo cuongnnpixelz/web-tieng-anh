@@ -1,0 +1,21 @@
+[
+  {
+    "round": 1,
+    "code": 0,
+    "durationMs": 115146,
+    "buildId": "_5LTrX2-4hbEUHZlwuyVz",
+    "visualMode": "baseline-update-once",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 112937,
+        "log": "artifacts/CR10/browser/baseline-playwright.log"
+      }
+    ],
+    "teardown": {
+      "code": 0,
+      "durationMs": 5
+    }
+  }
+]

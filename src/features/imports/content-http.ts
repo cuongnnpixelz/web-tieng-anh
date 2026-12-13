@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Asset } from "./content-contract";
 import { rejectMutation } from "@/features/reading/http";
-import { withExam } from "@/features/reading/server";
+import { assertStudyAllowed, withExam } from "@/features/reading/server";
 import {
   imageByteLimit,
   registerImage,
@@ -121,8 +121,22 @@ export async function adminContent(request: Request, segments: string[]) {
     }
     const [resource, id, action] = segments;
     if (segments.length > 3 || (id && !isUuid(id))) throw notFound();
+    // Author data and free-text reports can disclose answers even when a
+    // preview omits correctOption. Guard both reads and import/draft responses.
+    // Publishing/archiving returns version metadata and keeps running sessions
+    // pinned to their original version, so those operations remain available.
+    const assistance =
+      ["imports", "corrections", "templates"].includes(resource) ||
+      (resource === "versions" &&
+        ["source", "export", "preview", "validate"].includes(action ?? "")) ||
+      (resource === "media" && !!id && request.method === "GET");
     const db = <T>(work: Parameters<typeof withContentDb<T>>[1]) =>
-      withContentDb("author", work);
+      withContentDb("author", async (query, actor, onRollback) => {
+        if (assistance) await assertStudyAllowed(query);
+        const value = await work(query, actor, onRollback);
+        if (assistance) await assertStudyAllowed(query);
+        return value;
+      });
     const url = new URL(request.url);
     if (request.method === "GET") {
       if (resource === "templates" && id) throw notFound();
@@ -138,15 +152,17 @@ export async function adminContent(request: Request, segments: string[]) {
           ].includes(file)
         )
           throw notFound();
-        const bytes = await readFile(join(process.cwd(), "templates", file));
-        return new Response(new Uint8Array(bytes), {
-          headers: {
-            ...noStore,
-            "Content-Type": file.endsWith(".xlsx")
-              ? workbookType
-              : "application/json",
-            "Content-Disposition": 'attachment; filename="' + file + '"',
-          },
+        return await db(async () => {
+          const bytes = await readFile(join(process.cwd(), "templates", file));
+          return new Response(new Uint8Array(bytes), {
+            headers: {
+              ...noStore,
+              "Content-Type": file.endsWith(".xlsx")
+                ? workbookType
+                : "application/json",
+              "Content-Disposition": 'attachment; filename="' + file + '"',
+            },
+          });
         });
       }
       if (resource === "corrections" && !id)
@@ -237,17 +253,17 @@ export async function adminContent(request: Request, segments: string[]) {
       if (resource === "versions" && id && action === "preview")
         return success(await db((query) => versionPreview(query, id)));
       if (resource === "media" && id && !action) {
-        const {
-          rows: [asset],
-        } = await db((query) =>
-          query<Asset>(
+        return await db(async (query) => {
+          const {
+            rows: [asset],
+          } = await query<Asset>(
             `
           SELECT id, object_key AS "objectKey", content_type AS "contentType", byte_size AS "byteSize", sha256
           FROM reading.media_assets WHERE id=$1 AND scan_state='accepted'`,
             [id],
-          ),
-        );
-        return await serveAsset(asset);
+          );
+          return serveAsset(asset);
+        });
       }
       if (!id && resource === "collections")
         return success({
@@ -611,13 +627,18 @@ export async function publishedMedia(request: Request, id: string) {
       return await serveAsset(rows[0]?.value);
     }
     if (!isUuid(id) || !isUuid(version)) throw notFound();
-    const result = await withContentDb("app", (query) =>
-      query<{ value: Asset | null }>(
+    return await withContentDb("app", async (query) => {
+      // Exam images use sessionId and the manifest-scoped SQL branch above.
+      // A generic version URL must not expose unrelated author assets in Mock.
+      await assertStudyAllowed(query);
+      const result = await query<{ value: Asset | null }>(
         "SELECT reading.read_content_asset($1,$2) AS value",
         [version, id],
-      ),
-    );
-    return await serveAsset(result.rows[0]?.value);
+      );
+      const response = await serveAsset(result.rows[0]?.value);
+      await assertStudyAllowed(query);
+      return response;
+    });
   } catch (error) {
     return fail(error);
   }

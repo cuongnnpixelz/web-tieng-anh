@@ -1,0 +1,82 @@
+
+ RUN  v5.1.2 D:/TOEIC-PRACTICE
+
+ ✓ tests/unit/reading-catalog-cr10.test.ts (7 tests) 88ms
+ ✓ tests/unit/reading-engine.test.ts (6 tests) 57ms
+ ✓ tests/unit/cr10-inline-reading.test.ts (2 tests) 112ms
+ ✓ tests/unit/cr10-table-evidence.test.ts (2 tests) 75ms
+ ✓ tests/unit/cr10-ai-validation.test.ts (23 tests) 87ms
+ ✓ tests/unit/reading-study-notebook-cr10.test.ts (10 tests) 119ms
+ ✓ tests/unit/import-shape.test.ts (3 tests) 56ms
+ ✓ tests/unit/reading-ai.test.ts (7 tests) 179ms
+ ✓ tests/unit/dictionary.test.ts (74 tests) 201ms
+ ✓ tests/unit/content-validation.test.ts (20 tests) 164ms
+ ✓ tests/unit/dictionary-ai.test.ts (6 tests) 197ms
+ ✓ tests/integration/dictionary-service-security.test.ts (3 tests) 25ms
+ ✓ tests/unit/reading-catalog-results-cr10-ui.test.ts (9 tests) 204ms
+ ✓ tests/unit/reading-evidence.test.ts (3 tests) 11ms
+ ✓ tests/unit/reading-sync.test.ts (7 tests) 52ms
+ ✓ tests/unit/learning-model.test.ts (3 tests) 26ms
+ ✓ tests/unit/xlsx-import.test.ts (5 tests) 266ms
+ ✓ tests/unit/identity.test.ts (2 tests) 26ms
+ ✓ tests/integration/cr10-ai-security.test.ts (18 tests) 76ms
+stdout | tests/integration/content-postgres.test.ts > Reading pipeline on native PostgreSQL > stages invalid input, keeps Preview answer-free, saves atomically, publishes DEMOs and retries safely
+PostgreSQL Published DEMO demo-compact-reading c6d3c706-84c8-427e-9906-7fbc12de5fac { question_count: '9', key_count: '9', version_count: '1' }
+
+stdout | tests/integration/content-postgres.test.ts > Reading pipeline on native PostgreSQL > stages invalid input, keeps Preview answer-free, saves atomically, publishes DEMOs and retries safely
+PostgreSQL Published DEMO demo-full-reading 6a0c17aa-a8b3-4645-9bf8-273bc67f0039 { question_count: '100', key_count: '100', version_count: '1' }
+
+ ✓ tests/integration/dictionary-security.test.ts (8 tests) 6228ms
+ ✓ tests/integration/cr10-native-security.test.ts (1 test) 4029ms
+   ✓ CR10 native isolated HTTP security (explicit opt-in) (1)
+     ✓ guards Admin/import/media and old learner scopes during Mock and restores access after submission 3748ms
+ ✓ tests/integration/cr10-mock-sql-security.test.ts (14 tests) 6811ms
+stdout | tests/integration/content-postgres.test.ts > Reading pipeline on native PostgreSQL > measures catalog paging after publishing 100, 1,000 and 10,000 synthetic questions
+12R synthetic catalog {
+  questions: 100,
+  publishBatchMs: 567,
+  catalogP95Ms: 4.216199999998935
+}
+
+ ✓ tests/integration/database.test.ts (6 tests) 17914ms
+   ✓ disposable PostgreSQL engine — Foundation migrations (6)
+     ✓ recreates the reviewed schema from migrations on a clean instance 5828ms
+     ✓ creates a single personal actor on an empty database 3530ms
+     ✓ requires a specific legacy UUID when two Owners are eligible 2315ms
+     ✓ limits the identity runtime to its current subject and permitted profile columns 2026ms
+     ✓ withholds answer keys, explanations and administrative writes even from the BFF role 2094ms
+     ✓ withholds the schema from provider-facing roles without a runtime grant 2117ms
+stdout | tests/integration/content-postgres.test.ts > Reading pipeline on native PostgreSQL > measures catalog paging after publishing 100, 1,000 and 10,000 synthetic questions
+12R synthetic catalog {
+  questions: 1000,
+  publishBatchMs: 4857,
+  catalogP95Ms: 4.321599999999307
+}
+
+stdout | tests/integration/content-postgres.test.ts > Reading pipeline on native PostgreSQL > measures catalog paging after publishing 100, 1,000 and 10,000 synthetic questions
+12R synthetic catalog {
+  questions: 10000,
+  publishBatchMs: 42051,
+  catalogP95Ms: 7.058099999994738
+}
+
+ ✓ tests/integration/content-postgres.test.ts (15 tests) 62425ms
+   ✓ Reading pipeline on native PostgreSQL (15)
+     ✓ stages invalid input, keeps Preview answer-free, saves atomically, publishes DEMOs and retries safely 1756ms
+     ✓ invalidates a report on replacement, archives the old version, protects answers and blocks cross-version references 731ms
+     ✓ pins the exam manifest, enforces the selected Parts and isolates learner and guest sessions 641ms
+     ✓ keeps the first Practice check, preserves atomic batches and honors pause 501ms
+     ✓ scores the known 100-question vector, locks duplicates and pins approved conversion 1400ms
+     ✓ scores a 20-question Practice and keeps explanations pinned after publishing a new version 501ms
+     ✓ uses completed Reading data for 11R analytics, owns bookmarks and corrects a notebook retry 1381ms
+     ✓ owns collection edits and archives content without altering a pinned exam 693ms
+     ✓ measures catalog paging after publishing 100, 1,000 and 10,000 synthetic questions 47865ms
+     ✓ serves actual catalog and Published Content HTTP responses using a restricted PostgreSQL login 3216ms
+     ✓ filters by source exam year without exposing answer-bearing packages 393ms
+
+ Test Files  24 passed (24)
+      Tests  254 passed (254)
+   Start at  10:05:41
+   Duration  65.53s (tests 83%, import 14%, transform 2%, worker 1%)
+
+JSON report written to D:/TOEIC-PRACTICE/artifacts/CR10/browser/round-1-vitest.json

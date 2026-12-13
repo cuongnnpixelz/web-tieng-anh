@@ -1,0 +1,1826 @@
+{
+  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "changes": [
+    {
+      "slug": "demo-07r-workshop",
+      "publishedVersionId": "d902b58c-04d1-41ed-9021-049aabe833ea",
+      "conversionManifestVersionId": null,
+      "newerThanConversionManifest": false,
+      "originalQuestionSource": ".local-run/text-all/demo-07r-workshop.source.json",
+      "comparedQuestions": 9,
+      "changedQuestions": []
+    },
+    {
+      "slug": "demo-10r-reading-review",
+      "publishedVersionId": "36c0a75e-8631-4cbe-9635-0e871bac80f6",
+      "conversionManifestVersionId": null,
+      "newerThanConversionManifest": false,
+      "originalQuestionSource": ".local-run/text-all/demo-10r-reading-review.source.json",
+      "comparedQuestions": 9,
+      "changedQuestions": []
+    },
+    {
+      "slug": "demo-full-reading",
+      "publishedVersionId": "5454d985-4c9d-4e73-aa54-0954f33ccc28",
+      "conversionManifestVersionId": null,
+      "newerThanConversionManifest": false,
+      "originalQuestionSource": ".local-run/text-all/demo-full-reading.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": []
+    },
+    {
+      "slug": "ets-2023-reading-test-01",
+      "publishedVersionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "conversionManifestVersionId": "635de738-d856-49ac-9a3b-becf3086fa12",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-01.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-113",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-127",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-133",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-140",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-149",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-150",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-155",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-156",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-159",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-161",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-162",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-163",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-164",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-175",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-182",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-184",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-189",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-199",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-02",
+      "publishedVersionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "conversionManifestVersionId": "d313817a-ecc3-4c4f-8ca2-92b67dbf3165",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-02.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-114",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-120",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-121",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-148",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-164",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-173",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-174",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-196",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-03",
+      "publishedVersionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "conversionManifestVersionId": "cb23d7a4-47a6-473e-ad19-5bb5de15f26b",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-03.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-109",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-119",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-125",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-144",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-153",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-159",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-169",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-182",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-188",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-195",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "publishedVersionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "conversionManifestVersionId": "29f887e5-8c61-44a0-b03c-83ffb980c266",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-04.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-119",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-154",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-155",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-158",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-161",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-164",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-175",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-178",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-182",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-05",
+      "publishedVersionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "conversionManifestVersionId": "ba1b3868-dfe6-4efc-b196-67b5ed81fe58",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-05.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-120",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-134",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-141",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-142",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-148",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-149",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-159",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-179",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-06",
+      "publishedVersionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "conversionManifestVersionId": "bc0abafa-2361-4dca-90c0-5ec2d97a312b",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-06.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-115",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-123",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-158",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-170",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-190",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-191",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-192",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "publishedVersionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "conversionManifestVersionId": "e35e41f3-a0ff-4dc1-859c-7073ff52c564",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-07.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-112",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-128",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-138",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-163",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-175",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-181",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-185",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-189",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-190",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-195",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-196",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "publishedVersionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "conversionManifestVersionId": "17b0e259-8c9e-42cc-a508-585968f8d83c",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-08.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-102",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-120",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-163",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-179",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-185",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-195",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "publishedVersionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "conversionManifestVersionId": "7c422339-3913-4bde-a775-91c8f3ff2508",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-09.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-109",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-140",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-148",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-164",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-168",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-169",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-175",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-177",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-182",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-187",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-189",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-196",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-199",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "publishedVersionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "conversionManifestVersionId": "7c2da85b-0a97-4917-9e4e-f96bff3df955",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-10.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-119",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-133",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-163",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-189",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-191",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "publishedVersionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+      "conversionManifestVersionId": "00a5f4f3-2939-4c74-920a-5cb4fdeaf7c4",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-01.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-118",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-141",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-142",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-143",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-145",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-149",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-164",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-167",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-174",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-177",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-185",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-187",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "publishedVersionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "conversionManifestVersionId": "9ea2ba84-1ee5-4e67-9749-4629c88bd0b1",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-02.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-144",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-150",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-163",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-169",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-185",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-190",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "publishedVersionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "conversionManifestVersionId": "6f01426b-9ae3-48ff-a79c-4e3d3f2ef1f3",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-03.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-111",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-143",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-174",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-179",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-184",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-187",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-194",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "publishedVersionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "conversionManifestVersionId": "1d1538d2-333c-49d5-ac85-115fbc567b1d",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-04.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-103",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-177",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-184",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-185",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-199",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "publishedVersionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "conversionManifestVersionId": "1fa1093c-8e7f-4cbc-8448-39660d0137c1",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-05.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-160",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-167",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-170",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-173",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-184",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-186",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-187",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-192",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "publishedVersionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "conversionManifestVersionId": "2474a5d8-0005-4e7a-bb98-226c9f74e7d5",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-06.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-106",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-113",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-137",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-154",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-162",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-168",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-169",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-178",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-07",
+      "publishedVersionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "conversionManifestVersionId": "a459840a-407d-444a-91aa-d5eaa3c510e2",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-07.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-161",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-165",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-180",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-188",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-196",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "publishedVersionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "conversionManifestVersionId": "ce485a36-f30e-4a15-a2d2-15256f1a3927",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-08.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-154",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-155",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-184",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "publishedVersionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "conversionManifestVersionId": "91bbf5ad-3ff1-47eb-9a3e-a76a3b1f221d",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-09.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-136",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-147",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-157",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-160",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-167",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-183",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-187",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2024-reading-test-10",
+      "publishedVersionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "conversionManifestVersionId": "b7a6c35b-c76a-4fc2-9e3b-75b69fe67052",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-10.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-126",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-149",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-150",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-151",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-153",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-160",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-177",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-189",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-195",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "publishedVersionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
+      "conversionManifestVersionId": "47511073-28c0-4066-bdb7-e94344bcccdb",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-01.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-106",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-121",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-122",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-131",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-135",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-138",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-150",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-160",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-167",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-182",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "publishedVersionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "conversionManifestVersionId": "0b7655ca-a0d0-4d6b-be61-9bf444aec003",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-02.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-165",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-171",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "publishedVersionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "conversionManifestVersionId": "6b26e8b3-2746-49c6-838e-584ef5d19166",
+      "newerThanConversionManifest": true,
+      "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-03.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q-145",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-197",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "test-1-rc",
+      "publishedVersionId": "2be263eb-b0ea-4773-89f9-c678421dcb5e",
+      "conversionManifestVersionId": null,
+      "newerThanConversionManifest": false,
+      "originalQuestionSource": ".local-run/text-all/test-1-rc.source.json",
+      "comparedQuestions": 100,
+      "changedQuestions": [
+        {
+          "questionId": "q185",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q197",
+          "changedFields": [
+            "prompt"
+          ]
+        }
+      ]
+    }
+  ]
+}

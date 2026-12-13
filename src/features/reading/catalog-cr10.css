@@ -1,0 +1,25 @@
+.test-card .cr10-catalog-status {
+  width: fit-content;
+  margin: 0;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.test-card .cr10-catalog-status[data-status="in_progress"],
+.test-card .cr10-catalog-status[data-status="completed"] {
+  color: var(--primary-strong);
+  background: var(--selected-soft);
+}
+
+.test-card .test-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.test-card .test-card-actions > a {
+  white-space: normal;
+}

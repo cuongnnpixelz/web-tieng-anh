@@ -56,6 +56,7 @@ export type Evidence = {
   versionId: string;
   passageId: string;
   blockId: string;
+  field?: string;
   start: number;
   end: number;
   needsReview: boolean;

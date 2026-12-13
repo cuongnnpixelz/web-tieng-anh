@@ -1,0 +1,78 @@
+{
+  "database": "reading_cr10_ocr_1797129117853",
+  "tests": 11,
+  "scores": [
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "08c41ed6-ed5c-43ba-8bed-bc580ee45d6d",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "9d9217f7-65e3-433b-8fd1-67604d1979b3",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "62374b3d-b210-4831-9ec6-6429fd4661b2",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "094138dc-e82a-4b7b-9343-df0cc284c067",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "27c01f33-cf74-49aa-a31d-0beb6fbb48fa",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "229c3fdb-6add-4a52-9b63-a66809ebbf21",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "f56ca976-bad3-47d7-8d23-46f7460eea24",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "280c0c0d-a4e9-43b0-9ac3-675b0526e8e1",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "c90eed5e-5248-4cec-8ae4-782eb601f177",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "9d0e3e0d-597a-41dd-9bca-a23773cef057",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "0b802cd7-3e7c-4941-aee1-54dcf7ba1dda",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "sentinelSessionsPinned": 11,
+  "passed": true
+}

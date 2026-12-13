@@ -14,19 +14,32 @@ import {
 } from "./contract";
 import { createSession } from "./client";
 
-export function Configuration({ test, practice, part }: { test: TestSummary; practice?: boolean; part?: Part }) {
+export function Configuration({
+  test,
+  practice,
+  part,
+}: {
+  test: TestSummary;
+  practice?: boolean;
+  part?: Part;
+}) {
   const availableParts = readingParts.filter((part) => test.partCounts[part]);
   const modes: StartRequest["mode"][] = [
     ...(fullReady(test) ? ["full_reading" as const] : []),
     "practice",
     ...(test.presets.length ? ["mini_reading" as const] : []),
   ];
-  const [mode, setMode] = useState<StartRequest["mode"]>(practice ? "practice" : modes[0]);
-  const [parts, setParts] = useState<Part[]>(part && availableParts.includes(part) ? [part] : availableParts);
+  const [mode, setMode] = useState<StartRequest["mode"]>(
+    practice ? "practice" : modes[0],
+  );
+  const [parts, setParts] = useState<Part[]>(
+    part && availableParts.includes(part) ? [part] : availableParts,
+  );
   const [minutes, setMinutes] = useState<number | null>(null);
   const [presetId, setPreset] = useState(test.presets[0]?.id ?? "");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const sending = useRef(false);
   const idempotency = useRef<{ data: string; key: string } | null>(null);
   const router = useRouter();
   const preset = test.presets.find((item) => item.id === presetId);
@@ -62,13 +75,19 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
   }
   async function start(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!count || pending) return;
+    if (!count || sending.current) return;
+    sending.current = true;
     setPending(true);
     setError("");
     const base = { testId: test.id, versionId: test.versionId };
     const setup: StartRequest =
       mode === "practice"
-        ? { ...base, mode, partNumbers: parts, durationMinutes: minutes }
+        ? {
+            ...base,
+            mode,
+            partNumbers: [...parts].sort((a, b) => a - b),
+            durationMinutes: minutes,
+          }
         : mode === "mini_reading"
           ? { ...base, mode, presetId }
           : { ...base, mode };
@@ -83,10 +102,15 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
         failure instanceof Error ? failure.message : "Chưa mở được phòng thi.",
       );
       setPending(false);
+      sending.current = false;
     }
   }
   return (
-    <form className="card stack exam-config" onSubmit={start}>
+    <form
+      className="card stack exam-config"
+      onSubmit={start}
+      aria-busy={pending}
+    >
       <h2>Cấu hình làm bài</h2>
       <div className="tabs" role="tablist" aria-label="Chế độ làm bài">
         {modes.map((item, index) => (
@@ -98,6 +122,7 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
             aria-selected={mode === item}
             aria-controls="exam-config-panel"
             tabIndex={mode === item ? 0 : -1}
+            disabled={pending}
             onClick={() => setMode(item)}
             onKeyDown={(event) => activateTab(event, index)}
           >
@@ -112,7 +137,10 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
         aria-labelledby={"mode-" + mode}
       >
         {mode === "full_reading" && (
-          <p className="muted">Làm Part 5, 6 và 7 theo thứ tự của đề.</p>
+          <p className="muted">
+            Thi thử 100 câu Part 5, 6 và 7 trong 75 phút. Đáp án, bản dịch và
+            lời giải chỉ mở sau khi nộp bài.
+          </p>
         )}
         {mode === "practice" && (
           <>
@@ -124,7 +152,7 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
                     <input
                       type="checkbox"
                       checked={parts.includes(part)}
-                      disabled={!test.partCounts[part]}
+                      disabled={pending || !test.partCounts[part]}
                       onChange={(event) =>
                         setParts(
                           event.target.checked
@@ -144,6 +172,7 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
             <label className="field">
               Thời lượng
               <select
+                disabled={pending}
                 value={minutes ?? ""}
                 onChange={(event) =>
                   setMinutes(
@@ -165,6 +194,7 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
           <label className="field">
             Bộ câu hỏi Mini Reading
             <select
+              disabled={pending}
               value={presetId}
               onChange={(event) => setPreset(event.target.value)}
             >
@@ -181,6 +211,17 @@ export function Configuration({ test, practice, part }: { test: TestSummary; pra
         <strong>{count} câu</strong>
         <span>{duration ? duration + " phút" : "Không giới hạn"}</span>
       </p>
+      {mode === "practice" && count === 0 && (
+        <p className="notice" role="status">
+          Chọn ít nhất một Part để bắt đầu luyện tập.
+        </p>
+      )}
+      {mode === "mini_reading" && (
+        <p className="muted">
+          Thi thử theo bộ câu hỏi và thời gian Mini đã xuất bản. Đáp án và lời
+          giải mở sau khi nộp bài.
+        </p>
+      )}
       {error && (
         <p className="notice error" role="alert">
           {error}

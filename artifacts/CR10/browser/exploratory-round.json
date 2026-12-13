@@ -1,0 +1,1395 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\TOEIC-PRACTICE\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "tests/e2e/cr10.config.ts"
+    ],
+    "configFile": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10.config.ts",
+    "rootDir": "D:/TOEIC-PRACTICE/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/TOEIC-PRACTICE/artifacts/CR10/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/TOEIC-PRACTICE/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/cr10.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\TOEIC-PRACTICE\\tests\\e2e",
+        "snapshotDir": "D:\\TOEIC-PRACTICE\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://127.0.0.1:3160",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/CR10/round.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "none",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cr10-acceptance.spec.ts",
+      "file": "cr10-acceptance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "CR10 native PostgreSQL acceptance — isolated DEMO/mock",
+          "file": "cr10-acceptance.spec.ts",
+          "line": 258,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Part 6 renders four unique questions; blanks navigate; individual/group checks lock and persist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2586,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:27.275Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-dbdacf76d10613ddb151",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 274,
+              "column": 3
+            },
+            {
+              "title": "instant feedback is opt in; offline answers retry without changing the first checked answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2029,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:31.877Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-595eaebdc51aa4b29b14",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 322,
+              "column": 3
+            },
+            {
+              "title": "notes, saved question, highlight and underline survive reload with versioned anchors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1893,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:33.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-55e14149150e7fe005c5",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 351,
+              "column": 3
+            },
+            {
+              "title": "radio keyboard changes answer and active cursor; fullscreen and focus controls work",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16037,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\nExpected: checked\nReceived: unchecked\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('.group-question[data-position=\"2\"]').getByRole('radio').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <input type=\"radio\" name=\"question-5b1ecb16-c44b-80fe-8d19-0f0140280de6\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\nExpected: checked\nReceived: unchecked\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('.group-question[data-position=\"2\"]').getByRole('radio').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <input type=\"radio\" name=\"question-5b1ecb16-c44b-80fe-8d19-0f0140280de6\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:437:25",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                          "column": 25,
+                          "line": 437
+                        },
+                        "snippet": " \u001b[90m 435 |\u001b[39m     \u001b[36mawait\u001b[39m radio\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m\n \u001b[90m 436 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m\"Space\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 437 |\u001b[39m     \u001b[36mawait\u001b[39m expect(radio)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 438 |\u001b[39m     \u001b[36mawait\u001b[39m expect(question(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"data-active\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"true\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 439 |\u001b[39m     \u001b[36mawait\u001b[39m radio\u001b[33m.\u001b[39mpress(\u001b[32m\"ArrowRight\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 440 |\u001b[39m     \u001b[36mawait\u001b[39m expect(question(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"radio\"\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m))\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                            "column": 25,
+                            "line": 437
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\nExpected: checked\nReceived: unchecked\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('.group-question[data-position=\"2\"]').getByRole('radio').first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.group-question[data-position=\"2\"]').getByRole('radio').first()\u001b[22m\n\u001b[2m    33 × locator resolved to <input type=\"radio\" name=\"question-5b1ecb16-c44b-80fe-8d19-0f0140280de6\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n\n  435 |     await radio.focus();\n  436 |     await page.keyboard.press(\"Space\");\n> 437 |     await expect(radio).toBeChecked();\n      |                         ^\n  438 |     await expect(question(page, 2)).toHaveAttribute(\"data-active\", \"true\");\n  439 |     await radio.press(\"ArrowRight\");\n  440 |     await expect(question(page, 2).getByRole(\"radio\").nth(1)).toBeChecked();\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:437:25"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:35.819Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-9d11c-een-and-focus-controls-work\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-9d11c-een-and-focus-controls-work\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-9d11c-een-and-focus-controls-work\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                        "column": 25,
+                        "line": 437
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-c9637afb9e18c16d3638",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 429,
+              "column": 3
+            },
+            {
+              "title": "Part 7 groups retain every passage and allow group checks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:53.032Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-303e18d2d9200f1d3080",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 456,
+              "column": 3
+            },
+            {
+              "title": "Mock hides feedback; submission opens result, grouped review, retry and completed catalog filter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8241,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:43:56.820Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-60a57170b5601a99b463",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 490,
+              "column": 3
+            },
+            {
+              "title": "a transient check failure can be retried and records exactly one immutable check",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1773,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:05.070Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-e93531d058fb1b432f2a",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 606,
+              "column": 3
+            },
+            {
+              "title": "Part 6 1440px light: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1151,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:06.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-418e0a71813449de8be2",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            },
+            {
+              "title": "Part 6 1440px dark: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:08.018Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-d3bf994de259237c1381",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            },
+            {
+              "title": "Part 6 768px light: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1461,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:09.363Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-4255eda68896a84fd6be",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            },
+            {
+              "title": "Part 6 768px dark: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:10.837Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-de215d843a53fecc3c13",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            },
+            {
+              "title": "Part 6 390px light: no overflow or page errors",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 304,
+                      "error": {
+                        "message": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"50552231-1da6-4a55-bdd5-4a781fc8c1d6\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"50552231-1da6-4a55-bdd5-4a781fc8c1d6\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at start (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:148:52)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:654:26",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                          "column": 52,
+                          "line": 148
+                        },
+                        "snippet": " \u001b[90m 146 |\u001b[39m         }\u001b[33m,\u001b[39m\n \u001b[90m 147 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 148 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }\n \u001b[90m 151 |\u001b[39m \u001b[36mfunction\u001b[39m question(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m position\u001b[33m:\u001b[39m number) {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                            "column": 52,
+                            "line": 148
+                          },
+                          "message": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"50552231-1da6-4a55-bdd5-4a781fc8c1d6\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  146 |         },\n  147 |   });\n> 148 |   expect(response.status(), await response.text()).toBe(201);\n      |                                                    ^\n  149 |   return (await response.json()) as Session;\n  150 | }\n  151 | function question(page: Page, position: number) {\n    at start (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:148:52)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:654:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:12.212Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-240e5--no-overflow-or-page-errors\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-240e5--no-overflow-or-page-errors\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-240e5--no-overflow-or-page-errors\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                        "column": 52,
+                        "line": 148
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-3af261ab7461aa2059f4",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            },
+            {
+              "title": "Part 6 390px dark: no overflow or page errors",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 322,
+                      "error": {
+                        "message": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"f9378a70-77e9-4d7a-a72e-c629cf357fbf\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"f9378a70-77e9-4d7a-a72e-c629cf357fbf\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at start (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:148:52)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:654:26",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                          "column": 52,
+                          "line": 148
+                        },
+                        "snippet": " \u001b[90m 146 |\u001b[39m         }\u001b[33m,\u001b[39m\n \u001b[90m 147 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 148 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 149 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 150 |\u001b[39m }\n \u001b[90m 151 |\u001b[39m \u001b[36mfunction\u001b[39m question(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m position\u001b[33m:\u001b[39m number) {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                            "column": 52,
+                            "line": 148
+                          },
+                          "message": "Error: {\"code\":\"RATE_LIMITED\",\"message\":\"Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.\",\"requestId\":\"f9378a70-77e9-4d7a-a72e-c629cf357fbf\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  146 |         },\n  147 |   });\n> 148 |   expect(response.status(), await response.text()).toBe(201);\n      |                                                    ^\n  149 |   return (await response.json()) as Session;\n  150 | }\n  151 | function question(page: Page, position: number) {\n    at start (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:148:52)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts:654:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:13.580Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-93e5c--no-overflow-or-page-errors\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-93e5c--no-overflow-or-page-errors\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-acceptance-CR10-nativ-93e5c--no-overflow-or-page-errors\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-acceptance.spec.ts",
+                        "column": 52,
+                        "line": 148
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-4c5fd1ef4eef57efdf87",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 646,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cr10-dictionary.spec.ts",
+      "file": "cr10-dictionary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "DOM selection helper harness — no native API/provider claims",
+          "file": "cr10-dictionary.spec.ts",
+          "line": 131,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keeps selections spanning evidence nodes without changing controls or evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 318,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:16.190Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-7dc3e5d022ac37f2d567",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 132,
+              "column": 3
+            },
+            {
+              "title": "handles table text at mobile width in dark mode without overflow or answer mutation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:16.764Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-3b7864c05a90be33435e",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 151,
+              "column": 3
+            },
+            {
+              "title": "normalizes NFC and rejects selections through controls, popup UI and outside scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 222,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:16.930Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-25876d10a63cd1e67f9d",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 170,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Native isolated app — mock DEMO provider only",
+          "file": "cr10-dictionary.spec.ts",
+          "line": 433,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lookup distinguishes local miss, DEMO generation, durable hit and changed context",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 523,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:484:26",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                          "column": 29,
+                          "line": 377
+                        },
+                        "snippet": " \u001b[90m 375 |\u001b[39m     data\u001b[33m,\u001b[39m\n \u001b[90m 376 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 377 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 378 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 379 |\u001b[39m }\n \u001b[90m 380 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                            "column": 29,
+                            "line": 377
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  375 |     data,\n  376 |   });\n> 377 |   expect(response.status()).toBe(201);\n      |                             ^\n  378 |   return (await response.json()) as Session;\n  379 | }\n  380 |\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:484:26"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:17.160Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-4f651-ble-hit-and-changed-context\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-4f651-ble-hit-and-changed-context\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                        "column": 29,
+                        "line": 377
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-e02298c139ea10d29678",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 438,
+              "column": 3
+            },
+            {
+              "title": "native routes reject hostile structural input and missing CSRF without generation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 493,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:19.302Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-b8b62dc4f668de287cd9",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 560,
+              "column": 3
+            },
+            {
+              "title": "saved words, collection membership and SRS retries are deduplicated",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 909,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:20.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-5ee0e91b1a7a3f5d1d0f",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 590,
+              "column": 3
+            },
+            {
+              "title": "native option double-click preserves no answer and a previously selected answer; mobile popup clamps and closes",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 267,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:706:21",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                          "column": 29,
+                          "line": 377
+                        },
+                        "snippet": " \u001b[90m 375 |\u001b[39m     data\u001b[33m,\u001b[39m\n \u001b[90m 376 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 377 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 378 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 379 |\u001b[39m }\n \u001b[90m 380 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                            "column": 29,
+                            "line": 377
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  375 |     data,\n  376 |   });\n> 377 |   expect(response.status()).toBe(201);\n      |                             ^\n  378 |   return (await response.json()) as Session;\n  379 | }\n  380 |\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:706:21"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:21.098Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-8e1e5-ile-popup-clamps-and-closes\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-8e1e5-ile-popup-clamps-and-closes\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-8e1e5-ile-popup-clamps-and-closes\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                        "column": 29,
+                        "line": 377
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-1efeb99a7b86af7c624b",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 703,
+              "column": 3
+            },
+            {
+              "title": "native table lookup saves a verified highlight without changing answers or evidence markup",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 262,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:760:21",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                          "column": 29,
+                          "line": 377
+                        },
+                        "snippet": " \u001b[90m 375 |\u001b[39m     data\u001b[33m,\u001b[39m\n \u001b[90m 376 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 377 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 378 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 379 |\u001b[39m }\n \u001b[90m 380 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                            "column": 29,
+                            "line": 377
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  375 |     data,\n  376 |   });\n> 377 |   expect(response.status()).toBe(201);\n      |                             ^\n  378 |   return (await response.json()) as Session;\n  379 | }\n  380 |\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:760:21"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:22.869Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-6f917--answers-or-evidence-markup\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-6f917--answers-or-evidence-markup\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-6f917--answers-or-evidence-markup\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                        "column": 29,
+                        "line": 377
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-43dbdeac006c4541e9c3",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 757,
+              "column": 3
+            },
+            {
+              "title": "native vocabulary basket adds, deduplicates, edits, groups and reviews a flashcard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3668,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:25.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-f51d51ff2556067332a5",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 823,
+              "column": 3
+            },
+            {
+              "title": "native Review selection spans evidence nodes without rewriting evidence or answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:29.402Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-61a9a5fbce94ea426ce1",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 918,
+              "column": 3
+            },
+            {
+              "title": "native popup handles a route-mocked unavailable provider without a paid fallback",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 261,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:960:21",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                          "column": 29,
+                          "line": 377
+                        },
+                        "snippet": " \u001b[90m 375 |\u001b[39m     data\u001b[33m,\u001b[39m\n \u001b[90m 376 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 377 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 378 |\u001b[39m   \u001b[36mreturn\u001b[39m (\u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()) \u001b[36mas\u001b[39m \u001b[33mSession\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 379 |\u001b[39m }\n \u001b[90m 380 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                            "column": 29,
+                            "line": 377
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n  375 |     data,\n  376 |   });\n> 377 |   expect(response.status()).toBe(201);\n      |                             ^\n  378 |   return (await response.json()) as Session;\n  379 | }\n  380 |\n    at startDemo (D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:377:29)\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:960:21"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:31.322Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-df808-der-without-a-paid-fallback\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-df808-der-without-a-paid-fallback\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results\\cr10-dictionary-Native-iso-df808-der-without-a-paid-fallback\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                        "column": 29,
+                        "line": 377
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-ebc62cb19a8ac2a85fb2",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 957,
+              "column": 3
+            },
+            {
+              "title": "server rejects dictionary and vocabulary during a strict Mock even with forged library scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T02:44:32.691Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-64154d1ca9aef40b5412",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 1000,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cr10-study-notebook.spec.ts",
+      "file": "cr10-study-notebook.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "retrieves local items, filters them and responds to same-tab/cross-tab updates without overwriting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6648,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T02:44:35.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-0e491bfba082eda144e4",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "handles denied storage without losing the recoverable UI",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 359,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T02:44:42.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-92cf1a156102cca13d6f",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "title": "wraps long notes and version metadata at mobile width in dark mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T02:44:43.168Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-266c9d31e84379aab51e",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 183,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-13T02:43:25.682Z",
+    "duration": 78212.538,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

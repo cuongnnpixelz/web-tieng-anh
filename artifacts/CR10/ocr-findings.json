@@ -1,0 +1,137 @@
+{
+  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "findings": [
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/4/blocks/1/text",
+      "passageId": "p-147-1",
+      "blockId": "n1",
+      "offset": 18,
+      "length": 1
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/4/blocks/1/text",
+      "passageId": "p-147-1",
+      "blockId": "n1",
+      "offset": 33,
+      "length": 1
+    },
+    {
+      "slug": "ets-2023-reading-test-07",
+      "versionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/4/blocks/1/text",
+      "passageId": "p-147-1",
+      "blockId": "n1",
+      "offset": 45,
+      "length": 1
+    },
+    {
+      "slug": "ets-2023-reading-test-09",
+      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/14/blocks/1/text",
+      "passageId": "p-176-1",
+      "blockId": "sub1",
+      "offset": 65,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/25/blocks/1/text",
+      "passageId": "p-196-2",
+      "blockId": "cr10-event-nav",
+      "offset": 5,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/25/blocks/1/text",
+      "passageId": "p-196-2",
+      "blockId": "cr10-event-nav",
+      "offset": 16,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/25/blocks/1/text",
+      "passageId": "p-196-2",
+      "blockId": "cr10-event-nav",
+      "offset": 26,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/15/blocks/1/text",
+      "passageId": "p-176-2",
+      "blockId": "cr10-clinic-nav",
+      "offset": 6,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/15/blocks/1/text",
+      "passageId": "p-176-2",
+      "blockId": "cr10-clinic-nav",
+      "offset": 13,
+      "length": 1
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "code": "OCR_ISOLATED_BAR",
+      "severity": "candidate",
+      "fieldPath": "/passages/15/blocks/1/text",
+      "passageId": "p-176-2",
+      "blockId": "cr10-clinic-nav",
+      "offset": 21,
+      "length": 1
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "code": "OCR_LETTER_DIGIT_MIX",
+      "severity": "candidate",
+      "fieldPath": "/passages/16/blocks/0/text",
+      "passageId": "p-181-1",
+      "blockId": "p-181-1-meta-1",
+      "offset": 30,
+      "length": 6
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "code": "OCR_LETTER_DIGIT_MIX",
+      "severity": "candidate",
+      "fieldPath": "/passages/20/blocks/0/text",
+      "passageId": "p-186-3",
+      "blockId": "p-186-3-meta-1",
+      "offset": 76,
+      "length": 8
+    }
+  ]
+}

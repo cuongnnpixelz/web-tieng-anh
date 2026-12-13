@@ -1,0 +1,98 @@
+{
+  "status": "PASS_TARGETED_RELEASE",
+  "round": "round3",
+  "database": "reading_cr05_engine_final",
+  "targets": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1e733fb5-6caf-4dd9-89ab-2b7348f27b34",
+      "payloadSha256": "4a1f208977037e8a82602bf4de53d0d190682f122bab1b130da228c41bc9fe3f",
+      "allKeysUnchanged": true
+    }
+  ],
+  "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797131934243",
+  "backupDumpSha256": "f5c0f3a7f7be5778b0c05774b889843c4bd2b6c85b254a36df2ea50648932e46",
+  "backupMediaFilesVerified": 621,
+  "sourcePackagesUnchanged": 27,
+  "historyTableChecks": {
+    "exam_sessions": {
+      "rows": 81,
+      "sha256": "e471289d5170e8648010fb96e4c68747afb3eeaeef2069d1927d452150a54d6f"
+    },
+    "session_questions": {
+      "rows": 4963,
+      "sha256": "c6740514c6acf7e94818f9cca52a98de690f427de73f647e44f7bd7b2fd94412"
+    },
+    "user_answers": {
+      "rows": 3089,
+      "sha256": "276b29044a3fb23753e1328e4a9a28ec9d595e093dbe979245a2ff11196f0ad2"
+    },
+    "question_flags": {
+      "rows": 5,
+      "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+    },
+    "exam_submissions": {
+      "rows": 45,
+      "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+    },
+    "exam_results": {
+      "rows": 45,
+      "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+    },
+    "part_results": {
+      "rows": 123,
+      "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+    },
+    "question_results": {
+      "rows": 3867,
+      "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+    },
+    "practice_checks": {
+      "rows": 53,
+      "sha256": "5991a237c2b4c3da3c4e28a56b14c76ab0501168fb8baa5e60f9d1ae6562b0bf"
+    },
+    "saved_questions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "user_vocabulary": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrong_answer_records": {
+      "rows": 49,
+      "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+    }
+  },
+  "copyScores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "14faab84-c42f-4da3-9caa-afb8d65eb7e7",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "localScores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "1e733fb5-6caf-4dd9-89ab-2b7348f27b34",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "prePublicationSentinelSessionsPinned": 1,
+  "transaction": "REPEATABLE READ READ ONLY",
+  "scope": "This completed release only; later changes outside its targets require separate catalog/source reconciliation.",
+  "currentCatalogScope": {
+    "evidence": "artifacts/CR10/ocr-current-state.json",
+    "scope": "PASS records the read-only check at the release checkpoint. Current version state is reported separately.",
+    "targets": [
+      {
+        "slug": "ets-2024-reading-test-01",
+        "receiptVersionId": "1e733fb5-6caf-4dd9-89ab-2b7348f27b34",
+        "currentVersionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+        "receiptVersionState": "SUPERSEDED_BY_LATER_VERSION"
+      }
+    ]
+  }
+}

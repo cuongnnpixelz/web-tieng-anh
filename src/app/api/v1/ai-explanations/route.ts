@@ -26,6 +26,8 @@ const send = (data: unknown, status = 200) =>
   });
 
 const errors: Record<string, string> = {
+  AI_BLOCKED_DURING_MOCK: "Lời giải AI đang tắt trong lúc thi thử.",
+  ASSISTANCE_BLOCKED_DURING_MOCK: "Lời giải đang tắt trong lúc thi thử.",
   NOT_FOUND: "Không tìm thấy câu hỏi có quyền xem lời giải.",
   INVALID_REQUEST: "Yêu cầu không hợp lệ.",
   PROVIDER_DISABLED: "Provider chưa được bật hoặc chưa có cấu hình.",
@@ -40,6 +42,9 @@ const errors: Record<string, string> = {
   INVALID_JSON: "Provider trả lời ngoài cấu trúc yêu cầu.",
   ANSWER_MISMATCH: "Đáp án đề xuất khác đáp án gốc.",
   INVALID_OPTIONS: "Phân tích phải có đủ bốn phương án.",
+  INVALID_PASSAGE_TRANSLATIONS:
+    "Bản dịch phải thuộc đoạn văn gốc và không trùng đoạn.",
+  INVALID_ENRICHMENT: "Các bước giải và mẹo làm bài không được để trống.",
   INVALID_EVIDENCE: "Dẫn chứng phải khớp duy nhất trong khối gốc.",
   MISSING_EVIDENCE: "Part 7 cần ít nhất một dẫn chứng hợp lệ.",
   INPUT_TOO_LARGE: "Nội dung vượt giới hạn gửi AI.",
@@ -49,15 +54,20 @@ const errors: Record<string, string> = {
   PROVIDER_ERROR: "Provider chưa xử lý được yêu cầu.",
 };
 function onError(error: unknown) {
-  const raw = error instanceof Error ? error.message : "";
+  const raw =
+    (error as { code?: string } | null)?.code ??
+    (error instanceof Error ? error.message : "");
   const code = Object.hasOwn(errors, raw) ? raw : "PROVIDER_ERROR";
   return send(
     { code, message: errors[code] },
-    code === "NOT_FOUND"
-      ? 404
-      : code === "QUOTA" || code === "RATE_LIMIT"
-        ? 429
-        : 400,
+    code === "AI_BLOCKED_DURING_MOCK" ||
+      code === "ASSISTANCE_BLOCKED_DURING_MOCK"
+      ? 403
+      : code === "NOT_FOUND"
+        ? 404
+        : code === "QUOTA" || code === "RATE_LIMIT"
+          ? 429
+          : 400,
   );
 }
 
@@ -92,13 +102,13 @@ async function learnerTarget(
 }
 async function status(target: Target, studio: boolean) {
   return aiDb(async (query) => {
-    const { key, official } = await loadAiQuestion(
+    const { key, official, source } = await loadAiQuestion(
       query,
       target.versionId,
       target.questionId,
     );
     if (official) return { status: "official" };
-    const rawEntry = await readExplanation(query, key);
+    const rawEntry = await readExplanation(query, key, source);
     const entry = !studio
       ? await promotePendingExplanation(query, key, rawEntry)
       : rawEntry;
@@ -187,9 +197,16 @@ export async function GET(request: Request) {
 
 function selectedSections(input: unknown) {
   return Array.isArray(input)
-    ? ["grammar", "translation", "vocabulary", "paraphrase"].filter((field) =>
-        input.includes(field),
-      )
+    ? [
+        "grammar",
+        "translation",
+        "vocabulary",
+        "paraphrase",
+        "analysisSteps",
+        "testTips",
+        "optionTranslations",
+        "passageTranslations",
+      ].filter((field) => input.includes(field))
     : undefined;
 }
 

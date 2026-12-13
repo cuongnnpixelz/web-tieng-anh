@@ -1,0 +1,118 @@
+{
+  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "scope": "Each artifact identifies its checkpoint. Current-catalog drift is recorded separately; hashes do not assert current publication acceptance.",
+  "files": [
+    {
+      "file": "ocr-catalog.csv",
+      "sha256": "bf9646f10461ad7af59d5541a70151fd663191cc837719b28edaa4cb18291749"
+    },
+    {
+      "file": "ocr-catalog.json",
+      "sha256": "50efbda2866875f5867c7a7866c4e3afedd2762bb972e08096e18cae0cc34102"
+    },
+    {
+      "file": "ocr-copy-validation.json",
+      "sha256": "382f911c62d0006f4314bb2976697f80740bea2abfa4efd9cde8583c607e4adf"
+    },
+    {
+      "file": "ocr-corrections.json",
+      "sha256": "0f890f7fc0e96c32cf6f4e4c1059e814a89704853aa66c68e7e70956b87bc003"
+    },
+    {
+      "file": "ocr-current-state.json",
+      "sha256": "eb5b702de474ab22fa6b39c436248a72c29878d41a66eefcb83891c1f6be71e1"
+    },
+    {
+      "file": "ocr-dispositions.json",
+      "sha256": "675e1de9bca7d137a8e18c02eb1bdc79b1b7653546a41a452c11506d4d3f14be"
+    },
+    {
+      "file": "ocr-findings.json",
+      "sha256": "5c181ab65b76cf4dacb236c89f336bc4aa5a7d71c2be643387bc2ac4fff67124"
+    },
+    {
+      "file": "ocr-publication.json",
+      "sha256": "9a68eeee46d86eeee6e71a1ff4b3ce76674bfe8a93ca4accd98910b2c761d7e8"
+    },
+    {
+      "file": "ocr-question-source-audit.json",
+      "sha256": "bcf8bc10ee5ab1103a5a045a084d6cfa0104892273b98327a6b408b2c290abbb"
+    },
+    {
+      "file": "ocr-release-summary.json",
+      "sha256": "7a0d35e5356324ead57bce695162c95bf7d6fabf8fc1930b9c50e3072a6087d1"
+    },
+    {
+      "file": "ocr-review-index.json",
+      "sha256": "5f0c0053349617c4e20cfb6b81b804660fa29b10d4292808d7a70850e1e28eb6"
+    },
+    {
+      "file": "ocr-round2-copy-validation.json",
+      "sha256": "e267622db0e2a5946c3a44a2223581a7500459868542430b7ef0a1e2934ed3cd"
+    },
+    {
+      "file": "ocr-round2-corrections.json",
+      "sha256": "a86b3e88774eb9af6f2ff10caedbcae57ce6dca0e8ddf63e90a5c873d46ff5ed"
+    },
+    {
+      "file": "ocr-round2-publication.json",
+      "sha256": "f202d45b49821482f85f179241afae8ce24c1b030e4611cd9c765457739b119f"
+    },
+    {
+      "file": "ocr-round3-copy-validation.json",
+      "sha256": "729b75eab559b512c02dd8bde588ab3edbca21d267be7faaa8b29c25dd576de3"
+    },
+    {
+      "file": "ocr-round3-corrections.json",
+      "sha256": "3791a77e2360109163925c861bc76452e96d5b36a887748f3357acad196c0428"
+    },
+    {
+      "file": "ocr-round3-independent-verification.json",
+      "sha256": "6d546323066395462b023974b88baeb072da4317433ea25e5e3fc807f7c8f190"
+    },
+    {
+      "file": "ocr-round3-publication.json",
+      "sha256": "63fae365ad42c7d8b32f72dad7dcdec29d2457129655958bb7d8b5b65af7cc62"
+    },
+    {
+      "file": "ocr-round4-corrections.json",
+      "sha256": "b746d3ed1707a1d3ad55b5d3e326995768ce127d26e697227f7974cfc8c682ae"
+    },
+    {
+      "file": "ocr-source-aliases.json",
+      "sha256": "e5e59bc33339aed478d3372ae9d760088f4d8b1c5192a312cefb3ef059e13507"
+    },
+    {
+      "file": "ocr-source-checks.json",
+      "sha256": "5046abd7d7bbee12cf403864aca1ce32f6a1bc96954d197d9df98e716e05c7c9"
+    },
+    {
+      "file": "ocr-source-classification.json",
+      "sha256": "402a927de786e1e64c9454f6ec974a9f1d2bf8392f1f9b51efb3f968a907231b"
+    },
+    {
+      "file": "ocr-source-review-queue.json",
+      "sha256": "00ebc15c4fbde88979a31c4a37222933f541f3dce7ac718e26218793c81e084e"
+    },
+    {
+      "file": "ocr-sources.json",
+      "sha256": "2facbba5e6f07fe217a1693cba219d6cd4ab24f17cf95e582b89aaf5fcf078ff"
+    },
+    {
+      "file": "ocr-summary.json",
+      "sha256": "b9da71cf94c1efd5e6e3a9562e91007d0b5c58b4cf66853bc5b109cfbd50415f"
+    },
+    {
+      "file": "ocr-verification.json",
+      "sha256": "89dd90fedb9969f244f95c3845808207d0a62180ae675e745d1b610660b52ccd"
+    },
+    {
+      "file": "ocr-verified-release-checkpoint.json",
+      "sha256": "272b751ebff56251f5fdfce92410bffed7df0e89a9e8234230a0f207e0da2abe"
+    },
+    {
+      "file": "ocr-version-comparison.json",
+      "sha256": "0ff605333f41e9630db59738cb934b193abb56e5d48bc24cd26d1bb4fe408377"
+    }
+  ]
+}

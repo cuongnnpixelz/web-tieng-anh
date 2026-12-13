@@ -25,7 +25,8 @@ export default async function ReadingDetail({
   const test = result.items[0];
   if (!test) notFound();
   const search = await searchParams;
-  const part = typeof search.part === "string" ? Number(search.part) : undefined;
+  const part =
+    typeof search.part === "string" ? Number(search.part) : undefined;
   const practice = search.mode === "practice";
   return (
     <div className="section-space">
@@ -40,11 +41,18 @@ export default async function ReadingDetail({
         <h1>{test.title}</h1>
         <p className="muted">
           {test.questionCount} câu · Phiên bản V{test.versionNo}
-          {test.examYear ? " · Năm đề thi " + test.examYear : " · Chưa rõ năm đề"}
+          {test.examYear
+            ? " · Năm đề thi " + test.examYear
+            : " · Chưa rõ năm đề"}
         </p>
       </div>
       <div className="configure-grid">
-        <Configuration test={test} key={practice ? String(part ?? "practice") : "default"} practice={practice} part={practice && isPart(part) ? part : undefined} />
+        <Configuration
+          test={test}
+          key={practice ? String(part ?? "practice") : "default"}
+          practice={practice}
+          part={practice && isPart(part) ? part : undefined}
+        />
         <aside className="card stack">
           <h2>Cấu trúc đề</h2>
           {readingParts
@@ -64,7 +72,7 @@ export default async function ReadingDetail({
           </p>
         </aside>
       </div>
-      <ResumeList testId={test.id} />
+      <ResumeList items={result.sessions} />
     </div>
   );
 }

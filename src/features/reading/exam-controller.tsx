@@ -15,10 +15,14 @@ import {
 } from "./contract";
 import { move, progress, windowKey } from "./exam-state";
 import { Navigator, PassagePanel, QuestionPanel } from "./exam-panels";
-import { ActiveQuestion } from "./structured-content";
-import { evidenceFor } from "./evidence";
+import { ActiveQuestion, SelectQuestion } from "./structured-content";
+import { aiEvidence, aiEvidenceId, evidenceFor } from "./evidence";
+import type { VerifiedExplanation } from "./ai-content";
+import type { Evidence } from "./result-contract";
 import { AiFeedback } from "./ai-ui";
 import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
+import { StudyNotes } from "./study-notes";
+import "./practice-tools.css";
 
 const saveLabels: Record<SaveState, string> = {
   opening: "Đang đồng bộ phiên…",
@@ -37,19 +41,42 @@ const saveLabels: Record<SaveState, string> = {
 export function ExamController({
   session,
   initialWindow,
+  initialPosition,
 }: {
   session: Session;
   initialWindow: ExamWindow;
+  initialPosition?: number;
 }) {
   const router = useRouter();
   const manifest = session.manifest;
   const initialEntry =
-    manifest.find((item) => item.position === session.cursorPosition) ??
-    manifest[0];
+    manifest.find(
+      (item) => item.position === (initialPosition ?? session.cursorPosition),
+    ) ?? manifest[0];
   const [readingSize, setReadingSize] = useState("standard");
   const [focusMode, setFocusMode] = useState(false);
   const [widePassage, setWidePassage] = useState(false);
-  const [selectedPosition, setSelectedPosition] = useState<number>();
+  const [showGroup, setShowGroup] = useState(true);
+  const [instantFeedback, setInstantFeedback] = useState(false);
+  const [aiRefs, setAiRefs] = useState<Record<number, Evidence[]>>({});
+  const receiveAiEvidence = useCallback(
+    (target: number, value: VerifiedExplanation) => {
+      const refs = aiEvidence(value, session.versionId, target);
+      setAiRefs((previous) =>
+        JSON.stringify(previous[target]) === JSON.stringify(refs)
+          ? previous
+          : { ...previous, [target]: refs },
+      );
+    },
+    [session.versionId],
+  );
+  const [fullscreen, setFullscreen] = useState(false);
+  const [toolError, setToolError] = useState("");
+  const shell = useRef<HTMLDivElement>(null);
+  const checkBusy = useRef(false);
+  const [selectedPosition, setSelectedPosition] = useState<number | undefined>(
+    initialPosition,
+  );
   const [sync, setSync] = useState(() => viewBeforeSync(session));
   const engine = useRef<SessionSync>(null);
   useEffect(() => {
@@ -93,7 +120,7 @@ export function ExamController({
   const navigator = useRef<HTMLDialogElement>(null);
   const navigatorButton = useRef<HTMLButtonElement>(null);
   const focusQuestion = useRef(false);
-  const openingCursor = useRef<number>(undefined);
+  const openingCursor = useRef<number | undefined>(initialPosition);
   useEffect(() => {
     if (sync.state === "opening" || openingCursor.current === undefined) return;
     const cursor = openingCursor.current;
@@ -125,14 +152,32 @@ export function ExamController({
   const activeChecked = isPractice ? sync.checked.get(position) : undefined;
   const activeEvidence = useMemo(
     () =>
-      activeWindow && activeChecked
+      activeWindow && isPractice
         ? evidenceFor(
             activeWindow.passages,
-            activeChecked.explanation.evidence,
+            showGroup
+              ? activeWindow.questions.flatMap((item) => [
+                  ...(sync.checked.get(item.position)?.explanation.evidence ??
+                    []),
+                  ...(aiRefs[item.position] ?? []),
+                ])
+              : [
+                  ...(activeChecked?.explanation.evidence ?? []),
+                  ...(aiRefs[position] ?? []),
+                ],
             session.versionId,
           )
         : undefined,
-    [activeWindow, activeChecked, session.versionId],
+    [
+      activeWindow,
+      activeChecked,
+      isPractice,
+      showGroup,
+      sync.checked,
+      aiRefs,
+      position,
+      session.versionId,
+    ],
   );
   const filledBlanks = useMemo(() => {
     if (!isPractice || !activeWindow) return undefined;
@@ -207,21 +252,20 @@ export function ExamController({
   useEffect(() => {
     if (question && focusQuestion.current) {
       focusQuestion.current = false;
-      const heading = document.getElementById("question-heading");
+      const heading = document.getElementById("question-heading-" + position);
       heading?.focus({ preventScroll: true });
-      if (window.matchMedia("(max-width: 700px)").matches)
-        heading?.scrollIntoView({ block: "nearest" });
+      heading?.scrollIntoView({ block: "nearest" });
     }
-  }, [question]);
+  }, [question, position]);
 
   const navigate = useCallback(
-    (target: number) => {
+    (target: number, focus = true) => {
       if (!manifest.some((item) => item.position === target)) return;
       if (target === position) {
         navigator.current?.close();
         return;
       }
-      focusQuestion.current = true;
+      focusQuestion.current = focus;
       navigator.current?.close();
       setWindowError(undefined);
       setCheckError(undefined);
@@ -236,48 +280,149 @@ export function ExamController({
   );
 
   const choose = useCallback(
-    (option: Option | null) => {
+    (option: Option | null, targetPosition = position) => {
+      const targetQuestion = activeWindow?.questions.find(
+        (item) => item.position === targetPosition,
+      );
       if (
         locked ||
         checking ||
-        activeChecked ||
-        !question ||
+        sync.checked.has(targetPosition) ||
+        !targetQuestion ||
         (option !== null &&
-          !question.options.some((item) => item.ordinal === option))
+          !targetQuestion.options.some((item) => item.ordinal === option))
       )
         return;
       setCheckError(undefined);
-      engine.current?.edit({ changes: [{ position, option }] });
+      engine.current?.edit({ changes: [{ position: targetPosition, option }] });
     },
-    [activeChecked, checking, locked, position, question],
+    [activeWindow, sync.checked, checking, locked, position],
   );
-  const handleCheck = useCallback(async () => {
-    const selected = answers[position];
+  const handleCheck = useCallback(
+    async (targetPosition = position) => {
+      const selected = answers[targetPosition];
+      if (
+        !isPractice ||
+        locked ||
+        sync.checked.has(targetPosition) ||
+        selected === undefined ||
+        checkBusy.current ||
+        !engine.current
+      )
+        return;
+      checkBusy.current = true;
+      setChecking(true);
+      setCheckError(undefined);
+      try {
+        await engine.current.checkAnswer(targetPosition, selected);
+      } catch (error) {
+        setCheckError({
+          position: targetPosition,
+          message:
+            error instanceof Error
+              ? error.message
+              : "Chưa kiểm tra được đáp án. Hãy thử lại.",
+        });
+      } finally {
+        checkBusy.current = false;
+        setChecking(false);
+      }
+    },
+    [sync.checked, answers, isPractice, locked, position],
+  );
+  const groupQuestions = activeWindow?.questions ?? [];
+  const visibleQuestions =
+    showGroup && entry.groupId !== null
+      ? groupQuestions
+      : question
+        ? [question]
+        : [];
+  const pendingChecks = visibleQuestions.filter(
+    (item) =>
+      answers[item.position] !== undefined && !sync.checked.has(item.position),
+  );
+  const autoAttempt = useRef("");
+  useEffect(() => {
+    if (
+      !isPractice ||
+      !instantFeedback ||
+      locked ||
+      checking ||
+      sync.offline ||
+      !sync.ready
+    )
+      return;
+    const pending = activeWindow?.questions.find(
+      (item) =>
+        answers[item.position] !== undefined &&
+        !sync.checked.has(item.position),
+    );
+    if (!pending) return;
+    const key = `${pending.position}:${answers[pending.position]}`;
+    if (autoAttempt.current === key) return;
+    autoAttempt.current = key;
+    void handleCheck(pending.position);
+  }, [
+    activeWindow,
+    answers,
+    sync.checked,
+    sync.offline,
+    sync.ready,
+    isPractice,
+    instantFeedback,
+    locked,
+    checking,
+    handleCheck,
+  ]);
+  useEffect(() => {
+    const changed = () =>
+      setFullscreen(document.fullscreenElement === shell.current);
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
+  async function toggleFullscreen() {
+    setToolError("");
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await shell.current?.requestFullscreen();
+    } catch {
+      setToolError(
+        "Trình duyệt chưa cho phép toàn màn hình. Bạn có thể dùng chế độ Tập trung.",
+      );
+    }
+  }
+  async function checkGroup() {
     if (
       !isPractice ||
       locked ||
-      activeChecked ||
-      selected === undefined ||
-      checking ||
-      !engine.current
+      checkBusy.current ||
+      !engine.current ||
+      !pendingChecks.length
     )
       return;
+    checkBusy.current = true;
     setChecking(true);
     setCheckError(undefined);
+    let targetPosition = position;
     try {
-      await engine.current.checkAnswer(position, selected);
+      // Reuse the same ACK/revision/idempotency path as a single check.
+      for (const item of pendingChecks) {
+        targetPosition = item.position;
+        await engine.current.checkAnswer(item.position, answers[item.position]);
+      }
     } catch (error) {
       setCheckError({
-        position,
+        position: targetPosition,
         message:
           error instanceof Error
             ? error.message
-            : "Chưa kiểm tra được đáp án. Hãy thử lại.",
+            : "Chưa kiểm tra được cả nhóm. Hãy thử lại.",
       });
     } finally {
+      checkBusy.current = false;
       setChecking(false);
     }
-  }, [activeChecked, answers, checking, isPractice, locked, position]);
+  }
   const jumpToEvidence = useCallback((evidenceId: string) => {
     const container = document.getElementById("exam-passages");
     const target = container?.querySelector<HTMLElement>(
@@ -383,400 +528,554 @@ export function ExamController({
   const first = manifest[0]?.position;
   const last = manifest.at(-1)?.position;
   return (
-    <DictionaryProvider scope={{ scope: "practice", id: session.id, position }} enabled={session.mode === "practice" || session.mode === "wrong_retry"}>
-    <div
-      className="exam-shell"
-      data-reading-size={readingSize}
-      data-focus={focusMode}
-      data-wide-passage={widePassage}
+    <DictionaryProvider
+      scope={{ scope: "practice", id: session.id, position }}
+      enabled={session.mode === "practice" || session.mode === "wrong_retry"}
     >
-      <header className="exam-header">
-        <div className="exam-heading">
-          <p>
-            {modeLabels[session.mode]} · Part {entry.part}
-          </p>
-          <h1>{session.title}</h1>
-        </div>
-        <div className="exam-status">
-          <SessionTimer
-            clock={sync.clock}
-            sessionId={session.id}
-            mode={session.mode}
-            offline={sync.offline}
-            expire={expire}
-            resync={resync}
-          />
-          <span>
-            {totals.answered}/{manifest.length} đã trả lời
-          </span>
-          <span role="status">
-            {saveLabels[sync.state]}
-            {sync.offline && sync.unsent && sync.durable
-              ? " · Đã lưu trên thiết bị"
-              : ""}
-          </span>
-        </div>
-        <div className="actions exam-actions">
-          <Button
-            variant="outline"
-            onClick={() => void exit()}
-            disabled={exiting}
-          >
-            Thoát
-          </Button>
-          {!session.deadlineAt &&
-            sync.owned &&
-            !sync.conflict &&
-            sync.state !== "locked" && (
+      <div
+        ref={shell}
+        className="exam-shell"
+        data-reading-size={readingSize}
+        data-focus={focusMode}
+        data-wide-passage={widePassage}
+      >
+        <header className="exam-header">
+          <div className="exam-heading">
+            <p>
+              {modeLabels[session.mode]} · Part {entry.part}
+            </p>
+            <h1>{session.title}</h1>
+          </div>
+          <div className="exam-status">
+            <SessionTimer
+              clock={sync.clock}
+              sessionId={session.id}
+              mode={session.mode}
+              offline={sync.offline}
+              expire={expire}
+              resync={resync}
+            />
+            <span>
+              {totals.answered}/{manifest.length} đã trả lời
+            </span>
+            <span role="status">
+              {saveLabels[sync.state]}
+              {sync.offline && sync.unsent && sync.durable
+                ? " · Đã lưu trên thiết bị"
+                : ""}
+            </span>
+          </div>
+          <div className="actions exam-actions">
+            <Button
+              variant="outline"
+              onClick={() => void exit()}
+              disabled={exiting}
+            >
+              Thoát
+            </Button>
+            {!session.deadlineAt &&
+              sync.owned &&
+              !sync.conflict &&
+              sync.state !== "locked" && (
+                <Button
+                  variant="outline"
+                  disabled={sync.offline || checking}
+                  onClick={() => {
+                    engine.current?.edit({
+                      changes: [],
+                      transition:
+                        sync.clock.timing.status === "paused"
+                          ? "resume"
+                          : "pause",
+                    });
+                    void engine.current?.flush();
+                  }}
+                >
+                  {sync.clock.timing.status === "paused"
+                    ? "Tiếp tục đồng hồ"
+                    : "Tạm dừng"}
+                </Button>
+              )}
+            {sync.clock.timing.submission ? (
+              <ButtonLink prefetch={false} href={resultHref}>
+                Xem kết quả
+              </ButtonLink>
+            ) : (
               <Button
-                variant="outline"
-                disabled={sync.offline || checking}
+                disabled={
+                  !sync.owned ||
+                  sync.conflict ||
+                  sync.state === "locked" ||
+                  checking
+                }
                 onClick={() => {
-                  engine.current?.edit({
-                    changes: [],
-                    transition:
-                      sync.clock.timing.status === "paused"
-                        ? "resume"
-                        : "pause",
-                  });
-                  void engine.current?.flush();
+                  setSubmitError("");
+                  submitDialog.current?.showModal();
+                  setConfirmOpen(true);
                 }}
               >
-                {sync.clock.timing.status === "paused"
-                  ? "Tiếp tục đồng hồ"
-                  : "Tạm dừng"}
+                Nộp bài
               </Button>
             )}
-          {sync.clock.timing.submission ? (
-            <ButtonLink prefetch={false} href={resultHref}>
-              Xem kết quả
-            </ButtonLink>
-          ) : (
+          </div>
+        </header>
+        <div className="reading-tools" aria-label="Tùy chỉnh đọc">
+          <label>
+            Cỡ chữ
+            <select
+              aria-label="Cỡ chữ khi làm bài"
+              value={readingSize}
+              onChange={(event) => setReadingSize(event.target.value)}
+            >
+              <option value="standard">Chuẩn</option>
+              <option value="large">Lớn</option>
+            </select>
+          </label>
+          {isPractice && (
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={instantFeedback}
+                onChange={(event) => {
+                  autoAttempt.current = "";
+                  setInstantFeedback(event.target.checked);
+                }}
+              />
+              Hiện đáp án ngay sau khi chọn
+            </label>
+          )}
+          {entry.groupId !== null && (
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={showGroup}
+                onChange={(event) => setShowGroup(event.target.checked)}
+              />
+              Hiện cả nhóm câu
+            </label>
+          )}
+          <Button
+            variant="outline"
+            aria-pressed={fullscreen}
+            onClick={() => void toggleFullscreen()}
+          >
+            {fullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}
+          </Button>
+          {entry.groupId !== null && (
             <Button
-              disabled={
-                !sync.owned ||
-                sync.conflict ||
-                sync.state === "locked" ||
-                checking
-              }
-              onClick={() => {
-                setSubmitError("");
-                submitDialog.current?.showModal();
-                setConfirmOpen(true);
+              variant="outline"
+              className="wide-passage-control"
+              aria-pressed={widePassage}
+              onClick={() => setWidePassage(!widePassage)}
+            >
+              Đoạn văn rộng
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            className="focus-control"
+            aria-pressed={focusMode}
+            onClick={() => setFocusMode(!focusMode)}
+          >
+            Tập trung
+          </Button>
+        </div>
+        {toolError && <p role="status">{toolError}</p>}
+        <progress
+          className="exam-progress"
+          aria-label="Tiến độ trả lời"
+          value={totals.answered}
+          max={manifest.length}
+        />
+        <div className="exam-notice">
+          {sync.state === "locked" && (
+            <p className="notice" role="status">
+              Phiên chỉ đọc.{" "}
+              {sync.clock.timing.submission?.state === "queued" &&
+                "Đã khóa và đang chờ xử lý nộp bài. "}
+              {sync.unsent
+                ? "Bản nháp chưa được máy chủ xác nhận không tính vào bài nộp."
+                : "Các thao tác mới không được lưu."}
+            </p>
+          )}
+          {sync.state === "other" && (
+            <div className="notice actions">
+              <span>Phiên đang mở ở tab hoặc thiết bị khác.</span>
+              <Button
+                variant="outline"
+                onClick={() => void engine.current?.refresh("takeover")}
+              >
+                Chuyển quyền ghi sang tab này
+              </Button>
+            </div>
+          )}
+          {sync.conflict && (
+            <div className="notice actions" role="alert">
+              <span>Máy chủ và bản nháp có thay đổi khác nhau.</span>
+              <Button
+                variant="outline"
+                onClick={() => void engine.current?.resolve(true)}
+              >
+                Giữ thay đổi trên thiết bị
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => void engine.current?.resolve(false)}
+              >
+                Dùng bản máy chủ
+              </Button>
+            </div>
+          )}
+          {sync.message && (
+            <div className="notice actions" role="alert">
+              <span>{sync.message}</span>
+              {!sync.offline && sync.state !== "locked" && !sync.conflict && (
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    sync.owned ? void engine.current?.flush() : resync()
+                  }
+                >
+                  Thử đồng bộ lại
+                </Button>
+              )}
+            </div>
+          )}
+          {exitWarning && (
+            <div className="notice actions" role="alert">
+              <span>{exitWarning}</span>
+              <Button variant="outline" onClick={() => void exit()}>
+                Thử lưu rồi thoát
+              </Button>
+              <Button variant="outline" onClick={() => void exit(true)}>
+                Tiếp tục thoát
+              </Button>
+              <Button variant="outline" onClick={() => setExitWarning("")}>
+                Ở lại
+              </Button>
+            </div>
+          )}
+        </div>
+        <div className="exam-body" data-has-passage={entry.groupId !== null}>
+          {activeWindow?.passages.length ? (
+            <SelectQuestion.Provider
+              value={(id) => {
+                const target = manifest.find((item) => item.questionId === id);
+                if (target) navigate(target.position);
               }}
             >
-              Nộp bài
-            </Button>
-          )}
-        </div>
-      </header>
-      <div className="reading-tools" aria-label="Tùy chỉnh đọc">
-        <label>
-          Cỡ chữ
-          <select
-            aria-label="Cỡ chữ khi làm bài"
-            value={readingSize}
-            onChange={(event) => setReadingSize(event.target.value)}
-          >
-            <option value="standard">Chuẩn</option>
-            <option value="large">Lớn</option>
-          </select>
-        </label>
-        {entry.groupId !== null && (
-          <Button
-            variant="outline"
-            className="wide-passage-control"
-            aria-pressed={widePassage}
-            onClick={() => setWidePassage(!widePassage)}
-          >
-            Đoạn văn rộng
-          </Button>
-        )}
-        <Button
-          variant="outline"
-          className="focus-control"
-          aria-pressed={focusMode}
-          onClick={() => setFocusMode(!focusMode)}
-        >
-          Tập trung
-        </Button>
-      </div>
-      <div className="exam-notice">
-        {sync.state === "locked" && (
-          <p className="notice" role="status">
-            Phiên chỉ đọc.{" "}
-            {sync.clock.timing.submission?.state === "queued" &&
-              "Đã khóa và đang chờ xử lý nộp bài. "}
-            {sync.unsent
-              ? "Bản nháp chưa được máy chủ xác nhận không tính vào bài nộp."
-              : "Các thao tác mới không được lưu."}
-          </p>
-        )}
-        {sync.state === "other" && (
-          <div className="notice actions">
-            <span>Phiên đang mở ở tab hoặc thiết bị khác.</span>
-            <Button
-              variant="outline"
-              onClick={() => void engine.current?.refresh("takeover")}
-            >
-              Chuyển quyền ghi sang tab này
-            </Button>
-          </div>
-        )}
-        {sync.conflict && (
-          <div className="notice actions" role="alert">
-            <span>Máy chủ và bản nháp có thay đổi khác nhau.</span>
-            <Button
-              variant="outline"
-              onClick={() => void engine.current?.resolve(true)}
-            >
-              Giữ thay đổi trên thiết bị
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => void engine.current?.resolve(false)}
-            >
-              Dùng bản máy chủ
-            </Button>
-          </div>
-        )}
-        {sync.message && (
-          <div className="notice actions" role="alert">
-            <span>{sync.message}</span>
-            {!sync.offline && sync.state !== "locked" && !sync.conflict && (
-              <Button
-                variant="outline"
-                onClick={() =>
-                  sync.owned ? void engine.current?.flush() : resync()
-                }
-              >
-                Thử đồng bộ lại
-              </Button>
-            )}
-          </div>
-        )}
-        {exitWarning && (
-          <div className="notice actions" role="alert">
-            <span>{exitWarning}</span>
-            <Button variant="outline" onClick={() => void exit()}>
-              Thử lưu rồi thoát
-            </Button>
-            <Button variant="outline" onClick={() => void exit(true)}>
-              Tiếp tục thoát
-            </Button>
-            <Button variant="outline" onClick={() => setExitWarning("")}>
-              Ở lại
-            </Button>
-          </div>
-        )}
-      </div>
-      <div className="exam-body" data-has-passage={entry.groupId !== null}>
-        {activeWindow?.passages.length ? (
-          <ActiveQuestion.Provider value={entry.questionId}>
-            <PassagePanel
-              key={activeKey}
-              passages={activeWindow.passages}
-              highlights={activeEvidence?.valid}
-              filledBlanks={filledBlanks}
-              translations={isPractice ? sync.passageTranslations : undefined}
-            />
-          </ActiveQuestion.Provider>
-        ) : null}
-        <section
-          className="exam-pane question-pane"
-          tabIndex={0}
-          id="exam-question"
-          aria-label="Câu hỏi"
-        >
-          <div className="stack">
-            {question ? (
-              <>
-                {activeWindow?.passages.length ? (
-                  <a className="mobile-jump text-link" href="#exam-passages">
-                    ↑ Về đoạn văn
-                  </a>
-                ) : null}
-                <QuestionPanel
-                  question={question}
-                  answer={answers[position]}
-                  flagged={flags.has(position)}
-                  locked={locked}
-                  isPractice={isPractice}
-                  dictionaryEnabled={session.mode === "practice" || session.mode === "wrong_retry"}
-                  checked={activeChecked}
-                  checking={checking}
-                  checkError={
-                    checkError?.position === position
-                      ? checkError.message
-                      : undefined
+              <ActiveQuestion.Provider value={entry.questionId}>
+                <PassagePanel
+                  key={activeKey}
+                  passages={activeWindow.passages}
+                  highlights={activeEvidence?.valid}
+                  filledBlanks={filledBlanks}
+                  translations={
+                    isPractice ? sync.passageTranslations : undefined
                   }
-                  evidence={activeEvidence}
-                  choose={choose}
-                  flag={toggle}
-                  onCheck={() => void handleCheck()}
-                  onJumpEvidence={jumpToEvidence}
                 />
-                {activeChecked && !activeChecked.explanation.explanation?.trim() &&
-                  !activeChecked.explanation.explanationTranslationVi?.trim() && (
-                  <AiFeedback key={position} scope="practice" id={session.id} position={position} autoGenerate />
-                )}
-              </>
-            ) : windowError === activeKey ? (
-              <div className="stack">
-                <p className="notice error" role="alert">
-                  Chưa tải được câu hỏi.
-                </p>
+              </ActiveQuestion.Provider>
+            </SelectQuestion.Provider>
+          ) : null}
+          <section
+            className="exam-pane question-pane"
+            tabIndex={0}
+            id="exam-question"
+            aria-label="Câu hỏi"
+          >
+            <div className="stack">
+              {question ? (
+                <>
+                  {activeWindow?.passages.length ? (
+                    <a className="mobile-jump text-link" href="#exam-passages">
+                      ↑ Về đoạn văn
+                    </a>
+                  ) : null}
+                  {isPractice && visibleQuestions.length > 1 && (
+                    <div className="group-check actions">
+                      <Button
+                        disabled={
+                          locked || checking || pendingChecks.length === 0
+                        }
+                        onClick={() => void checkGroup()}
+                      >
+                        {checking
+                          ? "Đang kiểm tra…"
+                          : `Kiểm tra nhóm (${pendingChecks.length})`}
+                      </Button>
+                      <small>Kiểm tra các câu đã chọn đáp án.</small>
+                    </div>
+                  )}
+                  {visibleQuestions.map((item) => {
+                    const checked = isPractice
+                      ? sync.checked.get(item.position)
+                      : undefined;
+                    const refs =
+                      checked && activeWindow
+                        ? evidenceFor(
+                            activeWindow.passages,
+                            checked.explanation.evidence,
+                            session.versionId,
+                          )
+                        : undefined;
+                    return (
+                      <div
+                        key={item.id}
+                        className="group-question stack"
+                        data-active={item.position === position}
+                        data-position={item.position}
+                        onFocusCapture={() => {
+                          if (item.position !== position)
+                            navigate(item.position, false);
+                        }}
+                        onClick={() => {
+                          if (
+                            item.position !== position &&
+                            window.getSelection()?.isCollapsed
+                          )
+                            navigate(item.position, false);
+                        }}
+                      >
+                        <QuestionPanel
+                          headingId={"question-heading-" + item.position}
+                          question={item}
+                          answer={answers[item.position]}
+                          flagged={flags.has(item.position)}
+                          locked={locked}
+                          isPractice={isPractice}
+                          dictionaryEnabled={
+                            session.mode === "practice" ||
+                            session.mode === "wrong_retry"
+                          }
+                          checked={checked}
+                          checking={checking}
+                          checkError={
+                            checkError?.position === item.position
+                              ? checkError.message
+                              : undefined
+                          }
+                          evidence={refs}
+                          choose={(option) => choose(option, item.position)}
+                          flag={() => {
+                            if (!locked)
+                              engine.current?.edit({
+                                changes: [
+                                  {
+                                    position: item.position,
+                                    flagged: !flags.has(item.position),
+                                  },
+                                ],
+                              });
+                          }}
+                          onCheck={() => void handleCheck(item.position)}
+                          onJumpEvidence={jumpToEvidence}
+                        />
+                        {checked &&
+                          item.position === position &&
+                          !checked.explanation.explanation?.trim() &&
+                          !checked.explanation.explanationTranslationVi?.trim() && (
+                            <AiFeedback
+                              onEvidence={receiveAiEvidence}
+                              onJumpEvidence={(index) =>
+                                jumpToEvidence(
+                                  aiEvidenceId(item.position, index),
+                                )
+                              }
+                              key={item.position}
+                              scope="practice"
+                              id={session.id}
+                              position={item.position}
+                              autoGenerate
+                            />
+                          )}
+                      </div>
+                    );
+                  })}
+                  {(isPractice || session.mode === "wrong_retry") && (
+                    <StudyNotes
+                      key={entry.questionId}
+                      root={shell}
+                      versionId={session.versionId}
+                      questionId={entry.questionId}
+                      ordinal={entry.ordinal}
+                    />
+                  )}
+                </>
+              ) : windowError === activeKey ? (
+                <div className="stack">
+                  <p className="notice error" role="alert">
+                    Chưa tải được câu hỏi.
+                  </p>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setWindowError(undefined);
+                      retryWindow((value) => value + 1);
+                    }}
+                  >
+                    Thử lại
+                  </Button>
+                </div>
+              ) : (
+                <ReadingSkeleton label="Đang tải câu hỏi" />
+              )}
+              <div className="actions exam-extra">
                 <Button
                   variant="outline"
-                  onClick={() => {
-                    setWindowError(undefined);
-                    retryWindow((value) => value + 1);
-                  }}
+                  disabled={!first || first === position}
+                  onClick={() => first && navigate(first)}
                 >
-                  Thử lại
+                  Câu đầu
                 </Button>
+                <Button
+                  variant="outline"
+                  disabled={!last || last === position}
+                  onClick={() => last && navigate(last)}
+                >
+                  Câu cuối
+                </Button>
+                {session.selectedParts.map((part) => (
+                  <Button
+                    variant="outline"
+                    key={part}
+                    onClick={() => {
+                      const start = move(manifest, position, part);
+                      if (start) navigate(start);
+                    }}
+                  >
+                    Đến Part {part}
+                  </Button>
+                ))}
               </div>
-            ) : (
-              <ReadingSkeleton label="Đang tải câu hỏi" />
-            )}
-            <div className="actions exam-extra">
-              <Button
-                variant="outline"
-                disabled={!first || first === position}
-                onClick={() => first && navigate(first)}
-              >
-                Câu đầu
-              </Button>
-              <Button
-                variant="outline"
-                disabled={!last || last === position}
-                onClick={() => last && navigate(last)}
-              >
-                Câu cuối
-              </Button>
-              {session.selectedParts.map((part) => (
-                <Button
-                  variant="outline"
-                  key={part}
-                  onClick={() => {
-                    const start = move(manifest, position, part);
-                    if (start) navigate(start);
-                  }}
-                >
-                  Đến Part {part}
-                </Button>
-              ))}
+              <details className="shortcut-help">
+                <summary>Phím tắt</summary>
+                <p>A–D để chọn đáp án, F để đánh dấu, [ và ] để chuyển câu.</p>
+              </details>
             </div>
-            <details className="shortcut-help">
-              <summary>Phím tắt</summary>
-              <p>A–D để chọn đáp án, F để đánh dấu, [ và ] để chuyển câu.</p>
-            </details>
-          </div>
-        </section>
-      </div>
-      <nav className="exam-footer" aria-label="Điều hướng câu">
-        <Button variant="outline" disabled={!previous} onClick={() => previous && navigate(previous)}>
-          ← Câu trước
-        </Button>
-        <Button variant="outline" ref={navigatorButton} aria-haspopup="dialog" onClick={() => navigator.current?.showModal()}>
-          Danh sách câu <span className="exam-position" aria-hidden="true">{position}/{manifest.length}</span>
-        </Button>
-        <Button variant="outline" disabled={!next} onClick={() => next && navigate(next)}>
-          Câu tiếp →
-        </Button>
-      </nav>
-      <dialog
-        className="native-dialog stack"
-        ref={submitDialog}
-        aria-labelledby="submit-title"
-        onClose={() => setConfirmOpen(false)}
-        onCancel={(event) => {
-          if (submittingNow.current) event.preventDefault();
-        }}
-      >
-        <h2 id="submit-title">Xác nhận nộp bài</h2>
-        <dl className="submit-totals">
-          <div>
-            <dt>Tổng số câu</dt>
-            <dd>{manifest.length}</dd>
-          </div>
-          <div>
-            <dt>Đã trả lời</dt>
-            <dd>{totals.answered}</dd>
-          </div>
-          <div>
-            <dt>Bỏ trống</dt>
-            <dd>{manifest.length - totals.answered}</dd>
-          </div>
-          <div>
-            <dt>Đã đánh dấu</dt>
-            <dd>{flags.size}</dd>
-          </div>
-          {session.deadlineAt && confirmOpen && (
-            <div>
-              <dt>Còn lại</dt>
-              <dd>
-                <SessionTimer
-                  clock={sync.clock}
-                  sessionId={session.id}
-                  mode={session.mode}
-                  offline={sync.offline}
-                  expire={expire}
-                  resync={resync}
-                  displayOnly
-                />
-              </dd>
-            </div>
-          )}
-        </dl>
-        {confirmOpen && (
-          <p role="status">
-            {saveLabels[sync.state]}
-            {sync.unsent &&
-              " · Còn thay đổi chưa xác nhận. Máy chủ phải xác nhận các thay đổi trước khi nộp thủ công."}
-          </p>
-        )}
-        {submitError && (
-          <p className="notice error" role="alert">
-            {submitError}
-          </p>
-        )}
-        <div className="actions">
+          </section>
+        </div>
+        <nav className="exam-footer" aria-label="Điều hướng câu">
           <Button
-            autoFocus
             variant="outline"
-            onClick={() => submitDialog.current?.close()}
-            disabled={submitting}
+            disabled={!previous}
+            onClick={() => previous && navigate(previous)}
           >
-            Quay lại làm bài
+            ← Câu trước
           </Button>
           <Button
-            onClick={() => void confirmSubmission()}
-            disabled={
-              submitting || sync.offline || !sync.owned || sync.conflict
-            }
+            variant="outline"
+            ref={navigatorButton}
+            aria-haspopup="dialog"
+            onClick={() => navigator.current?.showModal()}
           >
-            {submitting ? "Đang nộp…" : "Xác nhận nộp bài"}
+            Danh sách câu{" "}
+            <span className="exam-position" aria-hidden="true">
+              {position}/{manifest.length}
+            </span>
           </Button>
-        </div>
-      </dialog>
-      <dialog
-        className="native-dialog question-drawer"
-        ref={navigator}
-        aria-labelledby="drawer-title"
-        onClose={() => {
-          if (!focusQuestion.current) navigatorButton.current?.focus();
-        }}
-      >
-        <div className="dialog-heading">
-          <h2 id="drawer-title">Danh sách câu</h2>
-          <Button variant="outline" onClick={() => navigator.current?.close()}>
-            Đóng
+          <Button
+            variant="outline"
+            disabled={!next}
+            onClick={() => next && navigate(next)}
+          >
+            Câu tiếp →
           </Button>
-        </div>
-        <Navigator {...navProps} />
-      </dialog>
-    </div>
+        </nav>
+        <dialog
+          className="native-dialog stack"
+          ref={submitDialog}
+          aria-labelledby="submit-title"
+          onClose={() => setConfirmOpen(false)}
+          onCancel={(event) => {
+            if (submittingNow.current) event.preventDefault();
+          }}
+        >
+          <h2 id="submit-title">Xác nhận nộp bài</h2>
+          <dl className="submit-totals">
+            <div>
+              <dt>Tổng số câu</dt>
+              <dd>{manifest.length}</dd>
+            </div>
+            <div>
+              <dt>Đã trả lời</dt>
+              <dd>{totals.answered}</dd>
+            </div>
+            <div>
+              <dt>Bỏ trống</dt>
+              <dd>{manifest.length - totals.answered}</dd>
+            </div>
+            <div>
+              <dt>Đã đánh dấu</dt>
+              <dd>{flags.size}</dd>
+            </div>
+            {session.deadlineAt && confirmOpen && (
+              <div>
+                <dt>Còn lại</dt>
+                <dd>
+                  <SessionTimer
+                    clock={sync.clock}
+                    sessionId={session.id}
+                    mode={session.mode}
+                    offline={sync.offline}
+                    expire={expire}
+                    resync={resync}
+                    displayOnly
+                  />
+                </dd>
+              </div>
+            )}
+          </dl>
+          {confirmOpen && (
+            <p role="status">
+              {saveLabels[sync.state]}
+              {sync.unsent &&
+                " · Còn thay đổi chưa xác nhận. Máy chủ phải xác nhận các thay đổi trước khi nộp thủ công."}
+            </p>
+          )}
+          {submitError && (
+            <p className="notice error" role="alert">
+              {submitError}
+            </p>
+          )}
+          <div className="actions">
+            <Button
+              autoFocus
+              variant="outline"
+              onClick={() => submitDialog.current?.close()}
+              disabled={submitting}
+            >
+              Quay lại làm bài
+            </Button>
+            <Button
+              onClick={() => void confirmSubmission()}
+              disabled={
+                submitting || sync.offline || !sync.owned || sync.conflict
+              }
+            >
+              {submitting ? "Đang nộp…" : "Xác nhận nộp bài"}
+            </Button>
+          </div>
+        </dialog>
+        <dialog
+          className="native-dialog question-drawer"
+          ref={navigator}
+          aria-labelledby="drawer-title"
+          onClose={() => {
+            if (!focusQuestion.current) navigatorButton.current?.focus();
+          }}
+        >
+          <div className="dialog-heading">
+            <h2 id="drawer-title">Danh sách câu</h2>
+            <Button
+              variant="outline"
+              onClick={() => navigator.current?.close()}
+            >
+              Đóng
+            </Button>
+          </div>
+          <Navigator {...navProps} />
+        </dialog>
+      </div>
     </DictionaryProvider>
   );
 }

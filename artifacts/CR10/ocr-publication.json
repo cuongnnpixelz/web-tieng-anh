@@ -1,0 +1,201 @@
+{
+  "database": "reading_cr05_engine_final",
+  "tests": 11,
+  "scores": [
+    {
+      "slug": "ets-2023-reading-test-02",
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-04",
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-08",
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2023-reading-test-10",
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-02",
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-03",
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-04",
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-05",
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-02",
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "passed": true,
+  "status": "PUBLISHED_LOCAL_VERIFIED",
+  "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797129117853",
+  "backupDumpSha256": "ba18e7ea10aa35afb5a37289075b46c88df8371e4eb73e5f7a4c1efaad88ddc5",
+  "backupMediaFiles": 621,
+  "copyDatabase": "reading_cr10_ocr_1797129117853",
+  "published": [
+    {
+      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "testId": "eea16cdf-4954-4f08-9cb6-3d00d6bf8393",
+      "fingerprint": "ea4aff715ece6ceaedcfe9e1264b408320e94cb5bd609644bc447941c09a4b2b",
+      "status": "published"
+    },
+    {
+      "versionId": "2a38d785-6865-4399-9245-b1063d741e78",
+      "testId": "0fc70681-be58-45df-9b82-f228101d56cf",
+      "fingerprint": "6f6767b1b0d685f817759c1ebc90e10d3e64a35ea4c508e11e4c077072f39b8b",
+      "status": "published"
+    },
+    {
+      "versionId": "b8699746-851b-4ce1-b732-3469ca6f3808",
+      "testId": "e7561afe-c562-4b9e-b411-6717b9d35a00",
+      "fingerprint": "70c5f6c5b9b801cb3e7857a2906d71d9d85e70215696993915bfb671ee21a6dc",
+      "status": "published"
+    },
+    {
+      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "testId": "388619ea-d916-41bd-a1cc-94fd503e499a",
+      "fingerprint": "1a2fb9b878d54ced754b7851ecf6522d9cdcf169285f98d9cb11cafca527609e",
+      "status": "published"
+    },
+    {
+      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "testId": "f91e5a3d-9cbb-46af-927c-4fed60516529",
+      "fingerprint": "d2ba0abfe17267be2de25bb5d1ae09fd3ead4eae38ecb7e67ff1af4eb10b0303",
+      "status": "published"
+    },
+    {
+      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "testId": "0a05ac56-1e5e-4875-acbf-0bd8f9a0034f",
+      "fingerprint": "8cd83fb4dc7e9090bae3266426c6ce2f98c9d757385a276a43082e911f33608d",
+      "status": "published"
+    },
+    {
+      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "testId": "70ff2fec-888c-4702-8bf3-9fe65ba8caee",
+      "fingerprint": "2400ea4cb207310f2d6ad19064072baa32c2ad57bf763a1672be1d8190c6970f",
+      "status": "published"
+    },
+    {
+      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "testId": "3bd38feb-62d9-4041-a4eb-a7e4801c328d",
+      "fingerprint": "9344fe05702524695ebcd77a2b4db18990746ee4fd0f877fa3742a36d22127aa",
+      "status": "published"
+    },
+    {
+      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "testId": "c224667e-a042-4d1c-9a4a-564a6972dd64",
+      "fingerprint": "325b26fe37dca951c79e232d81db3ab554dcc7bd49b363cc6393a122314d6d97",
+      "status": "published"
+    },
+    {
+      "versionId": "6ebea6bf-25c8-4760-bb4c-1ca276541624",
+      "testId": "39ddd373-2397-4987-abe1-e186559c092f",
+      "fingerprint": "9b46c9b9db44263c872566606c01d35f75003ea020bd6841db5d071933ca7140",
+      "status": "published"
+    },
+    {
+      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "testId": "6479cb2a-27f4-497d-9e27-7f5ba91d9121",
+      "fingerprint": "07f632188ebb77b9028243e914d09f6367c73bb9917446b8af1a899281641b83",
+      "status": "published"
+    }
+  ],
+  "sourceCatalogFingerprint": "b5425540a645e64bc7fa634210ee23d78e2dabcb005a20cb8aa8ffc2783e4f23",
+  "historyTableChecks": {
+    "exam_sessions": {
+      "rows": 81,
+      "sha256": "e471289d5170e8648010fb96e4c68747afb3eeaeef2069d1927d452150a54d6f"
+    },
+    "session_questions": {
+      "rows": 4963,
+      "sha256": "c6740514c6acf7e94818f9cca52a98de690f427de73f647e44f7bd7b2fd94412"
+    },
+    "user_answers": {
+      "rows": 3089,
+      "sha256": "276b29044a3fb23753e1328e4a9a28ec9d595e093dbe979245a2ff11196f0ad2"
+    },
+    "question_flags": {
+      "rows": 5,
+      "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+    },
+    "exam_submissions": {
+      "rows": 45,
+      "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+    },
+    "exam_results": {
+      "rows": 45,
+      "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+    },
+    "part_results": {
+      "rows": 123,
+      "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+    },
+    "question_results": {
+      "rows": 3867,
+      "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+    },
+    "practice_checks": {
+      "rows": 53,
+      "sha256": "5991a237c2b4c3da3c4e28a56b14c76ab0501168fb8baa5e60f9d1ae6562b0bf"
+    },
+    "saved_questions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "user_vocabulary": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrong_answer_records": {
+      "rows": 49,
+      "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+    }
+  }
+}
