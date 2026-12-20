@@ -6,6 +6,21 @@ import { Button, ButtonLink } from "@/components/reading-ui";
 import { repeatExam, requestScoring, submissionStatus } from "./client";
 import type { SubmissionStatus } from "./result-contract";
 
+export function ReloadResult({
+  id,
+  unsynced,
+}: {
+  id: string;
+  unsynced?: boolean;
+}) {
+  return (
+    <form action={"/results/" + id} method="get">
+      {unsynced && <input type="hidden" name="unsynced" value="1" />}
+      <Button type="submit">Tải lại</Button>
+    </form>
+  );
+}
+
 export function SubmissionProgress({ initial }: { initial: SubmissionStatus }) {
   const router = useRouter();
   const [status, setStatus] = useState(initial);
@@ -103,9 +118,11 @@ export function SubmissionProgress({ initial }: { initial: SubmissionStatus }) {
 export function RepeatActions({
   id,
   canRetryWrong,
+  canRepeat = true,
 }: {
   id: string;
   canRetryWrong: boolean;
+  canRepeat?: boolean;
 }) {
   const router = useRouter();
   const attempts = useRef<Record<string, string>>({});
@@ -133,13 +150,15 @@ export function RepeatActions({
   }
   return (
     <>
-      <Button
-        variant="outline"
-        disabled={busy}
-        onClick={() => void repeat(false)}
-      >
-        Làm lại đề
-      </Button>
+      {canRepeat && (
+        <Button
+          variant="outline"
+          disabled={busy}
+          onClick={() => void repeat(false)}
+        >
+          Làm lại đề
+        </Button>
+      )}
       {canRetryWrong && (
         <Button
           variant="outline"

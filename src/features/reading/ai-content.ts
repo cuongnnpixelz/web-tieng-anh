@@ -1,6 +1,7 @@
 import Ajv from "ajv";
 import type { Block, Part } from "@/features/imports/content-contract";
 import type { Option } from "./contract";
+import { blockTextFields } from "./evidence";
 
 export type AiSource = {
   versionId: string;
@@ -113,6 +114,108 @@ export const explanationSchema = {
 
 const validate = new Ajv().compile<AiExplanation>(explanationSchema);
 
+type EvidenceMatch = {
+  field?: string;
+  start: number;
+  end: number;
+};
+
+function normalizePunctuationChar(ch: string) {
+  if (ch === "“" || ch === "”" || ch === "„" || ch === "‟") return '"';
+  if (ch === "‘" || ch === "’" || ch === "‚" || ch === "‛") return "'";
+  if (ch === "–" || ch === "—" || ch === "−") return "-";
+  return ch;
+}
+
+function findNormalizedMatch(
+  rawText: string,
+  normalizedQuote: string,
+  field?: string,
+): EvidenceMatch[] {
+  const text = rawText.normalize("NFC");
+  if (!normalizedQuote.trim()) return [];
+  const exactOffset = text.indexOf(normalizedQuote);
+  if (exactOffset >= 0) {
+    const start = Array.from(text.slice(0, exactOffset)).length;
+    const match = {
+      field,
+      start,
+      end: start + Array.from(normalizedQuote).length,
+    };
+    return text.indexOf(normalizedQuote, exactOffset + 1) < 0
+      ? [match]
+      : [match, match];
+  }
+  const collapsedQuote = Array.from(
+    normalizedQuote.replace(/\s+/g, " ").trim(),
+  )
+    .map(normalizePunctuationChar)
+    .join("");
+  if (!collapsedQuote) return [];
+  let collapsed = "";
+  const origStarts: number[] = [];
+  const origEnds: number[] = [];
+  let inWhitespace = false;
+  for (let i = 0; i < text.length; ) {
+    const cp = text.codePointAt(i)!;
+    const width = cp > 0xffff ? 2 : 1;
+    const ch = text.slice(i, i + width);
+    if (/\s/.test(ch)) {
+      if (collapsed.length > 0) {
+        if (!inWhitespace) {
+          collapsed += " ";
+          origStarts.push(i);
+          origEnds.push(i + width);
+          inWhitespace = true;
+        } else {
+          origEnds[origEnds.length - 1] = i + width;
+        }
+      }
+    } else {
+      collapsed += normalizePunctuationChar(ch);
+      origStarts.push(i);
+      origEnds.push(i + width);
+      inWhitespace = false;
+    }
+    i += width;
+  }
+  const idx = collapsed.indexOf(collapsedQuote);
+  if (idx < 0) {
+    if (/(?:\.\.\.|…)/.test(collapsedQuote)) {
+      const parts = collapsedQuote
+        .split(/\s*(?:\.\.\.|…)\s*/)
+        .map((part) => part.trim())
+        .filter((part) => part.length >= 10);
+      if (parts.length >= 2) {
+        const partMatches: EvidenceMatch[] = [];
+        let cursor = 0;
+        for (const part of parts) {
+          const pIdx = collapsed.indexOf(part, cursor);
+          if (pIdx < 0 || collapsed.indexOf(part, pIdx + 1) >= 0) return [];
+          const origStart = origStarts[pIdx];
+          const origEnd = origEnds[pIdx + part.length - 1];
+          partMatches.push({
+            field,
+            start: Array.from(text.slice(0, origStart)).length,
+            end: Array.from(text.slice(0, origEnd)).length,
+          });
+          cursor = pIdx + part.length;
+        }
+        return partMatches;
+      }
+    }
+    return [];
+  }
+  const origStart = origStarts[idx];
+  const origEnd = origEnds[idx + collapsedQuote.length - 1];
+  const start = Array.from(text.slice(0, origStart)).length;
+  const end = Array.from(text.slice(0, origEnd)).length;
+  const match = { field, start, end };
+  return collapsed.indexOf(collapsedQuote, idx + 1) < 0
+    ? [match]
+    : [match, match];
+}
+
 export function verifyExplanation(
   source: AiSource,
   input: unknown,
@@ -184,49 +287,29 @@ export function verifyExplanation(
       .find((p) => p.id === passageId)
       ?.blocks.find((b) => b.id === blockId);
     const normalized = quote.normalize("NFC");
-    const fields: { text: string; field?: string }[] =
-      block?.kind === "text"
-        ? [{ text: block.text }]
-        : block?.kind === "table"
-          ? [
-              ...(block.caption
-                ? [{ text: block.caption, field: "table:caption" }]
-                : []),
-              ...block.headers.map((text, column) => ({
-                text,
-                field: `table:header:${column}`,
-              })),
-              ...block.rows.flatMap((row, index) =>
-                row.map((text, column) => ({
-                  text,
-                  field: `table:${index}:${column}`,
-                })),
-              ),
-            ]
-          : [];
-    const matches = fields.flatMap(({ text: raw, field }) => {
-      const text = raw.normalize("NFC");
-      const offset = normalized.trim() ? text.indexOf(normalized) : -1;
-      if (offset < 0) return [];
-      const match = { text, field, offset };
-      // Repetition within a cell is as ambiguous as repetition across cells.
-      return text.indexOf(normalized, offset + 1) < 0
-        ? [match]
-        : [match, match];
-    });
-    if (matches.length !== 1) {
+    const fields = block
+      ? blockTextFields(block).map((entry) => ({
+          text: entry.text,
+          field: entry.field || undefined,
+        }))
+      : [];
+    const matches = fields.flatMap(({ text: raw, field }) =>
+      findNormalizedMatch(raw, normalized, field),
+    );
+    const hasEllipsis = /(?:\.\.\.|…)/.test(normalized);
+    if (!matches.length || (!hasEllipsis && matches.length !== 1)) {
       issues.push("INVALID_EVIDENCE");
       continue;
     }
-    const { text, field, offset } = matches[0];
-    const start = Array.from(text.slice(0, offset)).length;
-    evidenceOffsets.push({
-      passageId,
-      blockId,
-      ...(field ? { field } : {}),
-      start,
-      end: start + Array.from(normalized).length,
-    });
+    for (const { field, start, end } of matches) {
+      evidenceOffsets.push({
+        passageId,
+        blockId,
+        ...(field ? { field } : {}),
+        start,
+        end,
+      });
+    }
   }
   if (source.part === 7 && !evidenceOffsets.length)
     issues.push("MISSING_EVIDENCE");

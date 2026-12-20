@@ -126,6 +126,8 @@ function sourceFields(content: ExamWindow): Field[] {
       if (b.kind === "text")
         fields.push({ ...base, text: b.text, field: "text" });
       if (b.kind === "table") {
+        if (b.caption)
+          fields.push({ ...base, text: b.caption, field: "table:caption" });
         b.headers.forEach((text, column) =>
           fields.push({ ...base, text, field: `header:${column}` }),
         );
@@ -140,7 +142,48 @@ function sourceFields(content: ExamWindow): Field[] {
           field: "table",
         });
       }
+      if (b.kind === "image" && b.ocrOverlay?.spans?.length) {
+        for (const span of b.ocrOverlay.spans)
+          fields.push({ ...base, text: span.text, field: `ocr:${span.id}` });
+      }
     }
+  return fields;
+}
+
+function compositeSourceFields(content: ExamWindow): Field[] {
+  const fields: Field[] = [];
+  for (const p of content.passages) {
+    const joined = p.blocks
+      .flatMap((b) =>
+        b.kind === "text"
+          ? [b.text]
+          : b.kind === "table"
+            ? [...b.headers, ...b.rows.flat()]
+            : b.kind === "image" && b.ocrOverlay?.spans?.length
+              ? b.ocrOverlay.spans.map((s) => s.text)
+              : [],
+      )
+      .join(" ");
+    if (joined)
+      fields.push({
+        questionId: null,
+        passageId: p.id,
+        blockId: null,
+        field: "passage",
+        text: joined,
+      });
+    for (const b of p.blocks) {
+      if (b.kind === "image" && b.ocrOverlay?.spans?.length) {
+        fields.push({
+          questionId: null,
+          passageId: p.id,
+          blockId: b.id,
+          field: "ocr",
+          text: b.ocrOverlay.spans.map((s) => s.text).join(" "),
+        });
+      }
+    }
+  }
   return fields;
 }
 export async function resolveDictionarySource(request: LookupRequest) {
@@ -148,11 +191,14 @@ export async function resolveDictionarySource(request: LookupRequest) {
   if (!scoped)
     return { source: null, context: request.context ?? "", versionId: null };
   const term = normalizeDictionaryText(request.text);
-  const candidates = sourceFields(scoped.content)
-    .map((f) => ({ ...f, text: normalizeDictionaryText(f.text) }))
-    .filter((f) =>
-      f.text.toLocaleLowerCase().includes(term.toLocaleLowerCase()),
-    );
+  const lowerTerm = term.toLocaleLowerCase();
+  const filterMatches = (list: Field[]) =>
+    list
+      .map((f) => ({ ...f, text: normalizeDictionaryText(f.text) }))
+      .filter((f) => f.text.toLocaleLowerCase().includes(lowerTerm));
+  let candidates = filterMatches(sourceFields(scoped.content));
+  if (!candidates.length)
+    candidates = filterMatches(compositeSourceFields(scoped.content));
   const context = normalizeDictionaryText(request.context ?? "");
   const contextual = context
     ? candidates.filter((f) => f.text.includes(context))
@@ -190,14 +236,15 @@ export async function resolveDictionarySource(request: LookupRequest) {
   const meta = await dictionaryDb(
     async (query) =>
       (
-        await query<{ title: string; year: string | null }>(
-          "SELECT v.title,p.payload->'test'->>'examYear' AS year FROM reading.test_versions v LEFT JOIN reading.content_packages p ON p.version_id=v.id WHERE v.id=$1",
+        await query<{ title: string; testId: string; year: string | null }>(
+          "SELECT v.title,v.test_id AS \"testId\",p.payload->'test'->>'examYear' AS year FROM reading.test_versions v LEFT JOIN reading.content_packages p ON p.version_id=v.id WHERE v.id=$1",
           [scoped.versionId],
         )
       ).rows[0],
   );
   Object.assign(source, {
     testTitle: meta?.title ?? "",
+    testId: meta?.testId,
     examYear: meta?.year ? Number(meta.year) : null,
     part: scoped.entry?.part ?? null,
   });
@@ -450,6 +497,17 @@ export async function vocabularyData(
     const offset = Math.max(0, Number(filters.cursor) || 0);
     if (!Number.isSafeInteger(offset) || offset > 100000) return bad();
     if (filters.collectionId && !isUuid(filters.collectionId)) return bad();
+    const sourceTest = filters.sourceTest || null;
+    const sourcePart = filters.sourcePart || null;
+    if (sourceTest && sourceTest !== "unclassified" && !isUuid(sourceTest))
+      return bad();
+    if (
+      sourcePart &&
+      (!sourceTest ||
+        sourceTest === "unclassified" ||
+        !/^[1-7]$/.test(sourcePart))
+    )
+      return bad();
     const base = [
       actor,
       (filters.q ?? "").slice(0, 200),
@@ -458,10 +516,17 @@ export async function vocabularyData(
       filters.year || null,
       filters.test || null,
       filters.part || null,
+      sourceTest,
+      sourcePart,
     ];
-    const where = `actor_id=$1 AND ($2='' OR strpos(lower(term),lower($2))>0) AND ($3::uuid IS NULL OR EXISTS(SELECT 1 FROM reading.dictionary_memberships m WHERE m.word_id=w.id AND m.actor_id=$1 AND m.collection_id=$3)) AND (NOT $4 OR due_at<=now()) AND ($5::text IS NULL OR source->>'examYear'=$5) AND ($6::text IS NULL OR source->>'testTitle'=$6 OR source->>'versionId'=$6) AND ($7::text IS NULL OR source->>'part'=$7)`;
+    const wordSource = "s.actor_id=w.actor_id AND s.word_id=w.id";
+    const where = `w.actor_id=$1 AND ($2='' OR strpos(lower(term),lower($2))>0) AND ($3::uuid IS NULL OR EXISTS(SELECT 1 FROM reading.dictionary_memberships m WHERE m.word_id=w.id AND m.actor_id=$1 AND m.collection_id=$3)) AND (NOT $4 OR due_at<=now()) AND ($5::text IS NULL OR source->>'examYear'=$5) AND ($6::text IS NULL OR source->>'testTitle'=$6 OR source->>'versionId'=$6) AND ($7::text IS NULL OR source->>'part'=$7)
+      AND CASE WHEN $8::text IS NULL THEN true
+        WHEN $8='unclassified' THEN NOT EXISTS(SELECT 1 FROM reading.dictionary_word_sources s WHERE ${wordSource})
+        ELSE EXISTS(SELECT 1 FROM reading.dictionary_word_sources s WHERE ${wordSource} AND s.test_id=NULLIF($8,'unclassified')::uuid AND ($9::smallint IS NULL OR s.part=$9))
+      END`;
     const { rows } = await query<Record<string, unknown>>(
-      `SELECT w.*,ARRAY(SELECT collection_id FROM reading.dictionary_memberships m WHERE m.word_id=w.id AND m.actor_id=$1) AS collection_ids FROM reading.dictionary_words w WHERE ${where} ORDER BY saved_at DESC,id DESC LIMIT $8 OFFSET $9`,
+      `SELECT w.*,ARRAY(SELECT collection_id FROM reading.dictionary_memberships m WHERE m.word_id=w.id AND m.actor_id=$1) AS collection_ids FROM reading.dictionary_words w WHERE ${where} ORDER BY saved_at DESC,id DESC LIMIT $10 OFFSET $11`,
       [...base, limit + 1, offset],
     );
     const count = (
@@ -489,12 +554,56 @@ export async function vocabularyData(
         [actor, scope.id ?? null],
       )
     ).rows;
+    let sourceGroups: VocabularyResponse["sourceGroups"];
+    if (scope.scope === "library" && filters.sourceGroups === "true") {
+      const groups = await query<{
+        test_id: string;
+        title: string;
+        part: number | null;
+        total: number;
+      }>(
+        `SELECT test_id, max(test_title) AS title, part, count(DISTINCT word_id)::int AS total
+         FROM reading.dictionary_word_sources WHERE actor_id=$1
+         GROUP BY GROUPING SETS ((test_id), (test_id, part))
+         ORDER BY test_id, part NULLS FIRST`,
+        [actor],
+      );
+      const tests = new Map<
+        string,
+        NonNullable<typeof sourceGroups>["tests"][number]
+      >();
+      for (const row of groups.rows) {
+        if (row.part === null)
+          tests.set(row.test_id, {
+            id: row.test_id,
+            title: row.title,
+            total: row.total,
+            parts: [],
+          });
+        else
+          tests
+            .get(row.test_id)
+            ?.parts.push({ part: row.part, total: row.total });
+      }
+      const unclassified = await query<{ total: number }>(
+        `SELECT count(*)::int AS total FROM reading.dictionary_words w
+         WHERE w.actor_id=$1 AND NOT EXISTS(SELECT 1 FROM reading.dictionary_word_sources s WHERE ${wordSource})`,
+        [actor],
+      );
+      sourceGroups = {
+        tests: [...tests.values()].sort((a, b) =>
+          a.title.localeCompare(b.title, "vi"),
+        ),
+        unclassified: unclassified.rows[0].total,
+      };
+    }
     return {
       items: rows.slice(0, limit).map(item),
       collections,
       highlights,
       nextCursor: rows.length > limit ? String(offset + limit) : null,
       total: Number(count.total),
+      ...(sourceGroups && { sourceGroups }),
     };
   });
 }
@@ -581,6 +690,14 @@ export async function mutateVocabulary(
         )
       ).rows[0];
       id = row.id;
+      const source = resolved?.source;
+      if (source?.testId && source.part && source.testTitle) {
+        await query(
+          `INSERT INTO reading.dictionary_word_sources(actor_id,word_id,test_id,part,test_title)
+           VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
+          [actor, id, source.testId, source.part, source.testTitle],
+        );
+      }
       if (input.collectionId) {
         await collection(input.collectionId);
         await query(

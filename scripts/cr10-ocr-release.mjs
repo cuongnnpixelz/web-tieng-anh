@@ -131,7 +131,17 @@ try{
     const state=await read(stateFile);assert(state.backupRestoredAndVerified);
     const env={...process.env,APP_ORIGIN:state.origin,READING_MEDIA_DIR:state.copyMedia,AI_ALLOW_CONTENT:'0',AI_GROQ_ENABLED:'0',AI_GEMINI_ENABLED:'0',AI_DEEPSEEK_ENABLED:'0',DICTIONARY_AI_ENABLED:'0'};
     for(const key of ['DATABASE_APP_URL','DATABASE_AUTHOR_URL','DATABASE_WORKER_URL'])if(env[key])env[key]=urlFor(state.copyDatabase,key);
-    const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1','--port','3177'],{env,windowsHide:true,stdio:'inherit'});
+    const frozen=await read('artifacts/CR10/browser/frozen-build.json');
+    const buildRoot=path.resolve(frozen.root),frozenBase=path.resolve('.local-run/cr10-builds');
+    const childPath=path.relative(frozenBase,buildRoot);
+    assert(childPath&&!childPath.startsWith('..')&&!path.isAbsolute(childPath),'Frozen app must be inside the dedicated frozen-build directory');
+    assert.equal((await readFile(path.join(buildRoot,'.next/BUILD_ID'),'utf8')).trim(),frozen.buildId);
+    const {artifactFingerprint}=await import('./cr10-frozen-build.mjs');
+    assert.equal(await artifactFingerprint(buildRoot),frozen.sha256,'Frozen artifact changed');
+    const child=spawn(process.execPath,[path.resolve('node_modules/next/dist/bin/next'),'start',buildRoot,'--hostname','127.0.0.1','--port','3177'],{env,windowsHide:true,stdio:'inherit'});
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data',data=>{if(data.trim()==='stop')child.kill('SIGTERM');});
+    child.on('exit',()=>process.stdin.pause());
     const stop=()=>child.kill();process.on('SIGINT',stop);process.on('SIGTERM',stop);child.on('exit',code=>{process.exitCode=code??0;});
   }else if(phase==='test-copy'){
     const state=await read(stateFile);assert(state.backupRestoredAndVerified);

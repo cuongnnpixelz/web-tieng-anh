@@ -1,14 +1,7 @@
 import Link from "next/link";
-import { Button, ButtonLink, StateCard } from "@/components/reading-ui";
-import {
-  catalogCollections,
-  catalogTests,
-  catalogYears,
-  readFilters,
-} from "@/features/reading/catalog";
+import { ButtonLink, StateCard } from "@/components/reading-ui";
+import { catalogTests, catalogYears, readFilters } from "@/features/reading/catalog";
 import { TestCard } from "@/features/reading/test-card";
-import { readingParts } from "@/features/reading/contract";
-import { ResumeList } from "@/features/reading/resume-list";
 
 export const metadata = { title: "Kho đề Reading" };
 export const dynamic = "force-dynamic";
@@ -18,7 +11,6 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
   const filters = readFilters(search);
   const cursor = search.cursor;
   const data = await Promise.all([
-    catalogCollections(),
     catalogTests(filters, cursor),
     catalogYears(),
   ]).catch(() => null);
@@ -28,7 +20,7 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
       if (value !== undefined && value !== "") query.set(key, String(value));
     return "/reading" + (query.size ? "?" + query.toString() : "");
   };
-  const [collections, page, years] = data ?? [[], undefined, []];
+  const [page, years] = data ?? [undefined, []];
   const progress = new Map(
     page?.progress.map((entry) => [entry.test_id, entry]),
   );
@@ -56,85 +48,6 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
           </nav>
         )}
       </header>
-      <form className="card filter-grid" action="/reading">
-        <label className="field">
-          Tìm đề
-          <input
-            name="q"
-            type="search"
-            placeholder="Tên đề hoặc bộ đề"
-            defaultValue={filters.q}
-            maxLength={80}
-          />
-        </label>
-        <label className="field">
-          Part
-          <select
-            name="part"
-            aria-label="Part"
-            defaultValue={filters.part ?? ""}
-          >
-            <option value="">Tất cả</option>
-            {readingParts.map((part) => (
-              <option key={part} value={part}>
-                Part {part}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          Trạng thái
-          <select
-            name="status"
-            aria-label="Trạng thái"
-            defaultValue={filters.status ?? ""}
-          >
-            <option value="">Tất cả</option>
-            <option value="unstarted">Chưa làm</option>
-            <option value="in_progress">Đang làm</option>
-            <option value="completed">Đã hoàn thành</option>
-            <option value="pending">Chưa hoàn thành</option>
-          </select>
-        </label>
-        <Button type="submit">Áp dụng</Button>
-        {filters.year && (
-          <input type="hidden" name="year" value={filters.year} />
-        )}
-        <details
-          className="library-more-filters"
-          open={Boolean(filters.kind || filters.sort || filters.collection)}
-        >
-          <summary>Bộ lọc khác</summary>
-          <div className="library-more-fields">
-            <label className="field">
-              Loại đề
-              <select name="kind" defaultValue={filters.kind ?? ""}>
-                <option value="">Tất cả</option>
-                <option value="full_reading">Full Reading</option>
-                <option value="practice_set">Practice</option>
-              </select>
-            </label>
-            <label className="field">
-              Sắp xếp
-              <select name="sort" defaultValue={filters.sort ?? ""}>
-                <option value="">Mới nhất</option>
-                <option value="oldest">Cũ nhất</option>
-              </select>
-            </label>
-            <label className="field">
-              Bộ đề
-              <select name="collection" defaultValue={filters.collection ?? ""}>
-                <option value="">Tất cả</option>
-                {collections.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </details>
-      </form>
       <section className="stack" aria-label="Danh sách đề">
         <div className="section-title">
           <h2>Đề đã xuất bản</h2>
@@ -178,7 +91,6 @@ export default async function Library({ searchParams }: PageProps<"/reading">) {
           )}
         </div>
       </section>
-      <ResumeList />
     </div>
   );
 }

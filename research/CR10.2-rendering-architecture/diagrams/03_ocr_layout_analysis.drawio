@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="03_ocr_layout_analysis" name="3. OCR &amp; Document Layout Analysis (DLA)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="944" pageHeight="1064">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Anh trang PDF 300 DPI&#10;(Deskew + Denoise + Crop)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;fontColor=#0f172a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="68" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Layout Detection (PP-Structure /&#10;DocLayout-YOLO / Heuristic)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="212" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Sap xep Reading Order&#10;(Multi-column XY-cut + doc boundary)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="356" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Phan loai vung&#10;(Region Type)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#78350f;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="500" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Text / Email Header / Chat&#10;-&gt; PaddleOCR PP-OCRv4" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="644" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Table / Receipt / Schedule&#10;-&gt; SLANet -&gt; headers + rows" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#4c1d95;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="644" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Chart / Map / Diagram&#10;-&gt; Crop anh + OCR nhan bbox" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#78350f;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="656" y="644" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Part 6 Blank &amp; [1]-[4]&#10;Gan blank(questionId, inlineLabel)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="788" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Confidence &amp; Regex Gate&#10;(Phat hien I/l/1, so lieu, thieu le)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#7f1d1d;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="788" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Xuat Canonical JSON v1&#10;+ Normalized OCR BBox" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="932" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="text / title / header" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="table" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="figure / chart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="5" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="6" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="9" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="7" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="media + ocrSpans" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="8" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="Pass / Review Flag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

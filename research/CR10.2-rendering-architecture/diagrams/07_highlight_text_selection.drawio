@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="07_highlight_text_selection" name="7. Highlight &amp; Text Selection Engine">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="944" pageHeight="920">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="PointerUp / SelectionChange&#10;(Debounce 280ms)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;fontColor=#0f172a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="68" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Kiem tra Range hop le&#10;Trong reading root &amp; != UI controls" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="212" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Range co xuyen block&#10;hoac blank-marker?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#78350f;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="356" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Single-block Anchor&#10;(passageId, blockId, field, startCp, endCp)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="500" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Multi-block / Blank-skip Anchor&#10;(Gom danh sach sub-anchors / bo blank)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#4c1d95;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="656" y="500" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Nguoi dung chon hanh dong" style="rhombus;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="644" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Dictionary Highlight&#10;DB reading.dictionary_highlights&#10;-&gt; CSS.highlights ('dictionary-*')" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="788" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="StudyNotes Annotator&#10;Highlight / Underline&#10;-&gt; CSS.highlights ('study-*')" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;fontColor=#4c1d95;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="352" y="788" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="System / AI Evidence&#10;-&gt; mark[data-evidence] + bbox div" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="656" y="788" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Khong" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Co (cai tien)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Luu tu / To mau" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="To sang / Gach chan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="7" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="Chua bai / Kiem tra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;" edge="1" parent="1" source="7" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

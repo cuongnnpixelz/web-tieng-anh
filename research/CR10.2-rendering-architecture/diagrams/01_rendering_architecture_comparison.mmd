@@ -1,0 +1,37 @@
+flowchart TD
+    IN(["Input TOEIC Reading<br/>(Text / Table / Chart / Scan)"])
+    A0["Option A: Structured HTML<br/>JSON Blocks -> p / table / mark"]
+    B0["Option B: Image + OCR Layer<br/>img + absolute span[transparent]"]
+    C0["Option C: Hybrid Rendering<br/>HTML Text/Table + OcrImageOverlay"]
+    A1["Reflow & Font Scale: Tot<br/>Evidence/Dict: Chuan offset"]
+    B1["Reflow: Kem (zoom anh)<br/>Evidence/Dict: Le thuoc bbox OCR"]
+    C1["Reflow: Tot cho text/table<br/>Bieu do/Scan giu goc + tra tu"]
+    A2["Rui ro: Mat do hoa/so do<br/>neu chi OCR thuan"]
+    B2["Rui ro: Nang bang thong,<br/>kho doc mobile 390px"]
+    C2(["De xuat: Giu DB reading.*<br/>Chi bo sung ocrOverlay cho anh"])
+    IN -->|"100% chuyen chu"| A0
+    IN -->|"100% giu anh scan"| B0
+    IN -->|"Ket hop theo loai"| C0
+    A0 --> A1
+    B0 --> B1
+    C0 --> C1
+    A1 --> A2
+    B1 --> B2
+    C1 -->|"Khuyen nghi"| C2
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class IN slate;
+    class A0 info;
+    class B0 warn;
+    class C0 primary;
+    class A1 info;
+    class B1 warn;
+    class C1 primary;
+    class A2 danger;
+    class B2 danger;
+    class C2 primary;

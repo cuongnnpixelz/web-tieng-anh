@@ -1,0 +1,370 @@
+{
+  "format": "cr10-final-read-only-checks-v1",
+  "checks": [
+    {
+      "capturedAt": "2026-12-13T08:27:04.589Z",
+      "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "versions": 190,
+      "tests": 27,
+      "questions": 2518,
+      "choices": 10072,
+      "structuralErrors": 0,
+      "confirmedRegressions": 0,
+      "sourceRiskUnclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "baselinePassageRisksRebound": 150,
+      "baselineQuestionRisksRebound": 141,
+      "currentRawWarnings": 166,
+      "regexCandidatesReviewed": 68,
+      "historyTableChecks": {
+        "exam_sessions": {
+          "rows": 82,
+          "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+        },
+        "session_questions": {
+          "rows": 5017,
+          "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+        },
+        "user_answers": {
+          "rows": 3096,
+          "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+        },
+        "question_flags": {
+          "rows": 5,
+          "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+        },
+        "exam_submissions": {
+          "rows": 45,
+          "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+        },
+        "exam_results": {
+          "rows": 45,
+          "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+        },
+        "part_results": {
+          "rows": 123,
+          "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+        },
+        "question_results": {
+          "rows": 3867,
+          "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+        },
+        "practice_checks": {
+          "rows": 60,
+          "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+        },
+        "saved_questions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "user_vocabulary": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wrong_answer_records": {
+          "rows": 49,
+          "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+        }
+      },
+      "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+      "sourcePackagesUnchanged": 85,
+      "mediaVerified": 621,
+      "transaction": "REPEATABLE READ READ ONLY",
+      "frozenBuildSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+      "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
+    },
+    {
+      "capturedAt": "2026-12-13T08:27:33.096Z",
+      "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "versions": 190,
+      "tests": 27,
+      "questions": 2518,
+      "choices": 10072,
+      "structuralErrors": 0,
+      "confirmedRegressions": 0,
+      "sourceRiskUnclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "baselinePassageRisksRebound": 150,
+      "baselineQuestionRisksRebound": 141,
+      "currentRawWarnings": 166,
+      "regexCandidatesReviewed": 68,
+      "historyTableChecks": {
+        "exam_sessions": {
+          "rows": 82,
+          "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+        },
+        "session_questions": {
+          "rows": 5017,
+          "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+        },
+        "user_answers": {
+          "rows": 3096,
+          "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+        },
+        "question_flags": {
+          "rows": 5,
+          "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+        },
+        "exam_submissions": {
+          "rows": 45,
+          "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+        },
+        "exam_results": {
+          "rows": 45,
+          "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+        },
+        "part_results": {
+          "rows": 123,
+          "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+        },
+        "question_results": {
+          "rows": 3867,
+          "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+        },
+        "practice_checks": {
+          "rows": 60,
+          "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+        },
+        "saved_questions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "user_vocabulary": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wrong_answer_records": {
+          "rows": 49,
+          "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+        }
+      },
+      "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+      "sourcePackagesUnchanged": 85,
+      "mediaVerified": 621,
+      "transaction": "REPEATABLE READ READ ONLY",
+      "frozenBuildSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+      "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
+    },
+    {
+      "capturedAt": "2026-12-13T08:32:22.223Z",
+      "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "versions": 190,
+      "tests": 27,
+      "questions": 2518,
+      "choices": 10072,
+      "structuralErrors": 0,
+      "confirmedRegressions": 0,
+      "sourceRiskUnclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "baselinePassageRisksRebound": 150,
+      "baselineQuestionRisksRebound": 141,
+      "currentRawWarnings": 166,
+      "regexCandidatesReviewed": 68,
+      "historyTableChecks": {
+        "exam_sessions": {
+          "rows": 82,
+          "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+        },
+        "session_questions": {
+          "rows": 5017,
+          "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+        },
+        "user_answers": {
+          "rows": 3096,
+          "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+        },
+        "question_flags": {
+          "rows": 5,
+          "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+        },
+        "exam_submissions": {
+          "rows": 45,
+          "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+        },
+        "exam_results": {
+          "rows": 45,
+          "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+        },
+        "part_results": {
+          "rows": 123,
+          "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+        },
+        "question_results": {
+          "rows": 3867,
+          "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+        },
+        "practice_checks": {
+          "rows": 60,
+          "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+        },
+        "saved_questions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "user_vocabulary": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wrong_answer_records": {
+          "rows": 49,
+          "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+        }
+      },
+      "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+      "sourcePackagesUnchanged": 85,
+      "mediaVerified": 621,
+      "transaction": "REPEATABLE READ READ ONLY",
+      "frozenBuildSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+      "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
+    },
+    {
+      "capturedAt": "2026-12-13T08:38:22.712Z",
+      "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "versions": 190,
+      "tests": 27,
+      "questions": 2518,
+      "choices": 10072,
+      "structuralErrors": 0,
+      "confirmedRegressions": 0,
+      "sourceRiskUnclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "baselinePassageRisksRebound": 150,
+      "baselineQuestionRisksRebound": 141,
+      "currentRawWarnings": 166,
+      "regexCandidatesReviewed": 68,
+      "historyTableChecks": {
+        "exam_sessions": {
+          "rows": 82,
+          "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+        },
+        "session_questions": {
+          "rows": 5017,
+          "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+        },
+        "user_answers": {
+          "rows": 3096,
+          "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+        },
+        "question_flags": {
+          "rows": 5,
+          "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+        },
+        "exam_submissions": {
+          "rows": 45,
+          "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+        },
+        "exam_results": {
+          "rows": 45,
+          "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+        },
+        "part_results": {
+          "rows": 123,
+          "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+        },
+        "question_results": {
+          "rows": 3867,
+          "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+        },
+        "practice_checks": {
+          "rows": 60,
+          "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+        },
+        "saved_questions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "user_vocabulary": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wrong_answer_records": {
+          "rows": 49,
+          "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+        }
+      },
+      "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+      "sourcePackagesUnchanged": 85,
+      "mediaVerified": 621,
+      "transaction": "REPEATABLE READ READ ONLY",
+      "frozenBuildSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+      "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
+    },
+    {
+      "capturedAt": "2026-12-13T08:40:54.766Z",
+      "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "versions": 190,
+      "tests": 27,
+      "questions": 2518,
+      "choices": 10072,
+      "structuralErrors": 0,
+      "confirmedRegressions": 0,
+      "sourceRiskUnclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "baselinePassageRisksRebound": 150,
+      "baselineQuestionRisksRebound": 141,
+      "currentRawWarnings": 166,
+      "regexCandidatesReviewed": 68,
+      "historyTableChecks": {
+        "exam_sessions": {
+          "rows": 82,
+          "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+        },
+        "session_questions": {
+          "rows": 5017,
+          "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+        },
+        "user_answers": {
+          "rows": 3096,
+          "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+        },
+        "question_flags": {
+          "rows": 5,
+          "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+        },
+        "exam_submissions": {
+          "rows": 45,
+          "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+        },
+        "exam_results": {
+          "rows": 45,
+          "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+        },
+        "part_results": {
+          "rows": 123,
+          "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+        },
+        "question_results": {
+          "rows": 3867,
+          "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+        },
+        "practice_checks": {
+          "rows": 60,
+          "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+        },
+        "saved_questions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "user_vocabulary": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "wrong_answer_records": {
+          "rows": 49,
+          "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+        }
+      },
+      "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+      "sourcePackagesUnchanged": 85,
+      "mediaVerified": 621,
+      "transaction": "REPEATABLE READ READ ONLY",
+      "frozenBuildSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+      "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
+    }
+  ]
+}

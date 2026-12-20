@@ -98,7 +98,7 @@
     },
     "shard": null,
     "tags": [],
-    "updateSnapshots": "all",
+    "updateSnapshots": "none",
     "updateSourceMethod": "patch",
     "version": "1.65.2",
     "workers": 1,
@@ -134,12 +134,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2943,
+                      "duration": 2580,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:30.830Z",
+                      "startTime": "2026-12-13T08:07:28.062Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -168,12 +168,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1686,
+                      "duration": 1443,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:35.341Z",
+                      "startTime": "2026-12-13T08:07:32.729Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -202,12 +202,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3120,
+                      "duration": 2895,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:37.042Z",
+                      "startTime": "2026-12-13T08:07:34.184Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -236,12 +236,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1037,
+                      "duration": 944,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:40.178Z",
+                      "startTime": "2026-12-13T08:07:37.088Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -270,12 +270,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2191,
+                      "duration": 1690,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:41.231Z",
+                      "startTime": "2026-12-13T08:07:38.040Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -304,12 +304,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3785,
+                      "duration": 3555,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:43.440Z",
+                      "startTime": "2026-12-13T08:07:39.738Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -338,12 +338,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1285,
+                      "duration": 1023,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:47.234Z",
+                      "startTime": "2026-12-13T08:07:43.300Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -372,25 +372,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2492,
+                      "duration": 1977,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-1440-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-1440-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-1440-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-1440-light.png is re-generated, writing actual.\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:48.532Z",
+                      "startTime": "2026-12-13T08:07:44.332Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -419,25 +406,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2617,
+                      "duration": 1726,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-1440-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-1440-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-1440-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-1440-dark.png is re-generated, writing actual.\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:51.034Z",
+                      "startTime": "2026-12-13T08:07:46.316Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -466,28 +440,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 43123,
+                      "duration": 45543,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "CR10 respecting native session quota: waiting 40s\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-768-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-768-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-768-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-768-light.png is re-generated, writing actual.\n"
+                          "text": "CR10 respecting native session quota: waiting 44s\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:13:53.665Z",
+                      "startTime": "2026-12-13T08:07:48.050Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -516,25 +478,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2580,
+                      "duration": 1859,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-768-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-768-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-768-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-768-dark.png is re-generated, writing actual.\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:36.803Z",
+                      "startTime": "2026-12-13T08:08:33.602Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -563,31 +512,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3025,
+                      "duration": 1837,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-light.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-light-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-light-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-390-light-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-390-light-questions.png is re-generated, writing actual.\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:39.402Z",
+                      "startTime": "2026-12-13T08:08:35.470Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -616,31 +546,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2979,
+                      "duration": 1755,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-dark.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-dark-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part6-390-dark-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-390-dark-questions.png is re-generated, writing actual.\n"
-                        },
-                        {
-                          "text": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-visual-snapshots\\part7-390-dark-questions.png is re-generated, writing actual.\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:42.447Z",
+                      "startTime": "2026-12-13T08:08:37.315Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -686,12 +597,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 497,
+                      "duration": 232,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:45.874Z",
+                      "startTime": "2026-12-13T08:08:39.287Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -720,12 +631,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 296,
+                      "duration": 169,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:46.395Z",
+                      "startTime": "2026-12-13T08:08:39.530Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -754,12 +665,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 394,
+                      "duration": 230,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:46.706Z",
+                      "startTime": "2026-12-13T08:08:39.707Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -796,12 +707,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 877,
+                      "duration": 552,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:47.119Z",
+                      "startTime": "2026-12-13T08:08:39.946Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -830,12 +741,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 459,
+                      "duration": 209,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:48.421Z",
+                      "startTime": "2026-12-13T08:08:40.741Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -864,12 +775,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 641,
+                      "duration": 396,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:48.897Z",
+                      "startTime": "2026-12-13T08:08:40.958Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -898,12 +809,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3217,
+                      "duration": 3138,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:49.549Z",
+                      "startTime": "2026-12-13T08:08:41.362Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -932,12 +843,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2036,
+                      "duration": 1753,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:52.780Z",
+                      "startTime": "2026-12-13T08:08:44.508Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -966,12 +877,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2626,
+                      "duration": 2043,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:54.833Z",
+                      "startTime": "2026-12-13T08:08:46.268Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1000,12 +911,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1427,
+                      "duration": 1190,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:57.470Z",
+                      "startTime": "2026-12-13T08:08:48.318Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1034,12 +945,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1674,
+                      "duration": 1156,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:14:58.909Z",
+                      "startTime": "2026-12-13T08:08:49.517Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1068,12 +979,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 580,
+                      "duration": 341,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:15:00.599Z",
+                      "startTime": "2026-12-13T08:08:50.680Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1112,12 +1023,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15944,
+                  "duration": 7867,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:15:01.215Z",
+                  "startTime": "2026-12-13T08:08:51.040Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1146,12 +1057,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 518,
+                  "duration": 354,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:15:17.430Z",
+                  "startTime": "2026-12-13T08:08:59.333Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1180,12 +1091,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 933,
+                  "duration": 286,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:15:17.960Z",
+                  "startTime": "2026-12-13T08:08:59.695Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1203,8 +1114,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T03:13:27.855Z",
-    "duration": 111822.511,
+    "startTime": "2026-12-13T08:07:26.620Z",
+    "duration": 93804.893,
     "expected": 28,
     "skipped": 0,
     "unexpected": 0,

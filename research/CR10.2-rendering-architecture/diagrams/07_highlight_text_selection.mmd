@@ -1,0 +1,35 @@
+flowchart TD
+    EVT(["PointerUp / SelectionChange<br/>(Debounce 280ms)"])
+    VAL["Kiem tra Range hop le<br/>Trong reading root & != UI controls"]
+    CROSS{"Range co xuyen block<br/>hoac blank-marker?"}
+    SINGLE["Single-block Anchor<br/>(passageId, blockId, field, startCp, endCp)"]
+    MULTI["Multi-block / Blank-skip Anchor<br/>(Gom danh sach sub-anchors / bo blank)"]
+    ACT{"Nguoi dung chon hanh dong"}
+    DICT["Dictionary Highlight<br/>DB reading.dictionary_highlights<br/>-> CSS.highlights ('dictionary-*')"]
+    NOTE["StudyNotes Annotator<br/>Highlight / Underline<br/>-> CSS.highlights ('study-*')"]
+    EVD["System / AI Evidence<br/>-> mark[data-evidence] + bbox div"]
+    EVT --> VAL
+    VAL --> CROSS
+    CROSS -->|"Khong"| SINGLE
+    CROSS -->|"Co (cai tien)"| MULTI
+    SINGLE --> ACT
+    MULTI --> ACT
+    ACT -->|"Luu tu / To mau"| DICT
+    ACT -->|"To sang / Gach chan"| NOTE
+    ACT -->|"Chua bai / Kiem tra"| EVD
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class EVT slate;
+    class VAL info;
+    class CROSS warn;
+    class SINGLE primary;
+    class MULTI purple;
+    class ACT info;
+    class DICT info;
+    class NOTE purple;
+    class EVD primary;

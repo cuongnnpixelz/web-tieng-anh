@@ -1,0 +1,120 @@
+[
+  {
+    "round": 1,
+    "status": "passed",
+    "code": 0,
+    "durationMs": 170985,
+    "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+    "artifactSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+    "sourceSha256": "afe8f1af8955aac4cdbc74a4e6151f92df8f4744b178b70ba292c8d76dadddf4",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7fe3c0bbc2cdd11a0bd28e32c424ee71208c31235a483cecb8057cada5cb1a49",
+    "evidenceDirectory": "artifacts/CR10/browser/runs/1797149637833/round-1",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 101843,
+        "log": "artifacts/CR10/browser/round-1-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 57760,
+        "log": "artifacts/CR10/browser/round-1-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 4222,
+        "log": "artifacts/CR10/browser/round-1-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 5190,
+        "log": "artifacts/CR10/browser/round-1-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 159,
+        "log": "artifacts/CR10/browser/round-1-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 110,
+        "log": "artifacts/CR10/browser/round-1-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 260,
+      "failed": 0,
+      "skipped": 0
+    },
+    "teardown": {
+      "code": 0,
+      "durationMs": 7
+    }
+  },
+  {
+    "round": 2,
+    "status": "passed",
+    "code": 0,
+    "durationMs": 177811,
+    "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+    "artifactSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+    "sourceSha256": "afe8f1af8955aac4cdbc74a4e6151f92df8f4744b178b70ba292c8d76dadddf4",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7fe3c0bbc2cdd11a0bd28e32c424ee71208c31235a483cecb8057cada5cb1a49",
+    "evidenceDirectory": "artifacts/CR10/browser/runs/1797149637833/round-2",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 96638,
+        "log": "artifacts/CR10/browser/round-2-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 69095,
+        "log": "artifacts/CR10/browser/round-2-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 3414,
+        "log": "artifacts/CR10/browser/round-2-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 5105,
+        "log": "artifacts/CR10/browser/round-2-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 393,
+        "log": "artifacts/CR10/browser/round-2-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 225,
+        "log": "artifacts/CR10/browser/round-2-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 260,
+      "failed": 0,
+      "skipped": 0
+    },
+    "teardown": {
+      "code": 0,
+      "durationMs": 7
+    }
+  }
+]

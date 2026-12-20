@@ -24,6 +24,16 @@ const strokes = {
     </>
   ),
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  check: <path d="m5 12 4 4L19 6" />,
+  x: <path d="m6 6 12 12M18 6 6 18" />,
+  minus: <path d="M5 12h14" />,
+  eye: (
+    <>
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.7" />
+    </>
+  ),
+  replay: <path d="M4 4v5h5M4.4 9a8 8 0 1 1-.2 6" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />

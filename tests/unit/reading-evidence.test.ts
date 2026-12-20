@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { evidenceFor, markedText } from "@/features/reading/evidence";
-import type { ExamPassage } from "@/features/reading/contract";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { evidenceFor, markedText, questionEvidence } from "@/features/reading/evidence";
+import { StructuredContent } from "@/features/reading/structured-content";
+import type { ExamBlock, ExamPassage, ExamQuestion } from "@/features/reading/contract";
 import type { Evidence } from "@/features/reading/result-contract";
 
 describe("version-scoped Reading evidence", () => {
@@ -66,5 +69,88 @@ describe("version-scoped Reading evidence", () => {
         "v1",
       ),
     ).toEqual({ valid: [ref, next], invalidCount: 5 });
+  });
+
+  it("keeps a Part 7 question's color when earlier questions are hidden", () => {
+    const first: ExamQuestion = {
+      id: "question-1",
+      position: 1,
+      ordinal: 53,
+      part: 7,
+      prompt: "DEMO",
+      options: [],
+    };
+    const second = { ...first, id: "question-2", position: 2, ordinal: 154 };
+    const earlierPart = { ...first, part: 6 as const };
+    const [onlySecond] = questionEvidence([second, first], (item) =>
+      item.id === second.id ? [ref] : [],
+    );
+    expect(onlySecond.question).toEqual({ number: 154, color: 1 });
+    expect(questionEvidence([first, second], () => [ref])[0].question).toEqual({
+      number: 153,
+      color: 0,
+    });
+    expect(questionEvidence([earlierPart], () => [ref])).toEqual([ref]);
+  });
+
+  it("labels overlapping excerpts without inserting characters into the passage", () => {
+    const html = renderToStaticMarkup(
+      createElement(StructuredContent, {
+        blocks: [{
+          kind: "text",
+          id: "text",
+          text: "A😀e\u0301Z finish now",
+          spans: [{ start: 1, end: 2, bold: true }],
+        }],
+        highlights: [
+          { ...ref, question: { number: 153, color: 0 } },
+          { ...ref, id: "second", start: 2, end: 4, question: { number: 154, color: 1 } },
+          { ...ref, id: "later", start: 5, end: 11, question: { number: 153, color: 0 } },
+        ],
+      }),
+    );
+    expect(html).toContain('data-evidence="first second"');
+    expect(html).toContain('data-evidence-question="153" data-evidence-color="0"');
+    expect(html).toContain('data-evidence-question="154" data-evidence-color="1"');
+    expect(html.match(/data-evidence-question="153"/g)).toHaveLength(3);
+    expect(html.match(/data-evidence-question="154"/g)).toHaveLength(1);
+    expect(html.replace(/<[^>]+>/g, "")).toBe("A😀éZ finish now");
+  });
+
+  it("renders labels for table cells and keeps OCR labels outside the text layer spans", () => {
+    const mediaId = "11111111-1111-4111-8111-111111111111";
+    const blocks: ExamBlock[] = [
+      { kind: "table", id: "table", headers: ["Place"], rows: [["Hall"]] },
+      {
+        kind: "image",
+        id: "image",
+        mediaId,
+        url: `/api/v1/media/${mediaId}?sessionId=22222222-2222-4222-8222-222222222222`,
+        alt: "DEMO chart",
+        ocrOverlay: {
+          sourceWidth: 800,
+          sourceHeight: 400,
+          spans: [{
+            id: "line",
+            text: "Total 12",
+            confidence: 1,
+            bboxPct: { x: 22, y: 24, w: 24, h: 5 },
+          }],
+        },
+      },
+    ];
+    const html = renderToStaticMarkup(
+      createElement(StructuredContent, {
+        blocks,
+        highlights: [
+          { ...ref, id: "cell", blockId: "table", field: "table:0:0", start: 0, end: 4, question: { number: 153, color: 0 } },
+          { ...ref, id: "line", blockId: "image", field: "ocr:line", start: 0, end: 8, question: { number: 154, color: 1 } },
+        ],
+      }),
+    );
+    expect(html).toMatch(/data-dictionary-field="table:0:0"[^>]*>.*data-evidence-question="153"/);
+    expect(html).toContain('data-evidence="line" data-evidence-color="1">Total 12</mark></span></span><span class="ocr-evidence-badges"');
+    expect(html).toMatch(/class="ocr-evidence-badges"[^>]*><span[^>]*data-evidence-question="154"/);
+    expect(html.replace(/<[^>]+>/g, "")).toBe("PlaceHallTotal 12");
   });
 });

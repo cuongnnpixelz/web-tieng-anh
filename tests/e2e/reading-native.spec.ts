@@ -20,7 +20,7 @@ import type { Session } from "../../src/features/reading/contract";
 const artifacts = "artifacts/13R/screenshots";
 const withheld =
   /correctOption|answer_keys|translationVi|evidence_refs|The clause uses a comparative followed by than\./;
-const fullLink = /^Chọn đề DEMO . Full Reading structure fixture$/;
+const fullLink = /^Thi thử · DEMO . Full Reading structure fixture$/;
 const newTitle = "DEMO — Workshop schedule";
 const gradingArtifacts = "artifacts/13R/screenshots";
 
@@ -217,7 +217,7 @@ test("CR-07 persists one mock generation and shows it after approval and replay"
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto("/reading");
   const start = async () => {
-    await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+    await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
     await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
@@ -286,7 +286,7 @@ test("CR-07 persists one mock generation and shows it after approval and replay"
 test("CR-07 keeps Practice usable when an AI request reports quota", async ({ page }) => {
   test.skip(process.env.AI_EXPLANATION_MOCK !== "1", "Requires the local mock setup.");
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await page.getByRole("button", { name: "Đến Part 6" }).click();
   await page.getByRole("radio").first().check();
@@ -313,7 +313,7 @@ test("CR-06.2 Practice checks Parts 5–7 and recovers feedback after navigation
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + reviewTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + reviewTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   const options = page.locator(".exam-option");
   const check = page.getByRole("button", { name: "Kiểm tra", exact: true });
@@ -472,11 +472,9 @@ for (const mode of ["full", "mini"] as const) {
       await page.goto("/reading");
       await page
         .getByRole("link", {
-          name: mode === "mini" ? "Chọn đề " + newTitle : fullLink,
+          name: mode === "mini" ? "Thi thử · " + newTitle : fullLink,
         })
         .click();
-      if (mode === "mini")
-        await page.getByRole("tab", { name: /Mini/ }).click();
       await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
       const radios = page.getByRole("radio");
       await radios.nth(0).check();
@@ -537,7 +535,7 @@ for (const mode of ["full", "mini"] as const) {
       await expect(
         page.getByRole("heading", { name: "Kết quả theo Part" }),
       ).toBeVisible();
-      await page.getByRole("link", { name: "Chữa toàn bộ đề" }).click();
+      await page.getByRole("button", { name: "Xem lại bài thi" }).click();
       await expect(
         page.getByText("Đáp án đúng", { exact: true }),
       ).toBeVisible();
@@ -812,7 +810,7 @@ test("08R restores IndexedDB changes, fences tabs and queues exactly one deadlin
       page.getByText(/thiết bị còn thay đổi chưa có xác nhận/),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Chữa toàn bộ đề" }),
+      page.getByRole("button", { name: "Xem lại bài thi" }),
     ).toBeVisible();
     await gradingSnapshot(page, "07-timeout-with-local-draft");
     expect((await read()).answers[31]).toBe(2);
@@ -850,7 +848,7 @@ test("08R holds an overlapping draft until the learner resolves a revision confl
   browser,
 }) => {
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await expect(page.getByRole("radio").first()).toBeEnabled();
   const url = page.url();
@@ -908,7 +906,7 @@ test("08R untimed Practice pauses and resumes without creating a deadline", asyn
   page,
 }) => {
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await expect(page.getByLabel("Thời gian đã luyện")).toHaveText(/^\d+:\d\d$/);
   await expect(page.getByRole("radio").first()).toBeEnabled();
@@ -960,15 +958,11 @@ test("newly Published content drives practice, supports five viewports and stays
   await expect(
     page.getByRole("heading", { name: "Kho đề Reading" }),
   ).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Tìm đề" })).toHaveCount(0);
   await snapshot(page, "02-library-1366");
-  await page
-    .getByRole("searchbox", { name: "Tìm đề" })
-    .fill("Workshop schedule");
-  await page.getByRole("button", { name: "Áp dụng" }).click();
-  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
-  await expect(
-    page.getByRole("tab", { name: "Luyện theo Part" }),
-  ).toHaveAttribute("aria-selected", "true");
+  await page.goto("/reading?q=Workshop+schedule");
+  await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
+  await expect(page.getByRole("heading", { name: "Luyện tập" })).toBeVisible();
   await snapshot(page, "03-practice-config-1366");
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await expect(
@@ -1154,8 +1148,7 @@ test("newly Published content drives practice, supports five viewports and stays
   expect(logs).toEqual([]);
 
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + newTitle }).click();
-  await page.getByRole("tab", { name: "Luyện theo Part" }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + newTitle }).click();
   await page.getByRole("checkbox", { name: /^Part 5/ }).uncheck();
   await page.getByRole("checkbox", { name: /^Part 6/ }).uncheck();
   await page.getByLabel("Thời lượng").selectOption("15");
@@ -1195,6 +1188,44 @@ test("newly Published content drives practice, supports five viewports and stays
   expect(mini.manifest).toHaveLength(9);
 });
 
+test("Reading catalog starts selected Parts and the full mock from the same card", async ({
+  page,
+}) => {
+  await page.goto("/reading?q=Full+Reading+structure+fixture");
+  const card = page
+    .locator(".test-card")
+    .filter({ hasText: "Full Reading structure fixture" });
+  await expect(card.getByRole("link")).toHaveCount(2);
+  await card.getByRole("link", { name: /^Luyện tập/ }).click();
+  await page.getByRole("checkbox", { name: /^Part 5/ }).uncheck();
+  await page.getByRole("checkbox", { name: /^Part 6/ }).uncheck();
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  await expect(page).toHaveURL(/\/exam\/[\w-]+$/);
+  const practiceId = new URL(page.url()).pathname.split("/").at(-1);
+  const practice = await page.request.get("/api/v1/exam-sessions/" + practiceId);
+  expect(await practice.json()).toMatchObject({
+    mode: "practice",
+    selectedParts: [7],
+  });
+
+  await page.goto("/reading?q=Full+Reading+structure+fixture");
+  await card.getByRole("link", { name: fullLink }).click();
+  await expect(
+    page.getByRole("heading", { name: "Thi thử", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(`a[href="/exam/${practiceId}"]`)).toHaveCount(0);
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  await expect(page).toHaveURL(/\/exam\/[\w-]+$/);
+  const mockId = new URL(page.url()).pathname.split("/").at(-1);
+  const mock = await page.request.get("/api/v1/exam-sessions/" + mockId);
+  const session = (await mock.json()) as Session;
+  expect(session.mode).toBe("full_reading");
+  expect(session.manifest).toHaveLength(100);
+  expect(Date.parse(session.deadlineAt!) - Date.parse(session.startedAt)).toBe(
+    75 * 60_000,
+  );
+});
+
 test("Full Reading exposes 100 questions and measures warm interaction and payload budgets", async ({
   page,
   browser,
@@ -1203,10 +1234,8 @@ test("Full Reading exposes 100 questions and measures warm interaction and paylo
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/reading?kind=full_reading&q=Full+Reading+structure+fixture");
   await page.getByRole("link", { name: fullLink }).click();
-  await expect(page.getByRole("tab", { name: "Full Reading" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  await expect(page.getByRole("heading", { name: "Thi thử", exact: true })).toBeVisible();
+  await expect(page.getByText(/^Thi thử 100 câu/)).toBeVisible();
   await snapshot(page, "10-full-config-1366");
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await expect(
@@ -1453,7 +1482,9 @@ test("09R Full Reading scores the 78/17/5 vector, handles repeated submission an
     .getByRole("button", { name: "Xác nhận nộp bài" })
     .dblclick({ delay: 5 });
   const submitted = await post;
-  await expect(page.getByText("78% chính xác")).toBeVisible();
+  await expect(
+    page.locator(".result-stats").getByText("78%", { exact: true }),
+  ).toBeVisible();
   console.info(
     "09R Chromium confirm to visible result (ms)",
     Math.round(performance.now() - started),
@@ -1508,6 +1539,367 @@ test("09R Full Reading scores the 78/17/5 vector, handles repeated submission an
   await gradingSnapshot(page, "02-full-result-desktop");
 });
 
+for (const mode of ["full", "mini"] as const) {
+  test(`Reading ${mode} result shows saved question states and original numbers`, async ({
+    page,
+  }) => {
+    const full = mode === "full";
+    await page.goto("/reading");
+    await page
+      .getByRole("link", { name: full ? fullLink : "Thi thử · " + newTitle })
+      .click();
+    await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+    await page
+      .getByRole("radio")
+      .nth(full ? 0 : 1)
+      .check();
+    await page.getByRole("button", { name: /Câu tiếp/ }).click();
+    await page.getByRole("radio").nth(1).check();
+    await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
+
+    const grid = page.getByRole("region", { name: "Bảng câu hỏi" });
+    const tiles = grid.locator(".result-question-grid li");
+    const total = full ? 100 : 9;
+    await expect(tiles).toHaveCount(total);
+    await expect(tiles.nth(0).getByRole("link")).toHaveAccessibleName(
+      "Câu 101, Đúng",
+    );
+    await expect(tiles.nth(1).getByRole("link")).toHaveAccessibleName(
+      "Câu 102, Sai",
+    );
+    await expect(
+      grid.locator('.result-question-grid [data-score="unanswered"]'),
+    ).toHaveCount(total - 2);
+    await expect(page.locator(".result-count-correct")).toHaveText(
+      `1/${total}`,
+    );
+    await expect(page.locator(".result-count-incorrect")).toHaveText("1");
+    if (full) {
+      await expect(
+        grid.getByRole("list", { name: "Part 5 30 câu" }).getByRole("listitem"),
+      ).toHaveCount(30);
+      await expect(
+        grid.getByRole("list", { name: "Part 6 16 câu" }).getByRole("listitem"),
+      ).toHaveCount(16);
+      await expect(
+        grid.getByRole("list", { name: "Part 7 54 câu" }).getByRole("listitem"),
+      ).toHaveCount(54);
+      await expect(tiles.last().getByRole("link")).toHaveAccessibleName(
+        "Câu 200, Bỏ trống",
+      );
+    }
+
+    await page.reload();
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      for (const width of [390, 1366]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(grid).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+        const colors = await tiles.evaluateAll((items) =>
+          items
+            .slice(0, 3)
+            .map((item) => getComputedStyle(item).backgroundColor),
+        );
+        expect(new Set(colors).size).toBe(3);
+      }
+    }
+
+    await page.setViewportSize({ width: 390, height: 900 });
+    const resultPath = new URL(page.url()).pathname;
+    const detail = page.locator("#result-question-detail");
+    for (const number of full ? [102, 131, 200] : [102, 103, 109]) {
+      const questionLink = grid.getByRole("link", {
+        name: new RegExp(`^Câu ${number},`),
+      });
+      await questionLink.focus();
+      await questionLink.press("Enter");
+      await expect(
+        detail.getByRole("heading", { name: `Câu ${number}`, exact: true }),
+      ).toBeVisible();
+      await expect(detail).toBeInViewport();
+      await expect(tiles).toHaveCount(total);
+      expect(new URL(page.url()).pathname).toBe(resultPath);
+      await page.goBack();
+      await expect(grid).toBeVisible();
+    }
+
+    for (const [filter, label, count, first] of [
+      ["correct", "câu đúng", 1, 101],
+      ["incorrect", "câu sai", 1, 102],
+      ["unanswered", "câu bỏ trống", total - 2, 103],
+    ] as const) {
+      await page.getByRole("link", { name: `Xem ${count} ${label}` }).click();
+      await expect(
+        detail.getByRole("heading", { name: `Câu ${first}`, exact: true }),
+      ).toBeVisible();
+      expect(new URL(page.url()).searchParams.get("filter")).toBe(filter);
+      expect(new URL(page.url()).pathname).toBe(resultPath);
+      await expect(tiles).toHaveCount(total);
+      const nav = detail.getByRole("list", { name: /\(\d+\)$/ });
+      await expect(nav).toBeVisible();
+      await expect(nav.getByRole("link")).toHaveCount(count);
+      await expect(nav.locator('[aria-current="true"]')).toHaveText(
+        String(first),
+      );
+      if (count > 1) {
+        await nav.getByRole("link", { name: "Câu 104, Bỏ trống" }).click();
+        await expect(
+          detail.getByRole("heading", { name: "Câu 104", exact: true }),
+        ).toBeVisible();
+        await page.reload();
+        await expect(nav.getByRole("link")).toHaveCount(count);
+        await expect(nav.locator('[aria-current="true"]')).toHaveText("104");
+      }
+      await detail.getByRole("link", { name: "Đóng chi tiết" }).click();
+      await expect(detail).toHaveCount(0);
+      await expect(tiles).toHaveCount(total);
+    }
+
+    if (!full) {
+      await page.getByRole("button", { name: "Làm lại", exact: true }).click();
+      await expect(page).toHaveURL(/\/exam\//);
+      const previous = await page.context().newPage();
+      try {
+        await previous.goto(resultPath + "?position=2#result-selected-question");
+        const submitted = previous.locator("[data-submitted-question='2']");
+        await expect(submitted.getByRole("heading", { name: "Câu 102", exact: true })).toBeVisible();
+        await expect(submitted.getByRole("radio").nth(1)).toBeChecked();
+        await expect(submitted.getByRole("radio").nth(1)).toBeDisabled();
+        await expect(previous.locator("[data-review-question]")).toHaveCount(0);
+      } finally {
+        await previous.close();
+      }
+      await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+      await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
+      await expect(page.getByRole("heading", { name: "Hoàn thành bài thi" })).toBeVisible();
+    }
+  });
+}
+
+test("Reading opens the submitted exam and starts a new mock immediately", async ({
+  page,
+  context,
+}, testInfo) => {
+  test.setTimeout(60_000);
+  async function submit(target: Page) {
+    await target.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    await target.getByRole("button", { name: "Xác nhận nộp bài" }).click();
+    await expect(target.getByRole("heading", { name: "Hoàn thành bài thi" })).toBeVisible();
+  }
+
+  await page.goto("/reading");
+  await page.getByRole("link", { name: fullLink }).click();
+  await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
+  await page.getByRole("radio").first().check();
+  await submit(page);
+  const resultPath = new URL(page.url()).pathname;
+  const score = await page.locator(".result-score").innerText();
+  const stats = page.locator(".result-stats");
+  const savedStats = await stats.locator("dd").allTextContents();
+  expect(savedStats).toEqual(["1/100", "0", "99", "1%"]);
+  await expect(stats.locator('a[href*="filter=incorrect"]')).toHaveCount(0);
+  const parts = page.getByRole("heading", { name: "Kết quả theo Part" });
+  const review = page.getByRole("button", { name: "Xem lại bài thi" });
+  const repeat = page.getByRole("button", { name: "Làm lại", exact: true });
+  const list = page.getByRole("link", { name: "Quay lại danh sách" });
+  await expect(page.getByLabel("Số câu đúng Part 5")).toHaveAttribute("max", "30");
+  await expect(page.getByLabel("Số câu đúng Part 6")).toHaveAttribute("max", "16");
+  await expect(page.getByLabel("Số câu đúng Part 7")).toHaveAttribute("max", "54");
+
+  const source = await (await page.request.get("/api/v1" + resultPath)).json();
+  const repeatRequests: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (request.method() === "POST" && path === "/api/v1" + resultPath + "/repeat") {
+      repeatRequests.push(path);
+    }
+  });
+  await repeat.evaluate((button: HTMLButtonElement) => {
+    button.click();
+    button.click();
+  });
+  await expect(page).toHaveURL(/\/exam\//);
+  const activePath = new URL(page.url()).pathname;
+  expect(repeatRequests).toHaveLength(1);
+  const activeId = activePath.split("/").at(-1);
+  const newSession = await (await page.request.get("/api/v1/exam-sessions/" + activeId)).json();
+  expect(newSession).toMatchObject({
+    testId: source.testId,
+    versionId: source.versionId,
+    mode: source.mode,
+  });
+  expect(newSession.id).not.toBe(source.id);
+  const { csrfToken } = await (await page.request.get("/api/v1/exam-sessions/csrf")).json();
+  const headers = {
+    Origin: new URL(page.url()).origin,
+    "X-CSRF-Token": csrfToken,
+    "Idempotency-Key": randomUUID(),
+  };
+  const started = await page.request.post("/api/v1/exam-sessions", {
+    headers,
+    data: { testId: source.testId, versionId: source.versionId, mode: source.mode },
+  });
+  expect(started.status()).toBe(201);
+  const second = (await started.json()) as Session;
+  expect((await page.request.get("/api/v1/results/" + second.id + "/blocking-mocks")).status()).toBe(404);
+  const resultPage = await context.newPage();
+  const repeatPage = await context.newPage();
+  try {
+    await resultPage.goto(resultPath);
+    await expect(resultPage.locator(".result-score")).toHaveText(score, { useInnerText: true });
+    await expect(resultPage.locator(".result-stats dd")).toHaveText(savedStats);
+    const grid = resultPage.getByRole("region", { name: "Bảng câu hỏi" });
+    await expect(grid.locator(".result-question-grid li")).toHaveCount(100);
+    await expect(grid.getByRole("link", { name: "Câu 101, Đúng" })).toBeVisible();
+    await resultPage.getByRole("link", { name: "Xem 99 câu bỏ trống" }).click();
+    const inline = resultPage.locator("#result-question-detail");
+    await expect(inline.getByRole("link", { name: /^Câu \d+, Bỏ trống$/ })).toHaveCount(99);
+    await expect(inline.getByText("Đáp án đúng và lời giải sẽ hiện sau khi lượt thi thử khác kết thúc.")).toBeVisible();
+    await expect(inline.getByRole("heading", { name: "Câu 102", exact: true })).toBeVisible();
+    await expect(inline.getByText("Bạn bỏ trống câu này.")).toBeVisible();
+    await inline.getByRole("link", { name: "Câu 131, Bỏ trống" }).click();
+    await expect(inline.getByRole("heading", { name: "Câu 131", exact: true })).toBeVisible();
+    await expect(inline.locator(".reading-paper").first()).toBeVisible();
+    await expect(inline.getByRole("radio").first()).toBeDisabled();
+    await expect(inline.getByRole("link", { name: /^Câu \d+, Bỏ trống$/ })).toHaveCount(99);
+    await expect(inline.locator("[data-review-question]")).toHaveCount(0);
+    const inlineResponse = await resultPage.request.get(resultPath + "?filter=unanswered", { headers: { RSC: "1" } });
+    expect(await inlineResponse.text()).not.toMatch(/correctOption|selectedOption|answer_keys|translationVi/);
+    const unfinished = await resultPage.request.get("/results/" + second.id + "?position=1");
+    expect(await unfinished.text()).not.toContain("result-question-grid-title");
+    const filtered = await resultPage.request.get(resultPath + "/review?filter=correct");
+    expect(await filtered.text()).toContain("Chữa đề tạm khóa");
+    for (const detail of ["/questions", "/review?position=1"]) {
+      expect((await resultPage.request.get("/api/v1" + resultPath + detail)).status()).toBe(403);
+    }
+    await resultPage.getByRole("button", { name: "Xem lại bài thi" }).click();
+    await expect(resultPage).toHaveURL(resultPath + "/review");
+    await expect(resultPage.getByRole("heading", { name: "Xem lại bài đã nộp" })).toBeVisible();
+    await expect(resultPage.getByRole("radio").first()).toBeChecked();
+    await expect(resultPage.getByRole("radio").first()).toBeDisabled();
+    await expect(resultPage.getByText("Bạn đã chọn A.")).toBeVisible();
+    const protectedPreview = await resultPage.request.get(resultPath + "/review", { headers: { RSC: "1" } });
+    expect(await protectedPreview.text()).not.toMatch(/correctOption|answer_keys|translationVi/);
+    await resultPage.getByRole("link", { name: "Câu tiếp" }).click();
+    await expect(resultPage.getByText("Bạn bỏ trống câu này.")).toBeVisible();
+    await resultPage.goto(resultPath + "/review?position=31");
+    await expect(resultPage.locator(".reading-paper").first()).toBeVisible();
+
+    await repeatPage.goto(resultPath);
+    let createdId = "";
+    await repeatPage.route("**/api/v1" + resultPath + "/repeat", async (route) => {
+      const created = await route.fetch();
+      expect(created.status()).toBe(201);
+      createdId = (await created.json()).id;
+      await route.abort();
+    }, { times: 1 });
+    await repeatPage.getByRole("button", { name: "Làm lại", exact: true }).click();
+    const repeatError = repeatPage.getByRole("dialog");
+    await expect(repeatError.getByRole("alert")).toBeVisible();
+    await repeatError.getByRole("button", { name: "Kiểm tra lại và tiếp tục" }).click();
+    await expect(repeatPage).toHaveURL(/\/exam\//);
+    expect(new URL(repeatPage.url()).pathname).toBe("/exam/" + createdId);
+    await expect(repeatPage.getByRole("radio").first()).toBeEnabled();
+    const fresh = (await (await page.request.get("/api/v1/exam-sessions/" + createdId)).json()) as Session;
+    expect(fresh).toMatchObject({
+      testId: source.testId,
+      versionId: source.versionId,
+      mode: "full_reading",
+      cursorPosition: 1,
+      answers: {},
+    });
+    expect(Object.keys(fresh.answers)).toHaveLength(0);
+    const blockers = await (await page.request.get("/api/v1" + resultPath + "/blocking-mocks")).json();
+    expect(blockers.items.map((item: { id: string }) => item.id).sort())
+      .toEqual([activeId, second.id, createdId].sort());
+    await repeatPage.getByRole("radio").first().check();
+    await submit(repeatPage);
+
+    const secondPage = await context.newPage();
+    try {
+      await secondPage.goto("/exam/" + second.id);
+      await secondPage.getByRole("radio").first().check();
+      await submit(secondPage);
+      await expect(secondPage.getByRole("region", { name: "Bảng câu hỏi" }).getByRole("link")).toHaveCount(100);
+    } finally {
+      await secondPage.close();
+    }
+    const db = new Client({ connectionString: process.env.READING_07R_OWNER_URL });
+    await db.connect();
+    try {
+      await db.query(
+        `UPDATE reading.exam_sessions
+         SET started_at=now()-interval '76 minutes',
+             active_segment_started_at=now()-interval '76 minutes',
+             deadline_at=now()-interval '1 minute' WHERE id=$1`,
+        [activeId],
+      );
+    } finally {
+      await db.end();
+    }
+    await resultPage.getByRole("button", { name: "Tải lại lời giải" }).click();
+    await expect(resultPage).toHaveURL(resultPath + "/review?position=31");
+    await expect(resultPage.getByRole("heading", { name: "Chữa đề", exact: true })).toBeVisible();
+    await resultPage.goto(activePath);
+    await expect(resultPage).toHaveURL("/results/" + activeId);
+    await expect(resultPage.locator('.result-question-grid [data-score="unanswered"]')).toHaveCount(100);
+    await resultPage.goto(resultPath);
+    await expect(resultPage.locator('.result-question-grid [data-score="correct"]')).toHaveCount(1);
+
+  } finally {
+    await repeatPage.close();
+    await resultPage.close();
+  }
+  await page.goto("/results/" + activeId + "?unsynced=1");
+  await expect(page.getByRole("heading", { name: "Hoàn thành bài thi" })).toBeVisible();
+  await expect(page.getByText(/thiết bị còn thay đổi chưa có xác nhận/)).toBeVisible();
+  await expect(stats.locator("dd")).toHaveText(["0/100", "0", "100", "0%"]);
+  await page.goto(resultPath);
+  await expect(parts).toBeVisible();
+  await expect(review).toBeVisible();
+  await expect(stats.locator("dd")).toHaveText(savedStats);
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await review.focus();
+    await page.keyboard.press("Tab");
+    await expect(repeat).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(list).toBeFocused();
+    const reviewBox = await review.boundingBox();
+    const repeatBox = await repeat.boundingBox();
+    const listBox = await list.boundingBox();
+    expect(repeatBox!.y).toBeCloseTo(reviewBox!.y, 0);
+    if (width === 390) {
+      expect(listBox!.y).toBeGreaterThan(reviewBox!.y);
+    } else {
+      expect(listBox!.y).toBeCloseTo(reviewBox!.y, 0);
+    }
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      const columns = await stats.evaluate(
+        (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      );
+      expect(columns).toBe(width === 390 ? 2 : 4);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.screenshot({
+        path: testInfo.outputPath(`result-${width}-${colorScheme}.png`),
+        fullPage: true,
+      });
+    }
+  }
+  await review.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(resultPath + "/review");
+  await expect(page.getByRole("heading", { name: "Chữa đề", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Về kết quả" }).click();
+  await list.click();
+  await expect(page).toHaveURL(/\/reading$/);
+});
+
 test("10R exercises freshly imported content from the library to single, double and triple passage review", async ({
   page,
   context,
@@ -1515,7 +1907,7 @@ test("10R exercises freshly imported content from the library to single, double 
   await publishDemo(true);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + reviewTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + reviewTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
@@ -1531,7 +1923,8 @@ test("10R exercises freshly imported content from the library to single, double 
     page.getByRole("heading", { name: "Kết quả theo Part" }),
   ).toBeVisible();
   const resultPath = new URL(page.url()).pathname;
-  await page.getByRole("link", { name: "Chữa câu sai" }).click();
+  await page.getByRole("button", { name: "Xem lại bài thi" }).click();
+  await page.getByLabel("Trạng thái", { exact: true }).selectOption("incorrect");
   await expect(
     page.getByRole("heading", { name: "Câu 1", exact: true }),
   ).toBeVisible();
@@ -1647,7 +2040,7 @@ test("10R exercises freshly imported content from the library to single, double 
   );
   await gradingSnapshot(page, "06-part7-evidence-mobile");
   await page.goto(resultPath);
-  await page.getByRole("button", { name: "Làm lại đề" }).click();
+  await page.getByRole("button", { name: "Làm lại", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Câu 1", exact: true }),
   ).toBeVisible();
@@ -1658,7 +2051,7 @@ test("10R exercises freshly imported content from the library to single, double 
 
   // Practice one part goes through the same public setup, persistence and summary.
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + reviewTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + reviewTitle }).click();
   await page.getByRole("checkbox", { name: /^Part 6/ }).uncheck();
   await page.getByRole("checkbox", { name: /^Part 7/ }).uncheck();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();

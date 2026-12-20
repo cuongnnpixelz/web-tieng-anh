@@ -36,3 +36,15 @@ Implemented endpoints use the existing personal actor and CSRF/Origin policy:
 Selected text/context/notes are bounded at2,000 code points; names80; shared request body cap remains in force. Private/no-store responses. Codes: `INVALID_REQUEST`400, `DICTIONARY_BLOCKED_DURING_MOCK`403, `NOT_FOUND`404, `REVISION_CONFLICT`/`LOOKUP_RUNNING`409, `TEXT_OUTSIDE_SOURCE`/`AMBIGUOUS_SOURCE`422, `RATE_LIMIT`/`QUOTA`429 and provider/unavailable503. During an active unexpired serious Mock, the actor-wide guard also blocks forged library scopes and legacy vocabulary API access. There is no public dictionary endpoint, generation on GET or paid fallback.
 
 [Implemented architecture and limits](../../research/CR09-smart-dictionary/06_SYSTEM_ARCHITECTURE.md) · [Validation](../../research/CR09-smart-dictionary/09_TEST_REPORT.md).
+
+## CR10 — Reading parity and assistance policy (2026-12-13)
+
+No endpoint, session revision, scoring or canonical ordinal contract is replaced. Group checking is a client sequence of the existing single-question `check-answer` operation, with each answer autosaved/acknowledged before checking. UI numbers101–200 are presentation only; API ordinals/positions stay1–100 and request IDs stay unchanged.
+
+The unexpired active Full/Mini Mock guard now applies across assistance scopes: prior Practice feedback, prior Result questions/Review/AI, AI Studio, dictionary/vocabulary, Admin source/export/preview/import reports and answer-bearing draft/validation responses. Guarded operations check before and after reading/generating; they return403 rather than answer-bearing content if Mock starts concurrently. Admin/generic version images are guarded; the current Mock's manifest-authorized original image remains available. Metadata-only publication keeps its existing permissions and pinned-version behavior. Private responses keep `Cache-Control: private, no-store`.
+
+AI explanation cache reads are revalidated against the pinned canonical source/answer. Fresh generations additionally require nonempty `analysisSteps`, `testTips`, four distinct `optionTranslations`, question `translation` and Part6/7 `passageTranslations` covering their source passages. Missing/invalid content goes to `needs_review`. These fields remain optional for already valid legacy cache payloads; no automatic regeneration or cache-key version change is introduced. Table evidence offsets can include a validated field (`table:caption`, `table:header:{column}`, `table:{row}:{column}`); offsets are NFC Unicode code points within that exact field. Repeated/ambiguous/cross-cell quotes are withheld.
+
+Device notes/bookmarks/annotations use localStorage key `reading-study:v1:{versionId}:{questionId}`. They create no new API and are distinct from existing server bookmarks/vocabulary. Exported JSON is a device backup; no import endpoint is added. `/exam/{id}?position={n}` validates `n` against the pinned manifest and redirects a completed attempt to its corresponding Review position.
+
+[Security evidence](../implementation/CR10_SECURITY_AUDIT.md) · [Full implementation and limits](../implementation/CR10_FEATURE_PARITY_REPORT.md).

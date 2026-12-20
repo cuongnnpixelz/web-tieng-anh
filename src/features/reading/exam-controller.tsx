@@ -16,12 +16,21 @@ import {
 import { move, progress, windowKey } from "./exam-state";
 import { Navigator, PassagePanel, QuestionPanel } from "./exam-panels";
 import { ActiveQuestion, SelectQuestion } from "./structured-content";
-import { aiEvidence, aiEvidenceId, evidenceFor } from "./evidence";
+import {
+  aiEvidence,
+  aiEvidenceId,
+  evidenceFor,
+  questionEvidence,
+} from "./evidence";
 import type { VerifiedExplanation } from "./ai-content";
 import type { Evidence } from "./result-contract";
 import { AiFeedback } from "./ai-ui";
 import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 import { StudyNotes } from "./study-notes";
+import {
+  ReadingFontControl,
+  type ReadingFontSize,
+} from "./reading-font-control";
 import "./practice-tools.css";
 
 const saveLabels: Record<SaveState, string> = {
@@ -53,7 +62,7 @@ export function ExamController({
     manifest.find(
       (item) => item.position === (initialPosition ?? session.cursorPosition),
     ) ?? manifest[0];
-  const [readingSize, setReadingSize] = useState("standard");
+  const [readingSize, setReadingSize] = useState<ReadingFontSize>("standard");
   const [focusMode, setFocusMode] = useState(false);
   const [widePassage, setWidePassage] = useState(false);
   const [showGroup, setShowGroup] = useState(true);
@@ -155,22 +164,20 @@ export function ExamController({
       activeWindow && isPractice
         ? evidenceFor(
             activeWindow.passages,
-            showGroup
-              ? activeWindow.questions.flatMap((item) => [
-                  ...(sync.checked.get(item.position)?.explanation.evidence ??
-                    []),
-                  ...(aiRefs[item.position] ?? []),
-                ])
-              : [
-                  ...(activeChecked?.explanation.evidence ?? []),
-                  ...(aiRefs[position] ?? []),
-                ],
+            questionEvidence(activeWindow.questions, (item) =>
+              showGroup || item.position === position
+                ? [
+                    ...(sync.checked.get(item.position)?.explanation.evidence ??
+                      []),
+                    ...(aiRefs[item.position] ?? []),
+                  ]
+                : [],
+            ),
             session.versionId,
           )
         : undefined,
     [
       activeWindow,
-      activeChecked,
       isPractice,
       showGroup,
       sync.checked,
@@ -620,17 +627,11 @@ export function ExamController({
           </div>
         </header>
         <div className="reading-tools" aria-label="Tùy chỉnh đọc">
-          <label>
-            Cỡ chữ
-            <select
-              aria-label="Cỡ chữ khi làm bài"
-              value={readingSize}
-              onChange={(event) => setReadingSize(event.target.value)}
-            >
-              <option value="standard">Chuẩn</option>
-              <option value="large">Lớn</option>
-            </select>
-          </label>
+          <ReadingFontControl
+            value={readingSize}
+            onChange={setReadingSize}
+            selectLabel="Cỡ chữ khi làm bài"
+          />
           {isPractice && (
             <label className="check-row">
               <input

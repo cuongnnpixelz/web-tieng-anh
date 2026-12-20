@@ -1,10 +1,10 @@
-✔ NFC code point spans and evidence accept an astral character and reject UTF-16 overrun (7.793ms)
-✔ Part 6 audit rejects missing, duplicate and cross-group markers (2.6246ms)
-✔ choice, table, group and ordinal defects remain independently visible (0.4855ms)
-✔ literal HTML rule keeps bracketed email and catches actual formatting markup (0.1849ms)
-✔ runtime projection audit catches missing rows and text/key divergence (1.3941ms)
-✔ byte hashes use the original bytes, not object serialization (0.1681ms)
-✔ timestamp suffix risk detects OCR letters while preserving normal time and email syntax (0.213ms)
+✔ NFC code point spans and evidence accept an astral character and reject UTF-16 overrun (3.7639ms)
+✔ Part 6 audit rejects missing, duplicate and cross-group markers (1.3068ms)
+✔ choice, table, group and ordinal defects remain independently visible (0.3409ms)
+✔ literal HTML rule keeps bracketed email and catches actual formatting markup (0.1549ms)
+✔ runtime projection audit catches missing rows and text/key divergence (1.0226ms)
+✔ byte hashes use the original bytes, not object serialization (0.1156ms)
+✔ timestamp suffix risk detects OCR letters while preserving normal time and email syntax (0.1437ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -12,4 +12,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 134.5744
+ℹ duration_ms 91.1279

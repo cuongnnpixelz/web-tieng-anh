@@ -147,3 +147,7 @@ PASS
 ```
 
 Source is stable for the parent's next production build and visual baseline regeneration. The earlier isolated notebook browser report predates this display-only numbering change; the parent's new integrated browser/final-acceptance runs are authoritative for the final build.
+
+## Integrated production acceptance
+
+The final build is `piwj66xcQKi-fQ1rXpZIJ`, preserved as a separate frozen app to avoid changes by unrelated builds. [Integrated browser evidence](CR10_BROWSER_TESTS.md) and [round records](../../artifacts/CR10/browser/final-rounds.json) supersede the component checkpoints above. The suite includes catalog/result/Review navigation, all display-numbering unit cases, three notebook component browser cases, native notes/bookmark/annotation persistence, storage-denial recovery and mobile dark-mode wrapping. The acceptance report distinguishes native app/API cases from DOM/component harnesses. Device notes remain browser-local and are not part of PostgreSQL/media backup.

@@ -1,0 +1,115 @@
+{
+  "_notice": "DEMO / TEST DATA — Self-authored illustrative sample for CR10.2 Hybrid Rendering architecture. Contains zero competitor or copyrighted exam content.",
+  "schemaVersion": 1,
+  "test": {
+    "slug": "demo-hybrid-rendering-sample",
+    "title": "DEMO — Hybrid Rendering & OCR Image Overlay Sample",
+    "kind": "practice_set",
+    "accessTier": "public",
+    "isDemo": true
+  },
+  "groups": [
+    { "id": "g-demo-p7", "part": 7, "order": 1 }
+  ],
+  "passages": [
+    {
+      "id": "p-demo-email",
+      "groupId": "g-demo-p7",
+      "order": 1,
+      "kind": "email",
+      "title": "DEMO Email — Quarterly Warehouse Audit",
+      "blocks": [
+        {
+          "kind": "text",
+          "id": "b-email-meta",
+          "role": "meta",
+          "text": "To: All Logistics Supervisors\nFrom: Hannah Tran, Operations Lead\nDate: October 14\nSubject: Q3 Warehouse Throughput Summary"
+        },
+        {
+          "kind": "text",
+          "id": "b-email-body",
+          "role": "body",
+          "text": "Please review the attached shipment breakdown chart before Friday's briefing. Note that chilled storage units exceeded capacity during September."
+        }
+      ]
+    },
+    {
+      "id": "p-demo-chart",
+      "groupId": "g-demo-p7",
+      "order": 2,
+      "kind": "schedule",
+      "title": "DEMO Chart — Monthly Pallet Volume (Image + OCR Overlay)",
+      "blocks": [
+        {
+          "kind": "image",
+          "id": "b-chart-img",
+          "mediaId": "00000000-0000-4000-8000-000000000001",
+          "alt": "Bar chart comparing July, August, and September pallet volume across Dry and Chilled zones",
+          "proposedExtension_ocrOverlay": {
+            "sourceWidth": 1000,
+            "sourceHeight": 620,
+            "engine": "PaddleOCR-PP-StructureV2 (proposed)",
+            "spans": [
+              {
+                "id": "ocr-1",
+                "text": "Chilled Zone: 1,420 pallets (Sep)",
+                "confidence": 0.96,
+                "bboxPct": { "x": 14.2, "y": 28.5, "w": 36.4, "h": 4.2 }
+              },
+              {
+                "id": "ocr-2",
+                "text": "Capacity Threshold: 1,200 pallets",
+                "confidence": 0.94,
+                "bboxPct": { "x": 14.2, "y": 35.0, "w": 38.0, "h": 4.0 }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "table",
+          "id": "b-chart-table",
+          "caption": "Structured fallback summary (optional accessible table)",
+          "headers": ["Zone", "July", "August", "September"],
+          "rows": [
+            ["Dry Storage", "980", "1,040", "1,110"],
+            ["Chilled Storage", "1,050", "1,180", "1,420"]
+          ],
+          "columnAlign": ["left", "right", "right", "right"]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-demo-1",
+      "part": 7,
+      "groupId": "g-demo-p7",
+      "ordinal": 1,
+      "prompt": "What is indicated about the Chilled Storage zone in September?",
+      "options": [
+        { "ordinal": 1, "body": "It operated below 1,000 pallets." },
+        { "ordinal": 2, "body": "It exceeded its standard capacity threshold." },
+        { "ordinal": 3, "body": "It was closed for routine maintenance." },
+        { "ordinal": 4, "body": "It had lower volume than Dry Storage." }
+      ],
+      "correctOption": 2,
+      "evidence": [
+        {
+          "passageId": "p-demo-email",
+          "blockId": "b-email-body",
+          "start": 74,
+          "end": 141,
+          "confirmed": true
+        }
+      ],
+      "proposedExtension_visualEvidence": [
+        {
+          "passageId": "p-demo-chart",
+          "blockId": "b-chart-img",
+          "ocrSpanId": "ocr-1",
+          "bboxPct": { "x": 14.2, "y": 28.5, "w": 36.4, "h": 4.2 }
+        }
+      ]
+    }
+  ]
+}

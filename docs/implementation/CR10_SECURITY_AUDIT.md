@@ -2,6 +2,8 @@
 
 Date: 2026-12-13 (Asia/Saigon). Scope: backend Reading/AI policy and focused tests. This is a component handoff, not whole-CR10 acceptance. Parent owns learner UI, reference research, OCR, and integrated browser/build validation.
 
+**Integrated final evidence:** the coordinated production suite subsequently passed two consecutive rounds on frozen build `piwj66xcQKi-fQ1rXpZIJ`: each **28/28 Playwright, 260/260 Vitest with zero skips**, TypeScript, lint, **7/7 OCR audit tests**, and a **22-client-asset** security scan. Native PostgreSQL content/HTTP and the cross-scope security case were enabled. Artifact, application-source and 16-image baseline hashes remained unchanged. See [final browser acceptance](CR10_BROWSER_TESTS.md) and [machine-readable rounds](../../artifacts/CR10/browser/final-rounds.json). Counts and skipped native cases below are earlier component checkpoints, not the final integrated result. Providers remained DEMO/mock; this does not establish live-provider language quality.
+
 No personal database was queried or modified, no migration was applied to a user database, no provider was called, and no Git push was performed. Default SQL tests create only an in-memory PGlite database from migrations and self-authored DEMO fixtures. The later explicit native opt-in uses only the coordinated `reading_cr10_*` test database and loopback server3160; credentials from the supplied ignored environment file remain in memory and are never printed. Existing database-creating native PostgreSQL suites remain disabled for baseline runs by clearing `E2E_CONTENT_PG_OWNER_URL` in the test subprocess.
 
 ## Confirmed findings and implemented fixes

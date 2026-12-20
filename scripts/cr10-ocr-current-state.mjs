@@ -53,7 +53,7 @@ for(const file of (await readdir(out)).filter(f=>/^ocr(?:-round\d+)?-corrections
    let retained=canonical(actual)===canonical(checkpointActual),regressed=false;
    if(!retained&&['replaceToken','replaceQuestionText'].includes(spec.kind)){
     const oldPresent=plain(actual).toLowerCase().includes(spec.find.toLowerCase());
-    retained=!oldPresent;regressed=oldPresent;
+    retained=!oldPresent&&plain(actual).toLowerCase().includes(spec.replacement.toLowerCase());regressed=oldPresent;
    }
    if(!retained&&!regressed&&norm(plain(actual))===norm(plain(corrected)))retained=true;
    if(!retained&&!regressed&&spec.kind==='editBlocks'){
@@ -76,19 +76,25 @@ const baseline=published(await read(root+'/round2/baseline-snapshot.json')).find
 q167.currentEqualsPreCorrection=canonical(current.get(q167.slug).payload.questions.find(q=>q.id===q167.questionId).prompt)===canonical(baseline.payload.questions.find(q=>q.id===q167.questionId).prompt);
 if(q167.currentEqualsPreCorrection){q167.status='CONFIRMED_SOURCE_CORRECTION_REGRESSED';q167.sourceCrop='.local-run/import-2024/test-1/p16.jpg';q167.sourceCropSha256=digest(await readFile(q167.sourceCrop));}
 const drift=fingerprint(checkpoint)!==fingerprint(latest);
-const report={format:'cr10-current-catalog-state-v1',status:drift?'CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE':'MATCHES_VERIFIED_RELEASE',
+let sourceReconciliation=null;
+try{const r=await read(out+'/ocr-current-source-reconciliation.json');if(r.catalogFingerprint===fingerprint(latest))sourceReconciliation=r;}catch(e){if(e.code!=='ENOENT')throw e;}
+const reconciled=sourceReconciliation?.status==='PASS_DETECTED_RISK_SOURCE_RECONCILIATION'&&sourceReconciliation.unclassified===0&&!checks.some(c=>['CONFIRMED_SOURCE_CORRECTION_REGRESSED','LATER_CONTENT_CHANGE_REQUIRES_SOURCE_RECHECK'].includes(c.status));
+const report={format:'cr10-current-catalog-state-v1',status:reconciled?'CURRENT_CATALOG_RECONCILED_DETECTED_RISKS':drift?'CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE':'MATCHES_VERIFIED_RELEASE',checkpointComparisonStatus:drift?'DIFFERS_FROM_HISTORICAL_CHECKPOINT':'MATCHES_HISTORICAL_CHECKPOINT',
  checkpoint:{capturedAt:checkpoint.capturedAt,versions:checkpoint.versions.length,catalogFingerprint:fingerprint(checkpoint)},
  current:{capturedAt:latest.capturedAt,versions:latest.versions.length,catalogFingerprint:fingerprint(latest),totals,structuralErrors:structure.length,structuralFindings:structure},
  additionalVersions:latest.versions.length-checkpoint.versions.length,changedPublishedTests:changed.length,changed,
  correctionChecks:checks,confirmedRegressions:new Set(checks.filter(c=>c.status==='CONFIRMED_SOURCE_CORRECTION_REGRESSED').map(c=>c.slug+'/'+(c.questionId??c.passageId))).size,
  unresolvedChangedCorrections:new Set(checks.filter(c=>c.status==='LATER_CONTENT_CHANGE_REQUIRES_SOURCE_RECHECK').map(c=>c.slug+'/'+(c.questionId??c.passageId))).size,
- scope:'Prior Admin/copy/local receipts remain historical evidence. Later catalog mutations are outside those receipts; source-risk classification applies to the recorded checkpoint, not automatically to successors. No later writer is identified by this read-only comparison.',
+ sourceReconciliation:sourceReconciliation?{evidence:out+'/ocr-current-source-reconciliation.json',unclassified:sourceReconciliation.unclassified,confirmedDefectsRemaining:sourceReconciliation.confirmedDefectsRemaining,originalRisksRebound:291}:null,
+ originalDistinctCorrections:new Set(checks.filter(c=>/ocr-(?:round2-)?corrections\.json$/.test(c.correctionReceipt)).map(c=>c.slug+'/'+(c.questionId??c.passageId))).size,
+ distinctCorrectionLocations:new Set(checks.map(c=>c.slug+'/'+(c.questionId??c.passageId))).size,
+ scope:reconciled?sourceReconciliation.limitation:'Prior Admin/copy/local receipts remain historical evidence. Later mutations require separate source reconciliation; no current source all-clear is asserted.',
  noDatabaseWrites:true,noProviderCalls:true};
 await writeFile(out+'/ocr-current-state.json',JSON.stringify(report,null,2)+'\n');
 for(const file of ['ocr-summary.json','ocr-release-summary.json','ocr-source-classification.json']){
  const artifact=await read(out+'/'+file);
  artifact.currentCatalogScope={status:report.status,evidence:out+'/ocr-current-state.json',
-  scope:'Counts, publication receipts and source classifications in this artifact apply to its recorded catalogFingerprint. Later successors are not certified by this checkpoint.',
+  scope:report.scope,sourceReconciliation:report.sourceReconciliation,
   currentCatalogFingerprint:report.current.catalogFingerprint,confirmedRegressions:report.confirmedRegressions};
  await writeFile(out+'/'+file,JSON.stringify(artifact,null,2)+'\n');
 }

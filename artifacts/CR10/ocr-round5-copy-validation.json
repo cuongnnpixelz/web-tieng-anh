@@ -1,0 +1,36 @@
+{
+  "database": "reading_cr10_ocr_1797150030930",
+  "tests": 4,
+  "scores": [
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "22c285a0-09fb-4d3d-bcbd-0aaab4cd7c6a",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "22d30a44-00ec-4aee-add2-36a8dc165cb2",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "f0c680e6-dc71-4e14-9244-a40f59ef7c57",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "be0e7d53-fd04-4bdb-b5bc-e7411462ad6a",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "sentinelSessionsPinned": 4,
+  "passed": true
+}

@@ -15,6 +15,7 @@ import {
   type PracticeCheck,
 } from "./contract";
 import type { Evidence } from "./result-contract";
+import type { PassageEvidence } from "./evidence";
 import type { Part } from "@/features/imports/content-contract";
 import { useDictionaryEnabled } from "@/features/dictionary/dictionary-provider";
 
@@ -24,6 +25,7 @@ const passageTypes: Record<string, string> = {
   memo: "Thông báo nội bộ",
   chat: "Tin nhắn",
   receipt: "Hóa đơn / Biên lai",
+  invoice: "Hóa đơn / Biên lai",
   webpage: "Trang web",
   notice: "Thông báo",
   advertisement: "Quảng cáo",
@@ -40,7 +42,7 @@ export const PassagePanel = memo(function PassagePanel({
   translations,
 }: {
   passages: ExamPassage[];
-  highlights?: Evidence[];
+  highlights?: PassageEvidence[];
   filledBlanks?: ReadonlyMap<string, string>;
   translations?: PassageTranslation[];
 }) {
@@ -94,6 +96,8 @@ export const PassagePanel = memo(function PassagePanel({
             <article
               className="reading-paper"
               data-passage-id={passage.id}
+              data-passage-kind={passage.kind}
+              data-multi-passage={passages.length > 1 ? "true" : undefined}
               tabIndex={-1}
               key={passage.id}
               ref={(element) => {
@@ -101,11 +105,13 @@ export const PassagePanel = memo(function PassagePanel({
                 else targetIds.current.delete(passage.id);
               }}
             >
-              <p className="eyebrow">
-                {passageTypes[passage.kind] ?? "Văn bản"}
-                {passages.length > 1 && " · " + passage.order}
-              </p>
-              <h3>{passage.title}</h3>
+              <header className="reading-paper-head">
+                <p className="eyebrow passage-kind-badge">
+                  {passageTypes[passage.kind] ?? "Văn bản"}
+                  {passages.length > 1 && " · Văn bản " + passage.order}
+                </p>
+                <h3>{passage.title}</h3>
+              </header>
               <StructuredContent
                 blocks={passage.blocks}
                 highlights={highlights?.filter(
@@ -171,7 +177,7 @@ export function QuestionPanel({
   headingId?: string;
 }) {
   const checked = isPractice ? practiceCheck : undefined;
-  const automaticDictionary = useDictionaryEnabled();
+  const dictionaryTextSelection = useDictionaryEnabled();
   const selected = checked?.selectedOption ?? answer;
   const answerLocked = locked || checking || Boolean(checked);
   const info = checked?.explanation;
@@ -261,7 +267,7 @@ export function QuestionPanel({
                 // so a second click can select a word without changing answers.
                 if (
                   !dictionaryEnabled ||
-                  !automaticDictionary ||
+                  !dictionaryTextSelection ||
                   !(event.target instanceof Element) ||
                   !event.target.closest(".exam-option-content")
                 )

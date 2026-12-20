@@ -1,188 +1,108 @@
-# CR10 — Kiểm toán OCR và cấu trúc toàn bộ catalog
+# CR10 — Báo cáo đối soát OCR hiện tại
 
-Ngày: 13/12/2026 (Asia/Saigon). Phạm vi worker: công cụ `scripts/cr10-ocr-*`, báo cáo này và bằng chứng tổng hợp `artifacts/CR10/ocr*`. Không sửa mã giao diện, bảo mật, migration hay provider. Theo chỉ thị tiếp nối của PO, phạm vi được mở thêm sao lưu, thử trên DB sao chép và xuất bản các hiệu chỉnh có nguồn qua Admin local; không cần một bước phê duyệt mới.
+Ngày: 13/12/2026 (Asia/Saigon).
 
-## Kết luận và giới hạn nghiệm thu
+## Kết quả hiện tại
 
-**Cập nhật sau checkpoint: writer khác đang xuất bản đồng thời và ghi đè bản sửa.** Kiểm chứng hai đợt dưới đây áp dụng snapshot 124 phiên bản lúc 09:59 ngày 13/12/2026. Worker phát hiện hồi quy ETS 2024 Test 01 `q-167`, đã backup/thử copy/xuất bản lại an toàn ở đợt ba; sau đó writer khác lại kế nhiệm version này và phục hồi lỗi. Snapshot mới có **167 phiên bản, 24 đề khác version so với checkpoint cũ**; schema/cấu trúc/runtime toàn bộ vẫn không có lỗi cấu trúc. Kiểm giữ 21 hiệu chỉnh riêng biệt: **6 không đổi, 13 giữ hiệu chỉnh nhưng khác định dạng, 2 hồi quy có nguồn** (`q-167` nêu trên và trường ngày của ETS 2025 Test 01 `p-147-1`), không còn vị trí hiệu chỉnh chưa phân loại. [Trạng thái hiện tại](../../artifacts/CR10/ocr-current-state.json) ghi ID/trường/hash. [Kiểm chứng toàn catalog](../../artifacts/CR10/ocr-verification.json) là `BLOCKED_CURRENT_CATALOG_CHANGED`; [PASS checkpoint cũ](../../artifacts/CR10/ocr-verified-release-checkpoint.json) và [PASS độc lập đợt ba](../../artifacts/CR10/ocr-round3-independent-verification.json) là bằng chứng lịch sử, không chứng nhận version kế nhiệm. Không tuyên bố source queue của các phiên bản do tiến trình khác xuất bản đã được ràng buộc lại.
+**PASS_CURRENT_CATALOG_DETECTED_RISKS** trên database local `reading_cr05_engine_final`: **27 đề, 190 phiên bản** (27 published, 163 archived), **2.518 câu, 10.072 lựa chọn, 483 nhóm và 689 đoạn**.
 
-Đã kiểm kê toàn bộ **27 đề đang xuất bản**, gồm **2.518 câu, 10.072 lựa chọn, 483 nhóm và 689 đoạn**. Kiểm tự động toàn bộ schema, cấu trúc và phép chiếu dữ liệu runtime không phát hiện lỗi cấu trúc ở snapshot trước hiệu chỉnh. Điều này **không đồng nghĩa OCR đúng từng ký tự**: đối chiếu ảnh nguồn đã xác định 14 đoạn cần hiệu chỉnh trên 11 đề, trong đó có lỗi thứ tự cột trong chat và chữ viết tay OCR sai.
+Fingerprint catalog:
 
-**Hai đợt đã xuất bản local 18 phiên bản kế nhiệm trên 15 đề, hiệu chỉnh 18 đoạn và 3 prompt**, sau backup và thử trên DB sao chép. Cả bản sao và DB local đều đạt tổng 18 lượt chấm 100/100 bằng transaction rollback; lịch sử không đổi tại checkpoint đó. Gói có nguồn tại `.local-run/cr10-ocr/corrections/` và `.local-run/cr10-ocr/round2/corrections/`; không chứa nội dung đề trong artifact theo dõi Git. [Tổng hợp hai đợt](../../artifacts/CR10/ocr-release-summary.json) và [kiểm chứng checkpoint](../../artifacts/CR10/ocr-verified-release-checkpoint.json) là bằng chứng tổng; [biên nhận đợt đầu](../../artifacts/CR10/ocr-publication.json) và [biên nhận đợt hai](../../artifacts/CR10/ocr-round2-publication.json) ghi từng phiên bản.
+```text
+9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43
+```
 
-**Đã phân loại đủ toàn bộ 150 mục nguồn và 141 mục rủi ro câu hỏi mở rộng; không còn mục chưa phân loại hoặc lỗi đã xác nhận chưa sửa trong phạm vi này.** Phân loại này tách biệt với việc biên tập thủ công từng ký tự của toàn kho — chưa tuyên bố hoàn thành việc đó. Nguồn nội dung của `test-1-rc` đã được xác định bằng so sánh với toàn bộ 23 đề ETS và ảnh/PDF local; không đổi metadata năm hay khóa. Browser/visual regression do parent thực hiện riêng, không được tính là đã chạy trong báo cáo worker này.
+Kiểm schema, cấu trúc và phép chiếu runtime toàn catalog đạt. **Hồi quy đã xác nhận: 0; lỗi đã xác nhận chưa sửa: 0; rủi ro chưa phân loại: 0.**
 
-## CR09.1 thực tế và nguồn kế thừa
+[Kiểm chứng hiện tại](../../artifacts/CR10/ocr-verification.json) · [Trạng thái catalog](../../artifacts/CR10/ocr-current-state.json) · [Tổng hợp release](../../artifacts/CR10/ocr-release-summary.json)
 
-Đã đọc `07_PROJECT_PROGRESS.md`, `08_DECISION_LOG.md`, ma trận công cụ, báo cáo/manifest chuyển toàn bộ đoạn Reading, báo cáo nhập ETS 2024, CR08 và các script conversion local. Không tìm thấy báo cáo/nghiệm thu riêng mang tên CR09.1 trong tài liệu hiện có; không tự gắn nhãn COMPLETE.
+## Hiệu chỉnh đã xuất bản
 
-Snapshot trước CR10 có **106 phiên bản: 27 published và 79 archived**. Cả 23 đề ETS đang dùng phiên bản khác, mới hơn version trong `READING_ALL_TEXT_CONVERSION_MANIFEST.json`. Ngoài ra `test-1-rc` đang ở V2 và đã có rich text. Mã nguồn ở commit `b4b4dca` cũng có hợp đồng rich blocks/spans; đây là bằng chứng khả năng hỗ trợ, không phải bằng chứng toàn bộ OCR đã được biên tập.
+Tổng cộng **25 vị trí hiệu chỉnh phân biệt: 22 đoạn và 3 prompt**, trên **18 đề**. Worker đã xuất bản **25 phiên bản kế nhiệm** qua Admin theo cơ chế supersede. Đây là hai chỉ tiêu khác nhau; không cộng các lần phục hồi hồi quy thành lỗi mới và không cộng phiên bản do writer khác tạo vào số xuất bản của worker.
 
-Trước CR10, đối chiếu 2.518 câu với `.source.json` trước conversion cho thấy **253 câu khác prompt và/hoặc body lựa chọn; không đổi khóa**. Đợt hai sửa thêm ba prompt có ảnh nguồn, nên số hiện hành là **256 câu khác bản trước conversion**, vẫn không đổi khóa. Phát biểu “câu hỏi giữ nguyên” trong báo cáo conversion cũ chỉ mô tả đợt đó. [ocr-version-comparison.json](../../artifacts/CR10/ocr-version-comparison.json) ghi ID/tên trường, không chép câu hỏi.
+- Hai đợt đầu sửa21 vị trí phân biệt:18 đoạn và3 prompt.
+- Round3 phục hồi một prompt bị phiên bản kế nhiệm đưa lỗi trở lại.
+- Round4 phục hồi hai vị trí cũ: ETS2024 Test01 `q-167` và ETS2025 Test01 `p-147-1`. Gói được tạo lại trên catalog184 phiên bản ổn định, giữ các chỉnh sửa và định dạng mới. Sau xuất bản:186 phiên bản.
+- Round5 sửa thêm bốn đoạn có ảnh nguồn xác nhận bằng năm phép thay thế tối thiểu. Sau xuất bản:190 phiên bản.
 
-Trạng thái có thể chứng minh: **đã quan sát thay đổi nội dung/rich text trên toàn catalog ETS; chưa có bằng chứng nghiệm thu biên tập CR09.1 trên toàn kho**.
+| Đề | Đoạn round5 | Hiệu chỉnh có căn cứ nguồn |
+| --- | --- | --- |
+| ETS2024 Test06 | `p-161-1` | Khôi phục ngày bị thiếu và sửa một chỗ dính từ |
+| ETS2024 Test08 | `p-172-1` | Sửa chữ số ngày đăng bị OCR sai |
+| ETS2024 Test09 | `p-186-3` | Bỏ chữ rác sau chữ ký không có trong nguồn |
+| ETS2025 Test03 | `p-164-1` | Khôi phục trường chủ đề và ngày bị mất |
 
-## Số liệu trước hiệu chỉnh CR10
+Round4 và round5 giữ nguyên lựa chọn, khóa đáp án, media, nhóm và nội dung ngoài các vị trí được xác nhận bằng nguồn. Round5 không sửa prompt. Gói chứa nội dung đề chỉ nằm trong `.local-run/cr10-ocr/` bị Git bỏ qua; artifact theo dõi chỉ chứa ID, đường dẫn, số liệu và hash.
 
-| Chỉ tiêu | Toàn catalog | ETS 2023–2025 |
+## Ràng buộc nguồn và hàng đợi rủi ro
+
+Đã ràng buộc lại **150 mục nguồn và141 mục prompt/options lịch sử** sang phiên bản hiện tại bằng ID, hash trường/đoạn, vị trí token khi còn tồn tại và checksum nguồn. Token đã được sửa hoặc thay cách biểu diễn có quyết định riêng; không giữ nguyên offset cũ để chứng nhận phiên bản mới.
+
+Đã xem **46 sheet nguồn/current và ba crop bổ sung**. Quét câu hỏi mới có139 cảnh báo thuộc phạm vi đã rà; bốn mapping thủ công bằng trang nguồn được kiểm lại. **2.400 câu non-DEMO có nguồn tương ứng** (2.396 mapping tự động và4 mapping phục hồi);118 câu còn lại là DEMO tự biên soạn.
+
+| Phạm vi hiện tại | Số mục | Chưa phân loại |
 | --- | ---: | ---: |
-| Đề | 27 | 23 |
-| Câu | 2.518 | 2.300 |
-| Lựa chọn | 10.072 | 9.200 |
-| Part 5 / Part 6 / Part 7 | 754 / 408 / 1.356 | 690 / 368 / 1.242 |
-| Nhóm / đoạn | 483 / 689 | 437 / 621 |
-| Khối chữ / bảng / ảnh | 1.844 / 71 / 3 | 1.682 / 66 / 3 |
-| Chỗ trống có cấu trúc | 408 | 368 |
-| Nhãn inline ETS | 368 | 368 |
-| Khối chữ có thuộc tính rich text | 1.775 | 1.672 |
-| Khoảng định dạng Unicode | 932 | 905 |
-| Dẫn chứng đã nhập | 10 | 7 |
-| Câu có dẫn chứng | 6 | 4 |
-| Câu có lời giải đã nhập | 12 | 8 |
+| Mục nguồn lịch sử đã ràng buộc lại | 150 | 0 |
+| Mục prompt/options lịch sử đã ràng buộc lại | 141 | 0 |
+| Cảnh báo nguồn thô hiện tại | 166 | 0 |
+| Cảnh báo regex hiện tại | 68 | 0 |
 
-Ba đề DEMO tự biên soạn có 118 câu; `test-1-rc` là đề non-DEMO 100 câu chưa rõ năm/PDF gốc. Không gọi bốn đề này đều là DEMO. Tổng hợp ở bảng chỉ tính nội dung package; không đồng nhất với số lời giải AI đã cache trong các bảng bổ sung.
+166 cảnh báo thô gồm125 token và41 khác biệt số liệu so với OCR cũ. 68 cảnh báo regex gồm66 dấu phân cách layout/metadata và2 tên miền có chữ số. Đây là **cảnh báo đã phân loại, không phải số lỗi còn lại**. OCR cũ và độ tin cậy token chỉ dùng để tìm vị trí cần xem nguồn.
 
-Sau hai đợt tại checkpoint: **124 phiên bản (27 published, 97 archived)**; số câu/lựa chọn/nhóm/đoạn/ảnh/blank không đổi. Có 1.869 text blocks, 72 bảng, 1.800 rich text blocks và 934 spans; cả 27 package khớp phép chiếu runtime và không có lỗi cấu trúc. [ocr-summary.json](../../artifacts/CR10/ocr-summary.json) và [ocr-catalog.csv](../../artifacts/CR10/ocr-catalog.csv) chứa số liệu checkpoint; số liệu snapshot mới nằm trong `ocr-current-state.json`. Fingerprint trước CR10: `b5425540a645e64bc7fa634210ee23d78e2dabcb005a20cb8aa8ffc2783e4f23`; sau hai đợt: `a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb`.
+[Đối soát nguồn hiện tại](../../artifacts/CR10/ocr-current-source-reconciliation.json) · [Hàng đợi](../../artifacts/CR10/ocr-source-review-queue.json) · [Quyết định regex](../../artifacts/CR10/ocr-dispositions.json) · [Phân loại lịch sử và liên kết hiện tại](../../artifacts/CR10/ocr-source-classification.json)
 
-## Nguồn local và mức bao phủ
+Nguồn local gồm23 PDF riêng hỗ trợ24 đề non-DEMO;645 đoạn có crop/TSV,1.840 tham chiếu TSV và259.241 quan sát token. Nguồn nội dung `test-1-rc` được khôi phục bằng so sánh với cả23 đề ETS và PDF local cùng đề. Hiện khớp400 lựa chọn,100 khóa và84/84 prompt ngoài Part6 với ETS2024 Test01 sau chuẩn hóa. Không thay metadata năm; chưa khẳng định file Drive giống từng byte khi thiếu checksum remote.
 
-- **23 PDF riêng đọc được**, đối chiếu hash/số trang bằng PyMuPDF, hỗ trợ 24 đề non-DEMO (một đề legacy cùng nội dung): `.local-run/import-2024/test-{1..10}.pdf`; `.local-run/cr08/pilot.pdf`, `2023-{2..10}.pdf`, `pilot25.pdf`, `2025-{2..3}.pdf`.
-- **618 ảnh cắt và 618 đoạn có TSV** trong inventory conversion; ba đoạn ETS đã chuyển ở pilot không nằm trong inventory OCR batch này, nhưng nội dung hiện hành vẫn được kiểm cấu trúc và có PDF của đề tương ứng.
-- Đợt đầu đọc **1.763 TSV / 249.647 quan sát token**. Sau khôi phục nguồn legacy, 645 đoạn có crop/TSV; đọc 1.840 tham chiếu TSV / 259.241 quan sát token (gồm các tham chiếu dùng chung) và so sánh 621 đoạn ETS với OCR cũ. Không coi OCR cũ là bản chép chuẩn.
-- Ba ảnh mang dữ kiện tiếp tục được giữ: ETS 2023 Test 02 `p-191-1`, Test 04 `p-191-1`, Test 05 `p-151-1`. Không ép chuyển các hình này sang chữ.
-- `test-1-rc`: đã khôi phục liên kết nguồn, xem mục dưới. Ba đoạn ETS pilot không có crop trong inventory batch vẫn có PDF cấp đề và đã được kiểm cấu trúc.
+[Manifest nguồn](../../artifacts/CR10/ocr-sources.json) · [Kiểm nguồn](../../artifacts/CR10/ocr-source-checks.json) · [Nguồn legacy](../../artifacts/CR10/ocr-source-aliases.json)
 
-### Xác định nguồn `test-1-rc`
+## Backup, kiểm bản sao và giữ lịch sử
 
-[ocr-source-aliases.json](../../artifacts/CR10/ocr-source-aliases.json) ghi phép so fingerprint câu hỏi/lựa chọn/khóa với **cả 23 đề ETS**, không dựa vào title. Trước sửa, chỉ ETS 2024 Test 01 khớp 400/400 lựa chọn và 100/100 khóa theo cùng ordinal/Part; 83/84 prompt ngoài Part 6 khớp sau chuẩn hóa case/dấu. Prompt khác duy nhất được đối chiếu ảnh nguồn, chứng minh bản ETS có lỗi nhận dạng tên riêng; đã sửa ở đợt hai. Sau sửa, fingerprint chuẩn hóa của toàn bộ câu/lựa chọn/khóa khớp duy nhất ETS 2024 Test 01; 84/84 prompt ngoài Part 6 khớp. Prompt Part 6 do engine tạo để tham chiếu blank được loại khỏi phép so văn bản; không loại các lựa chọn hay khóa.
+Mỗi đợt xuất bản dùng backup database và đủ621 media, restore sang database riêng, rồi chạy Admin import/validate/publish trên bản sao trước khi xuất bản local. Không reset hoặc chạy migration.
 
-Đã ánh xạ cả 27 đoạn theo nhóm câu/ordinal và thứ tự tài liệu; so sánh word-set từng đoạn đạt tối thiểu 0,91011. Đã xem trực tiếp câu đầu và bốn lựa chọn trên trang PDF 2, xác nhận khớp cả hai package; xem thêm nguồn câu khác nhau và các cảnh báo legacy. Dữ liệu này xác nhận cùng nội dung đề, không phải chứng chỉ soát từng ký tự mọi đoạn.
+| Đợt | Backup local | DB sao chép | Kiểm copy/local |
+| --- | --- | --- | --- |
+| Round4 | `.local-run/cr10-backups/before-ocr-1797149640364/` | `reading_cr10_ocr_1797149640364` | Mỗi bên2×100/100;2 sentinel giữ pin nguồn |
+| Round5 | `.local-run/cr10-backups/before-ocr-1797150030930/` | `reading_cr10_ocr_1797150030930` | Mỗi bên4×100/100;4 sentinel giữ pin nguồn |
 
-Parent cung cấp Drive candidate `TEST 1 RC_.pdf`, ID `1WnJrSms2S-AxRT-fKhmbEBqO3zJqeYum`. File local `.local-run/import-2024/test-1.pdf` có đúng **19.452.799 byte**, SHA-256 `70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020`, MD5 `c7f0a70f2e094ca56f83caa06c6788af`. Kích thước khớp metadata parent cung cấp; chưa có checksum remote nên không tuyên bố hai file giống từng byte. Không cần tải thêm để xác nhận nguồn nội dung hiện có; không đổi năm, title hay khóa của legacy.
+SHA-256 dump round4: `4e5fb932eb1412308b4b4147d5efb5b0975ea95419bdba24c2d35931a4717710`.
 
-So lại **cả 23 candidate hiện tại**: chỉ ETS 2024 Test 01 khớp đủ 400 lựa chọn/100 khóa, 83/84 prompt ngoài Part 6; prompt khác là hồi quy `q-167`. Ngay sau đợt ba từng đạt **84/84 prompt ngoài Part 6, 400/400 lựa chọn và 100/100 khóa**, rồi writer khác tái đưa lỗi vào version kế nhiệm. Manifest giữ riêng `verifiedReleaseContentIdentity` (khớp đầy đủ tại checkpoint) và `currentContentIdentity`, không đổi lịch sử bằng chứng.
+SHA-256 dump round5: `fc724285d8bd8b5baf5f3e2844e19a56cd847d83e857827f5bd968887d11f79a`.
 
-Đợt ba phục hồi đúng một prompt ở `.local-run/cr10-ocr/round3/corrections/`, manifest [ocr-round3-corrections.json](../../artifacts/CR10/ocr-round3-corrections.json) có trạng thái `PUBLISHED_LOCAL_VERIFIED`. Đã xem lại nguồn PDF trang 16, khớp source/package fingerprint và backup trước import. Backup `.local-run/cr10-backups/before-ocr-1797131934243/`, dump SHA-256 `f5c0f3a7f7be5778b0c05774b889843c4bd2b6c85b254a36df2ea50648932e46`, đủ 621 media; copy `reading_cr10_ocr_1797131934243`. Cả copy/local qua Admin validate/publish, chấm 100/100 rollback, giữ pin phiên Practice tạo trước publish và history 81 phiên/45 kết quả. Version local mới `1e733fb5-6caf-4dd9-89ab-2b7348f27b34`; không đổi lựa chọn/khóa/media/nhóm hay các đề khác trong đợt này. [Biên nhận local](../../artifacts/CR10/ocr-round3-publication.json), [kiểm copy](../../artifacts/CR10/ocr-round3-copy-validation.json) và [kiểm độc lập READ ONLY](../../artifacts/CR10/ocr-round3-independent-verification.json) chứng minh 27 package nguồn, 621 media backup và 12 bảng history giữ nguyên. Server copy 3177 đã dừng.
+**82 phiên và45 kết quả, cùng fingerprint của12 bảng lịch sử, giữ nguyên so với backup ngay trước round4 và round5.** Checkpoint cũ81 phiên/45 kết quả là mốc lịch sử riêng; không sửa lịch sử để làm khớp số cũ và không tuyên bố hash của82 hàng bằng hash của81 hàng.
 
-Tổng worker đã xuất bản **19 successor trên 15 đề**: 18 đoạn, ba prompt riêng biệt và một lần phục hồi lại prompt bị tiến trình sau ghi trở về trước sửa. Không cộng đợt xuất bản của tiến trình khác vào số sửa của worker. `ocr-release-summary.json` giữ tổng hai đợt tại checkpoint; bằng chứng bổ sung đợt ba được liên kết riêng. Lần `round4 prepare` bị fingerprint guard chặn **trước pg_dump/import/live writes** vì catalog tiếp tục đổi từ snapshot 150 lên 167 version. Worker giữ nguyên guard, không cố cập nhật published rows để thắng writer khác.
+Kiểm cuối xác nhận **85 package nguồn qua các đợt giữ nguyên payload** và đủ **621 media live/backup** đúng checksum. Các phiên đang làm và kết quả cũ tiếp tục dùng phiên bản đã ghim. Lượt chấm kiểm chứng local chạy trong transaction rollback.
 
-Đã xem lại cả hai ảnh nguồn; [gói phục hồi hợp nhất](../../artifacts/CR10/ocr-round4-corrections.json) chuẩn bị offline trên fingerprint snapshot 167: hai đề, một prompt và một trường metadata, schema/cấu trúc đạt, lựa chọn/khóa/media/nhóm giữ nguyên. Package chứa nội dung chỉ ở `.local-run/cr10-ocr/round4/corrections/`. Parent cần dừng/hoàn tất writer khác trước khi chạy runner dưới; đây là điều phối kỹ thuật để không tái ghi đè, **không phải yêu cầu phê duyệt mới**. Nếu catalog đã đổi, lấy snapshot mới rồi chạy `cr10-ocr-current-state.mjs` và `cr10-ocr-prepare-recovery.mjs` trước khi tạo lại correction manifest; các script từ chối ghi đè release-state đã bắt đầu.
+## Kiểm chứng READ ONLY và bàn giao
+
+Hai lần kiểm độc lập lúc **15:27:04 và15:27:33 ngày13/12/2026** dùng `REPEATABLE READ READ ONLY`, đều đạt trên cùng fingerprint190 phiên bản, hồi quy0 và rủi ro chưa phân loại0. Ba quan sát bổ sung từ15:27:33 đến15:27:43 cùng fingerprint, không thấy catalog write lock. Những lần parent chạy sau được ghi riêng theo timestamp/fingerprint trong file checks.
+
+[Các lần kiểm READ ONLY](../../artifacts/CR10/ocr-final-read-only-checks.json) · [Kiểm ổn định catalog](../../artifacts/CR10/ocr-final-stability.json)
+
+Lệnh kiểm hiện hành:
 
 ```powershell
-# Terminal A — chỉ sau khi writer khác đã dừng/hoàn tất.
-$env:CR10_OCR_ROUND='round4'
-node scripts/cr10-ocr-release.mjs prepare
-if ($LASTEXITCODE -ne 0) { throw 'Backup/copy preparation failed; stop.' }
-# prepare tạo backup DB + toàn bộ media trong .local-run/cr10-backups/ và DB copy mới;
-# đọc đường dẫn/count trong state, báo parent DB/backup trước publish.
-
-# Terminal B — cùng biến CR10_OCR_ROUND, server copy ở cổng 3177.
-$env:CR10_OCR_ROUND='round4'
-node scripts/cr10-ocr-release.mjs serve-copy
-
-# Terminal A — test-copy phải exit 0 trước publish-local.
-node scripts/cr10-ocr-release.mjs test-copy
-if ($LASTEXITCODE -ne 0) { throw 'Copy validation failed; do not publish.' }
-node scripts/cr10-ocr-release.mjs publish-local
-if ($LASTEXITCODE -ne 0) { throw 'Publication failed; inspect local receipts.' }
-node scripts/cr10-ocr-verify-round.mjs
+node scripts/cr10-ocr-verify-current.mjs
 ```
 
-Runner từ chối nguồn/fingerprint khác manifest; không chạy lại `prepare` nếu đã có release-state. Dừng server copy sau kiểm chứng, giữ DB/backup. Không suy rộng việc sửa hồi quy thành nghiệm thu các thay đổi đồng thời khác.
+`node scripts/cr10-ocr-verify.mjs` cũng chuyển sang nhánh current khi có reconciliation. Lệnh chỉ đọc DB và ghi bằng chứng tổng hợp. Bảy kiểm thử audit DEMO đạt; kiểm cú pháp script, diff và artifact không chứa nội dung đề/credential đã đạt. Parent tạo lại hash artifact sau hai vòng kiểm tổng hợp cuối.
 
-[ocr-sources.json](../../artifacts/CR10/ocr-sources.json) ghi đường dẫn, checksum và vị trí; [ocr-source-checks.json](../../artifacts/CR10/ocr-source-checks.json) ghi số trang/TSV và chênh lệch tổng hợp. Không sao chép đề hay ảnh vào tài liệu này.
+Server copy3177 đã dừng. Các lần thử dùng frozen build root trong `artifacts/CR10/browser/frozen-build.json`; không chạy build hay sửa `.next`, không tác động3160 hoặc tiến trình3000. Frozen artifact giữ hash `37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced`. Không sửa mã sản phẩm/contracts/migrations/package/Next config; không gọi provider/paid API hoặc push.
 
-## Các kiểm tra đã triển khai
+## Biên nhận lịch sử
 
-1. Schema import hiện hành; ID và thứ tự không trùng; chuỗi câu liên tục; Full Reading 100 câu/75 phút với 30/16/54 câu theo Part; ID ETS ánh xạ ordinal + 100.
-2. Bốn lựa chọn A–D duy nhất, không rỗng, khóa đáp án thuộc lựa chọn. So sánh package với bảng `questions`, `answer_options`, `answer_keys` thực sự dùng bởi engine.
-3. Nhóm đúng Part, không rỗng; Part 6 có bốn câu/một đoạn; mỗi câu có đúng một blank cùng nhóm, thứ tự blank tăng, nhãn inline khớp; Part 7 có một/hai/ba tài liệu với thứ tự hợp lệ. Kiểm các marker chèn câu `[1]…[4]`.
-4. Bảng đúng chiều rộng và căn cột; text không rỗng; ảnh trỏ media đã khai báo; rich spans có khoảng code point sau NFC hợp lệ. So sánh cả blocks runtime, gồm ánh xạ UUID blank/media, với package.
-5. Dẫn chứng trỏ text block cùng nhóm, khoảng ký tự hợp lệ và không trùng; so sánh với `evidence_refs`, bao gồm cờ `needs_review`. Chỉ kiểm dẫn chứng đã tồn tại; không tạo dẫn chứng hay bản dịch còn thiếu.
-6. Dấu hiệu OCR: ký tự thay thế/control, lẫn chữ–số, dấu phân cách, markup thật, marker chưa chuyển và dòng chỉ dẫn/tràn câu hỏi từ crop. Chặn nhầm email trong ngoặc nhọn bằng kiểm thử riêng.
-7. Đọc mọi nguồn TSV có sẵn, lấy độ tin cậy cao nhất của cùng token qua các biến thể; ưu tiên token dưới 60 còn hiện trong bản mới. So sánh token có số với OCR cũ để tìm vị trí cần đối chiếu.
+Các liên kết dưới ghi kết quả tại từng thời điểm; receipt đã bị kế nhiệm không được đổi nghĩa thành chứng nhận phiên bản hiện tại. Trạng thái BLOCKED/CURRENT_CATALOG_CHANGED của các mốc124/167 đã được xử lý bằng round4/round5 và reconciliation hiện tại.
 
-Kết quả trước hiệu chỉnh: **0 lỗi schema/cấu trúc/range/runtime projection**. Sáu cảnh báo regex được đối chiếu ảnh: bốn dấu phân cách dùng cho navigation/metadata và hai tên miền thật chứa chữ số; giữ nguyên. Độ tin cậy OCR không đủ để quyết định thay chữ.
-
-## Hiệu chỉnh xác định được từ nguồn
-
-Đã xem trực tiếp ảnh nguồn cho mọi vị trí dưới đây; checksum ảnh/PDF và before/after blocks nằm trong manifest. Các sheet review nằm trong thư mục bị Git bỏ qua.
-
-| Đề | Đoạn | Loại lỗi có căn cứ |
+| Mốc | Biên nhận | Kiểm bản sao / độc lập |
 | --- | --- | --- |
-| ETS 2023 Test 02 | `p-151-1` | Tên trong chữ ký OCR sai |
-| ETS 2023 Test 04 | `p-158-1` | Tên trong chữ ký OCR sai |
-| ETS 2023 Test 08 | `p-176-1` | Ký tự email OCR sai |
-| ETS 2023 Test 10 | `p-172-1` | Ký tự email OCR sai |
-| ETS 2024 Test 02 | `p-181-2`, `p-196-2` | Chữ ký; trường và phần ghi chú biểu mẫu |
-| ETS 2024 Test 03 | `p-196-2` | Nội dung viết tay bị OCR sai |
-| ETS 2024 Test 04 | `p-155-1` | Tên trong chữ ký OCR sai |
-| ETS 2024 Test 05 | `p-176-2` | Hình trang trí bị OCR thành chữ, thứ tự nav/heading |
-| ETS 2024 Test 09 | `p-158-1` | Tiêu đề OCR sai |
-| ETS 2025 Test 01 | `p-151-1`, `p-186-2`, `p-186-3` | Rác viền scan ở hai đoạn; nội dung thư OCR sai |
-| ETS 2025 Test 02 | `p-172-1` | Thứ tự cột/tên người/thông điệp chat OCR sai |
+| Đợt đầu | [Publication](../../artifacts/CR10/ocr-publication.json) | [Copy](../../artifacts/CR10/ocr-copy-validation.json) |
+| Round2 | [Publication](../../artifacts/CR10/ocr-round2-publication.json) | [Copy](../../artifacts/CR10/ocr-round2-copy-validation.json) |
+| Checkpoint124 | [PASS lịch sử giữ riêng](../../artifacts/CR10/ocr-verified-release-checkpoint.json) | Không thay bằng số liệu catalog190 |
+| Round3 | [Publication](../../artifacts/CR10/ocr-round3-publication.json) | [READ ONLY](../../artifacts/CR10/ocr-round3-independent-verification.json) |
+| Round4 | [Publication](../../artifacts/CR10/ocr-round4-publication.json) | [Copy](../../artifacts/CR10/ocr-round4-copy-validation.json) · [READ ONLY](../../artifacts/CR10/ocr-round4-independent-verification.json) |
+| Round5 | [Publication](../../artifacts/CR10/ocr-round5-publication.json) | [Copy](../../artifacts/CR10/ocr-round5-copy-validation.json) · [READ ONLY](../../artifacts/CR10/ocr-round5-independent-verification.json) |
 
-Mọi package dùng `version.mode='supersede'`, ghim source version/revision/hash. **Trong đợt đầu**, toàn bộ câu hỏi giữ nguyên. Cả hai đợt giữ nguyên lựa chọn, khóa, media, nhóm, mini preset và các đoạn ngoài vị trí đã rà. Không đoạn đã hiệu chỉnh nào có evidence anchor cần chuyển; với token thay độ dài, rich spans được dịch chuyển hoặc bị chặn khi giao cắt một phần. Đoạn dựng lại dùng block text/table có cấu trúc, giữ tên/thời điểm/thứ tự phát biểu từ ảnh. Bản chép và JSON package chỉ ở `.local-run/cr10-ocr/`.
+## Giới hạn kết luận
 
-### Đợt hai — sau phân loại toàn bộ hàng đợi
+**Chưa nghiệm thu thủ công từng ký tự của toàn bộ câu hỏi, lựa chọn và đoạn đọc**, hoặc từng chỉnh sửa ngoài vùng rủi ro do writer khác tạo. PASS hiện tại xác nhận cấu trúc toàn catalog, các vị trí sửa có nguồn và ràng buộc/phân loại rủi ro đã phát hiện. Không đồng nghĩa mọi nội dung đều hoàn hảo.
 
-| Đề | Vị trí | Hiệu chỉnh xác định từ ảnh nguồn |
-| --- | --- | --- |
-| ETS 2023 Test 06 | `p-157-1` | Loại chữ rác sinh từ viền/biểu tượng điện thoại, giữ lời chat |
-| ETS 2023 Test 08 | `p-164-1` | Loại block chữ rác từ khung điện thoại |
-| ETS 2023 Test 09 | `p-155-1` | Khôi phục thứ tự hai cột của bài đọc |
-| ETS 2025 Test 01 | `p-147-1` | Bỏ ký tự khung lẫn metadata, khôi phục ngày bị thiếu từ nguồn |
-| ETS 2023 Test 03 | `q-153` | Sửa hậu tố giờ bị OCR sai chữ |
-| ETS 2023 Test 04 | `q-154` | Sửa hậu tố giờ bị OCR sai chữ |
-| ETS 2024 Test 01 | `q-167` | Sửa tên riêng theo ảnh câu hỏi, đối chiếu với bản legacy |
-
-Đợt hai thay đúng ba prompt đã khai báo; toàn bộ lựa chọn/khóa và các câu ngoài vị trí đã rà giữ nguyên. Invariant kiểm cả package kỳ vọng và phép chiếu runtime; không giữ assertion “mọi câu hỏi không đổi” vốn chỉ đúng với đợt đầu.
-
-## Sao lưu, thử trên bản sao và xuất bản local
-
-- DB đích: `reading_cr05_engine_final`, PostgreSQL loopback port 56404. Tài khoản runtime không đổi; kết nối maintenance local theo cùng quy ước các script CR09/verification đã có, không sửa role/policy.
-- Backup đầy đủ database dạng custom dump với exported snapshot `REPEATABLE READ READ ONLY`; copy và kiểm checksum **621 media đã đăng ký accepted**. Thư mục: `.local-run/cr10-backups/before-ocr-1797129117853/`. Hash dump: `ba18e7ea10aa35afb5a37289075b46c88df8371e4eb73e5f7a4c1efaad88ddc5`.
-- Khôi phục vào DB riêng `reading_cr10_ocr_1797129117853`, không reset/migration. Media bản sao nằm dưới Windows temp riêng, không dùng thư mục media của parent browser tests.
-- Server copy port 3177; dùng `scripts/import-reading-bundles.mjs --publish` qua Admin hiện có, tắt provider trong tiến trình thử. Tạo 11 phiên trước publish để kiểm pinning; tất cả vẫn đọc version nguồn sau publish. Lịch sử đã có giữ nguyên.
-- 11/11 gói trên bản sao qua Admin/import/validate/publish; 11/11 chấm **100/100** trong transaction rollback và mở được Review. Không lộ khóa/lời giải trong content window Full ở vị trí kiểm. 16 đề ngoài phạm vi không đổi.
-- Trước xuất bản local: kiểm lại toàn catalog/source payload/revision, hash package, ảnh/PDF, backup và history; đọc source qua HTTP local để đối chiếu ứng dụng đích. Sau xuất bản: kiểm successor, nội dung, khóa, chấm rollback, toàn bộ fingerprint bảng lịch sử và package nguồn đã ghim. Bằng chứng thực tế được ghi trong `ocr-publication.json`; không coi bước chuẩn bị thay thế kết quả này.
-
-Xuất bản đã thực hiện trên DB đích và bản sao. **81 phiên và 45 kết quả đã có giữ nguyên** cùng toàn bộ 12 fingerprint bảng lịch sử. Riêng đợt đầu: 27 package nguồn giữ nguyên payload, 16 đề ngoài phạm vi giữ version cũ. Kiểm cuối độc lập dùng `READ ONLY`, xác minh backup/media/source/current catalog. Server thử 3177 đã dừng, giữ DB sao chép/backup; không tác động server/browser test của parent.
-
-Đợt hai dùng backup mới `.local-run/cr10-backups/before-ocr-1797130458503/` (621 media), dump SHA-256 `7d13eb56382523646d3e3ccee34cb08a86a0fc3783d57eb541bdd08c6e418d5c`; bản sao kiểm thành công `reading_cr10_ocr_1797130641762`. 7/7 đề đạt 100/100 trên cả copy/local, bảy phiên Practice tạo trước publish giữ pin nguồn. Lần thử copy đầu bị guard Admin chặn vì sentinel Mock còn mở; không ghi live. Giữ bản sao đó và phục hồi backup sang DB mới, dùng sentinel Practice cùng cơ chế ghim version; không sửa/bỏ qua guard. Full Reading scoring chạy sau publish trong transaction rollback. Sau hai đợt, giữ nguyên 38 package nguồn phân biệt qua các mốc và history 81 phiên/45 kết quả; 12 đề không thuộc cả hai đợt giữ version gốc. Biên nhận đợt đầu có thể đã được phiên bản đợt hai kế nhiệm; manifest ghi riêng `receiptVersionState` và `currentVersionId`.
-
-Kiểm lịch sử gồm toàn hàng của `exam_sessions`, `session_questions`, `user_answers`, `question_flags`, `exam_submissions`, `exam_results`, `part_results`, `question_results`, `practice_checks`, `saved_questions`, `user_vocabulary`, `wrong_answer_records`. Chỉ hash/count được đưa vào artifact tổng hợp. Các phiên bản nguồn chuyển trạng thái archived nhưng payload không bị sửa; phiên/lịch sử tiếp tục ghim đúng version.
-
-## Tái lập và phần còn lại
-
-Các lệnh audit không gọi provider. Chạy từ `D:/TOEIC-PRACTICE`:
-
-```powershell
-node scripts/cr10-ocr-snapshot.mjs
-node scripts/cr10-ocr-audit.mjs
-& 'C:/Users/ACER/AppData/Local/Programs/Python/Python312/python.exe' scripts/cr10-ocr-source-audit.py
-node --test scripts/cr10-ocr-audit.test.mjs
-node scripts/cr10-ocr-current-state.mjs
-node scripts/cr10-ocr-source-alias.mjs
-node scripts/cr10-ocr-verify.mjs # currently exits 1 for the concurrent-catalog blocker
-node scripts/cr10-ocr-artifacts.mjs
-```
-
-`cr10-ocr-review-images.py` và `cr10-ocr-source-review.py` tạo sheet trong thư mục local bị bỏ qua; `cr10-ocr-question-source-audit.py` mở rộng cảnh báo prompt/options. `cr10-ocr-classify.mjs` xuất quyết định đã rà thành artifact không chứa đề. `cr10-ocr-corrections.mjs` chuẩn bị từ bản rà local; package không được sinh bằng OCR/AI suy đoán. Runner có các pha `prepare`, `new-copy`, `serve-copy`, `test-copy`, `publish-local`, yêu cầu state/fingerprint phù hợp và từ chối ghi đè backup/release đã tồn tại. Đợt bổ sung dùng biến `CR10_OCR_ROUND=round2`; không chạy lại publish đã hoàn tất.
-
-Hàng đợi sau đợt đầu có 150 mục. Đã xem cả bốn sheet token, sáu sheet số liệu và các trang/crop cần kiểm riêng. [ocr-source-classification.json](../../artifacts/CR10/ocr-source-classification.json) ghi quyết định từng mục:
-
-| Phạm vi | Cảnh báo giả, nguồn khớp | Biểu diễn có chủ ý | Lỗi đã sửa/xuất bản | Chưa phân loại |
-| --- | ---: | ---: | ---: | ---: |
-| 150 mục nguồn đợt đầu | 129 | 17 | 4 | 0 |
-| 141 cảnh báo prompt/options mở rộng | 133 | 6 | 2 | 0 |
-
-Ngoài các hàng đợi trên, so khớp legacy phát hiện thêm một lỗi tên riêng đã sửa. 141 cảnh báo câu hỏi gồm tám cảnh báo bổ sung từ legacy (mốc trước đó là 133); đã xem đủ bốn sheet và trang nguồn cho bốn câu mất tọa độ trong báo cáo cũ. Tất cả lựa chọn/prompt cần đối chiếu trực tiếp của bốn câu này khớp nguồn. 2.396 câu non-DEMO có mapping tự động cộng bốn mapping phục hồi bằng trang nguồn = **2.400 câu non-DEMO có nguồn tương ứng**; 118 câu còn lại là DEMO tự biên soạn. Không có mục AMBIGUOUS/SOURCE_UNAVAILABLE còn mở trong hàng đợi này.
-
-Sau khôi phục nguồn legacy và sửa ngày thiếu, máy vẫn sinh **154 cảnh báo thô** (129 token, 25 khác biệt số). Đã ánh xạ tất cả sang quyết định nguồn, gồm bốn token legacy được xem thêm và ngày vừa khôi phục từ ảnh. **154 không phải số việc còn lại: chưa phân loại = 0, lỗi đã xác nhận chưa sửa = 0**. Ba ảnh có dữ kiện giữ nguyên; tái dựng hoàn toàn thành text được đánh dấu `BLOCKED_VISUAL_INFORMATION_REQUIRES_ORIGINAL_GRAPHIC`, không ép OCR thay hình. 12 cảnh báo regex cuối đều `KEEP_DEFAULT`: dấu phân cách layout/metadata hoặc tên miền thật có số.
-
-Bảy kiểm thử audit dùng DEMO / TEST DATA tự biên soạn đều đạt: NFC/code point khác UTF-16, khoảng span/evidence, blank scope/count, choice/table, HTML/email, runtime, checksum và hậu tố timestamp OCR (giữ cú pháp giờ hợp lệ có/không dấu chấm cuối). Kiểm copy, sau xuất bản và `READ ONLY` độc lập cuối đều đạt. Những kiểm này và phân loại đầy đủ các cảnh báo **không thay thế rà từng ký tự hay browser acceptance**.
-
-Khoảng trống nội dung tách khỏi lỗi OCR: phần lớn câu chưa có evidence/lời giải/bản dịch được nhập trực tiếp; không tự tạo hàng loạt, không suy ra AI cache không có lời giải. Bản đã lưu cũ và câu hỏi đúng giữ nguyên. Nguồn legacy đã khôi phục bằng bằng chứng nội dung; metadata năm và khóa vẫn giữ nguyên.
-
-Worker bàn giao nội dung và bằng chứng cho parent cập nhật `07_PROJECT_PROGRESS.md`/`08_DECISION_LOG.md` chung, tránh sửa chồng hai tài liệu đang được điều phối. Không đóng gate CR10 hoặc công nhận nghiệm thu toàn diện chỉ từ kiểm toán này.
+Ba ảnh có dữ kiện tiếp tục được giữ nguyên. Không tạo lời giải, bản dịch hoặc dẫn chứng hàng loạt; kiểm dẫn chứng cấu trúc không thay thế đánh giá ý nghĩa. Browser/visual và hai vòng kiểm tổng hợp sau round5 do parent quản lý riêng, cùng cập nhật progress/matrix/báo cáo chính. Báo cáo OCR này không tự đóng gate CR10.

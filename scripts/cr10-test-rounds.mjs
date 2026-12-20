@@ -4,16 +4,36 @@ import { createWriteStream } from "node:fs";
 import { mkdir, writeFile, readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { loadCr10Config, repoRoot } from "./cr10-test-config.mjs";
+import {
+  frozenBuildRoot,
+  artifactFingerprint,
+  applicationFingerprint,
+} from "./cr10-frozen-build.mjs";
+import { join } from "node:path";
 
 process.chdir(repoRoot);
 const { cfg, path: envFile } = await loadCr10Config();
 const origin = "http://127.0.0.1:3160";
-const baseline = process.env.CR10_BASELINE === "1";
+const revalidateBaseline = process.env.CR10_REVALIDATE_BASELINE === "1";
+const baseline = process.env.CR10_BASELINE === "1" || revalidateBaseline;
+if (revalidateBaseline && process.env.CR10_BASELINE === "1")
+  throw Error(
+    "Revalidation must compare existing snapshots without updating them",
+  );
 const production = process.argv.includes("--production");
+const verifyCurrentCatalog = process.env.CR10_FINAL_CATALOG === "1";
+if (verifyCurrentCatalog && (!production || baseline))
+  throw Error(
+    "Final catalog verification requires comprehensive production rounds",
+  );
+const buildRoot = frozenBuildRoot();
+const buildIdPath = join(buildRoot, ".next/BUILD_ID");
+const artifactHash = production ? await artifactFingerprint(buildRoot) : null;
+const sourceHash = await applicationFingerprint();
 if (baseline && !production)
   throw Error("Visual baselines require a production build.");
 const buildId = production
-  ? (await readFile(".next/BUILD_ID", "utf8")).trim()
+  ? (await readFile(buildIdPath, "utf8")).trim()
   : null;
 let frozenBaseline;
 async function verifyVisualBaseline() {
@@ -52,6 +72,7 @@ if (!Number.isInteger(rounds) || rounds < 1 || rounds > 2)
   throw Error("Expected one or two rounds");
 await mkdir("artifacts/CR10/browser", { recursive: true });
 const results = [];
+const evidenceRun = Date.now().toString();
 const summary = `artifacts/CR10/browser/${baseline ? "baseline-rounds" : "final-rounds"}.json`;
 const persist = () => writeFile(summary, JSON.stringify(results, null, 2));
 
@@ -111,6 +132,8 @@ async function runStep(result, name, args, env = {}) {
 
 for (let round = 1; round <= rounds; round++) {
   await verifyVisualBaseline();
+  if ((await applicationFingerprint()) !== sourceHash)
+    throw Error("Application source changed during acceptance");
   if (
     await fetch(origin).then(
       () => true,
@@ -120,10 +143,7 @@ for (let round = 1; round <= rounds; round++) {
     throw Error(
       "Port 3160 is already in use; stop only the CR10 test server first.",
     );
-  if (
-    production &&
-    (await readFile(".next/BUILD_ID", "utf8")).trim() !== buildId
-  )
+  if (production && (await readFile(buildIdPath, "utf8")).trim() !== buildId)
     throw Error("Build changed during acceptance");
   const label = baseline ? "baseline" : "round-" + round;
   const log = createWriteStream(`artifacts/CR10/browser/server-${label}.log`);
@@ -149,8 +169,15 @@ for (let round = 1; round <= rounds; round++) {
     code: null,
     durationMs: 0,
     buildId,
-    visualMode: baseline ? "baseline-update-once" : "compare-no-update",
+    artifactSha256: artifactHash,
+    sourceSha256: sourceHash,
+    visualMode: revalidateBaseline
+      ? "baseline-compare-no-update"
+      : baseline
+        ? "baseline-update-once"
+        : "compare-no-update",
     baselineManifestSha256: frozenBaseline,
+    evidenceDirectory: `artifacts/CR10/browser/runs/${evidenceRun}/${label}`,
     steps: [],
   };
   results.push(result);
@@ -181,6 +208,7 @@ for (let round = 1; round <= rounds; round++) {
       ],
       {
         CR10_ENV_FILE: envFile,
+        CR10_EVIDENCE_DIR: result.evidenceDirectory,
         CR10_VISUAL: "1",
         CR10_REPORT: `artifacts/CR10/browser/${baseline ? "baseline" : "final-round-" + round}.json`,
       },
@@ -220,6 +248,7 @@ for (let round = 1; round <= rounds; round++) {
           E2E_CONTENT_NATIVE_HTTP: "1",
           CR10_NATIVE_ENV_FILE: envFile,
           CR10_NATIVE_ORIGIN: origin,
+          CR10_BUILD_ROOT: buildRoot,
         },
       );
       const unit = JSON.parse(
@@ -250,15 +279,35 @@ for (let round = 1; round <= rounds; round++) {
         "--test",
         "scripts/cr10-ocr-audit.test.mjs",
       ]);
-      await runStep(result, "bundle-check", [
-        "tests/security/bundle-check.mjs",
-      ]);
+      await runStep(
+        result,
+        "bundle-check",
+        ["tests/security/bundle-check.mjs"],
+        { CR10_BUILD_ROOT: buildRoot },
+      );
+      if (verifyCurrentCatalog) {
+        await runStep(result, "current-catalog-read-only", [
+          "scripts/cr10-ocr-verify-current.mjs",
+        ]);
+        const catalog = JSON.parse(
+          await readFile("artifacts/CR10/ocr-verification.json", "utf8"),
+        );
+        if (catalog.status !== "PASS_CURRENT_CATALOG_DETECTED_RISKS")
+          throw Error(
+            "Current catalog did not pass its source/integrity checks",
+          );
+        result.catalogFingerprint = catalog.catalogFingerprint;
+        result.catalogVersions = catalog.versions;
+      }
       if (
         production &&
-        (await readFile(".next/BUILD_ID", "utf8")).trim() !== buildId
+        ((await readFile(buildIdPath, "utf8")).trim() !== buildId ||
+          (await artifactFingerprint(buildRoot)) !== artifactHash)
       )
         throw Error("Build changed during final checks");
       await verifyVisualBaseline();
+      if ((await applicationFingerprint()) !== sourceHash)
+        throw Error("Application source changed during final checks");
     }
     result.code = 0;
   } catch (error) {

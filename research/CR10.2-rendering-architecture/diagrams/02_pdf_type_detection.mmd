@@ -1,0 +1,37 @@
+flowchart TD
+    PDF(["Input PDF File<br/>(PyMuPDF / pdfinfo)"])
+    META["Doc tung trang:<br/>Dem char text stream & image bbox"]
+    D1{"Co text stream<br/>>= 30 chars/trang?"}
+    D2{"Co anh raster<br/>chiem >= 50% trang?"}
+    NAT(["Native Digital PDF<br/>(Text/Vector sach)"])
+    HYB(["Hybrid / Sandwich PDF<br/>(Co lop anh + lop text)"])
+    SCN(["Scanned Image PDF<br/>(VD: 23 PDF ETS local, 0 char)"])
+    R_NAT["Tach layout & text vector<br/>truc tiep (PyMuPDF blocks)"]
+    R_HYB["Kiem tra do chinh xac lop text<br/>hay re-OCR PP-Structure"]
+    R_SCN["Rasterize 300 DPI + Deskew<br/>-> Dua vao OCR & DLA"]
+    PDF --> META
+    META --> D1
+    D1 -->|"Co"| D2
+    D1 -->|"Khong (0 text)"| SCN
+    D2 -->|"Co"| HYB
+    D2 -->|"Khong"| NAT
+    NAT --> R_NAT
+    HYB --> R_HYB
+    SCN --> R_SCN
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class PDF slate;
+    class META info;
+    class D1 warn;
+    class D2 info;
+    class NAT primary;
+    class HYB purple;
+    class SCN danger;
+    class R_NAT primary;
+    class R_HYB purple;
+    class R_SCN danger;

@@ -9,7 +9,9 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/cr10-visual-snapshots/{arg}{ext}",
   timeout: 90000,
   expect: { timeout: 15000 },
-  outputDir: "../../artifacts/CR10/test-results",
+  outputDir: process.env.CR10_EVIDENCE_DIR
+    ? resolve(process.cwd(), process.env.CR10_EVIDENCE_DIR, "test-results")
+    : "../../artifacts/CR10/test-results",
   reporter: [
     ["list"],
     [

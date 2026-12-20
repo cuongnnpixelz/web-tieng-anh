@@ -21,8 +21,12 @@ const needles = [
   "The clause uses a comparative followed by than.",
   "Full Reading structure fixture",
   ...[
-    "CSRF_SECRET", "AUTH_CSRF_SECRET", "FOUNDATION_BUNDLE_CANARY",
-    "AI_GROQ_API_KEY", "AI_DEEPSEEK_API_KEY", "AI_GEMINI_API_KEY",
+    "CSRF_SECRET",
+    "AUTH_CSRF_SECRET",
+    "FOUNDATION_BUNDLE_CANARY",
+    "AI_GROQ_API_KEY",
+    "AI_DEEPSEEK_API_KEY",
+    "AI_GEMINI_API_KEY",
   ]
     .map((name) => process.env[name])
     .filter((value) => value && value.length >= 12),
@@ -45,7 +49,9 @@ async function inspect(directory) {
   return checked;
 }
 
-const total = await inspect(".next/static");
+const total = await inspect(
+  path.join(process.env.CR10_BUILD_ROOT ?? process.cwd(), ".next/static"),
+);
 if (!total)
   throw new Error("Build the application before scanning client assets.");
 console.log("Checked " + total + " client assets for server-only markers.");

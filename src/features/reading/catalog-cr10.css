@@ -1,3 +1,31 @@
+.test-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.test-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.65rem;
+}
+
+.test-card-heading h3 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.16rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.test-card .test-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .test-card .cr10-catalog-status {
   width: fit-content;
   margin: 0;
@@ -15,11 +43,15 @@
 }
 
 .test-card .test-card-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
 }
 
-.test-card .test-card-actions > a {
-  white-space: normal;
+.test-card .test-card-actions .button {
+  padding-inline: 0.5rem;
+  text-align: center;
+  white-space: nowrap;
 }

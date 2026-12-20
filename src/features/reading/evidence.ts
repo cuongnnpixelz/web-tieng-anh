@@ -1,7 +1,25 @@
 import type { TextSpan } from "@/features/imports/content-contract";
-import type { ExamPassage } from "./contract";
+import type { ExamPassage, ExamQuestion } from "./contract";
 import type { Evidence } from "./result-contract";
 import type { VerifiedExplanation } from "./ai-content";
+import { readingNumber } from "./question-number";
+
+export type EvidenceQuestion = { number: number; color: number };
+export type PassageEvidence = Evidence & { question?: EvidenceQuestion };
+
+export function questionEvidence(
+  questions: ExamQuestion[],
+  visibleRefs: (question: ExamQuestion) => Evidence[],
+): PassageEvidence[] {
+  return [...questions]
+    .sort((a, b) => a.position - b.position)
+    .flatMap((question, index) => {
+      const refs = visibleRefs(question);
+      if (question.part !== 7) return refs;
+      const label = { number: readingNumber(question.ordinal), color: index % 5 };
+      return refs.map((ref) => ({ ...ref, question: label }));
+    });
+}
 
 export const aiEvidenceId = (position: number, index: number) =>
   `ai-${position}-${index}`;
@@ -20,39 +38,58 @@ export function aiEvidence(
       }));
 }
 
-export function evidenceFor(
+export function blockTextFields(
+  block: ExamPassage["blocks"][number] | { kind: string; text?: string; caption?: string; headers?: string[]; rows?: string[][]; ocrOverlay?: { spans?: { id: string; text: string }[] } },
+): { field: string; text: string }[] {
+  if (block.kind === "text" && typeof block.text === "string")
+    return [{ field: "", text: block.text }];
+  if (block.kind === "table") {
+    const fields: { field: string; text: string }[] = [];
+    if (block.caption)
+      fields.push({ field: "table:caption", text: block.caption });
+    block.headers?.forEach((text, column) =>
+      fields.push({ field: `table:header:${column}`, text }),
+    );
+    block.rows?.forEach((row, index) =>
+      row.forEach((text, column) =>
+        fields.push({ field: `table:${index}:${column}`, text }),
+      ),
+    );
+    return fields;
+  }
+  if (block.kind === "image" && block.ocrOverlay?.spans?.length) {
+    return block.ocrOverlay.spans.map((span) => ({
+      field: `ocr:${span.id}`,
+      text: span.text,
+    }));
+  }
+  return [];
+}
+
+export function resolveBlockFieldText(
+  block: Parameters<typeof blockTextFields>[0] | undefined,
+  field?: string,
+): string | null {
+  if (!block) return null;
+  if (block.kind === "text") return field ? null : (block.text ?? null);
+  if (!field) return null;
+  const hit = blockTextFields(block).find((entry) => entry.field === field);
+  return hit ? hit.text : null;
+}
+
+export function evidenceFor<T extends Evidence>(
   passages: ExamPassage[],
-  refs: Evidence[],
+  refs: T[],
   versionId: string,
 ) {
   const texts = new Map<string, number>();
   for (const passage of passages) {
     for (const block of passage.blocks) {
-      if (block.kind === "text")
+      const prefix = passage.id + "/" + block.id + "/";
+      for (const entry of blockTextFields(block)) {
         texts.set(
-          passage.id + "/" + block.id + "/",
-          Array.from(block.text.normalize("NFC")).length,
-        );
-      if (block.kind === "table") {
-        const prefix = passage.id + "/" + block.id + "/";
-        if (block.caption)
-          texts.set(
-            prefix + "table:caption",
-            Array.from(block.caption.normalize("NFC")).length,
-          );
-        block.headers.forEach((text, column) =>
-          texts.set(
-            prefix + `table:header:${column}`,
-            Array.from(text.normalize("NFC")).length,
-          ),
-        );
-        block.rows.forEach((row, index) =>
-          row.forEach((text, column) =>
-            texts.set(
-              prefix + `table:${index}:${column}`,
-              Array.from(text.normalize("NFC")).length,
-            ),
-          ),
+          prefix + entry.field,
+          Array.from(entry.text.normalize("NFC")).length,
         );
       }
     }

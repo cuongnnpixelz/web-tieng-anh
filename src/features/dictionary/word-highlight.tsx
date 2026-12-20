@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { dictionaryText } from "./use-text-selection";
 import type { DictionaryHighlight } from "./dictionary-contract";
 
 function sourceRange(
@@ -41,7 +40,11 @@ function sourceRange(
       ? Array.from(node.querySelectorAll<HTMLElement>("th,td")).filter(
           (cell) => !field || cell.dataset.dictionaryField === field,
         )
-      : [node],
+      : node.querySelector(".ocr-text-layer")
+        ? Array.from(node.querySelectorAll<HTMLElement>(".ocr-span")).filter(
+            (span) => !field || span.dataset.dictionaryField === field,
+          )
+        : [node],
   );
   const matches: Range[] = [];
   for (const target of targets) {
@@ -98,21 +101,18 @@ function sourceRange(
   return matches.length === 1 ? matches[0] : null;
 }
 
-/** Paint saved terms without splitting text nodes or changing evidence marks. */
+/** Restore explicit highlights at their saved text positions. */
 export function WordHighlights({
   root,
-  terms,
   highlights = [],
   enabled = true,
   contentKey = "",
 }: {
   root: RefObject<HTMLElement | null>;
-  terms: string[];
   highlights?: DictionaryHighlight[];
   enabled?: boolean;
   contentKey?: string;
 }) {
-  const termsKey = JSON.stringify(terms);
   const highlightsKey = JSON.stringify(highlights);
   useEffect(() => {
     const host = root.current;
@@ -124,69 +124,8 @@ export function WordHighlights({
     )
       return;
     const paint = () => {
-      const ranges: Range[] = [];
       const colors = new Map<string, Range[]>();
       const stored = JSON.parse(highlightsKey) as DictionaryHighlight[];
-      const words = [
-        ...new Set(
-          (JSON.parse(termsKey) as string[])
-            .map((term) => term.trim().toLocaleLowerCase())
-            .filter(Boolean),
-        ),
-      ];
-      const leaves = Array.from(
-        host.querySelectorAll<HTMLElement>(dictionaryText),
-      )
-        .filter((leaf) => !leaf.parentElement?.closest(dictionaryText))
-        .flatMap((leaf) =>
-          leaf.classList.contains("structured-content")
-            ? Array.from(leaf.querySelectorAll<HTMLElement>("p,h4,h5,td,th"))
-            : [leaf],
-        );
-      for (const leaf of leaves) {
-        if (leaf.closest("[data-dictionary-ui],.review-translation")) continue;
-        const nodes: Text[] = [];
-        const walker = document.createTreeWalker(leaf, NodeFilter.SHOW_TEXT, {
-          acceptNode: (node) =>
-            node.parentElement?.closest(
-              "button,input,textarea,select,[data-dictionary-ui]",
-            )
-              ? NodeFilter.FILTER_REJECT
-              : NodeFilter.FILTER_ACCEPT,
-        });
-        while (walker.nextNode()) nodes.push(walker.currentNode as Text);
-        const text = nodes.map((node) => node.data).join("");
-        const lower = text.toLocaleLowerCase();
-        for (const word of words) {
-          let offset = 0;
-          while ((offset = lower.indexOf(word, offset)) !== -1) {
-            const begin = offset;
-            const finish = offset + word.length;
-            offset = finish;
-            if (
-              /[\p{L}\p{N}_]/u.test(text[begin - 1] ?? "") ||
-              /[\p{L}\p{N}_]/u.test(text[finish] ?? "")
-            )
-              continue;
-            let cursor = 0;
-            const range = document.createRange();
-            let started = false;
-            for (const node of nodes) {
-              const next = cursor + node.length;
-              if (!started && begin >= cursor && begin < next) {
-                range.setStart(node, begin - cursor);
-                started = true;
-              }
-              if (started && finish <= next) {
-                range.setEnd(node, finish - cursor);
-                ranges.push(range);
-                break;
-              }
-              cursor = next;
-            }
-          }
-        }
-      }
       for (const item of stored) {
         const range = sourceRange(host, item);
         if (!range) continue;
@@ -197,17 +136,13 @@ export function WordHighlights({
         list.push(range);
         colors.set(color, list);
       }
-      const highlight = new Highlight(...ranges);
-      highlight.priority = -1;
-      CSS.highlights.set("dictionary-saved", highlight);
       for (const color of ["yellow", "green", "blue", "pink"])
         CSS.highlights.set(
           "dictionary-" + color,
           new Highlight(...(colors.get(color) ?? [])),
         );
       host.dataset.dictionaryHighlightCount = String(
-        ranges.length +
-          [...colors.values()].reduce((sum, values) => sum + values.length, 0),
+        [...colors.values()].reduce((sum, values) => sum + values.length, 0),
       );
     };
     paint();
@@ -219,10 +154,10 @@ export function WordHighlights({
     });
     return () => {
       observer.disconnect();
-      for (const name of ["saved", "yellow", "green", "blue", "pink"])
+      for (const name of ["yellow", "green", "blue", "pink"])
         CSS.highlights.delete("dictionary-" + name);
       delete host.dataset.dictionaryHighlightCount;
     };
-  }, [root, termsKey, highlightsKey, enabled, contentKey]);
+  }, [root, highlightsKey, enabled, contentKey]);
   return null;
 }

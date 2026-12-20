@@ -16,22 +16,25 @@ import { createSession } from "./client";
 
 export function Configuration({
   test,
-  practice,
+  view,
   part,
 }: {
   test: TestSummary;
-  practice?: boolean;
+  view?: "practice" | "mock";
   part?: Part;
 }) {
   const availableParts = readingParts.filter((part) => test.partCounts[part]);
   const modes: StartRequest["mode"][] = [
-    ...(fullReady(test) ? ["full_reading" as const] : []),
-    "practice",
-    ...(test.presets.length ? ["mini_reading" as const] : []),
+    ...(view !== "practice" && fullReady(test)
+      ? ["full_reading" as const]
+      : []),
+    ...(view !== "mock" ? ["practice" as const] : []),
+    ...(view !== "practice" && test.presets.length
+      ? ["mini_reading" as const]
+      : []),
   ];
-  const [mode, setMode] = useState<StartRequest["mode"]>(
-    practice ? "practice" : modes[0],
-  );
+  const showTabs = !view || modes.length > 1;
+  const [mode, setMode] = useState<StartRequest["mode"]>(modes[0]);
   const [parts, setParts] = useState<Part[]>(
     part && availableParts.includes(part) ? [part] : availableParts,
   );
@@ -111,30 +114,38 @@ export function Configuration({
       onSubmit={start}
       aria-busy={pending}
     >
-      <h2>Cấu hình làm bài</h2>
-      <div className="tabs" role="tablist" aria-label="Chế độ làm bài">
-        {modes.map((item, index) => (
-          <button
-            type="button"
-            id={"mode-" + item}
-            key={item}
-            role="tab"
-            aria-selected={mode === item}
-            aria-controls="exam-config-panel"
-            tabIndex={mode === item ? 0 : -1}
-            disabled={pending}
-            onClick={() => setMode(item)}
-            onKeyDown={(event) => activateTab(event, index)}
-          >
-            {modeLabels[item]}
-          </button>
-        ))}
-      </div>
+      <h2>
+        {view === "practice"
+          ? "Luyện tập"
+          : view === "mock"
+            ? "Thi thử"
+            : "Cấu hình làm bài"}
+      </h2>
+      {showTabs && (
+        <div className="tabs" role="tablist" aria-label="Chế độ làm bài">
+          {modes.map((item, index) => (
+            <button
+              type="button"
+              id={"mode-" + item}
+              key={item}
+              role="tab"
+              aria-selected={mode === item}
+              aria-controls="exam-config-panel"
+              tabIndex={mode === item ? 0 : -1}
+              disabled={pending}
+              onClick={() => setMode(item)}
+              onKeyDown={(event) => activateTab(event, index)}
+            >
+              {modeLabels[item]}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         className="stack"
         id="exam-config-panel"
-        role="tabpanel"
-        aria-labelledby={"mode-" + mode}
+        role={showTabs ? "tabpanel" : undefined}
+        aria-labelledby={showTabs ? "mode-" + mode : undefined}
       >
         {mode === "full_reading" && (
           <p className="muted">

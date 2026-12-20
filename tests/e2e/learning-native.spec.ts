@@ -112,15 +112,16 @@ test("Learner submits published DEMO, studies a wrong answer and manages persona
   await page.goto("/");
   await expect(page.getByText(/Chưa có bài hoàn thành/)).toBeVisible();
   await page.goto("/reading");
-  await page.getByRole("link", { name: "Chọn đề " + testTitle }).click();
+  await page.getByRole("link", { name: "Luyện tập · " + testTitle }).click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
-  await expect(page.getByRole("link", { name: "Chữa câu sai" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Xem lại bài thi" })).toBeVisible();
   const path = new URL(page.url()).pathname;
   const id = path.split("/").at(-1);
-  await page.getByRole("link", { name: "Chữa câu sai" }).click();
+  await page.getByRole("button", { name: "Xem lại bài thi" }).click();
+  await page.getByLabel("Trạng thái", { exact: true }).selectOption("incorrect");
   await page.getByRole("button", { name: "Lưu câu hỏi" }).click();
   await expect(
     page.getByRole("button", { name: "Bỏ lưu", exact: true }),
@@ -198,7 +199,7 @@ test("Learner submits published DEMO, studies a wrong answer and manages persona
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
-  await expect(page.getByText("100% chính xác", { exact: true })).toBeVisible();
+  await expect(page.locator(".result-stats").getByText("100%", { exact: true })).toBeVisible();
   await page.goto("/dashboard/wrong-answers?review=corrected");
   await expect(page.getByText(/Đã trả lời đúng · 1 lần sai/)).toBeVisible();
   expect(
@@ -206,7 +207,7 @@ test("Learner submits published DEMO, studies a wrong answer and manages persona
   ).toMatchObject({ counts: { incorrect: 1, correct: 0 } });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(path);
-  await page.getByRole("button", { name: "Làm lại đề" }).click();
+  await page.getByRole("button", { name: "Làm lại", exact: true }).click();
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
@@ -365,7 +366,7 @@ test("Local authoring imports Excel, edits passages and evidence, publishes and 
   await shot(page, "owner-editor");
   await page.goto("/reading?q=" + encodeURIComponent(title));
   await page
-    .getByRole("link", { name: "Chọn đề " + title, exact: true })
+    .getByRole("link", { name: "Luyện tập · " + title, exact: true })
     .click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
   await expect
@@ -391,7 +392,8 @@ test("Local authoring imports Excel, edits passages and evidence, publishes and 
   ).toBeVisible();
   await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await page.getByRole("button", { name: "Xác nhận nộp bài" }).click();
-  await page.getByRole("link", { name: "Chữa câu sai", exact: true }).click();
+  await page.getByRole("button", { name: "Xem lại bài thi" }).click();
+  await page.getByLabel("Trạng thái", { exact: true }).selectOption("incorrect");
   await expect(
     page.getByText("DEMO: lời giải được sửa trong trình soạn."),
   ).toBeVisible();
@@ -479,7 +481,7 @@ test("Personal Full Reading preserves the timer, acknowledged answer, flag and t
   await page.goto("/reading?kind=full_reading");
   await page
     .getByRole("link", {
-      name: /^Chọn đề DEMO . Full Reading structure fixture$/,
+      name: /^Thi thử · DEMO . Full Reading structure fixture$/,
     })
     .click();
   await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();

@@ -164,9 +164,10 @@ async function open(page: Page, session: Session) {
   await expect(question(page, 1).getByRole("radio").first()).toBeEnabled();
 }
 async function screenshot(page: Page, name: string) {
-  await mkdir("artifacts/CR10/browser", { recursive: true });
+  const directory = process.env.CR10_EVIDENCE_DIR ?? "artifacts/CR10/browser";
+  await mkdir(directory, { recursive: true });
   await page.screenshot({
-    path: `artifacts/CR10/browser/${name}.png`,
+    path: `${directory}/${name}.png`,
     fullPage: false,
     animations: "disabled",
   });
@@ -525,6 +526,7 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
       }
       await expect(page.locator(".reading-paper")).toHaveCount(count);
       await expect(page.locator(".group-question")).toHaveCount(2);
+      await expect(page.locator("[data-evidence-question]")).toHaveCount(0);
       const visible = page.locator(".group-question");
       for (let index = 0; index < 2; index++)
         await visible.nth(index).getByRole("radio").first().check();
@@ -533,6 +535,27 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
         .click();
       await expect(page.locator(".practice-feedback")).toHaveCount(2);
       await screenshot(page, `part7-${count}-passages`);
+      if (count === 3) {
+        const first = page.getByRole("img", { name: "Dẫn chứng câu 111" });
+        const second = page.getByRole("img", { name: "Dẫn chứng câu 112" });
+        await expect(first).toBeVisible();
+        await expect(second).toBeVisible();
+        await expect(first).toHaveAttribute("data-evidence-color", "0");
+        await expect(second).toHaveAttribute("data-evidence-color", "1");
+        await expect(first.locator("..")).toHaveCSS(
+          "background-image",
+          /^linear-gradient/,
+        );
+        await expect(first).not.toHaveCSS(
+          "background-color",
+          await second.evaluate((element) => getComputedStyle(element).backgroundColor),
+        );
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expect(first).toBeVisible();
+        await expect(second).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      }
     }
   });
 
@@ -540,8 +563,39 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
     page,
     request,
   }) => {
+    const catalogPath = "/reading?q=" + encodeURIComponent(fixture.title);
+    await page.goto(catalogPath);
+    const card = page.locator(".test-card").filter({ hasText: fixture.title });
+    const practice = card.getByRole("link", { name: /^Luyện tập/ });
+    const mock = card.getByRole("link", { name: /^Thi thử/ });
+    await expect(card.getByRole("link")).toHaveCount(2);
+    const viewport = page.viewportSize()!;
+    for (const width of [1366, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      const practiceBox = (await practice.boundingBox())!;
+      const mockBox = (await mock.boundingBox())!;
+      expect(practiceBox.y).toBeCloseTo(mockBox.y, 0);
+      expect(practiceBox.width).toBeCloseTo(mockBox.width, 0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await page.setViewportSize(viewport);
+    await practice.click();
+    await expect(page.getByRole("heading", { name: "Luyện tập", exact: true })).toBeVisible();
+    await expect(page.getByRole("checkbox", { name: /^Part 7/ })).toBeChecked();
+
     const session = await start(request, [5, 6, 7], true);
-    await open(page, session);
+    await page.goto(catalogPath);
+    await expect(card.getByText("Đang làm", { exact: true })).toBeVisible();
+    await practice.click();
+    const resume = page.getByRole("link", { name: "Tiếp tục làm bài", exact: true });
+    await expect(resume).toHaveCount(0);
+    await page.goto(catalogPath);
+    await mock.click();
+    await expect(page.getByRole("heading", { name: "Thi thử", exact: true })).toBeVisible();
+    await expect(page.getByLabel("Bộ câu hỏi Mini Reading")).toBeVisible();
+    await expect(resume).toHaveAttribute("href", "/exam/" + session.id);
+    await resume.click();
+    await expect(question(page, 1).getByRole("radio").first()).toBeEnabled();
     await expect(page.getByLabel("Hiện đáp án ngay sau khi chọn")).toHaveCount(
       0,
     );
@@ -577,34 +631,25 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
       ),
     ).toHaveCount(0);
     await submit(page);
-    await expect(
-      page.locator('.result-metric[data-score="correct"] strong'),
-    ).toHaveText("1");
-    await expect(
-      page.locator('.result-metric[data-score="incorrect"] strong'),
-    ).toHaveText("2");
-    await expect(
-      page.locator('.result-metric[data-score="unanswered"] strong'),
-    ).toHaveText("9");
+    await expect(page.locator(".result-stats dd")).toHaveText(["1/12", "2", "9", "8,3%"]);
+    expect(await (await request.get("/api/v1/results/" + session.id)).json())
+      .toMatchObject({ counts: { correct: 1, incorrect: 2, unanswered: 9 } });
     await expect(
       page.getByRole("heading", { name: "Kết quả theo Part" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Làm lại đề", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Luyện lại câu sai", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByText("Bỏ trống", { exact: true }).first(),
+      page.getByRole("button", { name: "Làm lại", exact: true }),
     ).toBeVisible();
     await screenshot(page, "mock-result");
     const review = page
-      .getByRole("link", { name: /Chữa|Xem lời giải|Xem lại/ })
+      .getByRole("button", { name: "Xem lại bài thi" })
       .first();
     await expect(review).toBeVisible();
     await review.click();
     await expect(page).toHaveURL(/\/review/);
+    await expect(
+      page.getByRole("button", { name: "Luyện lại câu sai", exact: true }),
+    ).toBeVisible();
     await page.getByLabel("Part", { exact: true }).selectOption("6");
     await expect(page.locator(".group-question")).toHaveCount(4);
     expect(
@@ -627,7 +672,19 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
     await expect(page.locator(".group-question")).toContainText("Câu 112");
     await expect(page.locator(".reading-paper")).toHaveCount(3);
     await screenshot(page, "grouped-review");
-    await page.goto("/results/" + session.id);
+    const evidence = page.getByRole("img", { name: "Dẫn chứng câu 112" });
+    await expect(evidence).toHaveAttribute("data-evidence-color", "1");
+    await expect(page.getByRole("img", { name: "Dẫn chứng câu 111" })).toHaveCount(0);
+    await page.getByRole("button", { name: /^Dẫn chứng/ }).click();
+    const focusedMark = page.locator("mark[data-evidence]:focus");
+    await expect(focusedMark.getByRole("img", { name: "Dẫn chứng câu 112" })).toBeVisible();
+    const mark = page.locator("mark[data-evidence]").filter({ has: evidence });
+    const quote = (await mark.textContent())!;
+    const notes = page.locator(".study-notes");
+    await notes.locator("summary").click();
+    await selectText(mark, quote);
+    await notes.getByRole("button", { name: "Tô sáng", exact: true }).click();
+    await expect(notes.locator("li")).toContainText(quote.trim());
     await page
       .getByRole("button", { name: "Luyện lại câu sai", exact: true })
       .click();
@@ -640,12 +697,7 @@ test.describe("CR10 native PostgreSQL acceptance — isolated DEMO/mock", () => 
     expect(retry.mode).toBe("wrong_retry");
     expect(retry.versionId).toBe(session.versionId);
     expect(retry.manifest).toHaveLength(2);
-    await page.goto("/reading");
-    await page
-      .getByLabel("Trạng thái", { exact: true })
-      .selectOption("completed");
-    await page.getByRole("button", { name: "Áp dụng", exact: true }).click();
-    await expect(page).toHaveURL(/status=completed/);
+    await page.goto("/reading?status=completed");
     await screenshot(page, "catalog-completed");
     await expect(
       page.getByText(fixture.title, { exact: true }).first(),

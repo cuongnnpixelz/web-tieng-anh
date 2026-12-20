@@ -24,6 +24,13 @@ export type SubmissionStatus = {
 };
 
 export type ScoreState = "correct" | "incorrect" | "unanswered";
+export type BlockingMock = {
+  id: string;
+  title: string;
+  mode: "full_reading" | "mini_reading";
+  answered: number;
+  total: number;
+};
 export type Counts = Record<ScoreState, number> & {
   total: number;
   accuracyPct: number;
@@ -34,6 +41,10 @@ export type QuestionResult = ManifestEntry & {
   selectedOption: Option | null;
   flagged: boolean;
 };
+export type QuestionScore = Pick<
+  QuestionResult,
+  "position" | "ordinal" | "part" | "state"
+>;
 export type Result = {
   id: string;
   testId: string;

@@ -1658,6 +1658,7 @@ describe.skipIf(!connection)("Reading pipeline on native PostgreSQL", () => {
         [
           "node_modules/next/dist/bin/next",
           "start",
+          ...(process.env.CR10_BUILD_ROOT ? [process.env.CR10_BUILD_ROOT] : []),
           "--hostname",
           "127.0.0.1",
           "--port",

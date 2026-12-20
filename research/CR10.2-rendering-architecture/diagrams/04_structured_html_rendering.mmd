@@ -1,0 +1,36 @@
+flowchart TD
+    DB[("PostgreSQL reading.passages<br/>blocks JSONB + passage_translations")]
+    VAL["Server exam_blocks() + Contract<br/>(text, table, blank, image)"]
+    GRP["StructuredContent.tsx<br/>groupBlocks() ghep text + blank"]
+    SW{"Re nhanh theo block.kind"}
+    RT["text + spans[] + Evidence<br/>markedText() -> span / mark"]
+    TB["table + table-scroll<br/>th/td + data-dictionary-field"]
+    BL["blank (Part 6)<br/>button.blank-jump / filled span"]
+    CSS["CSS Typography + Reflow<br/>(font-size, pre-wrap, dark/light)"]
+    UI(["Native Selection, CSS.highlights,<br/>Evidence scrollIntoView"])
+    DB --> VAL
+    VAL --> GRP
+    GRP --> SW
+    SW -->|"kind=text"| RT
+    SW -->|"kind=table"| TB
+    SW -->|"kind=blank"| BL
+    RT --> CSS
+    TB --> CSS
+    BL --> CSS
+    CSS --> UI
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class DB slate;
+    class VAL info;
+    class GRP info;
+    class SW warn;
+    class RT primary;
+    class TB primary;
+    class BL purple;
+    class CSS info;
+    class UI primary;

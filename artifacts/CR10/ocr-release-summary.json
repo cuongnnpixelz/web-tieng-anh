@@ -1,108 +1,169 @@
 {
-  "status": "PUBLISHED_LOCAL_VERIFIED",
-  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+  "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+  "versions": 190,
+  "tests": 27,
   "totals": {
-    "distinctTests": 15,
-    "publishedVersions": 18,
-    "passages": 18,
-    "prompts": 3
+    "publishedWorkerSuccessors": 25,
+    "distinctWorkerTests": 18,
+    "originalDistinctCorrectionLocations": 21,
+    "additionalRound5Passages": 4
   },
   "releases": [
     {
       "round": "initial",
       "tests": 11,
-      "passages": 14,
-      "promptCorrections": 0,
       "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797129117853",
       "backupMediaFiles": 621,
-      "copyValidation": "artifacts/CR10/ocr-copy-validation.json",
-      "publication": "artifacts/CR10/ocr-publication.json"
+      "sourceCatalogFingerprint": "b5425540a645e64bc7fa634210ee23d78e2dabcb005a20cb8aa8ffc2783e4f23"
     },
     {
       "round": "round2",
       "tests": 7,
-      "passages": 4,
-      "promptCorrections": 3,
       "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797130458503",
       "backupMediaFiles": 621,
-      "copyValidation": "artifacts/CR10/ocr-round2-copy-validation.json",
-      "publication": "artifacts/CR10/ocr-round2-publication.json"
+      "sourceCatalogFingerprint": "fcb79fe96c9f5de249897eb2c82be67448299c794ea1bc154b5ce91c86818558"
+    },
+    {
+      "round": "round3",
+      "tests": 1,
+      "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797131934243",
+      "backupMediaFiles": 621,
+      "sourceCatalogFingerprint": "a311c03337cfef84d2640efdbfce9ede72cc370907b2593456933b1dfe7cab4c"
+    },
+    {
+      "round": "round4",
+      "tests": 2,
+      "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797149640364",
+      "backupMediaFiles": 621,
+      "sourceCatalogFingerprint": "38c468af41e9d4ca0c7c9ca23882c7db79d82bf200617889f805136e186347bc"
+    },
+    {
+      "round": "round5",
+      "tests": 4,
+      "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797150030930",
+      "backupMediaFiles": 621,
+      "sourceCatalogFingerprint": "256cfd510bd1f22f218c404abc7f484b1023a1d1d7af40e5a8b4acf7bcc86aa8"
     }
   ],
-  "latestVersions": [
+  "latestReceiptStates": [
     {
       "slug": "ets-2023-reading-test-02",
-      "versionId": "0d579319-773a-485d-b5dd-61578faa5ee1"
+      "receiptVersionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "currentVersionId": "a160392a-996c-48ff-91f3-89f4556a8b06",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-04",
-      "versionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425"
+      "receiptVersionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "currentVersionId": "8cb6eae8-81d4-4377-bf96-0e2a20809253",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-08",
-      "versionId": "a099c43c-084c-4244-a556-2d81583a146e"
+      "receiptVersionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "currentVersionId": "31e0f187-704d-4c0a-a686-36bde3d2a780",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-10",
-      "versionId": "7fa821fa-ae52-4046-bcbb-8924458f374d"
+      "receiptVersionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "currentVersionId": "a61a2e22-88be-4a86-95f0-d88bafa47322",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-02",
-      "versionId": "f5924227-06d5-4a30-8480-aaa8d252b107"
+      "receiptVersionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "currentVersionId": "4f9bab16-23f0-41b0-bfa7-7b0ace0a6b99",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-03",
-      "versionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5"
+      "receiptVersionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "currentVersionId": "26691c20-3f60-462a-9ed1-1124e291bda8",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-04",
-      "versionId": "901302af-d196-421b-bffc-3b2e0788c0a4"
+      "receiptVersionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "currentVersionId": "53d21c30-2280-47b1-a9d2-5254dd810f8c",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-05",
-      "versionId": "1160add1-d4b7-4603-af1f-c752f49a166d"
+      "receiptVersionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "currentVersionId": "3f42dc13-4f2d-4c37-b90e-1d279b17bffa",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-09",
-      "versionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2"
+      "receiptVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+      "currentVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+      "state": "CURRENT_PUBLISHED"
     },
     {
       "slug": "ets-2025-reading-test-01",
-      "versionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112"
+      "receiptVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "currentVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "state": "CURRENT_PUBLISHED"
     },
     {
       "slug": "ets-2025-reading-test-02",
-      "versionId": "dd4fd503-8782-4494-892c-ed68217fd13e"
+      "receiptVersionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "currentVersionId": "5a822f63-df33-4413-9168-7cc256f4fd7b",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-03",
-      "versionId": "679ad279-dfca-41d2-ab84-e4f042564a3a"
+      "receiptVersionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "currentVersionId": "04246b1a-56c2-4e57-a293-6d0f4c4bacc7",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-06",
-      "versionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f"
+      "receiptVersionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "currentVersionId": "cc61778a-8f06-4305-8093-211b09c32f8b",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2023-reading-test-09",
-      "versionId": "a23489a2-b481-404d-95c4-3c2d128161c6"
+      "receiptVersionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "currentVersionId": "00a30c6c-636b-46e1-9e5f-26d78975ac3c",
+      "state": "SUPERSEDED_BY_LATER_PUBLISHER"
     },
     {
       "slug": "ets-2024-reading-test-01",
-      "versionId": "3c826116-8e28-4d8d-be31-99dbc269fb47"
+      "receiptVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "currentVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "state": "CURRENT_PUBLISHED"
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "receiptVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+      "currentVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+      "state": "CURRENT_PUBLISHED"
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "receiptVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+      "currentVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+      "state": "CURRENT_PUBLISHED"
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "receiptVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
+      "currentVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
+      "state": "CURRENT_PUBLISHED"
     }
   ],
-  "historyUnchanged": true,
-  "sourceClassification": {
-    "baselineQueueClassified": 150,
-    "questionRisksClassified": 141,
-    "unclassified": 0
+  "historyComparedWith": "Immediate pre-round5 backup; identical to pre-round4 backup. The older 81-session checkpoint remains historical.",
+  "historyUnchangedSinceImmediateBackup": true,
+  "currentHistoryCounts": {
+    "sessions": 82,
+    "results": 45
   },
-  "limitation": "Completed source-risk classification and confirmed corrections; not a manual every-character proofreading certificate.",
-  "currentCatalogScope": {
-    "status": "CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE",
-    "evidence": "artifacts/CR10/ocr-current-state.json",
-    "scope": "Counts, publication receipts and source classifications in this artifact apply to its recorded catalogFingerprint. Later successors are not certified by this checkpoint.",
-    "currentCatalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
-    "confirmedRegressions": 2
-  }
+  "confirmedRegressions": 0,
+  "sourceRisksUnclassified": 0,
+  "sourceReconciliationEvidence": "artifacts/CR10/ocr-current-source-reconciliation.json",
+  "limitation": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
 }

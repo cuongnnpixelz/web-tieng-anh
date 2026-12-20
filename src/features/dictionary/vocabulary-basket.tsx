@@ -19,24 +19,13 @@ import { DictionaryPopup } from "./dictionary-popup";
 import type { TextSelection } from "./use-text-selection";
 
 const library: DictionaryScope = { scope: "library" };
-type SourceMetadata = {
-  year?: number;
-  examYear?: number;
-  testTitle?: string;
-  part?: number;
-};
-function metadata(item: VocabularyItem) {
-  return (item.source ?? {}) as SourceMetadata;
-}
-function yearOf(item: VocabularyItem) {
-  const source = metadata(item);
-  return String(source.examYear ?? source.year ?? "");
-}
-function testOf(item: VocabularyItem) {
-  return metadata(item).testTitle ?? item.source?.versionId ?? "";
-}
-
-export function VocabularyBasket() {
+export function VocabularyBasket({
+  initialTest = "",
+  initialPart = "",
+}: {
+  initialTest?: string;
+  initialPart?: string;
+}) {
   const [data, setData] = useState<VocabularyResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -47,9 +36,8 @@ export function VocabularyBasket() {
   const [query, setQuery] = useState("");
   const [collectionId, setCollectionId] = useState("");
   const [due, setDue] = useState(false);
-  const [year, setYear] = useState("");
-  const [test, setTest] = useState("");
-  const [part, setPart] = useState("");
+  const [test, setTest] = useState(initialTest);
+  const [part, setPart] = useState(initialPart);
   const [text, setText] = useState("");
   const [meaning, setMeaning] = useState("");
   const [collectionName, setCollectionName] = useState("");
@@ -79,9 +67,9 @@ export function VocabularyBasket() {
           q: query,
           collectionId,
           due: String(due),
-          year,
-          test,
-          part,
+          sourceGroups: "true",
+          sourceTest: test,
+          sourcePart: part,
           limit: "50",
           ...(cursor ? { cursor } : {}),
         };
@@ -115,7 +103,7 @@ export function VocabularyBasket() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, collectionId, due, revision, cursor, year, test, part]);
+  }, [query, collectionId, due, revision, cursor, test, part]);
 
   const mutate = useCallback(async (action: VocabularyAction) => {
     if (busyRef.current) return false;
@@ -147,10 +135,16 @@ export function VocabularyBasket() {
 
   const items = useMemo(() => data?.items ?? [], [data]);
   const card = items.find((item) => !reviewed.includes(item.id));
-  const years = [...new Set((data?.items ?? []).map(yearOf).filter(Boolean))]
-    .sort()
-    .reverse();
-  const tests = [...new Set((data?.items ?? []).map(testOf).filter(Boolean))];
+  const sourceGroups = data?.sourceGroups;
+  const currentTest = sourceGroups?.tests.find((group) => group.id === test);
+  const chooseSource = (nextTest: string, nextPart = "") => {
+    setLoading(true);
+    setTest(nextTest);
+    setPart(nextPart);
+    setCursor("");
+    setReviewed([]);
+    setFlipped(false);
+  };
 
   return (
     <section
@@ -343,6 +337,64 @@ export function VocabularyBasket() {
           ))}
         </div>
       )}
+      <nav
+        className="vocabulary-source"
+        aria-label="Điều hướng giỏ từ theo đề và Part"
+      >
+        <label className="field">
+          Đề nguồn
+          <select
+            aria-label="Đề nguồn"
+            value={test}
+            onChange={(event) => chooseSource(event.target.value)}
+          >
+            <option value="">Tất cả từ</option>
+            {test && test !== "unclassified" && !currentTest && (
+              <option value={test}>Đề từ liên kết</option>
+            )}
+            {sourceGroups?.tests.map((group) => (
+              <option key={group.id} value={group.id}>
+                {group.title} ({group.total})
+              </option>
+            ))}
+            {(sourceGroups || test === "unclassified") && (
+              <option value="unclassified">
+                Không rõ nguồn ({sourceGroups?.unclassified ?? 0})
+              </option>
+            )}
+          </select>
+        </label>
+        {currentTest && (
+          <div
+            className="dictionary-modes"
+            role="group"
+            aria-label="Part nguồn"
+          >
+            <button
+              type="button"
+              aria-pressed={!part}
+              onClick={() => {
+                if (part) chooseSource(test);
+              }}
+            >
+              Tất cả Part ({currentTest.total})
+            </button>
+            {currentTest.parts.map((group) => (
+              <button
+                key={group.part}
+                type="button"
+                aria-pressed={part === String(group.part)}
+                onClick={() => {
+                  const next = String(group.part);
+                  if (part !== next) chooseSource(test, next);
+                }}
+              >
+                Part {group.part} ({group.total})
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
       <div className="vocabulary-filters" aria-label="Lọc từ vựng">
         <label>
           Tìm từ
@@ -376,47 +428,6 @@ export function VocabularyBasket() {
             ))}
           </select>
         </label>
-        <label>
-          Năm nguồn
-          <select
-            aria-label="Năm nguồn"
-            value={year}
-            onChange={(event) => setYear(event.target.value)}
-          >
-            <option value="">Tất cả năm</option>
-            {years.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Đề nguồn
-          <select
-            aria-label="Đề nguồn"
-            value={test}
-            onChange={(event) => setTest(event.target.value)}
-          >
-            <option value="">Tất cả đề</option>
-            {tests.map((value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Part nguồn
-          <select
-            aria-label="Part nguồn"
-            value={part}
-            onChange={(event) => setPart(event.target.value)}
-          >
-            <option value="">Tất cả Part</option>
-            {[5, 6, 7].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
         <label className="check-row">
           <input
             type="checkbox"
@@ -446,7 +457,7 @@ export function VocabularyBasket() {
         </div>
       )}
       {notice && <p role="status">{notice}</p>}
-      {data && !error && (
+      {data && !error && !loading && (
         <>
           <p className="muted">
             {data.total} từ đã lưu · Hiển thị {items.length} từ

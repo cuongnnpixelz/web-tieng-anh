@@ -36,7 +36,22 @@ export default async function LearningSection({
       : section === "history"
         ? "Lịch sử làm bài"
         : notebookLabels[section as NotebookKind];
-  const filters = pageFilters(await searchParams);
+  const query = await searchParams;
+  const sourceTest =
+    typeof query.sourceTest === "string" &&
+    /^(unclassified|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$/i.test(
+      query.sourceTest,
+    )
+      ? query.sourceTest
+      : "";
+  const sourcePart =
+    sourceTest &&
+    sourceTest !== "unclassified" &&
+    typeof query.sourcePart === "string" &&
+    /^[1-7]$/.test(query.sourcePart)
+      ? query.sourcePart
+      : "";
+  const filters = pageFilters(query);
   const content =
     filters &&
     (await withLearning(async (query) => {
@@ -64,7 +79,13 @@ export default async function LearningSection({
     <div className="stack">
       <h1>{title}</h1>
       <LearningNav />
-      {section === "vocabulary" && <VocabularyBasket />}
+      {section === "vocabulary" && (
+        <VocabularyBasket
+          key={`${sourceTest}:${sourcePart}`}
+          initialTest={sourceTest}
+          initialPart={sourcePart}
+        />
+      )}
       {section === "saved-questions" && <StudyNotebook />}
       {content ?? (
         <StateCard title="Chưa tải được dữ liệu" error>

@@ -1,0 +1,32 @@
+flowchart TD
+    SRC(["AiSource: Passages<br/>(text, table, ocrSpans) + Question"])
+    GEN["AI Explanation Output<br/>(evidence: passageId, blockId, quote)"]
+    NORM["Chuan hoa NFC + Whitespace<br/>Quet text, table:* & ocrSpans"]
+    MATCH{"Khop duy nhat trong<br/>block / cell / ocrSpan?"}
+    FUZZ["Fallback: Fuzzy / Multi-line<br/>match + context window"]
+    MISS["Danh dau INVALID_EVIDENCE<br/>-> state = needs_review"]
+    OFF["Tinh Unicode code points<br/>[start, end] hoac bbox [x,y,w,h]"]
+    RND(["evidenceFor() + StructuredContent<br/>Render mark[data-evidence] / bbox<br/>+ jumpToEvidence() scroll"])
+    SRC --> GEN
+    GEN --> NORM
+    NORM --> MATCH
+    MATCH -->|"Duy nhat (==1)"| OFF
+    MATCH -->|"0 hoac >1"| FUZZ
+    FUZZ -->|"Tim thay"| OFF
+    FUZZ -->|"That bai"| MISS
+    OFF --> RND
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class SRC slate;
+    class GEN info;
+    class NORM info;
+    class MATCH warn;
+    class FUZZ purple;
+    class MISS danger;
+    class OFF primary;
+    class RND primary;

@@ -11,12 +11,64 @@ export type TextSelection = {
 };
 
 const ignored =
-  "input,textarea,select,button,a,[contenteditable='true'],[data-dictionary-ui]";
+  "input,textarea,select,button:not(.blank-marker),a,[contenteditable='true'],[data-dictionary-ui]";
 export const dictionaryText =
   "[data-dictionary-text],.structured-content,.question-prompt,.question-stem,.exam-option-content > span:first-child,.review-option-line > span[lang='en']";
 
+const blankPlaceholder = /(?:_{2,}\s*\[\d+\]|\[\d+\])/g;
+
+export function cleanSelectionText(raw: string) {
+  return raw
+    .normalize("NFC")
+    .replace(blankPlaceholder, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripBlankMarkersFromContainer(node: Node) {
+  if (!(node instanceof Element || node instanceof DocumentFragment)) return;
+  for (const blank of node.querySelectorAll(".blank-marker")) {
+    blank.replaceWith(" ");
+  }
+}
+
 function elementOf(node: Node | null) {
   return node instanceof Element ? node : node?.parentElement;
+}
+
+export function isDictionaryAnchorVisible(range: Range) {
+  const viewport = window.visualViewport;
+  const left = viewport?.offsetLeft ?? 0;
+  const top = viewport?.offsetTop ?? 0;
+  const visible = {
+    left,
+    top,
+    right: left + (viewport?.width ?? window.innerWidth),
+    bottom: top + (viewport?.height ?? window.innerHeight),
+  };
+  for (
+    let element = elementOf(range.commonAncestorContainer);
+    element;
+    element = element.parentElement
+  ) {
+    const style = getComputedStyle(element);
+    if (style.overflowX === "visible" && style.overflowY === "visible")
+      continue;
+    const rect = element.getBoundingClientRect();
+    if (style.overflowX !== "visible") {
+      visible.left = Math.max(visible.left, rect.left);
+      visible.right = Math.min(visible.right, rect.right);
+    }
+    if (style.overflowY !== "visible") {
+      visible.top = Math.max(visible.top, rect.top);
+      visible.bottom = Math.min(visible.bottom, rect.bottom);
+    }
+  }
+  return Array.from(range.getClientRects()).some(
+    (rect) =>
+      Math.min(rect.bottom, visible.bottom) > Math.max(rect.top, visible.top) &&
+      Math.min(rect.right, visible.right) > Math.max(rect.left, visible.left),
+  );
 }
 
 export function readTextSelection(root: HTMLElement): TextSelection | null {
@@ -28,15 +80,18 @@ export function readTextSelection(root: HTMLElement): TextSelection | null {
   if (!start || !end || !root.contains(start) || !root.contains(end))
     return null;
   if (start.closest(ignored) || end.closest(ignored)) return null;
+  if (start.closest(".blank-marker") && end.closest(".blank-marker"))
+    return null;
   if (!start.closest(dictionaryText) || !end.closest(dictionaryText))
     return null;
   // Reject selections traversing interactive controls, but allow evidence marks,
-  // adjacent text nodes, paragraph boundaries and table cells.
+  // Part 6 inline blank markers, adjacent text nodes, paragraph boundaries, and OCR spans.
   for (const control of root.querySelectorAll(ignored)) {
     if (range.intersectsNode(control)) return null;
   }
-  const term = selection
-    .toString()
+  const cloned = range.cloneContents();
+  stripBlankMarkersFromContainer(cloned);
+  const term = (cloned.textContent ?? "")
     .normalize("NFC")
     .replace(/\s+/g, " ")
     .trim();
@@ -47,9 +102,15 @@ export function readTextSelection(root: HTMLElement): TextSelection | null {
     start.closest(
       "p,h4,h5,td,th,[data-dictionary-block],[data-dictionary-text],.question-prompt,.question-stem",
     ) ?? start.closest(dictionaryText);
+  let rawContext = term;
+  if (contextRoot) {
+    const clonedContext = contextRoot.cloneNode(true);
+    stripBlankMarkersFromContainer(clonedContext);
+    rawContext = clonedContext.textContent ?? term;
+  }
   return {
     term,
-    context: (contextRoot?.textContent ?? term)
+    context: rawContext
       .normalize("NFC")
       .replace(/\s+/g, " ")
       .trim()
@@ -68,6 +129,8 @@ export function useTextSelection(
   root: RefObject<HTMLElement | null>,
   enabled: boolean,
   scopeKey: string,
+  automatic: boolean,
+  onDoubleClick: (value: TextSelection) => void,
 ) {
   const [selected, setSelected] = useState<{
     value: TextSelection;
@@ -76,12 +139,12 @@ export function useTextSelection(
   useEffect(() => {
     if (!enabled) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const surface = root.current;
     let dragging = false;
     const schedule = (event?: Event) => {
       clearTimeout(timer);
-      // Popup controls own their focus/selection. In particular, disabling a
-      // save button can move focus to body and collapse the browser range.
-      // Neither event dismisses the saved source snapshot.
+      // Dictionary controls own their focus. Activating the trigger uses the
+      // captured range even if the browser clears its live selection.
       if (
         (event?.target instanceof Element &&
           event.target.closest("[data-dictionary-ui]")) ||
@@ -95,40 +158,50 @@ export function useTextSelection(
       timer = setTimeout(() => {
         if (!root.current) return;
         const current = readTextSelection(root.current);
-        if (current) setSelected({ value: current, scopeKey });
-        // Keep an open popup until explicit close/outside click or a scope
-        // change, even when the live browser selection has been consumed.
-      }, 280);
+        setSelected(current ? { value: current, scopeKey } : null);
+      }, 100);
     };
-    const down = () => {
+    const down = (event: PointerEvent) => {
+      if (
+        elementOf(event.target as Node | null)?.closest("[data-dictionary-ui]")
+      )
+        return;
       dragging = true;
       clearTimeout(timer);
+      setSelected(null);
     };
     const up = () => {
       dragging = false;
       schedule();
     };
+    const doubleClick = () => {
+      if (!automatic || !surface) return;
+      const current = readTextSelection(surface);
+      if (!current || /\s/u.test(current.term)) return;
+      clearTimeout(timer);
+      setSelected(null);
+      onDoubleClick(current);
+    };
     document.addEventListener("selectionchange", schedule);
     document.addEventListener("pointerdown", down);
     document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
     document.addEventListener("keyup", schedule);
+    surface?.addEventListener("dblclick", doubleClick);
     return () => {
       clearTimeout(timer);
       document.removeEventListener("selectionchange", schedule);
       document.removeEventListener("pointerdown", down);
       document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
       document.removeEventListener("keyup", schedule);
+      surface?.removeEventListener("dblclick", doubleClick);
     };
-  }, [enabled, root, scopeKey]);
+  }, [enabled, root, scopeKey, automatic, onDoubleClick]);
   const clearSelection = useCallback(() => setSelected(null), []);
-  const setSelection = useCallback(
-    (value: TextSelection) => setSelected({ value, scopeKey }),
-    [scopeKey],
-  );
   return {
     selection:
       enabled && selected?.scopeKey === scopeKey ? selected.value : null,
     clearSelection,
-    setSelection,
   };
 }

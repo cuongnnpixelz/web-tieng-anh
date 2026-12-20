@@ -1,5 +1,6 @@
 import { validateImportShape } from "./validate-package";
 import type { Asset, Block, ContentPackage, Issue } from "./content-contract";
+import { resolveBlockFieldText } from "../reading/evidence";
 
 const editableLabels = new Set([
   "title",
@@ -13,6 +14,14 @@ const editableLabels = new Set([
 const unsafeText =
   /<\s*\/?\s*[a-z][^<>]*>|(?:javascript|vbscript)\s*:|\bon[a-z]+\s*=\s*["']|[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/iu;
 const bracketedEmail = /<([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})>/gi;
+const urlLike = /\b(?:https?:\/\/|www\.)\S+/gi;
+const corruptedQuestionMark =
+  /\uFFFD|[A-Za-zÀ-ỹ]\?[A-Za-zÀ-ỹ]|\?{2,}/u;
+export function hasCorruptedEncoding(value: string): boolean {
+  if (value.includes("\uFFFD")) return true;
+  const cleaned = value.replace(urlLike, " ");
+  return corruptedQuestionMark.test(cleaned);
+}
 const escapePointer = (key: string) =>
   key.replaceAll("~", "~0").replaceAll("/", "~1");
 
@@ -88,17 +97,22 @@ export function validateContent(
       );
       return;
     }
-    if (
-      typeof value === "string" &&
-      unsafeText.test(value.replace(bracketedEmail, "$1"))
-    )
-      report(
-        "UNSAFE_TEXT",
-        path,
-        "Nội dung chứa markup hoặc ký tự không an toàn.",
-        "Dùng văn bản thuần và structured block.",
-      );
-    else if (value && typeof value === "object")
+    if (typeof value === "string") {
+      if (unsafeText.test(value.replace(bracketedEmail, "$1")))
+        report(
+          "UNSAFE_TEXT",
+          path,
+          "Nội dung chứa markup hoặc ký tự không an toàn.",
+          "Dùng văn bản thuần và structured block.",
+        );
+      else if (hasCorruptedEncoding(value))
+        report(
+          "ENCODING_CORRUPTED_TEXT",
+          path,
+          "Nội dung có dấu hiệu hỏng mã hóa tiếng Việt (chứa '?' thay cho chữ có dấu hoặc ký tự thay thế Unicode).",
+          "Lưu và gửi dữ liệu theo chuẩn UTF-8 rồi kiểm tra lại các ký tự tiếng Việt có dấu.",
+        );
+    } else if (value && typeof value === "object")
       for (const [key, item] of Object.entries(value)) {
         inspect(item, path + "/" + escapePointer(key), depth + 1);
         if (visited > 150_000) break;
@@ -253,6 +267,25 @@ export function validateContent(
             "Khai báo ảnh với ID upload và SHA-256.",
             { groupRef: groupId },
           );
+        if (block.ocrOverlay) {
+          unique(
+            block.ocrOverlay.spans,
+            (span) => span.id,
+            prefix + "/ocrOverlay/spans",
+            "id",
+          );
+          block.ocrOverlay.spans.forEach((span, si) => {
+            const { x, y, w, h } = span.bboxPct;
+            if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100.01 || y + h > 100.01)
+              report(
+                "OCR_BBOX_RANGE",
+                prefix + "/ocrOverlay/spans/" + si + "/bboxPct",
+                "Tọa độ OCR vượt quá khung ảnh (0-100%).",
+                "Kiểm tra bboxPct sao cho x+w <= 100 và y+h <= 100.",
+                { groupRef: groupId },
+              );
+          });
+        }
       }
     });
   }
@@ -360,25 +393,32 @@ export function validateContent(
     unique(
       q.evidence ?? [],
       (item) =>
-        JSON.stringify([item.passageId, item.blockId, item.start, item.end]),
+        JSON.stringify([
+          item.passageId,
+          item.blockId,
+          item.field ?? null,
+          item.start,
+          item.end,
+        ]),
       path + "/evidence",
       "blockId",
     );
     q.evidence?.forEach((ref, j) => {
       const passage = passages.get(ref.passageId);
       const block = passage?.blocks.find((b) => b.id === ref.blockId);
+      const targetText = resolveBlockFieldText(block, ref.field);
       if (
         !passage ||
         passage.groupId !== q.groupId ||
-        block?.kind !== "text" ||
+        targetText === null ||
         ref.end <= ref.start ||
-        ref.end > [...block.text].length
+        ref.end > [...targetText.normalize("NFC")].length
       )
         report(
           "EVIDENCE_REFERENCE",
           path + "/evidence/" + j,
-          "Passage, block hoặc khoảng ký tự không hợp lệ.",
-          "Chọn text block cùng nhóm và khoảng code point sau NFC.",
+          "Passage, block, field hoặc khoảng ký tự không hợp lệ.",
+          "Chọn text/table/ocr field hợp lệ cùng nhóm và khoảng code point sau NFC.",
           refs,
         );
     });

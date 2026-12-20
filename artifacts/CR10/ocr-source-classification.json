@@ -9982,10 +9982,26 @@
   },
   "limitation": "All detected risk entries have source decisions. This is not a manual character-by-character certification of every question, option or passage.",
   "currentCatalogScope": {
-    "status": "CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE",
+    "status": "CURRENT_CATALOG_RECONCILED_DETECTED_RISKS",
     "evidence": "artifacts/CR10/ocr-current-state.json",
-    "scope": "Counts, publication receipts and source classifications in this artifact apply to its recorded catalogFingerprint. Later successors are not certified by this checkpoint.",
-    "currentCatalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
-    "confirmedRegressions": 2
+    "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass.",
+    "sourceReconciliation": {
+      "evidence": "artifacts/CR10/ocr-current-source-reconciliation.json",
+      "unclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "originalRisksRebound": 291
+    },
+    "currentCatalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+    "confirmedRegressions": 0
+  },
+  "currentReconciliation": {
+    "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+    "evidence": "artifacts/CR10/ocr-current-source-reconciliation.json",
+    "baselinePassageRisks": 150,
+    "baselineQuestionRisks": 141,
+    "currentRawWarnings": 166,
+    "unclassified": 0,
+    "confirmedDefectsRemaining": 0,
+    "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass."
   }
 }

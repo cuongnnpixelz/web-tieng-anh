@@ -236,14 +236,15 @@ export async function writeDraft(
             canonicalJson(newPassage!.blocks));
       await query(
         `INSERT INTO reading.evidence_refs
-        (version_id,question_id,group_id,passage_id,block_key,start_cp,end_cp,needs_review)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+        (version_id,question_id,group_id,passage_id,block_key,field,start_cp,end_cp,needs_review)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
         [
           version,
           questionId,
           groupId,
           id("passage", ref.passageId),
           ref.blockId,
+          ref.field ?? null,
           ref.start,
           ref.end,
           needsReview,

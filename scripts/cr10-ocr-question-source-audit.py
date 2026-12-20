@@ -10,7 +10,10 @@ import re
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-WORK = ROOT / '.local-run/cr10-ocr/round2'
+import sys
+CURRENT = '--current' in sys.argv
+WORK = ROOT / ('.local-run/cr10-ocr/current' if CURRENT else '.local-run/cr10-ocr/round2')
+WORK.mkdir(parents=True, exist_ok=True)
 
 
 def read(file):
@@ -22,7 +25,7 @@ def tokens(text):
 
 
 def main():
-    snapshot = read('.local-run/cr10-ocr/round2/baseline-snapshot.json')
+    snapshot = read('.local-run/cr10-ocr/snapshot.json' if CURRENT else '.local-run/cr10-ocr/round2/baseline-snapshot.json')
     cache, warnings, coverage = {}, [], []
     for row in (r for r in snapshot['versions'] if r['status'] == 'published'):
         slug, content = row['slug'], row['payload']
@@ -104,7 +107,8 @@ def main():
     result={'questionsAudited':sum(r['questions'] for r in coverage),'questionsMappedToLocalSource':sum(r.get('questionsSourceInspected',0) for r in coverage),
             'sourcePagesRead':len(cache),'riskWarnings':len(warnings),'coverage':coverage,'warnings':public,
             'scope':'Prompt and option structure/heuristics cover entire current catalog; source TSV risk scan covers every mapped ETS question. No source text is exported.'}
-    (ROOT/'artifacts/CR10/ocr-question-source-audit.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    artifact = 'ocr-current-question-source-audit.json' if CURRENT else 'ocr-question-source-audit.json'
+    (ROOT/'artifacts/CR10'/artifact).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:result[k] for k in ['questionsAudited','questionsMappedToLocalSource','sourcePagesRead','riskWarnings']},indent=2))
 
 

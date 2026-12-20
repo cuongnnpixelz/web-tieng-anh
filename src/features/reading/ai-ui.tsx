@@ -177,7 +177,7 @@ export function AiFeedback({
           !attempted &&
           ((autoGenerate && result.status === "missing") ||
             (requestSequence > 0 &&
-              ["missing", "failed"].includes(result.status)))
+              ["missing", "failed", "needs_review"].includes(result.status)))
         ) {
           attempted = true;
           setBusy(true);
@@ -186,7 +186,8 @@ export function AiFeedback({
             id,
             position,
             action: "generate",
-            retry: result.status === "failed",
+            retry:
+              result.status === "failed" || result.status === "needs_review",
           });
         }
         if (controller.signal.aborted) return;
@@ -225,30 +226,37 @@ export function AiFeedback({
 
   return (
     <div className="stack">
-      {busy || pending || value?.status === "needs_review" ? (
+      {busy || pending ? (
         <p role="status">
           {busy || value?.status === "running"
             ? "Đang tạo lời giải…"
-            : value?.status === "needs_review"
-              ? "Lời giải cần rà soát trong Studio."
-              : "Lời giải đang chờ duyệt trong Studio."}
+            : "Lời giải đang chờ duyệt trong Studio."}
         </p>
       ) : (
-        <div>
-          <Button
-            variant="outline"
-            disabled={busy}
-            onClick={() => {
-              setBusy(true);
-              setRequestSequence((sequence) => sequence + 1);
-            }}
-          >
-            {busy
-              ? "Đang tạo lời giải…"
-              : error || value?.status === "failed"
-                ? "Thử lại giải thích AI"
-                : "Giải thích bằng AI"}
-          </Button>
+        <div className="stack">
+          {value?.status === "needs_review" && (
+            <p role="status">
+              Lời giải cần rà soát trong Studio (thiếu hoặc lệch dẫn chứng).
+            </p>
+          )}
+          <div>
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() => {
+                setBusy(true);
+                setRequestSequence((sequence) => sequence + 1);
+              }}
+            >
+              {busy
+                ? "Đang tạo lời giải…"
+                : value?.status === "needs_review"
+                  ? "Tạo lại lời giải AI"
+                  : error || value?.status === "failed"
+                    ? "Thử lại giải thích AI"
+                    : "Giải thích bằng AI"}
+            </Button>
+          </div>
         </div>
       )}
       {error && <p role="alert">{error}</p>}

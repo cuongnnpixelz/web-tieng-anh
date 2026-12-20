@@ -1,0 +1,84 @@
+[
+  {
+    "round": 1,
+    "status": "passed",
+    "code": 0,
+    "durationMs": 171160,
+    "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+    "artifactSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+    "sourceSha256": "afe8f1af8955aac4cdbc74a4e6151f92df8f4744b178b70ba292c8d76dadddf4",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7fe3c0bbc2cdd11a0bd28e32c424ee71208c31235a483cecb8057cada5cb1a49",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 0,
+        "durationMs": 112767,
+        "log": "artifacts/CR10/browser/round-1-playwright.log"
+      },
+      {
+        "name": "vitest-native",
+        "code": 0,
+        "durationMs": 51863,
+        "log": "artifacts/CR10/browser/round-1-vitest-native.log"
+      },
+      {
+        "name": "typecheck",
+        "code": 0,
+        "durationMs": 2151,
+        "log": "artifacts/CR10/browser/round-1-typecheck.log"
+      },
+      {
+        "name": "lint",
+        "code": 0,
+        "durationMs": 2672,
+        "log": "artifacts/CR10/browser/round-1-lint.log"
+      },
+      {
+        "name": "ocr-audit",
+        "code": 0,
+        "durationMs": 134,
+        "log": "artifacts/CR10/browser/round-1-ocr-audit.log"
+      },
+      {
+        "name": "bundle-check",
+        "code": 0,
+        "durationMs": 80,
+        "log": "artifacts/CR10/browser/round-1-bundle-check.log"
+      }
+    ],
+    "vitest": {
+      "passed": 260,
+      "failed": 0,
+      "skipped": 0
+    },
+    "teardown": {
+      "code": 0,
+      "durationMs": 4
+    }
+  },
+  {
+    "round": 2,
+    "status": "failed",
+    "code": 1,
+    "durationMs": 94626,
+    "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+    "artifactSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+    "sourceSha256": "afe8f1af8955aac4cdbc74a4e6151f92df8f4744b178b70ba292c8d76dadddf4",
+    "visualMode": "compare-no-update",
+    "baselineManifestSha256": "7fe3c0bbc2cdd11a0bd28e32c424ee71208c31235a483cecb8057cada5cb1a49",
+    "steps": [
+      {
+        "name": "playwright",
+        "code": 1,
+        "durationMs": 93508,
+        "log": "artifacts/CR10/browser/round-2-playwright.log"
+      }
+    ],
+    "error": "CR10 playwright failed with exit 1",
+    "teardown": {
+      "code": 0,
+      "durationMs": 6
+    }
+  }
+]

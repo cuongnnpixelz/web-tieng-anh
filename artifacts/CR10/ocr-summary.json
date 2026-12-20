@@ -1,16 +1,16 @@
 {
   "format": "cr10-ocr-audit-v1",
-  "snapshotCapturedAt": "2026-12-13T02:59:27.246Z",
-  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "snapshotCapturedAt": "2026-12-13T08:22:33.227Z",
+  "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
   "scope": "Every currently published catalog package; archived versions retained only for provenance. No runtime writes or provider calls.",
   "transaction": {
     "read_only": "on",
     "isolation": "repeatable read"
   },
   "tests": 27,
-  "versionsAvailable": 124,
+  "versionsAvailable": 190,
   "versionStatuses": {
-    "archived": 97,
+    "archived": 163,
     "published": 27
   },
   "totals": {
@@ -21,19 +21,19 @@
     "part5": 754,
     "part6": 408,
     "part7": 1356,
-    "textBlocks": 1869,
-    "tableBlocks": 72,
+    "textBlocks": 1931,
+    "tableBlocks": 73,
     "imageBlocks": 3,
     "blankBlocks": 408,
-    "richTextBlocks": 1800,
-    "spans": 934,
+    "richTextBlocks": 1862,
+    "spans": 1076,
     "evidence": 10,
     "confirmedEvidence": 7,
     "questionsWithEvidence": 6,
     "translatedPassages": 3,
     "questionsWithExplanation": 12,
     "questionsWithTranslation": 4,
-    "characters": 907757,
+    "characters": 906642,
     "singleGroups": 252,
     "doubleGroups": 52,
     "tripleGroups": 77,
@@ -50,19 +50,19 @@
       "part5": 690,
       "part6": 368,
       "part7": 1242,
-      "textBlocks": 1707,
-      "tableBlocks": 67,
+      "textBlocks": 1762,
+      "tableBlocks": 68,
       "imageBlocks": 3,
       "blankBlocks": 368,
-      "richTextBlocks": 1697,
-      "spans": 907,
+      "richTextBlocks": 1752,
+      "spans": 1041,
       "evidence": 7,
       "confirmedEvidence": 7,
       "questionsWithEvidence": 4,
       "translatedPassages": 0,
       "questionsWithExplanation": 8,
       "questionsWithTranslation": 0,
-      "characters": 858915,
+      "characters": 857807,
       "singleGroups": 230,
       "doubleGroups": 46,
       "tripleGroups": 69,
@@ -80,19 +80,19 @@
       "part5": 64,
       "part6": 40,
       "part7": 114,
-      "textBlocks": 162,
+      "textBlocks": 169,
       "tableBlocks": 5,
       "imageBlocks": 0,
       "blankBlocks": 40,
-      "richTextBlocks": 103,
-      "spans": 27,
+      "richTextBlocks": 110,
+      "spans": 35,
       "evidence": 3,
       "confirmedEvidence": 0,
       "questionsWithEvidence": 2,
       "translatedPassages": 3,
       "questionsWithExplanation": 4,
       "questionsWithTranslation": 4,
-      "characters": 48842,
+      "characters": 48835,
       "singleGroups": 22,
       "doubleGroups": 6,
       "tripleGroups": 8,
@@ -101,10 +101,10 @@
     }
   },
   "findingSeverities": {
-    "candidate": 12
+    "candidate": 68
   },
   "findingCodes": {
-    "OCR_ISOLATED_BAR": 10,
+    "OCR_ISOLATED_BAR": 66,
     "OCR_LETTER_DIGIT_MIX": 2
   },
   "sources": {
@@ -120,7 +120,7 @@
   },
   "newerThanConversionManifest": 23,
   "originalQuestionsCompared": 2518,
-  "originalQuestionChanges": 256,
+  "originalQuestionChanges": 280,
   "limits": [
     "Automated structure/range checks do not certify semantic evidence relevance or every OCR character.",
     "OCR heuristics generate review candidates, not confirmed defects.",
@@ -128,10 +128,16 @@
     "This audit command only reads its local read-only snapshot; separate CR10 release commands performed the authorized local publications and rollback scoring documented in ocr-publication*.json / ocr-round*-publication.json. Browser E2E is reported separately; no AI/provider calls are made by these OCR tools."
   ],
   "currentCatalogScope": {
-    "status": "CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE",
+    "status": "CURRENT_CATALOG_RECONCILED_DETECTED_RISKS",
     "evidence": "artifacts/CR10/ocr-current-state.json",
-    "scope": "Counts, publication receipts and source classifications in this artifact apply to its recorded catalogFingerprint. Later successors are not certified by this checkpoint.",
-    "currentCatalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
-    "confirmedRegressions": 2
+    "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass.",
+    "sourceReconciliation": {
+      "evidence": "artifacts/CR10/ocr-current-source-reconciliation.json",
+      "unclassified": 0,
+      "confirmedDefectsRemaining": 0,
+      "originalRisksRebound": 291
+    },
+    "currentCatalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+    "confirmedRegressions": 0
   }
 }

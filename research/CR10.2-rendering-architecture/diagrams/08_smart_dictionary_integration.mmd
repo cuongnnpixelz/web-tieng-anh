@@ -1,0 +1,35 @@
+flowchart TD
+    SEL(["Chon tu / cum / cau<br/>(HTML text node hoac OCR span %)"])
+    GUARD{"Kiem tra Mode Guard<br/>(Mock active -> chan 403)"}
+    BLK(["Khoa popup & API<br/>(DICTIONARY_BLOCKED_DURING_MOCK)"])
+    POST["POST /api/v1/dictionary/lookup<br/>(term, context, scope)"]
+    RES["resolveDictionarySource()<br/>Khop text / table / ocrSpans<br/>-> Unicode CP + Fingerprint"]
+    CACHE{"Tra Local Vocab -> PG Cache<br/>(dict_lexical / context / translation)"}
+    HIT["Tra ket qua Cache ngay<br/>(~20ms)"]
+    LLM["Goi AI Provider (Groq/Gemini)<br/>+ Luu Cache v2"]
+    POP(["DictionaryPopup<br/>Nghia, Cum tu, Luu so, CSS.highlights"])
+    SEL --> GUARD
+    GUARD -->|"Mock Full/Mini"| BLK
+    GUARD -->|"Practice / Review / Vocab"| POST
+    POST --> RES
+    RES --> CACHE
+    CACHE -->|"Hit"| HIT
+    CACHE -->|"Miss"| LLM
+    HIT --> POP
+    LLM --> POP
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class SEL slate;
+    class GUARD danger;
+    class BLK danger;
+    class POST info;
+    class RES info;
+    class CACHE warn;
+    class HIT primary;
+    class LLM purple;
+    class POP primary;

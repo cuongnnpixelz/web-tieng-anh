@@ -106,10 +106,11 @@ describe("CR09 dictionary SQL security on isolated PGlite", () => {
         "SELECT relname,relrowsecurity FROM pg_class WHERE relnamespace='reading'::regnamespace AND relkind='r' AND (relname LIKE 'dictionary_%' OR relname LIKE 'dict_%_cache')",
       )
     ).rows;
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(10);
     expect(rows.every((row) => row.relrowsecurity)).toBe(true);
     await asRole("reading_app");
     await deny("SELECT * FROM reading.dictionary_words", [], "42501");
+    await deny("SELECT * FROM reading.dictionary_word_sources", [], "42501");
     await deny("SELECT * FROM reading.dict_context_cache", [], "42501");
     await deny("SELECT * FROM reading.answer_keys", [], "42501");
     await deny(

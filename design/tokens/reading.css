@@ -29,8 +29,8 @@
   --unanswered: #4d6177;
   --flagged: #814907;
   --focus: #236acc;
-  --font-ui: "Segoe UI", system-ui, sans-serif;
-  --font-reading: Georgia, "Times New Roman", serif;
+  --font-ui: var(--font-be-vietnam-pro), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-reading: var(--font-be-vietnam-pro), "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
   --on-primary: #fff;
   --space-1: .25rem;

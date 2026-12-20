@@ -1,0 +1,105 @@
+{
+  "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+  "checks": [
+    {
+      "route": "/reading",
+      "width": 1440,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/saved-questions",
+      "width": 1440,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/history",
+      "width": 1440,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/reading",
+      "width": 768,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/saved-questions",
+      "width": 768,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/history",
+      "width": 768,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/reading",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/saved-questions",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/history",
+      "width": 390,
+      "colorScheme": "light",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/reading",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/saved-questions",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    },
+    {
+      "route": "/dashboard/history",
+      "width": 390,
+      "colorScheme": "dark",
+      "status": 200,
+      "overflow": false,
+      "headings": 1
+    }
+  ],
+  "pageErrors": [],
+  "providerRequests": [],
+  "status": "PASS_READ_ONLY",
+  "evidenceDirectory": "artifacts/CR10/production/post-ocr-1797150183435"
+}

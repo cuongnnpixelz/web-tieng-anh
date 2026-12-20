@@ -6,7 +6,7 @@ import type {
   Writer,
   WriterAction,
 } from "./sync-contract";
-import type { ReviewWindow, SubmissionStatus } from "./result-contract";
+import type { BlockingMock, ReviewWindow, SubmissionStatus } from "./result-contract";
 
 const endpoint = "/api/v1/exam-sessions";
 let csrf: Promise<string> | undefined;
@@ -119,6 +119,12 @@ export function repeatExam(id: string, wrongOnly: boolean, key: string) {
     true,
     "/api/v1/results",
   );
+}
+export function loadResultBlockingMocks(id: string) {
+  return fetch("/api/v1/results/" + id + "/blocking-mocks", {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  }).then(response<{ items: BlockingMock[] }>);
 }
 export function loadReview(id: string, position: number) {
   return fetch("/api/v1/results/" + id + "/review?position=" + position, {

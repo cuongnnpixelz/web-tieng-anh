@@ -1,5 +1,5 @@
 {
-  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
   "changes": [
     {
       "slug": "demo-07r-workshop",
@@ -30,7 +30,7 @@
     },
     {
       "slug": "ets-2023-reading-test-01",
-      "publishedVersionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
+      "publishedVersionId": "a51b29a6-6ae1-42de-ae6c-ddc6103190a2",
       "conversionManifestVersionId": "635de738-d856-49ac-9a3b-becf3086fa12",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-01.source.json",
@@ -126,6 +126,12 @@
           ]
         },
         {
+          "questionId": "q-173",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
           "questionId": "q-175",
           "changedFields": [
             "options"
@@ -145,6 +151,12 @@
         },
         {
           "questionId": "q-189",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-196",
           "changedFields": [
             "options"
           ]
@@ -178,7 +190,7 @@
     },
     {
       "slug": "ets-2023-reading-test-02",
-      "publishedVersionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
+      "publishedVersionId": "a160392a-996c-48ff-91f3-89f4556a8b06",
       "conversionManifestVersionId": "d313817a-ecc3-4c4f-8ca2-92b67dbf3165",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-02.source.json",
@@ -210,6 +222,18 @@
         },
         {
           "questionId": "q-148",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-159",
           "changedFields": [
             "options"
           ]
@@ -251,6 +275,12 @@
           ]
         },
         {
+          "questionId": "q-192",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
           "questionId": "q-196",
           "changedFields": [
             "prompt",
@@ -268,12 +298,18 @@
           "changedFields": [
             "prompt"
           ]
+        },
+        {
+          "questionId": "q-200",
+          "changedFields": [
+            "options"
+          ]
         }
       ]
     },
     {
       "slug": "ets-2023-reading-test-03",
-      "publishedVersionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
+      "publishedVersionId": "04246b1a-56c2-4e57-a293-6d0f4c4bacc7",
       "conversionManifestVersionId": "cb23d7a4-47a6-473e-ad19-5bb5de15f26b",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-03.source.json",
@@ -367,7 +403,7 @@
     },
     {
       "slug": "ets-2023-reading-test-04",
-      "publishedVersionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
+      "publishedVersionId": "8cb6eae8-81d4-4377-bf96-0e2a20809253",
       "conversionManifestVersionId": "29f887e5-8c61-44a0-b03c-83ffb980c266",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-04.source.json",
@@ -375,6 +411,13 @@
       "changedQuestions": [
         {
           "questionId": "q-119",
+          "changedFields": [
+            "prompt",
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-126",
           "changedFields": [
             "prompt"
           ]
@@ -424,6 +467,12 @@
           ]
         },
         {
+          "questionId": "q-176",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
           "questionId": "q-178",
           "changedFields": [
             "prompt"
@@ -446,7 +495,7 @@
     },
     {
       "slug": "ets-2023-reading-test-05",
-      "publishedVersionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
+      "publishedVersionId": "9cbbda5c-f1c6-4507-9cd7-52f6d94de6f3",
       "conversionManifestVersionId": "ba1b3868-dfe6-4efc-b196-67b5ed81fe58",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-05.source.json",
@@ -456,6 +505,12 @@
           "questionId": "q-120",
           "changedFields": [
             "options"
+          ]
+        },
+        {
+          "questionId": "q-123",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -529,7 +584,7 @@
     },
     {
       "slug": "ets-2023-reading-test-06",
-      "publishedVersionId": "b9c7c849-9f2e-4979-bf91-b224fa98d61f",
+      "publishedVersionId": "cc61778a-8f06-4305-8093-211b09c32f8b",
       "conversionManifestVersionId": "bc0abafa-2361-4dca-90c0-5ec2d97a312b",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-06.source.json",
@@ -600,7 +655,7 @@
     },
     {
       "slug": "ets-2023-reading-test-07",
-      "publishedVersionId": "01cbb6e1-808f-40bb-bea9-c6dd74ead8c8",
+      "publishedVersionId": "81c94303-c0b6-4804-a550-6fbd98821d54",
       "conversionManifestVersionId": "e35e41f3-a0ff-4dc1-859c-7073ff52c564",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-07.source.json",
@@ -706,7 +761,7 @@
     },
     {
       "slug": "ets-2023-reading-test-08",
-      "publishedVersionId": "a099c43c-084c-4244-a556-2d81583a146e",
+      "publishedVersionId": "31e0f187-704d-4c0a-a686-36bde3d2a780",
       "conversionManifestVersionId": "17b0e259-8c9e-42cc-a508-585968f8d83c",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-08.source.json",
@@ -714,6 +769,12 @@
       "changedQuestions": [
         {
           "questionId": "q-102",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-104",
           "changedFields": [
             "prompt"
           ]
@@ -764,7 +825,7 @@
     },
     {
       "slug": "ets-2023-reading-test-09",
-      "publishedVersionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
+      "publishedVersionId": "00a30c6c-636b-46e1-9e5f-26d78975ac3c",
       "conversionManifestVersionId": "7c422339-3913-4bde-a775-91c8f3ff2508",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-09.source.json",
@@ -867,6 +928,12 @@
           ]
         },
         {
+          "questionId": "q-198",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
           "questionId": "q-199",
           "changedFields": [
             "prompt",
@@ -883,7 +950,7 @@
     },
     {
       "slug": "ets-2023-reading-test-10",
-      "publishedVersionId": "7fa821fa-ae52-4046-bcbb-8924458f374d",
+      "publishedVersionId": "a61a2e22-88be-4a86-95f0-d88bafa47322",
       "conversionManifestVersionId": "7c2da85b-0a97-4917-9e4e-f96bff3df955",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2023-reading-test-10.source.json",
@@ -891,6 +958,12 @@
       "changedQuestions": [
         {
           "questionId": "q-119",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-122",
           "changedFields": [
             "prompt"
           ]
@@ -947,7 +1020,7 @@
     },
     {
       "slug": "ets-2024-reading-test-01",
-      "publishedVersionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
+      "publishedVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
       "conversionManifestVersionId": "00a5f4f3-2939-4c74-920a-5cb4fdeaf7c4",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-01.source.json",
@@ -990,6 +1063,12 @@
           ]
         },
         {
+          "questionId": "q-153",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
           "questionId": "q-164",
           "changedFields": [
             "options"
@@ -997,6 +1076,12 @@
         },
         {
           "questionId": "q-167",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-173",
           "changedFields": [
             "prompt"
           ]
@@ -1041,7 +1126,7 @@
     },
     {
       "slug": "ets-2024-reading-test-02",
-      "publishedVersionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
+      "publishedVersionId": "4f9bab16-23f0-41b0-bfa7-7b0ace0a6b99",
       "conversionManifestVersionId": "9ea2ba84-1ee5-4e67-9749-4629c88bd0b1",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-02.source.json",
@@ -1057,6 +1142,12 @@
           "questionId": "q-150",
           "changedFields": [
             "options"
+          ]
+        },
+        {
+          "questionId": "q-154",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1090,8 +1181,15 @@
           ]
         },
         {
+          "questionId": "q-188",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
           "questionId": "q-190",
           "changedFields": [
+            "prompt",
             "options"
           ]
         },
@@ -1105,7 +1203,7 @@
     },
     {
       "slug": "ets-2024-reading-test-03",
-      "publishedVersionId": "edfc8f50-2b2a-4454-95e7-abd7bd5782b5",
+      "publishedVersionId": "26691c20-3f60-462a-9ed1-1124e291bda8",
       "conversionManifestVersionId": "6f01426b-9ae3-48ff-a79c-4e3d3f2ef1f3",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-03.source.json",
@@ -1128,6 +1226,12 @@
           "changedFields": [
             "prompt",
             "options"
+          ]
+        },
+        {
+          "questionId": "q-173",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1170,7 +1274,7 @@
     },
     {
       "slug": "ets-2024-reading-test-04",
-      "publishedVersionId": "901302af-d196-421b-bffc-3b2e0788c0a4",
+      "publishedVersionId": "53d21c30-2280-47b1-a9d2-5254dd810f8c",
       "conversionManifestVersionId": "1d1538d2-333c-49d5-ac85-115fbc567b1d",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-04.source.json",
@@ -1228,7 +1332,7 @@
     },
     {
       "slug": "ets-2024-reading-test-05",
-      "publishedVersionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
+      "publishedVersionId": "3f42dc13-4f2d-4c37-b90e-1d279b17bffa",
       "conversionManifestVersionId": "1fa1093c-8e7f-4cbc-8448-39660d0137c1",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-05.source.json",
@@ -1322,7 +1426,7 @@
     },
     {
       "slug": "ets-2024-reading-test-06",
-      "publishedVersionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
+      "publishedVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
       "conversionManifestVersionId": "2474a5d8-0005-4e7a-bb98-226c9f74e7d5",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-06.source.json",
@@ -1344,6 +1448,12 @@
           "questionId": "q-137",
           "changedFields": [
             "options"
+          ]
+        },
+        {
+          "questionId": "q-151",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1393,7 +1503,7 @@
     },
     {
       "slug": "ets-2024-reading-test-07",
-      "publishedVersionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
+      "publishedVersionId": "06aee073-dd2b-4183-a055-876c544519f8",
       "conversionManifestVersionId": "a459840a-407d-444a-91aa-d5eaa3c510e2",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-07.source.json",
@@ -1416,6 +1526,12 @@
           "changedFields": [
             "prompt",
             "options"
+          ]
+        },
+        {
+          "questionId": "q-175",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1458,7 +1574,7 @@
     },
     {
       "slug": "ets-2024-reading-test-08",
-      "publishedVersionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
+      "publishedVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
       "conversionManifestVersionId": "ce485a36-f30e-4a15-a2d2-15256f1a3927",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-08.source.json",
@@ -1474,6 +1590,12 @@
           "questionId": "q-155",
           "changedFields": [
             "options"
+          ]
+        },
+        {
+          "questionId": "q-165",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1510,7 +1632,7 @@
     },
     {
       "slug": "ets-2024-reading-test-09",
-      "publishedVersionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
+      "publishedVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
       "conversionManifestVersionId": "91bbf5ad-3ff1-47eb-9a3e-a76a3b1f221d",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-09.source.json",
@@ -1538,6 +1660,12 @@
           "questionId": "q-160",
           "changedFields": [
             "options"
+          ]
+        },
+        {
+          "questionId": "q-166",
+          "changedFields": [
+            "prompt"
           ]
         },
         {
@@ -1580,7 +1708,7 @@
     },
     {
       "slug": "ets-2024-reading-test-10",
-      "publishedVersionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
+      "publishedVersionId": "73e7dbd2-c7a4-4e1b-96e5-517f878d90af",
       "conversionManifestVersionId": "b7a6c35b-c76a-4fc2-9e3b-75b69fe67052",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2024-reading-test-10.source.json",
@@ -1670,7 +1798,7 @@
     },
     {
       "slug": "ets-2025-reading-test-01",
-      "publishedVersionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
+      "publishedVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
       "conversionManifestVersionId": "47511073-28c0-4066-bdb7-e94344bcccdb",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-01.source.json",
@@ -1746,12 +1874,18 @@
     },
     {
       "slug": "ets-2025-reading-test-02",
-      "publishedVersionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
+      "publishedVersionId": "5a822f63-df33-4413-9168-7cc256f4fd7b",
       "conversionManifestVersionId": "0b7655ca-a0d0-4d6b-be61-9bf444aec003",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-02.source.json",
       "comparedQuestions": 100,
       "changedQuestions": [
+        {
+          "questionId": "q-111",
+          "changedFields": [
+            "prompt"
+          ]
+        },
         {
           "questionId": "q-165",
           "changedFields": [
@@ -1774,7 +1908,7 @@
     },
     {
       "slug": "ets-2025-reading-test-03",
-      "publishedVersionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
+      "publishedVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
       "conversionManifestVersionId": "6b26e8b3-2746-49c6-838e-584ef5d19166",
       "newerThanConversionManifest": true,
       "originalQuestionSource": ".local-run/text-all/ets-2025-reading-test-03.source.json",
@@ -1782,6 +1916,18 @@
       "changedQuestions": [
         {
           "questionId": "q-145",
+          "changedFields": [
+            "options"
+          ]
+        },
+        {
+          "questionId": "q-152",
+          "changedFields": [
+            "prompt"
+          ]
+        },
+        {
+          "questionId": "q-179",
           "changedFields": [
             "options"
           ]
@@ -1802,7 +1948,7 @@
     },
     {
       "slug": "test-1-rc",
-      "publishedVersionId": "2be263eb-b0ea-4773-89f9-c678421dcb5e",
+      "publishedVersionId": "2f728b6f-dff3-4ca6-9240-da56c738d8bf",
       "conversionManifestVersionId": null,
       "newerThanConversionManifest": false,
       "originalQuestionSource": ".local-run/text-all/test-1-rc.source.json",

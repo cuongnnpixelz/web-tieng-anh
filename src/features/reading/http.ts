@@ -6,7 +6,7 @@ import { issueCsrfToken, validCsrf } from "@/features/identity/server/csrf";
 import { ContentError } from "@/features/imports/content-service";
 import { withLearning } from "@/features/learning/server";
 import { isOption, isPosition, isUuid, parseStart } from "./contract";
-import { resultData, scorePending } from "./result-server";
+import { resultBlockingMocks, resultData, scorePending } from "./result-server";
 import {
   parseSync,
   type Ack,
@@ -99,6 +99,10 @@ const errors: Record<string, { status: number; message: string }> = {
   RATE_LIMITED: {
     status: 429,
     message: "Đã mở nhiều lượt làm trong thời gian ngắn. Hãy thử lại sau.",
+  },
+  REPEAT_BLOCKED_DURING_MOCK: {
+    status: 403,
+    message: "Hãy nộp các lượt thi thử đang mở trước khi làm lại.",
   },
 };
 export function handle(error: unknown) {
@@ -528,6 +532,10 @@ export async function resultRoute(request: Request, segments: string[]) {
       return row.id ? output({ id: row.id }, 201) : notFound();
     }
     if (request.method !== "GET") return notFound();
+    if (action === "blocking-mocks" && !questionId) {
+      const mocks = await withExam((query) => resultBlockingMocks(query, id));
+      return mocks ? output({ items: mocks }) : notFound();
+    }
     if (
       !questionId &&
       (!action || action === "parts" || action === "questions")

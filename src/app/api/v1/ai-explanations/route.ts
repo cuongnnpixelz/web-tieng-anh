@@ -9,6 +9,7 @@ import {
   checkProvider,
   isProvider,
   providerConfig,
+  ProviderError,
 } from "@/features/reading/ai-providers";
 import {
   aiDb,
@@ -55,19 +56,40 @@ const errors: Record<string, string> = {
 };
 function onError(error: unknown) {
   const raw =
-    (error as { code?: string } | null)?.code ??
-    (error instanceof Error ? error.message : "");
+    error instanceof ProviderError
+      ? error.code
+      : ((error as { code?: string } | null)?.code ??
+        (error instanceof Error ? error.message : ""));
   const code = Object.hasOwn(errors, raw) ? raw : "PROVIDER_ERROR";
-  return send(
-    { code, message: errors[code] },
-    code === "AI_BLOCKED_DURING_MOCK" ||
-      code === "ASSISTANCE_BLOCKED_DURING_MOCK"
-      ? 403
-      : code === "NOT_FOUND"
-        ? 404
-        : code === "QUOTA" || code === "RATE_LIMIT"
-          ? 429
-          : 400,
+  const retryAfterSeconds =
+    error instanceof ProviderError ? error.retryAfterSeconds : undefined;
+  const message =
+    code === "QUOTA" && retryAfterSeconds
+      ? `Provider tạm hết hạn mức phút. Vui lòng thử lại sau ${retryAfterSeconds} giây.`
+      : errors[code];
+  return Response.json(
+    {
+      code,
+      message,
+      ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
+    },
+    {
+      status:
+        code === "AI_BLOCKED_DURING_MOCK" ||
+        code === "ASSISTANCE_BLOCKED_DURING_MOCK"
+          ? 403
+          : code === "NOT_FOUND"
+            ? 404
+            : code === "QUOTA" || code === "RATE_LIMIT"
+              ? 429
+              : 400,
+      headers: {
+        "Cache-Control": "private, no-store",
+        ...(retryAfterSeconds !== undefined
+          ? { "Retry-After": String(retryAfterSeconds) }
+          : {}),
+      },
+    },
   );
 }
 
@@ -270,7 +292,11 @@ async function processBatch(id: string) {
       claim.model ?? undefined,
       true,
     );
-    if (outcome.status === "failed") throw new Error(outcome.code);
+    if (outcome.status === "failed")
+      throw new ProviderError(
+        outcome.code ?? "PROVIDER_ERROR",
+        "retryAfterSeconds" in outcome ? outcome.retryAfterSeconds : undefined,
+      );
     advance = outcome.status !== "running";
     status =
       advance && claim.cursor + 1 >= claim.targets.length
@@ -361,7 +387,11 @@ export async function POST(request: Request) {
         model,
         input.retry === true,
       );
-      if (outcome.status === "failed") throw new Error(outcome.code);
+      if (outcome.status === "failed")
+      throw new ProviderError(
+        outcome.code ?? "PROVIDER_ERROR",
+        "retryAfterSeconds" in outcome ? outcome.retryAfterSeconds : undefined,
+      );
       return send(outcome);
     }
     const chosen = isProvider(process.env.AI_DEFAULT_PROVIDER)
@@ -401,7 +431,11 @@ export async function POST(request: Request) {
       undefined,
       input.retry === true,
     );
-    if (outcome.status === "failed") throw new Error(outcome.code);
+    if (outcome.status === "failed")
+      throw new ProviderError(
+        outcome.code ?? "PROVIDER_ERROR",
+        "retryAfterSeconds" in outcome ? outcome.retryAfterSeconds : undefined,
+      );
     return send(outcome);
   } catch (error) {
     return onError(error);

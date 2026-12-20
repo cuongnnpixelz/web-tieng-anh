@@ -1,18 +1,20 @@
 "use client";
 import { AiFeedback, ResultAiBatch } from "./ai-ui";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, ButtonLink, ReadingSkeleton } from "@/components/reading-ui";
 import { loadReview } from "./client";
-import { modeLabels, type ExamQuestion, type Option } from "./contract";
-import { aiEvidence, aiEvidenceId, evidenceFor } from "./evidence";
+import { modeLabels, type ExamQuestion } from "./contract";
+import {
+  aiEvidence,
+  aiEvidenceId,
+  evidenceFor,
+  questionEvidence,
+} from "./evidence";
+import {
+  ReadingFontControl,
+  type ReadingFontSize,
+} from "./reading-font-control";
 import type { VerifiedExplanation } from "./ai-content";
 import type { Evidence } from "./result-contract";
 import { windowKey } from "./exam-state";
@@ -20,7 +22,6 @@ import {
   accepts,
   reviewFilters,
   scoreLabels,
-  type Explanation,
   type QuestionResult,
   type Result,
   type ReviewFilter,
@@ -31,14 +32,13 @@ import {
   SelectQuestion,
   StructuredContent,
 } from "./structured-content";
-import { Bookmark } from "@/features/learning/actions";
+import { QuestionReview } from "./question-review";
 import { identityMutation } from "@/features/identity/ui/mutation";
 import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 import { StudyNotes } from "./study-notes";
 import { readingNumber } from "./question-number";
+import { RepeatActions } from "./result-actions";
 import "./practice-tools.css";
-
-const letter = (option: Option) => "ABCD"[option - 1];
 
 function PersonalCorrection({
   result,
@@ -92,159 +92,6 @@ function PersonalCorrection({
   );
 }
 
-function QuestionReview({
-  question,
-  info,
-  translated,
-  bookmark,
-  evidence,
-}: {
-  question: ExamQuestion;
-  info: Explanation;
-  translated: boolean;
-  evidence?: ReactNode;
-  bookmark?: { id: string; questions: string[]; vocabulary: string[] };
-}) {
-  return (
-    <div className="stack" data-review-question={question.position}>
-      <p className="eyebrow">Part {question.part}</p>
-      <div className="section-title">
-        <h2 tabIndex={-1} id={"review-question-heading-" + question.position}>
-          Câu {readingNumber(question.ordinal)}
-        </h2>
-        <div className="actions">
-          <span className="result-tag" data-score={info.state}>
-            {scoreLabels[info.state]}
-          </span>
-          {bookmark && (
-            <Bookmark
-              key={question.id}
-              resultId={bookmark.id}
-              id={question.id}
-              initialSaved={bookmark.questions.includes(question.id)}
-            />
-          )}
-        </div>
-      </div>
-      <p
-        className="question-stem"
-        lang="en"
-        data-dictionary-field="prompt"
-        data-question-id={question.id}
-      >
-        {question.prompt}
-      </p>
-      <p className="review-answer-summary">
-        Bạn chọn{" "}
-        <strong>
-          {info.selectedOption === null
-            ? "Bỏ trống"
-            : letter(info.selectedOption)}
-        </strong>
-        {" · "}Đáp án đúng <strong>{letter(info.correctOption)}</strong>
-      </p>
-      <ol className="review-options">
-        {question.options.map((option) => {
-          const extra = info.optionExplanations.find(
-            (item) => item.ordinal === option.ordinal,
-          );
-          const correct = option.ordinal === info.correctOption;
-          const selected = option.ordinal === info.selectedOption;
-          return (
-            <li
-              key={option.ordinal}
-              className="review-option"
-              data-score={
-                correct ? "correct" : selected ? "incorrect" : undefined
-              }
-            >
-              <div className="review-option-line">
-                <strong>{letter(option.ordinal)}</strong>
-                <span
-                  lang="en"
-                  data-dictionary-field={`option:${option.ordinal}`}
-                  data-question-id={question.id}
-                >
-                  {option.body}
-                </span>
-                <div className="actions">
-                  {correct && <small>Đáp án đúng</small>}
-                  {selected && <small>Bạn chọn</small>}
-                </div>
-              </div>
-              {translated && extra?.translationVi && (
-                <p>{extra.translationVi}</p>
-              )}
-              {extra?.text && <p>{extra.text}</p>}
-            </li>
-          );
-        })}
-      </ol>
-      <details className="review-enrichment" key={question.id} open>
-        <summary>Giải thích</summary>
-        <div className="stack review-explanation-content">
-          {evidence}
-          <p>{info.explanation || "Chưa có lời giải biên soạn cho câu này."}</p>
-          {info.grammar && (
-            <>
-              <h3>Ngữ pháp và cấu trúc</h3>
-              <p>{info.grammar}</p>
-            </>
-          )}
-          {info.vocabulary.length > 0 && (
-            <details className="review-supplement">
-              <summary>Từ vựng</summary>
-              <dl className="review-vocabulary">
-                {info.vocabulary.map((item) => (
-                  <div key={item.id}>
-                    <dt>
-                      <strong lang="en">{item.term}</strong>
-                      {item.partOfSpeech && <i> · {item.partOfSpeech}</i>}
-                    </dt>
-                    <dd>{item.meaningVi || "Chưa có nghĩa tiếng Việt."}</dd>
-                    {item.example && <dd lang="en">{item.example}</dd>}
-                    {item.context && <dd>{item.context}</dd>}
-                    {bookmark && (
-                      <dd>
-                        <Bookmark
-                          resultId={bookmark.id}
-                          id={item.id}
-                          vocabulary
-                          initialSaved={bookmark.vocabulary.includes(item.id)}
-                        />
-                      </dd>
-                    )}
-                  </div>
-                ))}
-              </dl>
-            </details>
-          )}
-          {translated &&
-            (info.translationVi || info.explanationTranslationVi) && (
-              <section
-                id="review-question-translation"
-                className="review-translation stack"
-              >
-                {info.translationVi && (
-                  <>
-                    <h3>Dịch câu hỏi</h3>
-                    <p>{info.translationVi}</p>
-                  </>
-                )}
-                {info.explanationTranslationVi && (
-                  <>
-                    <h3>Dịch lời giải</h3>
-                    <p>{info.explanationTranslationVi}</p>
-                  </>
-                )}
-              </section>
-            )}
-        </div>
-      </details>
-    </div>
-  );
-}
-
 export function ReviewController({
   result,
   questions,
@@ -264,7 +111,7 @@ export function ReviewController({
   const [part, setPart] = useState(0);
   const [position, setPosition] = useState(initialPosition);
   const [translated, setTranslated] = useState(false);
-  const [readingSize, setReadingSize] = useState("standard");
+  const [readingSize, setReadingSize] = useState<ReadingFontSize>("standard");
   const [showGroup, setShowGroup] = useState(true);
   const [widePassage, setWidePassage] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -315,40 +162,24 @@ export function ReviewController({
   );
   const passageEvidence = useMemo(
     () =>
-      data && showGroup
+      data
         ? evidenceFor(
             data.content.passages,
-            data.items
-              .filter((item) =>
-                filtered.some((entry) => entry.questionId === item.questionId),
-              )
-              .flatMap((item) => [
-                ...item.evidence,
-                ...(aiRefs[
-                  questions.find(
-                    (entry) => entry.questionId === item.questionId,
-                  )?.position ?? -1
-                ] ?? []),
-              ]),
+            questionEvidence(data.content.questions, (item) => {
+              const visible = showGroup
+                ? filtered.some((entry) => entry.questionId === item.id)
+                : item.position === active?.position;
+              if (!visible) return [];
+              return [
+                ...(data.items.find((entry) => entry.questionId === item.id)
+                  ?.evidence ?? []),
+                ...(aiRefs[item.position] ?? []),
+              ];
+            }),
             result.versionId,
           ).valid
-        : data
-          ? evidenceFor(
-              data.content.passages,
-              [...evidence.valid, ...(aiRefs[active?.position ?? -1] ?? [])],
-              result.versionId,
-            ).valid
-          : evidence.valid,
-    [
-      data,
-      showGroup,
-      filtered,
-      result.versionId,
-      evidence.valid,
-      aiRefs,
-      questions,
-      active?.position,
-    ],
+        : [],
+    [data, showGroup, filtered, result.versionId, aiRefs, active?.position],
   );
   const completions = useMemo(() => {
     if (!filled || !data) return undefined;
@@ -408,6 +239,7 @@ export function ReviewController({
     const url = new URL(window.location.href);
     url.searchParams.set("position", String(target.position));
     url.searchParams.delete("question");
+    if (url.hash.startsWith("#review-question-heading-")) url.hash = "";
     window.history.replaceState(null, "", url);
   }
 
@@ -475,9 +307,14 @@ export function ReviewController({
               {result.testTitle} · {modeLabels[result.mode]}
             </p>
           </div>
-          <ButtonLink variant="outline" href={"/results/" + result.id}>
-            Về kết quả
-          </ButtonLink>
+          <div className="actions">
+            {result.canRetryWrong && (
+              <RepeatActions id={result.id} canRetryWrong canRepeat={false} />
+            )}
+            <ButtonLink variant="outline" href={"/results/" + result.id}>
+              Về kết quả
+            </ButtonLink>
+          </div>
         </header>
         <section
           className="card review-toolbar"
@@ -539,17 +376,11 @@ export function ReviewController({
             >
               {translated ? "Ẩn bản dịch" : "Hiện bản dịch"}
             </Button>
-            <label>
-              Cỡ chữ
-              <select
-                aria-label="Cỡ chữ khi chữa đề"
-                value={readingSize}
-                onChange={(event) => setReadingSize(event.target.value)}
-              >
-                <option value="standard">Chuẩn</option>
-                <option value="large">Lớn</option>
-              </select>
-            </label>
+            <ReadingFontControl
+              value={readingSize}
+              onChange={setReadingSize}
+              selectLabel="Cỡ chữ khi chữa đề"
+            />
             {active && (
               <p aria-live="polite">
                 Câu {readingNumber(active.ordinal)} · {activeIndex + 1}/
@@ -557,7 +388,7 @@ export function ReviewController({
               </p>
             )}
           </div>
-          <details className="review-navigator">
+          <details className="review-navigator" open={initialFilter !== "all"}>
             <summary>Danh sách câu ({filtered.length})</summary>
             <nav className="result-questions" aria-label="Đi đến câu">
               {filtered.map((item) => (
@@ -666,10 +497,21 @@ export function ReviewController({
                       <article
                         className="reading-paper stack"
                         data-passage-id={passage.id}
+                        data-passage-kind={passage.kind}
+                        data-multi-passage={
+                          data.content.passages.length > 1 ? "true" : undefined
+                        }
                         key={passage.id}
                         id={"review-passage-" + passage.id}
                       >
-                        <h3>{passage.title}</h3>
+                        <header className="reading-paper-head">
+                          {data.content.passages.length > 1 && (
+                            <p className="eyebrow passage-kind-badge">
+                              Văn bản {passage.order}
+                            </p>
+                          )}
+                          <h3>{passage.title}</h3>
+                        </header>
                         <div lang="en">
                           <StructuredContent
                             blocks={passage.blocks}

@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadCr10Config, repoRoot } from "./cr10-test-config.mjs";
+import { frozenBuildRoot } from "./cr10-frozen-build.mjs";
 const { cfg } = await loadCr10Config();
 const env = {
   ...process.env,
@@ -37,6 +38,7 @@ const child = spawn(
   [
     join(repoRoot, "node_modules/next/dist/bin/next"),
     process.argv.includes("--production") ? "start" : "dev",
+    ...(process.argv.includes("--production") ? [frozenBuildRoot()] : []),
     "--hostname",
     "127.0.0.1",
     "--port",

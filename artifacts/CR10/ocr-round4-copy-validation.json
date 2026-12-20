@@ -1,0 +1,24 @@
+{
+  "database": "reading_cr10_ocr_1797149640364",
+  "tests": 2,
+  "scores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "07f12535-e8fd-4744-bf2c-da6f57d79810",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "00d20da8-68d8-4699-b50d-720fbfd01225",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "historyUnchanged": true,
+  "pinnedSourcePackagesUnchanged": true,
+  "unmodifiedCatalogTestsUnchanged": true,
+  "rollbackScoring": true,
+  "sentinelSessionsPinned": 2,
+  "passed": true
+}

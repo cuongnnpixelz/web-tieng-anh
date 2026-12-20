@@ -7,7 +7,10 @@ import {
 } from "../../src/features/reading/ai-policy";
 import {
   generateExplanation,
+  groqReasoningParams,
+  parseDurationSeconds,
   providerConfig,
+  ProviderError,
 } from "../../src/features/reading/ai-providers";
 
 vi.mock("server-only", () => ({}));
@@ -136,5 +139,147 @@ describe("AI explanation verification", () => {
     expect(resolveExplanationState(["ANSWER_MISMATCH"], true)).toBe(
       "needs_review",
     );
+  });
+
+  it("parses retry-after durations and applies Groq reasoning_effort params", () => {
+    expect(parseDurationSeconds("14")).toBe(14);
+    expect(parseDurationSeconds("14.2s")).toBe(15);
+    expect(parseDurationSeconds("1m5s")).toBe(65);
+    expect(parseDurationSeconds("500ms")).toBe(1);
+    expect(groqReasoningParams("qwen/qwen3.8-27b")).toEqual({
+      reasoning_effort: "none",
+    });
+    expect(groqReasoningParams("openai/gpt-oss-120b")).toEqual({
+      reasoning_effort: "low",
+    });
+    expect(groqReasoningParams("llama-3.3-70b-versatile")).toEqual({});
+  });
+
+  it("falls back to secondary Groq models on 429/400 and preserves retryAfterSeconds", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response("", { status: 429, headers: { "retry-after": "18" } }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: JSON.stringify(example) } }],
+            usage: { prompt_tokens: 100, completion_tokens: 80 },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+    try {
+      const result = await generateExplanation(
+        {
+          ...providerConfig("groq"),
+          key: "test-key",
+          model: "qwen/qwen3.8-27b",
+          models: ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"],
+        },
+        source,
+        "{}",
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(result.model).toBe("openai/gpt-oss-120b");
+    } finally {
+      fetchMock.mockRestore();
+    }
+
+    const quotaMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response("", { status: 429, headers: { "retry-after": "22" } }),
+      )
+      .mockResolvedValueOnce(
+        new Response("", {
+          status: 429,
+          headers: { "x-ratelimit-reset-tokens": "9.4s" },
+        }),
+      );
+    try {
+      let caught: unknown;
+      try {
+        await generateExplanation(
+          {
+            ...providerConfig("groq"),
+            key: "test-key",
+            model: "qwen/qwen3.8-27b",
+            models: ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"],
+          },
+          source,
+          "{}",
+        );
+      } catch (err) {
+        caught = err;
+      }
+      expect(caught).toBeInstanceOf(ProviderError);
+      expect((caught as ProviderError).code).toBe("QUOTA");
+      expect((caught as ProviderError).retryAfterSeconds).toBe(10);
+    } finally {
+      quotaMock.mockRestore();
+    }
+  });
+
+  it("matches evidence across curly quotes and typographic dashes", () => {
+    const curlySource: AiSource = {
+      ...source,
+      passages: [
+        {
+          id: "p1",
+          blocks: [
+            {
+              id: "block",
+              kind: "text",
+              text: "We’ll launch “Project Alpha” — starting Friday.",
+            },
+          ],
+        },
+      ],
+    };
+    const verified = verifyExplanation(curlySource, {
+      ...example,
+      evidence: [
+        {
+          passageId: "p1",
+          blockId: "block",
+          quote: `We'll launch "Project Alpha" - starting Friday.`,
+        },
+      ],
+    });
+    expect(verified.issues).toEqual([]);
+    expect(verified.evidenceOffsets).toHaveLength(1);
+  });
+
+  it("matches ordered verbatim fragments when an AI quote joins sentences with ellipsis", () => {
+    const longSource: AiSource = {
+      ...source,
+      passages: [
+        {
+          id: "p1",
+          blocks: [
+            {
+              id: "block",
+              kind: "text",
+              text: "Tillford Press announced the launch of its new imprint. It plans to expand quickly and will also publish calendars and greeting cards.",
+            },
+          ],
+        },
+      ],
+    };
+    const verified = verifyExplanation(longSource, {
+      ...example,
+      evidence: [
+        {
+          passageId: "p1",
+          blockId: "block",
+          quote:
+            "Tillford Press announced the launch ... will also publish calendars and greeting cards.",
+        },
+      ],
+    });
+    expect(verified.issues).toEqual([]);
+    expect(verified.evidenceOffsets).toHaveLength(2);
   });
 });

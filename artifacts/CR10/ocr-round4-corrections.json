@@ -1,12 +1,12 @@
 {
   "format": "cr10-content-correction-plan-v1",
-  "catalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
-  "status": "PREPARED_OFFLINE_NOT_IMPORTED_NOT_PUBLISHED",
-  "reviewedSpecificationSha256": "ff7c49e981ebf48407b991ffcec7b544c6f8803c07953e67258771fe897ceaae",
+  "catalogFingerprint": "38c468af41e9d4ca0c7c9ca23882c7db79d82bf200617889f805136e186347bc",
+  "status": "PUBLISHED_LOCAL_VERIFIED",
+  "reviewedSpecificationSha256": "682543591ff1f7bccf779882c62fae525069608c8b3920026f8f9a174db56de6",
   "tests": 2,
   "passages": 1,
   "questionTextCorrections": 1,
-  "verification": "Import JSON Schema and offline structure checks passed. Admin/API validation and publication have not run.",
+  "verification": "Existing Admin import/validate/publish completed on an isolated restored copy and the local personal DB. Successor content, unchanged options/keys, rollback scoring and pinned historical packages passed; see copyValidationEvidence and publicationEvidence. This does not certify manual proofreading of every character.",
   "preconditions": [
     "Re-export the current catalog read-only and match sourceVersionId, revision and sourcePayloadSha256 before importing.",
     "Review the private packages beside the identified source crops/PDFs.",
@@ -45,7 +45,10 @@
           "sourcePdf": ".local-run/import-2024/test-1.pdf",
           "sourcePdfSha256": "70cbd8e099d8539e05c92b6ebc3732c7228a717d972b7e24507b071a39956020"
         }
-      ]
+      ],
+      "publishedVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "currentVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "receiptVersionState": "CURRENT_PUBLISHED"
     },
     {
       "slug": "ets-2025-reading-test-01",
@@ -80,7 +83,15 @@
           "beforeBlockCount": 2,
           "afterBlockCount": 2
         }
-      ]
+      ],
+      "publishedVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "currentVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "receiptVersionState": "CURRENT_PUBLISHED"
     }
-  ]
+  ],
+  "publicationEvidence": "artifacts/CR10/ocr-round4-publication.json",
+  "copyValidationEvidence": "artifacts/CR10/ocr-round4-copy-validation.json",
+  "localReceiptScope": "All prepared packages in this correction round; source fingerprints and backup matched before publication.",
+  "currentCatalogEvidence": "Latest ignored local read-only snapshot; sanitized comparison in artifacts/CR10/ocr-current-state.json when different from the audit checkpoint.",
+  "receiptVersionNote": "Receipt versions document this completed release. A receipt version may now be superseded by a later OCR round; currentVersionId identifies the latest catalog version."
 }

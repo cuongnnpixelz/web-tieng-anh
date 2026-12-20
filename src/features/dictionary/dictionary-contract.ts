@@ -16,6 +16,7 @@ export type DictionarySource = {
   quote: string;
   fingerprint: string;
   testTitle?: string;
+  testId?: string;
   examYear?: number | null;
   part?: number | null;
 };
@@ -90,6 +91,15 @@ export type VocabularyResponse = {
   highlights: DictionaryHighlight[];
   nextCursor: string | null;
   total: number;
+  sourceGroups?: {
+    tests: {
+      id: string;
+      title: string;
+      total: number;
+      parts: { part: number; total: number }[];
+    }[];
+    unclassified: number;
+  };
 };
 export type VocabularyAction =
   | {

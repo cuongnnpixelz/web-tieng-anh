@@ -1,0 +1,15 @@
+✔ NFC code point spans and evidence accept an astral character and reject UTF-16 overrun (6.936ms)
+✔ Part 6 audit rejects missing, duplicate and cross-group markers (2.7515ms)
+✔ choice, table, group and ordinal defects remain independently visible (1.0716ms)
+✔ literal HTML rule keeps bracketed email and catches actual formatting markup (0.6436ms)
+✔ runtime projection audit catches missing rows and text/key divergence (3.5361ms)
+✔ byte hashes use the original bytes, not object serialization (0.3898ms)
+✔ timestamp suffix risk detects OCR letters while preserving normal time and email syntax (0.3628ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.7854

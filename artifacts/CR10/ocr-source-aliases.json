@@ -803,16 +803,16 @@
   "currentCandidateComparisons": [
     {
       "slug": "ets-2024-reading-test-01",
-      "versionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
-      "matchingNonPart6Prompts": 83,
+      "versionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "matchingNonPart6Prompts": 84,
       "matchingOptions": 400,
       "matchingKeys": 100,
-      "normalizedQuestionOptionKeyFingerprint": "c65754f73ce5ed59b2a8f45d894ad44612363924bbcbc93a0fd8d234744a54e5",
-      "exactNormalizedIdentity": false
+      "normalizedQuestionOptionKeyFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
+      "exactNormalizedIdentity": true
     },
     {
       "slug": "ets-2024-reading-test-05",
-      "versionId": "33fbb027-c573-4f3c-92bf-0f7b19dc8007",
+      "versionId": "3f42dc13-4f2d-4c37-b90e-1d279b17bffa",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 9,
       "matchingKeys": 24,
@@ -821,7 +821,7 @@
     },
     {
       "slug": "ets-2024-reading-test-10",
-      "versionId": "a586b46d-40d2-477f-891f-455476630af8",
+      "versionId": "73e7dbd2-c7a4-4e1b-96e5-517f878d90af",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 8,
       "matchingKeys": 28,
@@ -830,7 +830,7 @@
     },
     {
       "slug": "ets-2025-reading-test-02",
-      "versionId": "9c642ee1-d4b9-4d1d-982b-359df1c6ab72",
+      "versionId": "5a822f63-df33-4413-9168-7cc256f4fd7b",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 8,
       "matchingKeys": 26,
@@ -839,7 +839,7 @@
     },
     {
       "slug": "ets-2025-reading-test-03",
-      "versionId": "f9df9de6-d6ae-4be8-97a2-9c71a649b798",
+      "versionId": "c212a4f2-0710-4236-8672-851f087c9857",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 8,
       "matchingKeys": 19,
@@ -848,7 +848,7 @@
     },
     {
       "slug": "ets-2023-reading-test-01",
-      "versionId": "3b531dd8-dd25-4c40-b451-5b37fa9e3266",
+      "versionId": "a51b29a6-6ae1-42de-ae6c-ddc6103190a2",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 4,
       "matchingKeys": 20,
@@ -857,7 +857,7 @@
     },
     {
       "slug": "ets-2023-reading-test-02",
-      "versionId": "ac0052d3-d179-4142-8b57-a4425f47f80a",
+      "versionId": "a160392a-996c-48ff-91f3-89f4556a8b06",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 4,
       "matchingKeys": 22,
@@ -884,7 +884,7 @@
     },
     {
       "slug": "ets-2024-reading-test-02",
-      "versionId": "8dc0cc06-8d93-40da-a6dd-0d7697faa27a",
+      "versionId": "4f9bab16-23f0-41b0-bfa7-7b0ace0a6b99",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 4,
       "matchingKeys": 26,
@@ -902,7 +902,7 @@
     },
     {
       "slug": "ets-2025-reading-test-01",
-      "versionId": "104c9a8e-2afc-4114-a625-06ed900d99dc",
+      "versionId": "d57e265c-d03c-4d09-876d-a79b38928120",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 4,
       "matchingKeys": 25,
@@ -920,7 +920,7 @@
     },
     {
       "slug": "ets-2024-reading-test-07",
-      "versionId": "638753fa-bb50-4e24-9d42-09a9db333ed4",
+      "versionId": "06aee073-dd2b-4183-a055-876c544519f8",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 1,
       "matchingKeys": 23,
@@ -929,7 +929,7 @@
     },
     {
       "slug": "ets-2023-reading-test-03",
-      "versionId": "1cd5fed6-94b2-4d72-be6b-75c0571c1ed4",
+      "versionId": "04246b1a-56c2-4e57-a293-6d0f4c4bacc7",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 23,
@@ -938,7 +938,7 @@
     },
     {
       "slug": "ets-2023-reading-test-04",
-      "versionId": "a6f434db-4878-45b8-b3cc-eb98b7496508",
+      "versionId": "8cb6eae8-81d4-4377-bf96-0e2a20809253",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 18,
@@ -947,7 +947,7 @@
     },
     {
       "slug": "ets-2023-reading-test-05",
-      "versionId": "9451d9ea-a38d-4046-a8ce-10deb8134203",
+      "versionId": "9cbbda5c-f1c6-4507-9cd7-52f6d94de6f3",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 17,
@@ -956,7 +956,7 @@
     },
     {
       "slug": "ets-2023-reading-test-08",
-      "versionId": "3a98dc2a-2a1e-4bfd-9aef-ccff48da1f60",
+      "versionId": "31e0f187-704d-4c0a-a686-36bde3d2a780",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 27,
@@ -965,7 +965,7 @@
     },
     {
       "slug": "ets-2023-reading-test-09",
-      "versionId": "36a5accc-04dc-41f7-9443-861c31c65705",
+      "versionId": "00a30c6c-636b-46e1-9e5f-26d78975ac3c",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 31,
@@ -983,7 +983,7 @@
     },
     {
       "slug": "ets-2024-reading-test-06",
-      "versionId": "182d71ee-d40c-4fc8-b6bf-bf3b4146b856",
+      "versionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 32,
@@ -992,7 +992,7 @@
     },
     {
       "slug": "ets-2024-reading-test-08",
-      "versionId": "b41231f4-1258-4001-a937-f24005b7285f",
+      "versionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 27,
@@ -1001,7 +1001,7 @@
     },
     {
       "slug": "ets-2024-reading-test-09",
-      "versionId": "61ba2fd2-9a06-4fb2-a721-96eff11c6bc7",
+      "versionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
       "matchingNonPart6Prompts": 0,
       "matchingOptions": 0,
       "matchingKeys": 30,
@@ -1012,12 +1012,12 @@
   "currentLegacyNormalizedFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
   "currentContentIdentity": {
     "slug": "ets-2024-reading-test-01",
-    "versionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
-    "matchingNonPart6Prompts": 83,
+    "versionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+    "matchingNonPart6Prompts": 84,
     "matchingOptions": 400,
     "matchingKeys": 100,
-    "normalizedQuestionOptionKeyFingerprint": "c65754f73ce5ed59b2a8f45d894ad44612363924bbcbc93a0fd8d234744a54e5",
-    "exactNormalizedIdentity": false,
+    "normalizedQuestionOptionKeyFingerprint": "dc8b1d292e97682f64cd0458a96c3a5f1d8fee07cd27644e78be8fc3b58234af",
+    "exactNormalizedIdentity": true,
     "normalization": "Question order/Part, all 400 option bodies and all 100 answer ordinals; case/punctuation ignored, Part 6 generated prompt wording excluded. All 23 ETS candidate fingerprints compared.",
     "scope": "Verified release checkpoint establishes exact normalized identity. Current catalog may contain later successor prompt corrections; current comparison records any differences without changing legacy metadata or keys."
   },

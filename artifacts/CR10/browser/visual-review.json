@@ -1,14 +1,15 @@
 {
   "date": "2026-12-13",
   "timezone": "Asia/Saigon",
-  "buildId": "_5LTrX2-4hbEUHZlwuyVz",
+  "buildId": "piwj66xcQKi-fQ1rXpZIJ",
   "baselineManifest": "artifacts/CR10/browser/visual-baseline-manifest.json",
   "reviewedSnapshotCount": 16,
   "viewports": [1440, 768, 390],
   "colorSchemes": ["light", "dark"],
   "parts": [6, 7],
   "includesMobileQuestionViews": true,
-  "method": "Parent re-inspected all 16 baseline images after the final display-numbering build, including desktop/tablet/mobile, both themes and four mobile question views. Visible question/blank labels use 101–200 without layout regression.",
+  "method": "Parent inspected all 16 numbered baseline images. Frozen build piwj66xcQKi-fQ1rXpZIJ revalidated every existing snapshot with updateSnapshots=none: 28 browser cases passed and all image hashes remained unchanged. No new visual baseline was accepted silently.",
+  "frozenArtifactEvidence": "artifacts/CR10/browser/frozen-build.json",
   "result": "PASS_WITHIN_REVIEWED_VIEWS",
   "confirmedFixes": ["Paragraph boundaries and spacing around inline blanks", "Tablet title full-width header row", "Dark blank marker background", "Visible grouped question and option controls"],
   "limits": ["Self-authored DEMO fixtures", "Random test title, clock and synchronization status are masked for stable comparison", "Viewport emulation does not certify every physical mobile device or every imported passage"]

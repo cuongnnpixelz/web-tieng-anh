@@ -1,0 +1,33 @@
+flowchart TD
+    SRC(["Asset Anh / Scan PNG/WebP<br/>+ OCR JSON (norm x,y,w,h %)"])
+    WRAP["div.ocr-stage<br/>(position: relative; aspect-ratio)"]
+    L1["Layer 1: img / canvas<br/>(width: 100%; height: auto)"]
+    L2["Layer 2: div.ocr-text-layer<br/>(position: absolute; inset: 0)"]
+    SPN["Moi tu/dong = span<br/>left/top/width/height % + scaleX<br/>color: transparent; user-select: text"]
+    L3["Layer 3: div.overlay-layer<br/>Evidence bbox + Annotator SVG"]
+    SEL["User boi den tren anh<br/>-> Browser chon span trong Layer 2"]
+    ACT(["Range.getBoundingClientRect()<br/>-> Mo Smart Dictionary & Highlight"])
+    SRC --> WRAP
+    WRAP -->|"Visual"| L1
+    WRAP -->|"Text Overlay"| L2
+    WRAP -->|"Highlights"| L3
+    L2 --> SPN
+    L1 --> SEL
+    SPN -->|"Khong lech toa do"| SEL
+    L3 --> ACT
+    SEL --> ACT
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class SRC slate;
+    class WRAP info;
+    class L1 warn;
+    class L2 info;
+    class SPN purple;
+    class L3 primary;
+    class SEL info;
+    class ACT primary;

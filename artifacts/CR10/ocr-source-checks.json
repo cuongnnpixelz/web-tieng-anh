@@ -1,5 +1,5 @@
 {
-  "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb",
+  "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
   "counters": {
     "passagesVisited": 689,
     "tsvFilesRead": 1840,
@@ -7,8 +7,8 @@
     "tsvWordObservations": 259241
   },
   "reviewCounts": {
-    "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS": 129,
-    "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR": 25
+    "SOURCE_LOW_CONFIDENCE_TOKEN_REMAINS": 125,
+    "NUMERIC_DIFFERENCE_FROM_PRIOR_OCR": 41
   },
   "pdfReaderAvailable": true,
   "pdfs": [
@@ -541,10 +541,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -567,7 +567,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -593,7 +593,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 1,
+        "removedTokens": 5,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -606,7 +606,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -619,8 +619,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 3,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -645,7 +645,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -671,7 +671,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -684,9 +684,9 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 3,
+        "removedTokens": 4,
         "addedTokens": 1,
-        "removedNumericTokens": 0,
+        "removedNumericTokens": 1,
         "addedNumericTokens": 0
       }
     },
@@ -736,7 +736,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -762,7 +762,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -918,7 +918,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 6,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -983,8 +983,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 2,
-        "addedTokens": 1,
+        "removedTokens": 3,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -996,7 +996,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 7,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1022,7 +1022,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 3,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1035,7 +1035,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1048,7 +1048,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1074,7 +1074,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1139,7 +1139,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 1,
+        "removedTokens": 4,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1152,8 +1152,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1165,7 +1165,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1256,7 +1256,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1269,8 +1269,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1321,8 +1321,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1360,7 +1360,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1464,8 +1464,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
+        "removedTokens": 2,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1490,10 +1490,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-03.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 6,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -1581,7 +1581,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1607,7 +1607,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 2,
+        "removedTokens": 7,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1620,7 +1620,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 4,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1646,8 +1646,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 1,
-        "addedTokens": 1,
+        "removedTokens": 3,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1685,7 +1685,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1721,11 +1721,11 @@
       "slug": "ets-2023-reading-test-04",
       "passageId": "p-176-2",
       "tsvFilesRead": 3,
-      "bestConfidenceBelow60StillPresent": 3,
+      "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 13,
+        "addedTokens": 8,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1763,7 +1763,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1776,7 +1776,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 5,
+        "removedTokens": 8,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1789,7 +1789,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-04.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1945,7 +1945,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 1,
+        "removedTokens": 0,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -1971,8 +1971,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -1984,7 +1984,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2010,7 +2010,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2036,9 +2036,9 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
-        "removedNumericTokens": 0,
+        "removedTokens": 5,
+        "addedTokens": 1,
+        "removedNumericTokens": 1,
         "addedNumericTokens": 0
       }
     },
@@ -2101,7 +2101,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2114,7 +2114,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2166,8 +2166,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 7,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2192,8 +2192,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-05.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2244,8 +2244,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 2,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2309,8 +2309,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 2,
-        "addedTokens": 1,
+        "removedTokens": 3,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2322,7 +2322,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2348,7 +2348,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2361,8 +2361,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2374,7 +2374,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2387,7 +2387,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2413,7 +2413,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2426,7 +2426,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 1,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2517,7 +2517,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-06.json",
-        "removedTokens": 3,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2647,7 +2647,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 6,
+        "removedTokens": 10,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2738,9 +2738,9 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 3,
+        "removedTokens": 5,
         "addedTokens": 0,
-        "removedNumericTokens": 0,
+        "removedNumericTokens": 1,
         "addedNumericTokens": 0
       }
     },
@@ -2751,7 +2751,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 4,
+        "removedTokens": 6,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2790,7 +2790,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 1,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2829,8 +2829,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2842,8 +2842,8 @@
       "bestConfidenceBelow60StillPresent": 2,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 5,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2855,7 +2855,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2868,7 +2868,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2881,7 +2881,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2894,8 +2894,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-07.json",
-        "removedTokens": 4,
-        "addedTokens": 0,
+        "removedTokens": 11,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -2959,7 +2959,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -2985,7 +2985,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3050,7 +3050,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 3,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3089,10 +3089,10 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
-        "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "removedTokens": 2,
+        "addedTokens": 3,
+        "removedNumericTokens": 1,
+        "addedNumericTokens": 2
       }
     },
     {
@@ -3116,7 +3116,7 @@
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
         "removedTokens": 5,
-        "addedTokens": 1,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -3141,7 +3141,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3167,7 +3167,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3193,7 +3193,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3232,7 +3232,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3245,7 +3245,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3271,7 +3271,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-08.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3336,7 +3336,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 1,
         "addedNumericTokens": 0
@@ -3401,7 +3401,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3414,7 +3414,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3427,7 +3427,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3479,7 +3479,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3505,7 +3505,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3518,7 +3518,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3531,7 +3531,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 8,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3544,7 +3544,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 1,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3570,7 +3570,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3583,7 +3583,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3596,7 +3596,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3609,7 +3609,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 3,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3622,7 +3622,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-09.json",
-        "removedTokens": 3,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 1,
         "addedNumericTokens": 0
@@ -3661,8 +3661,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -3726,8 +3726,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -3765,7 +3765,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3778,7 +3778,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3804,7 +3804,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 1,
+        "removedTokens": 4,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -3908,7 +3908,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 7,
+        "removedTokens": 9,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 1
@@ -3973,7 +3973,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2023-reading-test-10.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4077,7 +4077,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4155,7 +4155,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4168,8 +4168,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -4181,9 +4181,9 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
-        "removedNumericTokens": 0,
+        "removedNumericTokens": 1,
         "addedNumericTokens": 0
       }
     },
@@ -4311,7 +4311,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4325,7 +4325,7 @@
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-01.json",
         "removedTokens": 3,
-        "addedTokens": 0,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -4363,7 +4363,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4389,7 +4389,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4428,7 +4428,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4454,7 +4454,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4493,8 +4493,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -4519,7 +4519,7 @@
       "bestConfidenceBelow60StillPresent": 2,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 3,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4532,10 +4532,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -4545,7 +4545,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4623,10 +4623,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 5,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -4649,7 +4649,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 1,
+        "removedTokens": 8,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4675,7 +4675,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-02.json",
-        "removedTokens": 1,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4844,7 +4844,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4857,7 +4857,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4896,7 +4896,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 1,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4910,7 +4910,7 @@
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
         "removedTokens": 2,
-        "addedTokens": 1,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -4948,8 +4948,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -4961,7 +4961,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -4987,7 +4987,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5000,7 +5000,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-03.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5052,8 +5052,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -5117,7 +5117,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5130,7 +5130,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5156,7 +5156,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5195,7 +5195,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5312,7 +5312,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 1,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5351,7 +5351,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-04.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5468,7 +5468,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 0,
+        "removedTokens": 8,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5494,7 +5494,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5507,7 +5507,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5559,7 +5559,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 3,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5676,8 +5676,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -5715,7 +5715,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-05.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5793,7 +5793,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5871,10 +5871,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 3,
+        "addedTokens": 5,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 2
       }
     },
     {
@@ -5910,7 +5910,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5975,7 +5975,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -5985,13 +5985,13 @@
       "slug": "ets-2024-reading-test-06",
       "passageId": "p-186-2",
       "tsvFilesRead": 3,
-      "bestConfidenceBelow60StillPresent": 0,
+      "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-06.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
-        "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "removedTokens": 5,
+        "addedTokens": 1,
+        "removedNumericTokens": 1,
+        "addedNumericTokens": 1
       }
     },
     {
@@ -6105,7 +6105,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6170,8 +6170,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 6,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6180,11 +6180,11 @@
       "slug": "ets-2024-reading-test-07",
       "passageId": "p-153-1",
       "tsvFilesRead": 3,
-      "bestConfidenceBelow60StillPresent": 1,
+      "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6196,7 +6196,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6261,7 +6261,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6287,7 +6287,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6300,7 +6300,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6313,7 +6313,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 1,
+        "removedTokens": 7,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6326,7 +6326,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 5,
+        "removedTokens": 7,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6339,7 +6339,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6352,7 +6352,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6430,7 +6430,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-07.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6495,7 +6495,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6560,8 +6560,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
+        "removedTokens": 2,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6573,7 +6573,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6586,7 +6586,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6612,10 +6612,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -6651,10 +6651,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -6664,8 +6664,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 2,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6716,7 +6716,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6742,10 +6742,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -6755,10 +6755,10 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-08.json",
-        "removedTokens": 3,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
-        "addedNumericTokens": 0
+        "addedNumericTokens": 1
       }
     },
     {
@@ -6794,8 +6794,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6846,7 +6846,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -6869,11 +6869,11 @@
       "slug": "ets-2024-reading-test-09",
       "passageId": "p-151-1",
       "tsvFilesRead": 3,
-      "bestConfidenceBelow60StillPresent": 2,
+      "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 7,
+        "addedTokens": 5,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6898,8 +6898,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -6989,7 +6989,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7028,7 +7028,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7054,7 +7054,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7067,7 +7067,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7132,7 +7132,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-09.json",
-        "removedTokens": 0,
+        "removedTokens": 6,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7210,9 +7210,9 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 3,
+        "removedTokens": 6,
         "addedTokens": 0,
-        "removedNumericTokens": 0,
+        "removedNumericTokens": 1,
         "addedNumericTokens": 0
       }
     },
@@ -7223,7 +7223,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 1,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7249,7 +7249,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7275,7 +7275,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7288,7 +7288,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7314,7 +7314,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7327,7 +7327,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2024-reading-test-10.json",
-        "removedTokens": 0,
+        "removedTokens": 1,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7743,8 +7743,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-01.json",
-        "removedTokens": 4,
-        "addedTokens": 0,
+        "removedTokens": 6,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -7782,7 +7782,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-01.json",
-        "removedTokens": 0,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -7925,8 +7925,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 1,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -7977,8 +7977,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 2,
-        "addedTokens": 1,
+        "removedTokens": 3,
+        "addedTokens": 3,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8042,7 +8042,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8081,8 +8081,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 10,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8094,7 +8094,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 0,
+        "removedTokens": 5,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8146,7 +8146,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 2,
+        "removedTokens": 7,
         "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8172,8 +8172,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-02.json",
-        "removedTokens": 4,
-        "addedTokens": 0,
+        "removedTokens": 6,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8263,8 +8263,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 8,
+        "addedTokens": 2,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8276,7 +8276,7 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 1,
+        "removedTokens": 2,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8341,8 +8341,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 0,
-        "addedTokens": 1,
+        "removedTokens": 6,
+        "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8367,8 +8367,8 @@
       "bestConfidenceBelow60StillPresent": 1,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 1,
-        "addedTokens": 0,
+        "removedTokens": 5,
+        "addedTokens": 4,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8380,7 +8380,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 2,
+        "removedTokens": 4,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8393,8 +8393,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 0,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8406,7 +8406,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 2,
+        "removedTokens": 3,
         "addedTokens": 0,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
@@ -8458,7 +8458,7 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 8,
+        "removedTokens": 9,
         "addedTokens": 3,
         "removedNumericTokens": 1,
         "addedNumericTokens": 2
@@ -8497,8 +8497,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 2,
-        "addedTokens": 0,
+        "removedTokens": 4,
+        "addedTokens": 1,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }
@@ -8536,8 +8536,8 @@
       "bestConfidenceBelow60StillPresent": 0,
       "priorOcrComparison": {
         "baseline": ".local-run/text-all/drafts/ets-2025-reading-test-03.json",
-        "removedTokens": 3,
-        "addedTokens": 2,
+        "removedTokens": 4,
+        "addedTokens": 4,
         "removedNumericTokens": 0,
         "addedNumericTokens": 0
       }

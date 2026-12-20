@@ -309,4 +309,100 @@
 - Mở rộng schema AI tương thích cache cũ. Chỉ phản hồi mới bắt buộc đủ bước/mẹo/bản dịch được yêu cầu; bản thiếu vào needs_review. Cache hợp lệ cũ không bị tạo lại hoặc đổi key chỉ để thêm mục. Mock chặn các đường hỗ trợ cross-scope, cả Admin export/source/preview và media không thuộc phiên.
 - Ghi chú/bookmark/annotator mới ở Practice lưu trên thiết bị theo version/câu, có sổ tra lại và xuất JSON; sổ server Review hiện hữu giữ nguyên. Không coi device notes là dữ liệu đã được backup DB/media, chưa có nhập lại JSON.
 - Rà toàn catalog READ ONLY, chỉ sửa nội dung có nguồn local xác minh; backup DB/media và thử bản sao trước supersede/publish. Các phiên/lịch sử giữ nguyên bản đã ghim. Không reset/migration trong CR10, không provider thật/paid hoặc push main. [OCR](implementation/CR10_OCR_AUDIT.md) · [Security](implementation/CR10_SECURITY_AUDIT.md) · [Matrix](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md).
-- Nghiệm thu đang chờ hai vòng production cuối với visual baseline đã xem, native browser/PostgreSQL, unit/integration/security, typecheck/lint/bundle. Không tính các lượt thăm dò hoặc baseline là hai vòng cuối.
+- Hai vòng production cuối đã PASS liên tiếp trên bản tách riêng `piwj66xcQKi-fQ1rXpZIJ`: mỗi vòng28 browser +260 Vitest, zero skip,7 kiểm thử audit OCR, typecheck/lint/bundle22 client assets; so16 ảnh chuẩn không cập nhật. Hash artifact/source/manifest giữ nguyên và IPC teardown đạt. Các lượt thăm dò, build bị writer khác thay và lỗi ghi PNG không tính; test evidence dùng thư mục riêng từng vòng. [Bằng chứng](implementation/CR10_BROWSER_TESTS.md).
+- Chốt sau sửa OCR cuối và sửa assertion giỏ từ khớp cả paragraph/textarea: chạy lại đủ hai vòng toàn diện **171,021s/152,052s**, thêm bước READ ONLY catalog/nguồn/backup/history vào mỗi vòng. Cả hai cùng fingerprint190 phiên bản `9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43`; không dùng cặp trước sửa cuối hoặc cặp có lỗi selector để đáp ứng yêu cầu hai vòng cuối. [Seal](../artifacts/CR10/final-validation.json).
+- Nội dung cuối:25 vị trí riêng biệt (22 đoạn/3 prompt) trên18 đề;25 successor publications gồm các lần khôi phục, giữ nguyên khóa. Ràng buộc lại150 mục nguồn/141 rủi ro prompt vào version/field/hash hiện hành;166 cảnh báo nguồn thô và68 regex đã có quyết định, không phải lỗi còn lại. Kiểm READ ONLY xác nhận0 lỗi cấu trúc/hồi quy/lỗi xác nhận còn mở/rủi ro chưa phân loại trong phạm vi phát hiện,85 package nguồn/621 media và history82 phiên/45 kết quả giữ so với backup ngay trước round4/5. Không thay ý nghĩa checkpoint81-session hoặc124-version lịch sử, không chứng nhận mọi ký tự ngoài các vị trí đã rà. [OCR hiện hành](implementation/CR10_OCR_AUDIT.md).
+- Bàn giao CR10 local, cập nhật architecture/API, hướng dẫn và ma trận theo bằng chứng. Giữ website3000; các server thử3160/3177 đã dừng. Không phê duyệt thay PO cho gate khác, không mở task kế tiếp, không commit/push hay provider thật trong phiên này; mốc Git40ac3b4 do phiên/tiến trình khác đã có khi tiếp tục được giữ nguyên.
+
+### D-CR10.2 — Hybrid Rendering (`Structured HTML` + `Image OCR Overlay`) & PDF Pipeline, 15/12/2026
+
+- Chọn kiến trúc **Hybrid Rendering (Phương án C)**: văn bản Part 5–7, email/bảng biểu dùng Structured HTML thuần cho reflow/font scaling/selection; riêng ảnh phức tạp/biểu đồ dùng `image.ocrOverlay` (lớp text trong suốt định vị phần trăm trên `<img>`) để vừa giữ nguyên trực quan, vừa cho phép tra từ Smart Dictionary, StudyNotes và ghim `mark[data-evidence]` qua trường `field = ocr:<spanId>`.
+- Mở rộng `reading.evidence_refs` theo hướng additive (thêm cột nullable `field`, không tạo bảng mới để giữ bất biến `60` bảng nền tảng), giữ nguyên 100% các `evidence_refs` cũ (`field IS NULL`) và toàn bộ 27 đề/190 versions đã xuất bản.
+- Dùng `scripts/pdf-to-package/pipeline.py` chạy ngoại tuyến qua Python 3.12 (`PyMuPDF` + `XY-cut` + `PaddleOCR` tùy chọn / fallback `Tesseract TSV`), không thêm dependency runtime nặng vào container Next.js.
+- **Cập nhật triển khai 19/12/2026 (PO phê duyệt hoàn thiện)**: Đã bật bản build CR10.2 hoàn chỉnh trên `http://127.0.0.1:3000` kèm semantic layout bảo toàn 100% DOM code-point offset (Email KV grid, Chat thread bubbles, Double/Triple Passage cards), highlight từ điển trên `.ocr-span`, `StudyNotes` NFC code-point, và hoàn thiện adapter `PaddleOCR`/`OCRmyPDF` cho `scripts/pdf-to-package/pipeline.py`. Giữ nguyên 27 đề đã xuất bản và toàn bộ lịch sử học; chưa push GitHub.
+
+### Đối chiếu thao tác tra từ — 19/12/2026
+
+- Phạm vi lần này là kiểm định hành vi. Khi đối chiếu, phân biệt vùng chữ đang được chọn, popup tra nghĩa và vệt tô được lưu. Hướng dẫn công khai xác nhận khác biệt ở bước bấm Tra sau khi kéo chọn. Chưa có quyết định thay đổi thao tác hay giao diện. [Hướng dẫn Đậu TOEIC](https://dauenglish.com/tai-lieu-toeic/quy-trinh-hoc-tu-vung-toeic)
+- Phạm vi cần PO xác nhận trước khi sửa gồm luồng bôi chữ, bố cục popup tra nhanh và vị trí hiển thị đích lưu từ. Đối chiếu hiện tại dựa trên hướng dẫn công khai, mẫu Practice Part 5 lưu trong CR09 và mã hiện hành.
+
+### Nhãn số và màu dẫn chứng Part 7 — 19/12/2026
+
+- PO duyệt nhãn số ngay trên dẫn chứng và màu riêng theo câu dựa trên ảnh tham khảo. Màu lấy theo thứ tự của toàn nhóm để giữ ổn định khi lọc. Số hiển thị dùng cùng quy tắc đánh số với thẻ câu hỏi. Nhãn được dựng bằng CSS để dữ liệu văn bản dùng cho sao chép, tra từ và ghi chú giữ đúng vị trí ký tự. Dùng cùng cách gắn nhãn cho dẫn chứng có sẵn và dẫn chứng AI hợp lệ.
+
+### Nguồn từ vựng theo đề và Part — 19/12/2026
+
+- PO chọn điều hướng giỏ từ theo đề và Part. Từ được lưu từ nhiều nơi xuất hiện trong từng nhóm liên quan và dùng chung thẻ ôn. Dùng mã đề ổn định qua các phiên bản và liên kết nguồn được ghi cùng giao dịch lưu từ. Migration bổ sung liên kết từ nguồn cũ đã xác minh, áp dụng quyền tài khoản và khóa Mock của từ điển.
+
+### Bỏ tự tô từ đã lưu — 20/12/2026
+
+- PO chọn bỏ hẳn việc tự tô từ trong Giỏ từ để màu tô không bị hiểu nhầm là manh mối trong bài đọc. Thao tác tô sáng của người học tiếp tục dùng vị trí đã lưu.
+
+### Đề xuất ưu tiên ôn Reading — 20/12/2026
+
+- Chờ PO chọn phạm vi triển khai. Phương án đề xuất là dùng Sổ câu sai và Giỏ từ hiện có để đưa một lượt ôn ngắn lên Dashboard, rồi đo kết quả trước khi đầu tư lịch ôn nâng cao hoặc phân cấp bài đọc. [Căn cứ và tiêu chí thử](../research/READING_RESEARCH_FOLLOWUP_2026-12-20.md)
+
+### Gọn thẻ Kho đề Reading — 20/12/2026
+
+- PO chọn một danh sách chung với hai nút Luyện tập và Thi thử trên từng đề đủ điều kiện. Thi thử dùng cấu hình Full Reading hoặc Mini đã xuất bản. Các đường dẫn cũ đến đề và Part tiếp tục hoạt động. Mỗi trang chế độ hiển thị phiên đang dở hoặc chờ chấm thuộc chế độ đó.
+- PO yêu cầu đưa bản mới vào chạy trên cổng local 3000 sau khi hoàn tất kiểm thử.
+
+### Bỏ khối tìm và lọc đề — 20/12/2026
+
+- PO yêu cầu bỏ khối tìm và lọc trên Kho đề cho gọn. Kho đề dùng thanh chọn năm và danh sách thẻ. Các đường dẫn theo Part và tham số lọc cũ vẫn được hỗ trợ.
+
+### Trang kết quả Reading — 20/12/2026
+
+- PO chọn luồng trong ảnh tham chiếu Đậu TOEIC. Trang kết quả trình bày điểm và thống kê theo Part, với các thao tác Xem lại bài thi, Làm lại đề và Quay lại kho đề. Điểm quy đổi chỉ hiển thị khi bài có kết quả quy đổi đã lưu.
+- Khi có lượt thi thử đang mở, trang tổng kết vẫn hiển thị điểm và thống kê. Trang chữa đề tiếp tục dùng kiểm tra ở máy chủ và giải thích rõ khi bị khóa. Thay đổi dùng dữ liệu và API hiện có.
+
+### Phạm vi kế hoạch nghiên cứu Đậu English — 20/12/2026
+
+- PO yêu cầu lập kế hoạch cho việc ghi nguyên nhân sai và ôn từ từ ngữ cảnh đã gặp. Dùng kết quả đối chiếu với Review, Sổ câu sai và Giỏ từ để đề xuất ưu tiên sau nghiên cứu. [Kế hoạch](../research/DAU_ENGLISH_READING_REVIEW_RESEARCH_PLAN.md)
+- Sau nghiên cứu, đề xuất ưu tiên lối về câu gốc trong flashcard cho thẻ có nguồn đã xác minh, rồi thử nhãn lý do sai trong Review. Chờ PO chọn phạm vi triển khai. [Căn cứ và thứ tự đề xuất](../research/DAU_ENGLISH_READING_REVIEW_RESEARCH_REPORT.md)
+
+### Phạm vi xác minh HTML Reading — 20/12/2026
+
+- PO yêu cầu kiểm thử bố cục câu hỏi và đối chiếu các trang tham khảo. Giữ kết luận theo từng mẫu đã quan sát. Với ảnh có lớp OCR, mã nguồn xác nhận web local hỗ trợ hiển thị, còn hành vi tương ứng ở ba trang tham khảo chưa được xác định. Phiên kiểm tra ghi nhận lỗi tải phòng thi local để theo dõi riêng.
+
+### Bốn chỉ số kết quả Reading — 20/12/2026
+
+- PO giới hạn thay đổi ở bốn chỉ số tham chiếu ByeTOEIC. Khối thống kê dùng dữ liệu kết quả đã lưu, nằm giữa phần điểm và kết quả theo Part. Hiển thị bốn cột trên máy tính và hai cột trên điện thoại.
+
+### Thao tác trên trang kết quả Reading — 20/12/2026
+
+- PO chọn thứ tự ba nút theo ảnh Đậu TOEIC. Nút Quay lại danh sách được nhấn màu theo giao diện TOEIC Practice. Khi còn lượt thi thử đang mở, hàng nút vẫn hiển thị với giải thích cạnh hai thao tác tạm khóa và lối quay lại Kho đề.
+
+### Tiếp tục thao tác khi còn bài thi đang dở — 20/12/2026
+
+- PO chọn để người dùng tự mở và nộp từng lượt đang dở. Trang kết quả giữ thao tác đã chọn và kiểm tra lại khi người dùng yêu cầu. Máy chủ kiểm tra bài đang mở trước khi trả lời giải hoặc tạo lượt làm lại mới. Mã gửi lại vẫn truy hồi được lượt đã tạo.
+
+### Mở ngay đề đã nộp — 20/12/2026
+
+- PO làm rõ nút Xem lại bài thi phải mở trực tiếp đúng lượt vừa nộp. Khi còn lượt thi thử khác, trang hiển thị đề và lựa chọn đã lưu ở chế độ chỉ xem. Sau khi lượt thi thử kết thúc, nút tải lại lời giải mở phần chữa tại cùng câu. Luồng xử lý bài đang dở vẫn áp dụng cho nút Làm lại.
+
+### Bảng câu hỏi sau khi thi thử Reading — 20/12/2026
+
+- PO yêu cầu hiển thị kết quả từng câu theo Part và màu trạng thái dựa trên ảnh tham khảo ByeTOEIC. Các ô dùng để xem nhanh. Nút Xem lại bài thi tiếp tục mở đề và lời giải theo quyền hiện có.
+- Bảng dùng truy vấn kết quả từng câu đã được kiểm tra quyền. Khi một lượt thi thử khác đang mở, trang giữ điểm và thống kê tổng, đồng thời báo bảng đang tạm khóa. Khi truy vấn bảng bị lỗi, người học vẫn có thể xem tổng kết và tải lại trang.
+- Theo yêu cầu xem trực tiếp, đã đưa bản cập nhật lên cổng 3000 và mở kết quả DEMO ở phiên riêng để minh họa đủ ba trạng thái khi bài thi cá nhân còn mở.
+
+### Làm lại ngay bài thi Reading — 20/12/2026
+
+- PO yêu cầu Làm lại hoặc Thi lại mở thẳng đúng đề ở một lượt mới. Full Reading và Mini Reading giữ phiên bản, số câu và thời lượng của lượt gốc. Các lượt đang dở vẫn thuộc lịch sử của người học. Chế độ Luyện tập phản hồi từng câu tiếp tục áp dụng quy tắc khóa trợ giúp trong lúc thi thử.
+
+### Điều hướng từ bảng câu hỏi sau khi thi — 20/12/2026
+
+- Bấm ô câu mở trực tiếp vị trí của câu trong lượt đã chấm. Bấm số tổng mở câu đầu tiên của nhóm và hiện danh sách đã lọc. Các nhóm có 0 câu và trường hợp còn lượt thi thử mở hiển thị số liệu tổng; quyền xem từng câu được kiểm tra trên máy chủ.
+
+### Xem câu ngay dưới bảng kết quả — 20/12/2026
+
+- PO làm rõ rằng bảng gốc phải tiếp tục hiển thị khi chọn câu hoặc nhóm. Câu được chọn mở dưới bảng trên cùng trang. Bấm số tổng hiển thị toàn bộ danh sách của nhóm trong phần chi tiết để chọn từng câu. Nút Xem lại bài thi vẫn mở trang chữa đầy đủ.
+
+### Hiện bảng ngay sau khi nộp bài — 20/12/2026
+
+- PO báo bảng bị ẩn sau khi lượt thi đã được chấm vì còn lượt khác đang mở. Bảng và bộ lọc dùng trạng thái đã lưu của chính lượt đã nộp, kể cả trong trường hợp này. Chỉ mở đáp án và lời giải sau khi hết lượt thi thử đang mở.
+
+### Mở câu đã nộp trong bảng kết quả — 20/12/2026
+
+- PO yêu cầu bấm ô hoặc một số trong nhóm để mở đúng câu ngay dưới bảng. Trang dùng lại nội dung chỉ xem của bài đã nộp trong lúc lời giải bị khóa. Bấm số tổng hiện danh sách đủ số câu của nhóm và giữ bảng gốc cùng đường dẫn tới đúng vị trí được chọn.

@@ -1,15 +1,16 @@
 {
   "format": "cr10-current-catalog-state-v1",
-  "status": "CURRENT_CATALOG_CHANGED_AFTER_VERIFIED_RELEASE",
+  "status": "CURRENT_CATALOG_RECONCILED_DETECTED_RISKS",
+  "checkpointComparisonStatus": "DIFFERS_FROM_HISTORICAL_CHECKPOINT",
   "checkpoint": {
     "capturedAt": "2026-12-13T02:59:27.246Z",
     "versions": 124,
     "catalogFingerprint": "a1c8bfda28203dd5ad7998ae5b868c91d5a8f574eb3187fd943c36b6e7094beb"
   },
   "current": {
-    "capturedAt": "2026-12-13T03:23:51.635Z",
-    "versions": 167,
-    "catalogFingerprint": "2cb4cda4643e9c25ecd6fbcef87c1b7c651c5b2c02335e135d1c64c0f807e1ac",
+    "capturedAt": "2026-12-13T08:22:33.227Z",
+    "versions": 190,
+    "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
     "totals": {
       "questions": 2518,
       "options": 10072,
@@ -18,19 +19,19 @@
       "part5": 754,
       "part6": 408,
       "part7": 1356,
-      "textBlocks": 1908,
+      "textBlocks": 1931,
       "tableBlocks": 73,
       "imageBlocks": 3,
       "blankBlocks": 408,
-      "richTextBlocks": 1839,
-      "spans": 1009,
+      "richTextBlocks": 1862,
+      "spans": 1076,
       "evidence": 10,
       "confirmedEvidence": 7,
       "questionsWithEvidence": 6,
       "translatedPassages": 3,
       "questionsWithExplanation": 12,
       "questionsWithTranslation": 4,
-      "characters": 906589,
+      "characters": 906642,
       "singleGroups": 252,
       "doubleGroups": 52,
       "tripleGroups": 77,
@@ -40,13 +41,13 @@
     "structuralErrors": 0,
     "structuralFindings": []
   },
-  "additionalVersions": 43,
+  "additionalVersions": 66,
   "changedPublishedTests": 24,
   "changed": [
     {
       "slug": "ets-2023-reading-test-01",
       "checkpointVersionId": "8ea3249e-c529-4ce8-a78f-952d901ff2b2",
-      "currentVersionId": "3b531dd8-dd25-4c40-b451-5b37fa9e3266",
+      "currentVersionId": "a51b29a6-6ae1-42de-ae6c-ddc6103190a2",
       "changedFieldPaths": [
         "/passages/1/blocks/length",
         "/passages/5/blocks/1/text",
@@ -69,7 +70,7 @@
         "/passages/16/blocks/0/spans/3/start",
         "/passages/16/blocks/0/text",
         "/passages/20/blocks/0/text",
-        "/passages/22/blocks/0/text",
+        "/passages/22/blocks/length",
         "/questions/72/options/1/body",
         "/questions/95/options/1/body",
         "/version/id"
@@ -78,13 +79,14 @@
     {
       "slug": "ets-2023-reading-test-02",
       "checkpointVersionId": "0d579319-773a-485d-b5dd-61578faa5ee1",
-      "currentVersionId": "ac0052d3-d179-4142-8b57-a4425f47f80a",
+      "currentVersionId": "a160392a-996c-48ff-91f3-89f4556a8b06",
       "changedFieldPaths": [
         "/passages/7/blocks/length",
         "/passages/11/blocks/2/text",
         "/passages/12/blocks/length",
         "/passages/13/blocks/length",
         "/passages/15/blocks/1/text",
+        "/passages/16/blocks/length",
         "/passages/17/blocks/0/text",
         "/passages/19/blocks/1/text",
         "/passages/24/blocks/1/text",
@@ -100,7 +102,7 @@
     {
       "slug": "ets-2023-reading-test-03",
       "checkpointVersionId": "679ad279-dfca-41d2-ab84-e4f042564a3a",
-      "currentVersionId": "1cd5fed6-94b2-4d72-be6b-75c0571c1ed4",
+      "currentVersionId": "04246b1a-56c2-4e57-a293-6d0f4c4bacc7",
       "changedFieldPaths": [
         "/passages/5/blocks/0/text",
         "/passages/5/blocks/1/text",
@@ -117,7 +119,7 @@
         "/passages/14/blocks/0/text",
         "/passages/21/blocks/0/text",
         "/passages/22/blocks/1/text",
-        "/passages/24/blocks/0/text",
+        "/passages/24/blocks/length",
         "/questions/24/prompt",
         "/questions/52/prompt",
         "/version/id"
@@ -126,12 +128,12 @@
     {
       "slug": "ets-2023-reading-test-04",
       "checkpointVersionId": "870a0c76-7df5-4102-9ad0-6e5c528fd425",
-      "currentVersionId": "a6f434db-4878-45b8-b3cc-eb98b7496508",
+      "currentVersionId": "8cb6eae8-81d4-4377-bf96-0e2a20809253",
       "changedFieldPaths": [
         "/passages/1/blocks/2/text",
         "/passages/2/blocks/length",
         "/passages/3/blocks/6/text",
-        "/passages/4/blocks/0/text",
+        "/passages/4/blocks/length",
         "/passages/6/blocks/0/text",
         "/passages/7/blocks/length",
         "/passages/9/blocks/0/text",
@@ -152,7 +154,7 @@
         "/passages/19/blocks/0/spans/3/start",
         "/passages/19/blocks/0/text",
         "/passages/19/blocks/1/text",
-        "/passages/20/blocks/0/text",
+        "/passages/20/blocks/length",
         "/questions/18/options/2/body",
         "/questions/25/prompt",
         "/questions/53/prompt",
@@ -163,7 +165,7 @@
     {
       "slug": "ets-2023-reading-test-05",
       "checkpointVersionId": "413cffda-2f30-4018-b7e2-9223e4ddd9f8",
-      "currentVersionId": "9451d9ea-a38d-4046-a8ce-10deb8134203",
+      "currentVersionId": "9cbbda5c-f1c6-4507-9cd7-52f6d94de6f3",
       "changedFieldPaths": [
         "/passages/5/blocks/0/text",
         "/passages/5/blocks/1/text",
@@ -171,6 +173,8 @@
         "/passages/5/blocks/3/text",
         "/passages/5/blocks/4/text",
         "/passages/5/blocks/5/text",
+        "/passages/7/blocks/0/spans/length",
+        "/passages/7/blocks/0/text",
         "/passages/7/blocks/1/text",
         "/passages/8/blocks/0/spans/2/end",
         "/passages/8/blocks/0/spans/2/start",
@@ -195,8 +199,8 @@
         "/passages/17/blocks/0/text",
         "/passages/17/blocks/1/text",
         "/passages/18/blocks/0/text",
-        "/passages/22/blocks/0/text",
-        "/passages/24/blocks/0/text",
+        "/passages/22/blocks/length",
+        "/passages/24/blocks/length",
         "/questions/22/prompt",
         "/questions/79/options/3/body",
         "/version/id"
@@ -312,10 +316,11 @@
     {
       "slug": "ets-2023-reading-test-08",
       "checkpointVersionId": "a099c43c-084c-4244-a556-2d81583a146e",
-      "currentVersionId": "3a98dc2a-2a1e-4bfd-9aef-ccff48da1f60",
+      "currentVersionId": "31e0f187-704d-4c0a-a686-36bde3d2a780",
       "changedFieldPaths": [
         "/passages/0/blocks/2/text",
         "/passages/2/blocks/length",
+        "/passages/4/blocks/0/text",
         "/passages/6/blocks/0/text",
         "/passages/6/blocks/1/text",
         "/passages/6/blocks/2/text",
@@ -359,7 +364,7 @@
     {
       "slug": "ets-2023-reading-test-09",
       "checkpointVersionId": "a23489a2-b481-404d-95c4-3c2d128161c6",
-      "currentVersionId": "36a5accc-04dc-41f7-9443-861c31c65705",
+      "currentVersionId": "00a30c6c-636b-46e1-9e5f-26d78975ac3c",
       "changedFieldPaths": [
         "/passages/3/blocks/length",
         "/passages/4/blocks/1/text",
@@ -372,7 +377,7 @@
         "/passages/6/blocks/6/text",
         "/passages/8/blocks/length",
         "/passages/9/blocks/0/text",
-        "/passages/10/blocks/0/text",
+        "/passages/10/blocks/length",
         "/passages/11/blocks/1/text",
         "/passages/12/blocks/0/text",
         "/passages/12/blocks/1/text",
@@ -454,7 +459,7 @@
     {
       "slug": "ets-2024-reading-test-01",
       "checkpointVersionId": "3c826116-8e28-4d8d-be31-99dbc269fb47",
-      "currentVersionId": "96926ba6-2f6e-4c1c-a88e-2b48cf030c8c",
+      "currentVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
       "changedFieldPaths": [
         "/passages/7/blocks/length",
         "/passages/12/blocks/0/text",
@@ -465,7 +470,6 @@
         "/passages/25/blocks/0/text",
         "/passages/26/blocks/1/text",
         "/questions/52/prompt",
-        "/questions/66/prompt",
         "/questions/72/prompt",
         "/version/id"
       ]
@@ -473,7 +477,7 @@
     {
       "slug": "ets-2024-reading-test-02",
       "checkpointVersionId": "f5924227-06d5-4a30-8480-aaa8d252b107",
-      "currentVersionId": "8dc0cc06-8d93-40da-a6dd-0d7697faa27a",
+      "currentVersionId": "4f9bab16-23f0-41b0-bfa7-7b0ace0a6b99",
       "changedFieldPaths": [
         "/passages/2/blocks/4/text",
         "/passages/4/blocks/0/text",
@@ -567,7 +571,7 @@
     {
       "slug": "ets-2024-reading-test-05",
       "checkpointVersionId": "1160add1-d4b7-4603-af1f-c752f49a166d",
-      "currentVersionId": "33fbb027-c573-4f3c-92bf-0f7b19dc8007",
+      "currentVersionId": "3f42dc13-4f2d-4c37-b90e-1d279b17bffa",
       "changedFieldPaths": [
         "/passages/3/blocks/4/text",
         "/passages/6/blocks/0/spans",
@@ -582,13 +586,14 @@
         "/passages/9/blocks/1/text",
         "/passages/13/blocks/length",
         "/passages/22/blocks/0/text",
+        "/passages/25/blocks/length",
         "/version/id"
       ]
     },
     {
       "slug": "ets-2024-reading-test-06",
       "checkpointVersionId": "dc47466d-5dcd-43f0-b78c-55b4eb6c42f2",
-      "currentVersionId": "182d71ee-d40c-4fc8-b6bf-bf3b4146b856",
+      "currentVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
       "changedFieldPaths": [
         "/passages/4/blocks/0/text",
         "/passages/6/blocks/0/text",
@@ -609,7 +614,7 @@
         "/passages/13/blocks/6/text",
         "/passages/13/blocks/7/text",
         "/passages/18/blocks/1/text",
-        "/passages/19/blocks/0/text",
+        "/passages/19/blocks/length",
         "/questions/12/prompt",
         "/questions/50/prompt",
         "/version/id"
@@ -618,7 +623,7 @@
     {
       "slug": "ets-2024-reading-test-07",
       "checkpointVersionId": "d75a6d39-f60a-426b-9276-41d83ac0c140",
-      "currentVersionId": "638753fa-bb50-4e24-9d42-09a9db333ed4",
+      "currentVersionId": "06aee073-dd2b-4183-a055-876c544519f8",
       "changedFieldPaths": [
         "/passages/1/blocks/4/text",
         "/passages/4/blocks/0/text",
@@ -637,12 +642,14 @@
         "/passages/11/blocks/0/text",
         "/passages/13/blocks/length",
         "/passages/15/blocks/1/text",
-        "/passages/16/blocks/0/text",
+        "/passages/16/blocks/length",
         "/passages/17/blocks/0/text",
         "/passages/17/blocks/1/text",
         "/passages/18/blocks/0/spans/length",
         "/passages/18/blocks/0/text",
         "/passages/18/blocks/1/text",
+        "/passages/19/blocks/length",
+        "/passages/20/blocks/length",
         "/passages/26/blocks/0/text",
         "/passages/26/blocks/1/text",
         "/questions/74/prompt",
@@ -652,7 +659,7 @@
     {
       "slug": "ets-2024-reading-test-08",
       "checkpointVersionId": "8b0d1e2f-2993-4859-b0f8-42b6080fedcd",
-      "currentVersionId": "b41231f4-1258-4001-a937-f24005b7285f",
+      "currentVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
       "changedFieldPaths": [
         "/passages/4/blocks/0/text",
         "/passages/7/blocks/0/text",
@@ -678,13 +685,14 @@
     {
       "slug": "ets-2024-reading-test-09",
       "checkpointVersionId": "3e87292a-8630-4dd0-8603-ced5f3eb42e2",
-      "currentVersionId": "61ba2fd2-9a06-4fb2-a721-96eff11c6bc7",
+      "currentVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
       "changedFieldPaths": [
         "/passages/0/blocks/3/text",
         "/passages/0/blocks/5/text",
         "/passages/4/blocks/0/text",
         "/passages/6/blocks/length",
         "/passages/8/blocks/0/text",
+        "/passages/9/blocks/length",
         "/passages/10/blocks/0/text",
         "/passages/11/blocks/0/text",
         "/passages/11/blocks/1/text",
@@ -696,7 +704,7 @@
         "/passages/18/blocks/1/text",
         "/passages/20/blocks/1/text",
         "/passages/21/blocks/0/text",
-        "/passages/26/blocks/0/text",
+        "/passages/26/blocks/length",
         "/questions/65/prompt",
         "/version/id"
       ]
@@ -704,7 +712,7 @@
     {
       "slug": "ets-2024-reading-test-10",
       "checkpointVersionId": "ee7a7332-1c7e-4301-90a6-3ef29e36eda7",
-      "currentVersionId": "a586b46d-40d2-477f-891f-455476630af8",
+      "currentVersionId": "73e7dbd2-c7a4-4e1b-96e5-517f878d90af",
       "changedFieldPaths": [
         "/passages/5/blocks/0/text",
         "/passages/5/blocks/1/text",
@@ -712,7 +720,7 @@
         "/passages/5/blocks/3/text",
         "/passages/5/blocks/4/text",
         "/passages/5/blocks/5/text",
-        "/passages/6/blocks/0/text",
+        "/passages/6/blocks/length",
         "/passages/7/blocks/1/text",
         "/passages/7/blocks/2/text",
         "/passages/7/blocks/5/text",
@@ -737,10 +745,8 @@
     {
       "slug": "ets-2025-reading-test-01",
       "checkpointVersionId": "1b70aa4d-03f0-4c8e-b252-e5d8b7c5f112",
-      "currentVersionId": "104c9a8e-2afc-4114-a625-06ed900d99dc",
+      "currentVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
       "changedFieldPaths": [
-        "/passages/4/blocks/0/spans",
-        "/passages/4/blocks/0/text",
         "/passages/6/blocks/0/text",
         "/passages/6/blocks/1/text",
         "/passages/6/blocks/2/text",
@@ -772,7 +778,7 @@
     {
       "slug": "ets-2025-reading-test-02",
       "checkpointVersionId": "dd4fd503-8782-4494-892c-ed68217fd13e",
-      "currentVersionId": "9c642ee1-d4b9-4d1d-982b-359df1c6ab72",
+      "currentVersionId": "5a822f63-df33-4413-9168-7cc256f4fd7b",
       "changedFieldPaths": [
         "/passages/2/blocks/2/text",
         "/passages/3/blocks/2/text",
@@ -788,7 +794,7 @@
         "/passages/15/blocks/0/text",
         "/passages/16/blocks/0/text",
         "/passages/17/blocks/1/text",
-        "/passages/18/blocks/0/text",
+        "/passages/18/blocks/length",
         "/passages/19/blocks/0/text",
         "/passages/19/blocks/1/text",
         "/passages/23/blocks/0/text",
@@ -802,7 +808,7 @@
     {
       "slug": "ets-2025-reading-test-03",
       "checkpointVersionId": "a8412f0c-db5e-44c5-8327-19e03dcbfa49",
-      "currentVersionId": "f9df9de6-d6ae-4be8-97a2-9c71a649b798",
+      "currentVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
       "changedFieldPaths": [
         "/passages/5/blocks/1/text",
         "/passages/6/blocks/0/text",
@@ -811,10 +817,11 @@
         "/passages/6/blocks/3/text",
         "/passages/6/blocks/4/text",
         "/passages/6/blocks/5/text",
+        "/passages/11/blocks/0/text",
         "/passages/11/blocks/1/text",
         "/passages/13/blocks/length",
         "/passages/14/blocks/1/text",
-        "/passages/15/blocks/0/text",
+        "/passages/15/blocks/length",
         "/passages/16/blocks/1/text",
         "/passages/19/blocks/1/columnAlign",
         "/passages/20/blocks/0/spans/length",
@@ -946,11 +953,11 @@
       "slug": "ets-2024-reading-test-09",
       "passageId": "p-158-1",
       "correctionReceipt": "artifacts/CR10/ocr-corrections.json",
-      "currentMatchesReceipt": true,
-      "currentMatchesVerifiedCheckpoint": true,
-      "currentSha256": "2e2749f8e84596145b655bc6705f7f756c00c71abeb49ba21bd65fca7a93efa6",
+      "currentMatchesReceipt": false,
+      "currentMatchesVerifiedCheckpoint": false,
+      "currentSha256": "621994420ffabc67ccfe83d45ba4ae2691c2a3eec083d737f1e0d8a704f9b3b5",
       "verifiedCheckpointSha256": "2e2749f8e84596145b655bc6705f7f756c00c71abeb49ba21bd65fca7a93efa6",
-      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT"
+      "status": "SOURCE_CORRECTION_RETAINED_WITH_FORMAT_CHANGES"
     },
     {
       "slug": "ets-2025-reading-test-01",
@@ -1046,43 +1053,105 @@
       "slug": "ets-2024-reading-test-01",
       "questionId": "q-167",
       "correctionReceipt": "artifacts/CR10/ocr-round2-corrections.json",
-      "currentMatchesReceipt": false,
-      "currentMatchesVerifiedCheckpoint": false,
-      "currentSha256": "d85ab9c8253795a6ebfd055f2751edee8c0ddd9bb62c98541c8e67b7f1b0015f",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": true,
+      "currentSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
       "verifiedCheckpointSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
-      "status": "CONFIRMED_SOURCE_CORRECTION_REGRESSED",
-      "sourceCrop": ".local-run/import-2024/test-1/p16.jpg",
-      "sourceCropSha256": "fe5f33e63f65c6f486908d5bcac0f8de637365dee4f330ab70cb4aa604ae0d24",
-      "currentEqualsPreCorrection": true
+      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT",
+      "currentEqualsPreCorrection": false
     },
     {
       "slug": "ets-2025-reading-test-01",
       "passageId": "p-147-1",
       "correctionReceipt": "artifacts/CR10/ocr-round2-corrections.json",
-      "currentMatchesReceipt": false,
-      "currentMatchesVerifiedCheckpoint": false,
-      "currentSha256": "f184e5fb5a9197ccb89de1e1680fe57f34e4767f990d2b6f87b77e8851286965",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": true,
+      "currentSha256": "a7e1e29d1d9f3eaf05f3c2e639cbe8770483adc89f3f416af1cf2b0061ceb599",
       "verifiedCheckpointSha256": "a7e1e29d1d9f3eaf05f3c2e639cbe8770483adc89f3f416af1cf2b0061ceb599",
-      "status": "CONFIRMED_SOURCE_CORRECTION_REGRESSED",
-      "sourceCrop": ".local-run/text-all/ets-2025-reading-test-01/p-147-1-p-147-1.jpg",
-      "sourceCropSha256": "fe3b2119ff48693c669d9885c5eeff5eb5fa768ef611a56ba2ae90e98ee82d17"
+      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT"
     },
     {
       "slug": "ets-2024-reading-test-01",
       "questionId": "q-167",
       "correctionReceipt": "artifacts/CR10/ocr-round3-corrections.json",
-      "currentMatchesReceipt": false,
-      "currentMatchesVerifiedCheckpoint": false,
-      "currentSha256": "d85ab9c8253795a6ebfd055f2751edee8c0ddd9bb62c98541c8e67b7f1b0015f",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": true,
+      "currentSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
       "verifiedCheckpointSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
-      "status": "CONFIRMED_SOURCE_CORRECTION_REGRESSED",
-      "sourceCrop": ".local-run/import-2024/test-1/p16.jpg",
-      "sourceCropSha256": "fe5f33e63f65c6f486908d5bcac0f8de637365dee4f330ab70cb4aa604ae0d24"
+      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT"
+    },
+    {
+      "slug": "ets-2024-reading-test-01",
+      "questionId": "q-167",
+      "correctionReceipt": "artifacts/CR10/ocr-round4-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": true,
+      "currentSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
+      "verifiedCheckpointSha256": "dfc00db0cd39339509e34da9b6c2e5d7e844b385346d4b2ebe82e07045be9ee7",
+      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT"
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "passageId": "p-147-1",
+      "correctionReceipt": "artifacts/CR10/ocr-round4-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": true,
+      "currentSha256": "a7e1e29d1d9f3eaf05f3c2e639cbe8770483adc89f3f416af1cf2b0061ceb599",
+      "verifiedCheckpointSha256": "a7e1e29d1d9f3eaf05f3c2e639cbe8770483adc89f3f416af1cf2b0061ceb599",
+      "status": "UNCHANGED_SINCE_VERIFIED_CHECKPOINT"
+    },
+    {
+      "slug": "ets-2024-reading-test-06",
+      "passageId": "p-161-1",
+      "correctionReceipt": "artifacts/CR10/ocr-round5-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": false,
+      "currentSha256": "e2b3af4719433ad58c2e55aa0e266c2c1ff583920794f2f698d996c1afeeb1ba",
+      "verifiedCheckpointSha256": "a298bca274e2eafe90fa1bceebed77ef7852ab50fa4afe393a8e24c608fd9c4f",
+      "status": "SOURCE_CORRECTION_RETAINED_WITH_FORMAT_CHANGES"
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "passageId": "p-172-1",
+      "correctionReceipt": "artifacts/CR10/ocr-round5-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": false,
+      "currentSha256": "e59cdad3a1669172272341516046120bea2f45275ac26521080a387562ed7e0d",
+      "verifiedCheckpointSha256": "5a5e540220c08d622bfae021780ecc1ffe033a4f1e05f7ddf7a109b417990cd6",
+      "status": "SOURCE_CORRECTION_RETAINED_WITH_FORMAT_CHANGES"
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "passageId": "p-186-3",
+      "correctionReceipt": "artifacts/CR10/ocr-round5-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": false,
+      "currentSha256": "ce58cda701ae05dc347e9230590bff571e5fdb6feabb0300d79844f0d63a5462",
+      "verifiedCheckpointSha256": "f651196382e918a3281863737dead9c2d06a42af34b35a28533023d119b227ab",
+      "status": "SOURCE_CORRECTION_RETAINED_WITH_FORMAT_CHANGES"
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "passageId": "p-164-1",
+      "correctionReceipt": "artifacts/CR10/ocr-round5-corrections.json",
+      "currentMatchesReceipt": true,
+      "currentMatchesVerifiedCheckpoint": false,
+      "currentSha256": "65f3d2fd7eed9c068dd8f9d2e45db907659b0cdd70534c6f191d51a420e1585b",
+      "verifiedCheckpointSha256": "8a801e6cda78c3274e076a2ee33da51cbe962bef9acb09c847ad55d75a8c6ca9",
+      "status": "SOURCE_CORRECTION_RETAINED_WITH_FORMAT_CHANGES"
     }
   ],
-  "confirmedRegressions": 2,
+  "confirmedRegressions": 0,
   "unresolvedChangedCorrections": 0,
-  "scope": "Prior Admin/copy/local receipts remain historical evidence. Later catalog mutations are outside those receipts; source-risk classification applies to the recorded checkpoint, not automatically to successors. No later writer is identified by this read-only comparison.",
+  "sourceReconciliation": {
+    "evidence": "artifacts/CR10/ocr-current-source-reconciliation.json",
+    "unclassified": 0,
+    "confirmedDefectsRemaining": 0,
+    "originalRisksRebound": 291
+  },
+  "originalDistinctCorrections": 21,
+  "distinctCorrectionLocations": 25,
+  "scope": "Rebinds detected risk entries and confirms specifically reviewed corrections. It does not certify every character or every later publisher edit; unrelated changes outside detected risks have not all received a new visual proofreading pass.",
   "noDatabaseWrites": true,
   "noProviderCalls": true
 }

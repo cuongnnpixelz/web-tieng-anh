@@ -54,7 +54,7 @@ const session: ResumableSession = {
 const progress = { test_id: test.id, completed: 2, latest_accuracy: "72.5" };
 
 describe("CR10 test cards and resume", () => {
-  it("distinguishes unstarted, completed and an active new attempt while keeping the latest accuracy", () => {
+  it("keeps two mode links across unstarted, completed and active attempts", () => {
     expect(renderToStaticMarkup(createElement(TestCard, { test }))).toContain(
       'data-status="unstarted"',
     );
@@ -62,22 +62,23 @@ describe("CR10 test cards and resume", () => {
       createElement(TestCard, { test, progress }),
     );
     expect(completed).toContain('data-status="completed"');
-    expect(completed).toContain("Lần gần nhất 72,5%");
-    expect(completed).toContain("Làm lại đề");
+    expect(completed).toContain('?mode=practice"');
+    expect(completed).toContain('?mode=mock"');
     const active = renderToStaticMarkup(
       createElement(TestCard, { test, progress, sessions: [session] }),
     );
     expect(active).toContain('data-status="in_progress"');
-    expect(active).toContain('href="/exam/' + session.id + '"');
-    expect(active).toContain("3/30 câu đã lưu");
-    expect(active).toContain("2 lượt hoàn thành");
-    expect(active).toContain("Đang tạm dừng");
-    expect(active).toContain("Năm 2024");
+    expect(active.match(/<a\b/g)).toHaveLength(2);
+    expect(active).toContain('?mode=practice"');
+    expect(active).toContain('?mode=mock"');
+    expect(active).not.toContain("/exam/" + session.id);
+    expect(active).not.toContain("3/30 câu đã lưu");
+    expect(active).not.toContain("Lần gần nhất");
     expect(active).toContain("100 câu");
     expect(active).toContain("75 phút");
   });
 
-  it("links locked sessions to scoring, never labels them resumable, and ignores another test", () => {
+  it("indicates that scoring is pending and ignores another test's session", () => {
     const locked = renderToStaticMarkup(
       createElement(TestCard, {
         test,
@@ -85,8 +86,8 @@ describe("CR10 test cards and resume", () => {
       }),
     );
     expect(locked).toContain('data-status="submitted"');
-    expect(locked).toContain('href="/results/' + session.id + '"');
-    expect(locked).not.toContain("Tiếp tục làm bài");
+    expect(locked).toContain("Đã nộp · Chờ kết quả");
+    expect(locked).not.toContain("/results/" + session.id);
     const other = renderToStaticMarkup(
       createElement(TestCard, {
         test,
@@ -97,7 +98,7 @@ describe("CR10 test cards and resume", () => {
     expect(other).not.toContain("Tiếp tục làm bài");
   });
 
-  it("does not offer unavailable Parts or full mock mode on a partial test", () => {
+  it("offers a practice-only link for a partial test without a Mini preset", () => {
     const partial = {
       ...test,
       kind: "practice_set" as const,
@@ -108,9 +109,10 @@ describe("CR10 test cards and resume", () => {
     const card = renderToStaticMarkup(
       createElement(TestCard, { test: partial }),
     );
-    expect(card).toContain("?mode=practice&amp;part=6");
-    expect(card).not.toContain("?mode=practice&amp;part=5");
-    expect(card).not.toContain("Full Reading");
+    expect(card.match(/<a\b/g)).toHaveLength(1);
+    expect(card).toContain('?mode=practice"');
+    expect(card).not.toContain("?mode=mock");
+    expect(card).not.toContain("&amp;part=");
   });
 
   it("preserves per-test resume links and makes a failed resume read visible", async () => {
@@ -120,6 +122,7 @@ describe("CR10 test cards and resume", () => {
     expect(renderToStaticMarkup(locked)).toContain(
       'href="/results/' + session.id + '"',
     );
+    expect(renderToStaticMarkup(locked)).toContain("Xem trạng thái chấm");
     const paused = await ResumeList({ items: [session] });
     expect(renderToStaticMarkup(paused)).toContain(
       'href="/exam/' + session.id + '"',
@@ -146,11 +149,10 @@ describe("CR10 configuration retains the published mode contract", () => {
 
   it("honors a Part deep link and defaults practice to unlimited time", () => {
     const html = renderToStaticMarkup(
-      createElement(Configuration, { test, practice: true, part: 6 }),
+      createElement(Configuration, { test, view: "practice", part: 6 }),
     );
-    expect(html).toContain(
-      'id="mode-practice" role="tab" aria-selected="true"',
-    );
+    expect(html).toContain("<h2>Luyện tập</h2>");
+    expect(html).not.toContain('role="tablist"');
     expect(html).toContain("<strong>16 câu</strong>");
     expect(html).toContain(
       '<option value="" selected="">Không giới hạn</option>',
@@ -171,8 +173,20 @@ describe("CR10 configuration retains the published mode contract", () => {
       ],
     };
     expect(
-      renderToStaticMarkup(createElement(Configuration, { test: withMini })),
+      renderToStaticMarkup(
+        createElement(Configuration, { test: withMini, view: "mock" }),
+      ),
     ).toContain("mode-mini_reading");
+    const miniOnly = { ...withMini, kind: "practice_set" as const };
+    expect(
+      renderToStaticMarkup(createElement(TestCard, { test: miniOnly })),
+    ).toContain('?mode=mock"');
+    const mini = renderToStaticMarkup(
+      createElement(Configuration, { test: miniOnly, view: "mock" }),
+    );
+    expect(mini).toContain("<h2>Thi thử</h2>");
+    expect(mini).toContain("Bộ câu hỏi Mini Reading");
+    expect(mini).not.toContain("Chọn Part");
     const html = renderToStaticMarkup(
       createElement(Configuration, {
         test: {
@@ -223,79 +237,33 @@ const parts: PartResult[] = [
     },
   },
 ];
-const questions: QuestionResult[] = [
-  {
-    position: 31,
-    ordinal: 131,
-    questionId: "one",
-    groupId: null,
-    part: 6,
-    state: "incorrect",
-    selectedOption: 1,
-    flagged: true,
-  },
-  {
-    position: 32,
-    ordinal: 132,
-    questionId: "two",
-    groupId: null,
-    part: 6,
-    state: "unanswered",
-    selectedOption: null,
-    flagged: false,
-  },
-];
-
 describe("CR10 existing results remain authoritative", () => {
-  it("displays ETS numbers for DEMO source ordinals without changing review positions or result data", () => {
-    const source: QuestionResult[] = [
-      { ...questions[0], ordinal: 1, position: 1, questionId: "demo-first" },
-      { ...questions[1], ordinal: 100, position: 2, questionId: "demo-last" },
-      { ...questions[0], ordinal: 131, position: 3, questionId: "ets-inline" },
-    ];
-    const original = JSON.stringify({ result, source });
+  it("shows the approved score, Part breakdown and links to the next actions", () => {
     const html = renderToStaticMarkup(
-      createElement(ResultSummary, { result, parts, questions: source }),
+      createElement(ResultSummary, { result, parts }),
     );
-    expect(html).toContain('aria-label="Câu 101, Sai, đã đánh dấu"');
-    expect(html).toContain('aria-label="Câu 200, Bỏ trống"');
-    expect(html).toContain('aria-label="Câu 131, Sai, đã đánh dấu"');
-    expect(html).toContain('/review?position=1"');
-    expect(html).toContain('/review?position=2"');
-    expect(html).not.toContain('/review?position=200"');
-    expect(html).toContain("<small> / 100</small>");
-    expect(JSON.stringify({ result, source })).toBe(original);
-  });
-
-  it("shows server counts, per-Part breakdown, elapsed time, approved score and review/retry paths", () => {
-    const html = renderToStaticMarkup(
-      createElement(ResultSummary, { result, parts, questions }),
+    expect(html).toMatch(
+      /<dt>Câu đúng<\/dt><dd class="result-count-correct"><svg [^>]*aria-hidden="true"[^>]*>.*<\/svg>70\/100<\/dd>/,
     );
-    expect(html).toContain("70% chính xác");
-    expect(html).toContain(
-      'data-score="correct"><p>Đúng</p><strong>70</strong>',
+    expect(html).toMatch(
+      /<dt>Câu sai<\/dt><dd class="result-count-incorrect"><svg [^>]*aria-hidden="true"[^>]*>.*<\/svg>20<\/dd>/,
     );
-    expect(html).toContain(
-      'data-score="incorrect"><p>Sai</p><strong>20</strong>',
+    expect(html).toMatch(
+      /<dt>Bỏ trống<\/dt><dd class="result-count-unanswered"><svg [^>]*aria-hidden="true"[^>]*>.*<\/svg>10<\/dd>/,
     );
-    expect(html).toContain(
-      'data-score="unanswered"><p>Bỏ trống</p><strong>10</strong>',
-    );
+    expect(html).toContain("<dt>Độ chính xác</dt><dd>70%</dd>");
     expect(html).toContain("75 phút 0 giây");
     expect(html).toContain("350");
     expect(html).toContain("/ 495");
     expect(html).toContain(result.conversionSource);
-    expect(html).toContain("10/16 đúng · 4 sai · 2 bỏ trống");
-    expect(html).toContain("/review?filter=incorrect");
-    expect(html).toContain("/review?filter=unanswered");
-    expect(html).toContain("/review?position=31");
-    expect(html).toContain("Câu 131, Sai, đã đánh dấu");
-    expect(html).toContain("Câu 132, Bỏ trống");
-    expect(html).toContain("Luyện lại câu sai");
-    expect(html).toContain("Làm lại đề");
+    expect(html).toContain("10/16 đúng (62,5%)");
+    expect(html).toContain("Xem lại bài thi");
+    expect(html).toContain("Làm lại");
+    expect(html).toContain("Quay lại danh sách");
+    expect(html).not.toContain("/review?");
   });
 
-  it("does not invent a converted score or offer wrong/blank review when there are none", () => {
+  it("shows the raw score when there is no approved conversion", () => {
     const html = renderToStaticMarkup(
       createElement(ResultSummary, {
         result: {
@@ -311,14 +279,102 @@ describe("CR10 existing results remain authoritative", () => {
             accuracyPct: 100,
           },
         },
-        parts: [],
-        questions: [],
+        parts,
       }),
     );
     expect(html).toContain("Chưa có bảng quy đổi phù hợp");
+    expect(html).toContain("</svg>100/100</dd>");
     expect(html).not.toContain("/ 495");
-    expect(html).not.toContain("?filter=incorrect");
-    expect(html).not.toContain("?filter=unanswered");
-    expect(html).not.toContain("Luyện lại câu sai");
+  });
+
+  it.each([
+    [
+      "0%",
+      { total: 16, correct: 0, incorrect: 0, unanswered: 16, accuracyPct: 0 },
+    ],
+    [
+      "62,5%",
+      {
+        total: 16,
+        correct: 10,
+        incorrect: 4,
+        unanswered: 2,
+        accuracyPct: 62.5,
+      },
+    ],
+  ] as const)(
+    "shows saved counts with accuracy %s",
+    (formattedAccuracy, counts) => {
+      const html = renderToStaticMarkup(
+        createElement(ResultSummary, {
+          result: { ...result, counts },
+          parts,
+        }),
+      );
+      expect(html).toContain(`</svg>${counts.correct}/${counts.total}</dd>`);
+      expect(html).toContain(`</svg>${counts.incorrect}</dd>`);
+      expect(html).toContain(`</svg>${counts.unanswered}</dd>`);
+      expect(html).toContain(
+        `<dt>Độ chính xác</dt><dd>${formattedAccuracy}</dd>`,
+      );
+    },
+  );
+
+  it("labels the saved states using original Reading numbers in a Mini preset", () => {
+    const questions: QuestionResult[] = (
+      ["correct", "incorrect", "unanswered"] as const
+    ).map((state, index) => ({
+      position: index + 1,
+      ordinal: 31 + index * 4,
+      part: 6,
+      groupId: test.id,
+      questionId: test.id,
+      state,
+      selectedOption: state === "unanswered" ? null : 1,
+      flagged: false,
+    }));
+    const counts = {
+      total: 3,
+      correct: 1,
+      incorrect: 1,
+      unanswered: 1,
+      accuracyPct: 100 / 3,
+    };
+    const html = renderToStaticMarkup(
+      createElement(ResultSummary, {
+        result: { ...result, mode: "mini_reading", counts },
+        parts: [{ part: 6, counts }],
+        questions,
+      }),
+    );
+
+    expect(html).toContain("Part 6 <small>3 câu</small>");
+    expect(html).toContain('aria-label="Câu 131, Đúng"');
+    expect(html).toContain('aria-label="Câu 135, Sai"');
+    expect(html).toContain('aria-label="Câu 139, Bỏ trống"');
+    expect(html).toContain(
+      `/results/${result.id}?position=2#result-selected-question`,
+    );
+    for (const state of ["correct", "incorrect", "unanswered"]) {
+      expect(html).toContain(
+        `/results/${result.id}?filter=${state}#result-question-detail`,
+      );
+    }
+  });
+
+  it("keeps the summary available when the question grid fails to load", () => {
+    const unavailable = renderToStaticMarkup(
+      createElement(ResultSummary, {
+        result,
+        parts,
+        questions: "unavailable",
+        unsynced: true,
+      }),
+    );
+    expect(unavailable).toContain("Chưa tải được kết quả từng câu.");
+    expect(unavailable).toContain("Tải lại");
+    expect(unavailable).toContain('name="unsynced" value="1"');
+    expect(unavailable).toContain("350");
+    expect(unavailable).not.toContain("?filter=");
   });
 });

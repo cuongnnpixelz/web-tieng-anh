@@ -1,0 +1,63 @@
+{
+  "capturedAt": "2026-12-13T08:43:03.605Z",
+  "timezone": "Asia/Saigon",
+  "status": "PASS_RECORDED_SCOPE",
+  "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+  "artifactSha256": "37426cf82bc5e351da5ded4e822e379d3b2c3960f0e392a003020ba3c3db4ced",
+  "sourceSha256": "afe8f1af8955aac4cdbc74a4e6151f92df8f4744b178b70ba292c8d76dadddf4",
+  "rounds": [
+    {
+      "round": 1,
+      "status": "passed",
+      "durationMs": 171021,
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "catalogVersions": 190,
+      "evidenceDirectory": "artifacts/CR10/browser/runs/1797150931994/round-1"
+    },
+    {
+      "round": 2,
+      "status": "passed",
+      "durationMs": 152052,
+      "catalogFingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+      "catalogVersions": 190,
+      "evidenceDirectory": "artifacts/CR10/browser/runs/1797150931994/round-2"
+    }
+  ],
+  "perRound": {
+    "playwright": 28,
+    "vitest": 260,
+    "skipped": 0,
+    "ocrAuditTests": 7,
+    "visualSnapshots": 16,
+    "clientAssets": 22,
+    "successfulSteps": 7
+  },
+  "currentCatalog": {
+    "status": "PASS_CURRENT_CATALOG_DETECTED_RISKS",
+    "fingerprint": "9c5453c5450bce7e2c7a2c8e1cddff27d0d33d9da299f1eba1b560e2abb39d43",
+    "tests": 27,
+    "versions": 190,
+    "questions": 2518,
+    "choices": 10072,
+    "structuralErrors": 0,
+    "confirmedRegressions": 0,
+    "sourceRiskUnclassified": 0,
+    "confirmedDefectsRemaining": 0
+  },
+  "personalReadOnlySmoke": {
+    "checks": 12,
+    "status": "PASS_READ_ONLY",
+    "evidenceDirectory": "artifacts/CR10/production/post-ocr-1797150502693"
+  },
+  "hygiene": {
+    "changedPaths": 323,
+    "textFilesScanned": 140,
+    "forbiddenPaths": [],
+    "credentialPatternFiles": []
+  },
+  "limits": [
+    "Detected source risks and verified correction locations; no manual every-character certificate",
+    "Mock providers do not establish live-provider language quality",
+    "Device notes remain local to the browser"
+  ]
+}

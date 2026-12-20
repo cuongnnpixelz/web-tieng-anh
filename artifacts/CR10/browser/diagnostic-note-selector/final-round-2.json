@@ -1,0 +1,1164 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\TOEIC-PRACTICE\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "tests/e2e/cr10.config.ts"
+    ],
+    "configFile": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10.config.ts",
+    "rootDir": "D:/TOEIC-PRACTICE/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/TOEIC-PRACTICE/artifacts/CR10/browser/runs/1797150564575/round-2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/TOEIC-PRACTICE/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/cr10.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\runs\\1797150564575\\round-2\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\TOEIC-PRACTICE\\tests\\e2e",
+        "snapshotDir": "D:\\TOEIC-PRACTICE\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://127.0.0.1:3160",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\final-round-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "none",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cr10-acceptance.spec.ts",
+      "file": "cr10-acceptance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "CR10 native PostgreSQL acceptance — isolated DEMO/mock",
+          "file": "cr10-acceptance.spec.ts",
+          "line": 274,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Part 6 renders four unique questions; blanks navigate; individual/group checks lock and persist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3000,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:27.770Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-dbdacf76d10613ddb151",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 291,
+              "column": 3
+            },
+            {
+              "title": "instant feedback is opt in; offline answers retry without changing the first checked answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1688,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:31.480Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-595eaebdc51aa4b29b14",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 348,
+              "column": 3
+            },
+            {
+              "title": "notes, saved question, highlight and underline survive reload with versioned anchors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3435,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:33.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-55e14149150e7fe005c5",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 377,
+              "column": 3
+            },
+            {
+              "title": "radio keyboard changes answer and active cursor; fullscreen and focus controls work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:36.639Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-c9637afb9e18c16d3638",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 479,
+              "column": 3
+            },
+            {
+              "title": "Part 7 groups retain every passage and allow group checks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2047,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:37.754Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-303e18d2d9200f1d3080",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 506,
+              "column": 3
+            },
+            {
+              "title": "Mock hides feedback; submission opens result, grouped review, retry and completed catalog filter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3911,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:39.813Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-60a57170b5601a99b463",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 540,
+              "column": 3
+            },
+            {
+              "title": "a transient check failure can be retried and records exactly one immutable check",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:43.739Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-e93531d058fb1b432f2a",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 656,
+              "column": 3
+            },
+            {
+              "title": "Part 6 1440px light: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:44.982Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-418e0a71813449de8be2",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            },
+            {
+              "title": "Part 6 1440px dark: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2512,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:47.214Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-d3bf994de259237c1381",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            },
+            {
+              "title": "Part 6 768px light: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 42498,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CR10 respecting native session quota: waiting 40s\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:32:49.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-4255eda68896a84fd6be",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            },
+            {
+              "title": "Part 6 768px dark: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2138,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:32.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-de215d843a53fecc3c13",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            },
+            {
+              "title": "Part 6 390px light: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2276,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:34.405Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-3af261ab7461aa2059f4",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            },
+            {
+              "title": "Part 6 390px dark: no overflow or page errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2476,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:36.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e8be6490cd51c579b324-4c5fd1ef4eef57efdf87",
+              "file": "cr10-acceptance.spec.ts",
+              "line": 696,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cr10-dictionary.spec.ts",
+      "file": "cr10-dictionary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "DOM selection helper harness — no native API/provider claims",
+          "file": "cr10-dictionary.spec.ts",
+          "line": 132,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keeps selections spanning evidence nodes without changing controls or evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 419,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:39.570Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-7dc3e5d022ac37f2d567",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "handles table text at mobile width in dark mode without overflow or answer mutation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 267,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:40.007Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-3b7864c05a90be33435e",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 152,
+              "column": 3
+            },
+            {
+              "title": "normalizes NFC and rejects selections through controls, popup UI and outside scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 295,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:40.288Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-25876d10a63cd1e67f9d",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 171,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Native isolated app — mock DEMO provider only",
+          "file": "cr10-dictionary.spec.ts",
+          "line": 438,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lookup distinguishes local miss, DEMO generation, durable hit and changed context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 682,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:40.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-e02298c139ea10d29678",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 455,
+              "column": 3
+            },
+            {
+              "title": "native routes reject hostile structural input and missing CSRF without generation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:41.558Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-b8b62dc4f668de287cd9",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 577,
+              "column": 3
+            },
+            {
+              "title": "saved words, collection membership and SRS retries are deduplicated",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 564,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:41.886Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-5ee0e91b1a7a3f5d1d0f",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 607,
+              "column": 3
+            },
+            {
+              "title": "native option double-click preserves no answer and a previously selected answer; mobile popup clamps and closes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3434,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:42.466Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-1efeb99a7b86af7c624b",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 720,
+              "column": 3
+            },
+            {
+              "title": "native table lookup saves a verified highlight without changing answers or evidence markup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:45.917Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-43dbdeac006c4541e9c3",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 774,
+              "column": 3
+            },
+            {
+              "title": "native vocabulary basket adds, deduplicates, edits, groups and reviews a flashcard",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2842,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) resolved to 2 elements:\n    1) <p class=\"muted\">DEMO UI note</p> aka getByText('DEMO UI note').first()\n    2) <textarea maxlength=\"2000\" aria-label=\"Ghi chú: demoui96e6eec9\">DEMO UI note</textarea> aka getByLabel('Ghi chú: demoui96e6eec9')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) resolved to 2 elements:\n    1) <p class=\"muted\">DEMO UI note</p> aka getByText('DEMO UI note').first()\n    2) <textarea maxlength=\"2000\" aria-label=\"Ghi chú: demoui96e6eec9\">DEMO UI note</textarea> aka getByLabel('Ghi chú: demoui96e6eec9')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\u001b[22m\n\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:899:67",
+                        "location": {
+                          "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                          "column": 67,
+                          "line": 899
+                        },
+                        "snippet": " \u001b[90m 897 |\u001b[39m       item\u001b[33m.\u001b[39mgetByText(\u001b[32m\"DEMO UI edited meaning\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m 898 |\u001b[39m     )\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 899 |\u001b[39m     \u001b[36mawait\u001b[39m expect(item\u001b[33m.\u001b[39mgetByText(\u001b[32m\"DEMO UI note\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 900 |\u001b[39m     \u001b[36mawait\u001b[39m basket\u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Tìm từ\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfill(text)\u001b[33m;\u001b[39m\n \u001b[90m 901 |\u001b[39m     \u001b[36mawait\u001b[39m basket\n \u001b[90m 902 |\u001b[39m       \u001b[33m.\u001b[39mgetByLabel(\u001b[32m\"Lọc bộ từ\"\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                            "column": 67,
+                            "line": 899
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\nExpected: visible\nError: strict mode violation: getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) resolved to 2 elements:\n    1) <p class=\"muted\">DEMO UI note</p> aka getByText('DEMO UI note').first()\n    2) <textarea maxlength=\"2000\" aria-label=\"Ghi chú: demoui96e6eec9\">DEMO UI note</textarea> aka getByLabel('Ghi chú: demoui96e6eec9')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Giỏ từ vựng thông minh' }).getByTestId('vocabulary-item').filter({ has: getByRole('heading', { name: 'demoui96e6eec9', exact: true }) }).getByText('DEMO UI note', { exact: true })\u001b[22m\n\n\n  897 |       item.getByText(\"DEMO UI edited meaning\", { exact: true }),\n  898 |     ).toBeVisible();\n> 899 |     await expect(item.getByText(\"DEMO UI note\", { exact: true })).toBeVisible();\n      |                                                                   ^\n  900 |     await basket.getByLabel(\"Tìm từ\", { exact: true }).fill(text);\n  901 |     await basket\n  902 |       .getByLabel(\"Lọc bộ từ\", { exact: true })\n    at D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts:899:67"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:47.743Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\runs\\1797150564575\\round-2\\test-results\\cr10-dictionary-Native-iso-a5646-ups-and-reviews-a-flashcard\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\runs\\1797150564575\\round-2\\test-results\\cr10-dictionary-Native-iso-a5646-ups-and-reviews-a-flashcard\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\runs\\1797150564575\\round-2\\test-results\\cr10-dictionary-Native-iso-a5646-ups-and-reviews-a-flashcard\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\TOEIC-PRACTICE\\tests\\e2e\\cr10-dictionary.spec.ts",
+                        "column": 67,
+                        "line": 899
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-f51d51ff2556067332a5",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 840,
+              "column": 3
+            },
+            {
+              "title": "native Review selection spans evidence nodes without rewriting evidence or answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:52.664Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-61a9a5fbce94ea426ce1",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 935,
+              "column": 3
+            },
+            {
+              "title": "native popup handles a route-mocked unavailable provider without a paid fallback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:54.606Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-ebc62cb19a8ac2a85fb2",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 974,
+              "column": 3
+            },
+            {
+              "title": "server rejects dictionary and vocabulary during a strict Mock even with forged library scope",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 476,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T08:33:56.405Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8196d3fee21a8b900073-64154d1ca9aef40b5412",
+              "file": "cr10-dictionary.spec.ts",
+              "line": 1017,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cr10-study-notebook.spec.ts",
+      "file": "cr10-study-notebook.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "retrieves local items, filters them and responds to same-tab/cross-tab updates without overwriting",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T08:33:56.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-0e491bfba082eda144e4",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "handles denied storage without losing the recoverable UI",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T08:34:12.699Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-92cf1a156102cca13d6f",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "wraps long notes at mobile width in dark mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-13T08:34:13.243Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8de33aa5a9813559b156-f77fd8a40fde05b5a7c2",
+          "file": "cr10-study-notebook.spec.ts",
+          "line": 228,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-13T08:32:25.628Z",
+    "duration": 108788.538,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -7,6 +7,12 @@ import path from 'node:path';
 import { canonical, digest } from './cr10-ocr-lib.mjs';
 if(existsSync('.env.local'))process.loadEnvFile('.env.local');
 const read=async file=>JSON.parse(await readFile(file,'utf8'));
+// New reconciled catalogs have separate verification semantics. Historical
+// receipts/checkpoints below are retained and are never relabeled as current.
+if(existsSync('artifacts/CR10/ocr-current-source-reconciliation.json')){
+ await import('./cr10-ocr-verify-current.mjs');
+ process.exit(0);
+}
 const out='artifacts/CR10',state=await read('.local-run/cr10-ocr/release-state.json');
 const publication=await read(out+'/ocr-publication.json'),plan=await read(out+'/ocr-corrections.json');
 const releases=[{round:'initial',state,publication,plan}];

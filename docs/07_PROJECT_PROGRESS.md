@@ -1,13 +1,13 @@
 # 07 — Project Progress Tracker
 
 > **ĐIỂM VÀO BẮT BUỘC CHO MỌI PHIÊN AI AGENT MỚI**: Đọc file này ngay sau `AGENTS.md` (cùng với `docs/08_DECISION_LOG.md`) để nắm trạng thái dự án mà không cần đọc lại lịch sử hội thoại cũ.
-> Cập nhật lần cuối: **2026-12-13 (CR10 Reading feature parity đang nghiệm thu production; xem checkpoint cuối file)**.
+> Cập nhật lần cuối: **2026-12-13 (CR10 đã bàn giao local sau hai vòng production cuối liên tiếp và kiểm catalog OCR hiện hành; xem checkpoint cuối file)**.
 
 ---
 
 ## 1. Trạng thái hiện tại
 
-- **Đang thực hiện CR10 mới theo chỉ thị PO ngày 13/12:** chỉ luyện đề, thi thử và chữa Reading Part5–7. Brief mới thay phạm vi CR10 trước; không mở các module học tiếng Anh tổng quát. [Nghiên cứu](../research/CR10-feature-parity/01_REFERENCE_RESEARCH.md) · [Ma trận parity](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md) · [Kế hoạch](../research/CR10-feature-parity/03_IMPLEMENTATION_PLAN.md). Nghiệm thu toàn diện còn chờ hai vòng cuối, không suy từ checkpoint CR09.
+- **CR10 mới theo chỉ thị PO ngày 13/12 đã triển khai và kiểm chứng local:** chỉ luyện đề, thi thử và chữa Reading Part5–7; không mở module học tiếng Anh tổng quát. [Nghiên cứu](../research/CR10-feature-parity/01_REFERENCE_RESEARCH.md) · [Ma trận parity](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md) · [Bàn giao](implementation/CR10_FEATURE_PARITY_REPORT.md). Hai vòng cuối sau mọi sửa đổi đạt28 browser +260 Vitest không bỏ qua +7 kiểm thử audit OCR mỗi vòng, typecheck/lint/bundle,16 ảnh chuẩn và READ ONLY catalog27 đề/190 phiên bản. Không lỗi xác nhận còn mở trong phạm vi rủi ro đã rà; chưa chứng nhận thủ công mọi ký tự hoặc chất lượng provider thật. Không tự mở gate/task tiếp theo.
 
 - CR-02 đã cập nhật hồ sơ Reading First. Phase 1 gồm Full Reading 100 câu/75 phút, Mini Reading, Practice Part 5–7, Analytics và Admin.
 - Hồ sơ TASK 02.1–02.4 hoàn tất, G2.4 chờ xác nhận. Hồ sơ TASK 03 đã bàn giao, G3 chưa có ghi nhận phê duyệt. CR-02 cập nhật PRD mà không xác nhận thay PO.
@@ -230,3 +230,131 @@
 
 - Bản production cuối sau sửa guard nguyên tử đã chạy trên3000; kiểm Chromium Vocabulary1366/390px không lỗi trang/tràn ngang. Native12/12 đạt22,9giây; Vitest150 đạt/15 bỏ qua; TypeScript/lint/build/quét23 client assets đạt. Đã cập nhật lại code-review graph toàn workspace sau sửa source.
 - Đã dừng server thử3159, giữ database thử và bản production3000. [Báo cáo kiểm thử cuối](../research/CR09-smart-dictionary/09_TEST_REPORT.md) là trạng thái bàn giao thay cho các checkpoint đang xử lý phía trên.
+
+### CR10 Reading Practice & Mock Feature Parity — 13/12/2026
+
+- Brief mới thay phạm vi CR10 cũ. Đã nghiên cứu ba website qua Chrome đang đăng nhập; triển khai catalog/status/resume, nhóm Part6–7/check nhóm/instant feedback tùy chọn, số hiển thị101–200, fullscreen/focus và ghi chú/annotator trên thiết bị. Result/Review, dictionary/giỏ từ và engine hiện hữu được kế thừa. AI mở rộng schema tương thích cache cũ, kiểm tính đầy đủ cho phản hồi mới; Mock khóa các đường trợ giúp cross-scope/Admin/media qua HTTP/SQL.
+- Hai vòng production cuối liên tiếp sau tất cả sửa đổi trên artifact tách riêng `piwj66xcQKi-fQ1rXpZIJ` đạt mỗi vòng28/28 browser,260/260 Vitest không bỏ qua,7/7 kiểm thử audit OCR, typecheck/lint, quét22 client assets và READ ONLY toàn catalog/nguồn/history/backup. Cả16 ảnh chuẩn đã xem được so không cập nhật; artifact/source/manifest hashes và catalog fingerprint giữ nguyên. Vòng1:171,021s, vòng2:152,052s; IPC teardown đạt. Lượt build dùng chung thay đổi, lỗi ghi PNG, cặp trước sửa OCR cuối và cặp lỗi selector ghi chú được giữ riêng, không tính là final PASS. [Bằng chứng](implementation/CR10_BROWSER_TESTS.md) · [Seal cuối](../artifacts/CR10/final-validation.json).
+- Website cá nhân cùng build đã qua thêm12 kiểm read-only kho/Câu đã lưu/lịch sử sau xuất bản OCR, desktop/tablet/mobile sáng/tối, zero page error/tràn ngang/client provider request. Test server3160 đã dừng; giữ website3000 và các bản backup/database thử.
+- OCR kiểm toàn27 Published/2.518 câu/10.072 lựa chọn, tổng190 versions. Sửa25 vị trí riêng biệt (22 đoạn/3 prompt) trên18 đề;25 successor publications có cả các lần phục hồi hồi quy, không phải25 lỗi mới. Backup DB+621 media, thử copy, supersede/publish và kiểm keys/history/pinning đều đạt;85 package nguồn và12 fingerprint bảng lịch sử so với backup trước đợt cuối giữ nguyên,82 phiên/45 kết quả. Đã ràng buộc lại150/141 mục nguồn/prompt, phân loại166 cảnh báo thô/68 regex, zero rủi ro chưa phân loại/lỗi xác nhận còn mở. [OCR](implementation/CR10_OCR_AUDIT.md) phân biệt PASS190 hiện hành với checkpoint124/167 lịch sử; không reset/migration.
+- Không provider thật/trả phí, AI bulk hoặc commit/push trong phiên thực hiện này. Khi tiếp tục đã có commit `40ac3b4` từ tiến trình/phiên khác; giữ nguyên làm mốc. Giới hạn có ý nghĩa: notes device-local/export chưa có nhập lại, không benchmark chất lượng provider thật, chưa soát thủ công mọi ký tự. Không tự phê duyệt gate hoặc mở task ngoài CR10. [Bàn giao](implementation/CR10_FEATURE_PARITY_REPORT.md) · [Ma trận](../research/CR10-feature-parity/02_FEATURE_PARITY_MATRIX.md).
+
+### CR10.2 Hybrid Rendering & PDF Pipeline — 15/12/2026
+
+- **Nghiên cứu kiến trúc hiển thị (CR10.2)**: Kiểm tra trực tiếp Chrome đang đăng nhập trên `dauenglish.com`, `byetoeic.com` và `protoeic.com` (Part 5–7), đối chiếu với codebase hiện hữu, hoàn thiện báo cáo và 10 sơ đồ (`mmd`/`svg`/`drawio`) tại [CR10.2 Rendering Architecture](../research/CR10.2-rendering-architecture/README.md).
+- **Triển khai Hybrid Rendering & OCR Overlay (sau phê duyệt PO)**:
+  - Mở rộng JSON Schema (`contracts/reading-import.schema.json`), contract (`src/features/imports/content-contract.ts`), kiểm thử (`content-validation.ts`) và ghi DB (`content-write.ts`) cho `image.ocrOverlay` (`sourceWidth`, `sourceHeight`, `engine`, `spans[].bboxPct`) và `evidence.field` (`table:*`, `ocr:*`), giữ tương thích ngược hoàn toàn với 27 đề / 190 phiên bản hiện hành.
+  - Bổ sung migration `supabase/migrations/20261215120000_reading_hybrid_ocr_overlay.sql` (cột nullable `reading.evidence_refs.field`, unique index theo `coalesce(field,'')`, cập nhật `reading.exam_blocks`, `reading.content_links_valid`, `reading.exam_question_explanation`, `reading.exam_review_window`; giữ nguyên `60` bảng cơ sở).
+  - Cập nhật `evidence.ts` + `ai-content.ts` (hỗ trợ `table:*`/`ocr:*` và so khớp dẫn chứng chịu xuống dòng/khoảng trắng), `structured-content.tsx` + `reading.css` (`.ocr-image-stage`, `.ocr-text-layer`, `mark[data-evidence]`), `use-text-selection.ts` + `dictionary-service.ts` + `study-notes.tsx` (cho phép chọn/tra từ/highlight qua `.blank-marker` Part 6 và trong `.ocr-text-layer`), và `reading-font-control.tsx` + `exam-controller.tsx` + `review-controller.tsx` + `workspace.css` (4 mức cỡ chữ `compact`/`standard`/`large`/`xlarge` kèm nút `A-`/`Đặt lại`/`A+`).
+  - Xây dựng pipeline PDF -> Canonical JSON v1 ngoại tuyến (`scripts/pdf-to-package/pipeline.py`, `scripts/pdf-to-package.mjs`, `scripts/pdf-to-package/test_pipeline.py`) phân loại `native_digital` / `hybrid_sandwich` / `scanned_image`, XY-cut đa cột, trích xuất bảng PyMuPDF và fallback OCR Tesseract TSV.
+  - Giữ nguyên tiến trình production `:3000` (PID `18848`) và không sửa catalog DB hay push GitHub; cần áp dụng migration SQL mới và rebuild `.next` khi đưa CR10.2 lên server `:3000`.
+
+### CR10.2 Hoàn thiện & Triển khai Production Local — 19/12/2026
+
+- **Xác minh trực tiếp & Hoàn thiện theo phê duyệt PO**:
+  - Xác minh trực tiếp 3 website trên Chrome đã đăng nhập (`--autoConnect`) và cập nhật [01_WEBSITE_RENDERING_AUDIT.md](../research/CR10.2-rendering-architecture/01_WEBSITE_RENDERING_AUDIT.md) + [02_PDF_AND_CURRENT_CODEBASE_ANALYSIS.md](../research/CR10.2-rendering-architecture/02_PDF_AND_CURRENT_CODEBASE_ANALYSIS.md).
+  - Bổ sung layout ngữ nghĩa bảo toàn 100% code-point offset trong [structured-content.tsx](../src/features/reading/structured-content.tsx), [exam-panels.tsx](../src/features/reading/exam-panels.tsx), [review-controller.tsx](../src/features/reading/review-controller.tsx), [reading.css](../src/app/reading.css) và [workspace.css](../src/app/workspace.css): lưới tiêu đề Email/Memo (`data-kv-meta="true"`), chuỗi bong bóng Chat trái/phải theo người nói (`.passage-chat-thread`, `data-chat-side`), và khung thẻ tách biệt cho Double/Triple Passage (`data-multi-passage="true"`, `data-passage-kind`).
+  - Nâng cấp [word-highlight.tsx](../src/features/dictionary/word-highlight.tsx) để tô highlight từ đã lưu ngay trên `.ocr-span` trong lớp phủ OCR ảnh, và nâng cấp [study-notes.tsx](../src/features/reading/study-notes.tsx) sang chuẩn Unicode code point NFC tương thích ngược với ghi chú localStorage cũ.
+  - Hoàn thiện [scripts/pdf-to-package/pipeline.py](../scripts/pdf-to-package/pipeline.py) với adapter `PaddleOCR` (v2/v3), cờ `--ocr-engine auto|paddleocr|tesseract`, tùy chọn `--sandwich-out` (`OCRmyPDF`), tự nhận diện `email`/`chat` và tự gắn `role: "meta"`; cài đặt `paddlepaddle`, `paddleocr` và `ocrmypdf` trong Python 3.12 cục bộ.
+  - Xác minh migration SQL `20261215120000_reading_hybrid_ocr_overlay.sql` đã có hiệu lực trên PostgreSQL local (`reading_cr05_engine_final`), đạt `typecheck`, `eslint`, `256` Vitest tests, `test:bundle` (22 client assets), `4/4` Python PDF pipeline tests, `next build` production và khởi động lại website tại `http://127.0.0.1:3000` (kiểm chứng trực tiếp Chromium desktop `1440px` / tablet `768px` / mobile `390px`, 0 console/page error, 0 tràn ngang).
+
+### CR10.3 Khắc phục Độ tin cậy Giải thích AI — 19/12/2026
+
+- Sau phê duyệt kế hoạch của PO, đã hoàn thiện toàn bộ 4 hạng mục sửa lỗi giải thích AI: chuỗi fallback 3 model Groq (`qwen/qwen3.8-27b` → `openai/gpt-oss-120b` → `openai/gpt-oss-20b`, tổng `24.000 TPM`), cấu hình `reasoning_effort` (`none`/`low`) + `AI_GROQ_MAX_TOKENS=4096`, đọc `retry-after` cho lỗi `QUOTA`, chuẩn hóa dấu ngoặc/ellipsis khi khớp dẫn chứng Part 7, và nút **Tạo lại lời giải AI** cho trạng thái `needs_review`.
+- Đạt `typecheck`, `eslint`, `260` Vitest tests, `test:bundle`, `next build` và đã khởi động lại `http://127.0.0.1:3000`; xác minh trực tiếp 2 câu từng lỗi (`MODEL_UNAVAILABLE` và Part 7 `needs_review`) đều chuyển sang `approved` với đầy đủ lời giải & dẫn chứng.
+
+### Kiểm định luồng bôi chữ tra từ với Đậu TOEIC — 19/12/2026
+
+- Hướng dẫn chính thức của Đậu TOEIC mô tả bấm đúp mở hộp tra một từ và kéo bôi cụm chỉ hiện nút nhỏ Tra. Smart Dictionary mở popup sau 280 ms khi vùng chọn hợp lệ ổn định, áp dụng cho cả hai thao tác. Công cụ điều khiển Chrome từ chối quyền truy cập cửa sổ đang mở, nên chưa đối chiếu trực tiếp vị trí, màu vùng chọn hoặc thao tác chạm trên Đậu TOEIC. Ba kiểm thử Chromium cho bộ đọc vùng chọn của dự án đều đạt. [Hướng dẫn Đậu TOEIC](https://dauenglish.com/tai-lieu-toeic/quy-trinh-hoc-tu-vung-toeic) · [Bộ đọc vùng chọn](../src/features/dictionary/use-text-selection.ts)
+- Đối chiếu bổ sung popup và giỏ từ. Mẫu Practice Part 5 của Đậu TOEIC ghi nhận nút Từ/Cụm/Câu và đích lưu theo đề/Part. Bản local dùng hộp thả xuống cho loại tra, năm tab nội dung và bộ từ do người học chọn hoặc tạo; popup phủ ngang sát đáy màn hình từ 600 px trở xuống. [Mẫu CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md) · [Popup local](../src/features/dictionary/dictionary-popup.tsx)
+
+### Nhãn số và màu dẫn chứng Part 7 — 19/12/2026
+
+- Luyện tập và Xem lại hiển thị nhãn theo số câu và màu theo thứ tự trong nhóm. Đoạn dẫn chứng chung mang nhãn và màu của các câu liên quan. Áp dụng cho văn bản, ô bảng và vùng OCR.
+- Đạt kiểm tra kiểu, lint, 15 kiểm thử dẫn chứng và 3 kịch bản Chromium trên cơ sở dữ liệu DEMO riêng. Đã kiểm tra văn bản, bảng và OCR ở 1280 px và 390 px, chế độ sáng và tối. Smart Dictionary nhận đúng cụm được chọn trong dẫn chứng có nhãn. Bộ Vitest toàn dự án còn hai kiểm thử đếm bảng dựa trên schema trước migration từ điển `20261219120000_dictionary_word_sources.sql`.
+
+### Tra từ và giỏ theo đề, Part — 19/12/2026
+
+- Bấm đúp tra nhanh trong Practice, Làm lại câu sai và Review. Kéo bôi hiện nút Tra, popup có ba nút Từ/Cụm/Câu và nút lưu ghi rõ đề và Part. Giỏ có điều hướng theo đề/Part và nhóm Không rõ nguồn. Một từ có thể có nhiều nguồn và dùng chung thẻ ôn.
+- 13/13 kịch bản Chromium đạt trên bản thử, gồm kéo chuột qua dẫn chứng, bấm đúp trong đáp án, viewport 390 px, nhiều nguồn, phân trang và khóa Mock. Vitest đạt 263, bỏ qua 16 theo cấu hình. Đạt lint, kiểm tra kiểu trong production build và quét 22 client assets. Chưa kiểm tra nhấn giữ trên điện thoại thật.
+- Đã sao lưu local rồi áp dụng migration, bổ sung nguồn cho cả 2 từ cũ xác minh được. Giữ 27 đề, 190 phiên bản, 88 phiên và 45 kết quả tại thời điểm migration. Bản production đã build. Lệnh khởi động lại bị môi trường chặn, nên cổng 3000 vẫn phục vụ bản cũ.
+
+### Bỏ tự tô từ đã lưu — 20/12/2026
+
+- Đã bỏ lớp tự tô mọi lần xuất hiện của từ trong Giỏ từ ở Luyện tập, Làm lại câu sai và Xem lại. Vết tô thủ công được khôi phục tại vị trí đã chọn.
+- Đạt kiểm tra kiểu, lint và 3 ca Chromium trên môi trường thử riêng. Ca tích hợp xác nhận lưu từ không đổi màu trong hai đề khác nhau và vết tô thủ công trong bảng vẫn đúng vị trí sau khi tải lại.
+
+### Đối chiếu ba website và ưu tiên ôn Reading — 20/12/2026
+
+- Đối chiếu nguồn công khai của Đậu English, ByeTOEIC và ProTOEIC với kiểm định CR10/CR10.2 và mã hiện tại. Dashboard, Sổ câu sai và Giỏ từ trên cổng 3000 trả 200. Đề xuất nối Kết quả, Review và Ôn hôm nay trước khi bổ sung luyện theo lỗi. [Báo cáo nghiên cứu](../research/READING_RESEARCH_FOLLOWUP_2026-12-20.md)
+
+### Gọn thẻ Kho đề Reading — 20/12/2026
+
+- Một danh sách đề với nút Luyện tập và Thi thử theo khả năng của từng đề. Chọn Part, Mini Reading, tiếp tục bài dở và xem trạng thái chấm nằm trong trang chi tiết. Tổng quan vẫn có lối mở bài đang làm.
+- Production build, lint các tệp đã sửa và 263 ca Vitest đạt. Chromium trên PostgreSQL thử riêng xác nhận bố cục 390/1366 px, mở lại Mini, bắt đầu luyện Part 7 và thi thử đủ 100 câu trong 75 phút. Hai kịch bản trình duyệt cũ vẫn dùng nhãn Câu 1 trong khi giao diện hiện hiển thị Câu 101.
+- Đã khởi động lại dịch vụ local trên cổng 3000 theo yêu cầu của PO. Kho đề và API trả 200, giao diện đã hiển thị Luyện tập và Thi thử.
+
+### Bỏ khối tìm và lọc đề — 20/12/2026
+
+- Đã bỏ khối Tìm đề, Part, Trạng thái và Bộ lọc khác khỏi Kho đề. Đạt lint, production build và kiểm tra Chromium trên cổng 3000 ở 390 px và 1366 px. Đã kiểm tra danh sách, chọn năm và liên kết luyện Part 7 từ Tổng quan.
+
+### Trang kết quả Reading — 20/12/2026
+
+- Trang kết quả hiển thị điểm đã lưu và phân tích theo Part khi còn lượt thi thử đang mở. Chi tiết từng câu và luyện lại câu sai nằm trong trang chữa đề. Bản cập nhật chạy trên cổng local 3000. Hai lượt Full Reading từng báo lỗi đều đã hiển thị kết quả qua kiểm tra HTTP.
+- Production build, lint các tệp liên quan và 264 ca Vitest đạt. Ca Chromium trên PostgreSQL thử riêng đạt từ nộp tay, tải lại khi còn lượt thi khác, chặn truy cập chữa đề trực tiếp, tự nộp khi hết giờ đến mở lại bài. Đã chụp giao diện ở 390 và 1366 px trong chế độ sáng và tối. Hai ca 08R và 09R cũ dừng lần lượt ở bước cập nhật câu trong phòng thi và kỳ vọng mã API 404 khi máy chủ trả 403.
+
+### Kế hoạch nghiên cứu chữa lỗi và ôn từ theo ngữ cảnh — 20/12/2026
+
+- Đã lập bộ ca đối chiếu Đậu English với bản DEMO local cho hai luồng ghi nguyên nhân sai và mở lại ngữ cảnh của từ. Kế hoạch nêu cách ghi bằng chứng, thời lượng, phương án đối chiếu và tiêu chí để đề xuất bước sản phẩm. [Kế hoạch](../research/DAU_ENGLISH_READING_REVIEW_RESEARCH_PLAN.md)
+- Đã thực hiện đợt nghiên cứu. Sáu ca Chromium đạt trên PostgreSQL DEMO. Liên kết từ danh sách Giỏ từ mở đúng câu Part 7, kể cả sau khi xuất bản phiên bản kế nhiệm. Flashcard chưa có liên kết này. Quan sát thấy nút Ghi chú PRO ở Đậu English, còn nhãn lỗi riêng và đích câu gốc trong tài khoản chưa xác minh. [Kết quả](../research/DAU_ENGLISH_READING_REVIEW_RESEARCH_REPORT.md)
+
+### Xác minh cách hiển thị câu hỏi Reading — 20/12/2026
+
+- Mã nguồn và 11 kiểm thử tập trung xác nhận câu hỏi, văn bản và bảng được dựng thành HTML từ dữ liệu có cấu trúc. Khối ảnh hỗ trợ lớp chữ OCR khi dữ liệu có lớp này. Chrome xác nhận câu hỏi và lựa chọn dạng HTML ở mẫu Practice của Đậu English và ByeTOEIC, cùng các đoạn chữ HTML ở mẫu Review của ProTOEIC. Đối chiếu thêm các dạng đoạn văn theo [kiểm tra CR10.2](../research/CR10.2-rendering-architecture/01_WEBSITE_RENDERING_AUDIT.md).
+- Kho đề local trên cổng 3000 hiển thị, nhưng các phiên làm bài được mở để kiểm tra báo “Chưa tải được phòng thi” và mẫu Review báo “Chưa tải được nội dung chữa đề”. Kết luận về cấu trúc HTML của web local dựa trên mã và kiểm thử tập trung.
+
+### Bốn chỉ số kết quả Reading — 20/12/2026
+
+- Trang kết quả hiển thị Câu đúng, Câu sai, Bỏ trống và Độ chính xác dưới phần điểm. Kiểm thử tập trung và Chromium đạt khi tải lại, khi lượt thi khác đang mở và khi bài tự nộp với toàn bộ câu bỏ trống. Đã kiểm tra bố cục sáng, tối ở 390 và 1366 px. Hai kết quả đã lưu trên cổng 3000 hiển thị đủ bốn chỉ số và khớp với API.
+
+### Thao tác trên trang kết quả Reading — 20/12/2026
+
+- Hàng nút Xem lại bài thi, Làm lại và Quay lại danh sách đã có trên cổng local 3000. Chromium kiểm tra điều hướng bằng bàn phím ở 390 và 1366 px, bố cục sáng và tối, trạng thái khóa khi có lượt thi thử đang mở và bấm nhanh hai lần chỉ gửi một yêu cầu tạo lượt mới. Kết quả gốc vẫn hiển thị sau khi làm lại.
+
+### Tiếp tục thao tác khi còn bài thi đang dở — 20/12/2026
+
+- Xem lại bài thi và Làm lại mở danh sách bài đang dở khi máy chủ yêu cầu xử lý. Người dùng mở từng phòng thi trong tab mới, tự nộp rồi kiểm tra lại để tiếp tục. Migration và bản dựng đã chạy trên cổng 3000. Chromium xác nhận danh sách hai lượt thực tế và kiểm thử trên DEMO với nộp tay, hết giờ, giữ điểm cũ và gửi lại yêu cầu làm lại sau khi mất phản hồi.
+
+### Mở ngay đề đã nộp — 20/12/2026
+
+- Nút Xem lại bài thi đã mở trực tiếp kết quả đã lưu trên cổng 3000 trong khi còn lượt thi thử khác. Chromium trên DEMO xác nhận câu hỏi, đoạn văn và lựa chọn đã nộp hiển thị ở chế độ chỉ xem, đi được tới câu khác và tải được lời giải tại cùng vị trí sau khi lượt thi đang mở kết thúc. Luồng Làm lại vẫn qua kiểm thử hồi quy.
+
+### Bảng câu hỏi sau khi thi thử Reading — 20/12/2026
+
+- Đã thêm bảng câu hỏi theo Part cho Full Reading và Mini Reading. Màu xanh lá, đỏ và xám tương ứng với đúng, sai và bỏ trống. Số câu hiển thị theo đề gốc và trạng thái lấy từ kết quả đã lưu.
+- Production build, typecheck, lint và 13 kiểm thử Vitest tập trung đạt. Ba ca Chromium trên PostgreSQL riêng đạt, gồm nộp tay, tự nộp hết giờ, mở lại kết quả, khóa bảng khi có bài thi khác và giao diện sáng/tối ở 390 và 1366 px. Bộ Vitest toàn bộ còn hai lỗi kỳ vọng định dạng tên bảng trong PGlite. Bản dựng kiểm chứng chạy riêng trên cổng 3160.
+- Đã đưa bản dựng đã kiểm chứng lên cổng 3000 và xác nhận trang kết quả cá nhân hiển thị trạng thái khóa khi còn lượt thi thử đang mở. Mở bảng Full Reading 100 câu với đủ ba màu trong Chrome bằng dữ liệu DEMO riêng trên cổng 3160.
+
+### Làm lại ngay bài thi Reading — 20/12/2026
+
+- Full Reading và Mini Reading có thể mở lượt thi mới trực tiếp từ kết quả. Ca Chromium trên DEMO xác nhận lượt mới bắt đầu ở câu đầu, chưa có đáp án, giữ hai lượt đang dở và trả lại cùng lượt khi gửi lại yêu cầu sau lỗi kết nối. Đã áp dụng migration local và xác minh khi còn ba lượt đang mở bằng giao dịch được hoàn tác.
+
+### Điều hướng từ bảng câu hỏi sau khi thi — 20/12/2026
+
+- Đã đưa lên cổng 3000 thao tác mở đúng câu từ bảng kết quả và mở danh sách chữa đề theo số câu đúng, sai hoặc bỏ trống của lượt Full Reading và Mini Reading.
+- Production build, lint, 13 kiểm thử Vitest và 3 ca Chromium tập trung đạt. Sau triển khai, đã kiểm tra trang kết quả cá nhân và xác nhận trên DEMO rằng câu 147 mở đúng vị trí, bộ lọc có 98 câu bỏ trống và nút Câu tiếp giữ nguyên bộ lọc.
+
+### Xem câu ngay dưới bảng kết quả — 20/12/2026
+
+- Đã đổi các ô số và số tổng sang mở chi tiết ngay trên trang kết quả. Bảng gốc vẫn đủ các Part và câu. Khi chọn một nhóm, danh sách dưới bảng hiện đủ câu thuộc nhóm và mở câu đầu tiên.
+- Bản dựng, lint, 13 ca Vitest và ba ca Chromium tập trung đạt. Đã cập nhật cổng 3000 và xác nhận trên DEMO rằng câu 147 và nhóm 98 câu bỏ trống mở tại chỗ, đồng thời bảng gốc vẫn giữ đủ 100 ô.
+
+### Hiện bảng ngay sau khi nộp bài — 20/12/2026
+
+- Bảng trạng thái của lượt đã chấm hiện cả khi còn lượt thi thử khác đang mở. Truy vấn trang kết quả chỉ lấy Part, số câu, vị trí và trạng thái đã chấm. Quyền xem đáp án, lời giải và dữ liệu chữa đề tiếp tục được kiểm tra khi mở chi tiết.
+- Production build, lint, 13 ca Vitest và ba ca Chromium tập trung đạt. Sau khi cập nhật cổng 3000, đã xác nhận trên lượt ETS 2025 Reading — Test 03 mà PO báo lỗi rằng bảng hiện 100 ô, gồm 4 câu sai và 96 câu bỏ trống. Bấm số câu sai mở đúng nhóm 4 câu và API chữa đề trả 403 khi còn lượt thi khác.
+
+### Mở câu đã nộp trong bảng kết quả — 20/12/2026
+
+- Đã cập nhật cổng 3000 để mở đúng câu hỏi, đoạn văn và lựa chọn đã nộp ngay dưới bảng. Khi còn lượt thi thử khác, nội dung hiển thị ở chế độ chỉ xem và người học có thể tải lại lời giải sau khi lượt đó kết thúc.
+- Production build, lint, 13 ca Vitest và 3 ca Chromium tập trung đạt, gồm Full Reading và Mini Reading có lượt thi song song. Dùng Chrome DevTools MCP đối chiếu chính lượt trong ảnh của PO: các câu 104, 101, 108 và 131 mở đúng, nhóm đúng có 4 câu, nhóm sai có 11 câu và nhóm bỏ trống có 85 câu. Từng nhóm khớp với bảng 100 ô và giữ nhóm khi chọn câu bên trong.

@@ -223,13 +223,13 @@ async function isolatedConfig() {
   return config;
 }
 
-async function seedNativeFixture(request: APIRequestContext) {
+async function seedNativeFixture(request: APIRequestContext, suffix = "") {
   const config = await isolatedConfig();
   const source = JSON.parse(
     await readFile("templates/reading-import-example.json", "utf8"),
   ) as ContentPackage;
-  source.test.slug = "demo-cr09-dictionary-" + runId;
-  source.test.title = "DEMO / TEST DATA — Dictionary " + runId;
+  source.test.slug = "demo-cr09-dictionary-" + runId + suffix;
+  source.test.title = "DEMO / TEST DATA — Dictionary " + runId + suffix;
   source.test.isDemo = true;
   source.questions[0].prompt = "The equipment room is ___ than the old one.";
   source.questions[1].prompt =
@@ -339,7 +339,8 @@ async function completedDictionaryGenerations(text: string) {
 }
 
 async function demoScreenshot(page: Page, filename: string) {
-  const directory = "artifacts/CR10/browser/dictionary";
+  const directory =
+    (process.env.CR10_EVIDENCE_DIR ?? "artifacts/CR10/browser") + "/dictionary";
   await mkdir(directory, { recursive: true });
   await page.screenshot({
     path: directory + "/" + filename,
@@ -358,21 +359,22 @@ async function lookup(request: APIRequestContext, data: unknown) {
 async function startDemo(
   request: APIRequestContext,
   mode: "practice" | "mini_reading" = "practice",
+  entry = fixture,
 ) {
   const data =
     mode === "practice"
       ? {
-          testId: fixture.id,
-          versionId: fixture.versionId,
+          testId: entry.id,
+          versionId: entry.versionId,
           mode,
           partNumbers: [5, 6, 7],
           durationMinutes: null,
         }
       : {
-          testId: fixture.id,
-          versionId: fixture.versionId,
+          testId: entry.id,
+          versionId: entry.versionId,
           mode,
-          presetId: fixture.miniPresets[0].id,
+          presetId: entry.miniPresets[0].id,
         };
   const response = await request.post("/api/v1/exam-sessions", {
     headers: await mutationHeaders(request),
@@ -403,35 +405,64 @@ async function finishDemo(request: APIRequestContext, session: Session) {
     .toBe(200);
 }
 
-async function selectApplicationText(element: Locator, text: string) {
+async function selectApplicationText(
+  element: Locator,
+  text: string,
+  byMouse = false,
+) {
   await element.scrollIntoViewIfNeeded();
-  await element.evaluate((element, text) => {
-    const content = element.textContent ?? "";
-    const start = content.indexOf(text);
-    if (start < 0) throw new Error("Missing native DEMO selection");
-    const end = start + text.length;
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    const range = document.createRange();
-    let offset = 0;
-    let begun = false;
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      const next = offset + (node.textContent?.length ?? 0);
-      if (!begun && start >= offset && start < next) {
-        range.setStart(node, start - offset);
-        begun = true;
+  const bounds = await element.evaluate(
+    (element, { text, byMouse }) => {
+      const content = element.textContent ?? "";
+      const start = content.indexOf(text);
+      if (start < 0) throw new Error("Missing native DEMO selection");
+      const end = start + text.length;
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let offset = 0;
+      let begun = false;
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const next = offset + (node.textContent?.length ?? 0);
+        if (!begun && start >= offset && start < next) {
+          range.setStart(node, start - offset);
+          begun = true;
+        }
+        if (begun && end <= next) {
+          range.setEnd(node, end - offset);
+          break;
+        }
+        offset = next;
       }
-      if (begun && end <= next) {
-        range.setEnd(node, end - offset);
-        break;
+      if (byMouse) {
+        const start = range.cloneRange();
+        start.setEnd(range.startContainer, range.startOffset + 1);
+        const end = range.cloneRange();
+        end.setStart(range.endContainer, range.endOffset - 1);
+        const first = start.getBoundingClientRect();
+        const last = end.getBoundingClientRect();
+        return {
+          x1: first.left + 0.25,
+          y1: first.top + first.height / 2,
+          x2: last.right - 0.25,
+          y2: last.top + last.height / 2,
+        };
       }
-      offset = next;
-    }
-    window.getSelection()?.removeAllRanges();
-    window.getSelection()?.addRange(range);
-    document.dispatchEvent(new Event("selectionchange"));
-    document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
-  }, text);
+      window.getSelection()?.removeAllRanges();
+      window.getSelection()?.addRange(range);
+      document.dispatchEvent(new Event("selectionchange"));
+      document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+      return null;
+    },
+    { text, byMouse },
+  );
+  if (bounds) {
+    const { mouse } = element.page();
+    await mouse.move(bounds.x1, bounds.y1);
+    await mouse.down();
+    await mouse.move(bounds.x2, bounds.y2, { steps: 12 });
+    await mouse.up();
+  }
 }
 
 test.describe("Native isolated app — mock DEMO provider only", () => {
@@ -730,6 +761,9 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     await text.dblclick({ delay: 80 });
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
     await expect(page.locator("input[type='radio']:checked")).toHaveCount(0);
     const before = (await (
@@ -795,11 +829,19 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .locator("[data-evidence]")
       .evaluateAll((elements) => elements.map((element) => element.outerHTML));
     await selectApplicationText(cell, "equipment");
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
+    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
     await popup.getByLabel("Nghĩa cá nhân").fill("DEMO table meaning " + runId);
-    await popup.getByRole("button", { name: "Lưu từ", exact: true }).click();
+    await popup.getByRole("button", { name: /^Thêm vào/ }).click();
     await expect(
       popup.getByText("Đã lưu từ vào giỏ từ vựng.", { exact: true }),
     ).toBeVisible();
@@ -893,9 +935,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .getByRole("button", { name: "Lưu chỉnh sửa", exact: true })
       .click();
     await expect(
-      item.getByText("DEMO UI edited meaning", { exact: true }),
+      item.locator("p").filter({ hasText: /^DEMO UI edited meaning$/ }),
     ).toBeVisible();
-    await expect(item.getByText("DEMO UI note", { exact: true })).toBeVisible();
+    await expect(
+      item.locator("p").filter({ hasText: /^DEMO UI note$/ }),
+    ).toBeVisible();
     await basket.getByLabel("Tìm từ", { exact: true }).fill(text);
     await basket
       .getByLabel("Lọc bộ từ", { exact: true })
@@ -904,6 +948,9 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     const before = (await (
       await page.request.get("/api/v1/vocabulary?scope=library&q=" + text)
     ).json()) as VocabularyResponse;
+    expect(before.items).toHaveLength(1);
+    expect(before.items[0].meaningVi).toBe("DEMO UI edited meaning");
+    expect(before.items[0].note).toBe("DEMO UI note");
     await demoScreenshot(page, "dictionary-native-vocabulary-basket.png");
     await basket
       .getByRole("button", { name: "Học flashcard", exact: true })
@@ -931,6 +978,98 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     expect(after.items[0].repetitions).toBe(before.items[0].repetitions + 1);
   });
 
+  test("a saved word appears in every verified source and keeps one review card", async ({
+    page,
+  }) => {
+    const first = await startDemo(page.request);
+    const otherTest = await seedNativeFixture(page.request, "-second");
+    const second = await startDemo(page.request, "practice", otherTest);
+    const save = async (session: Session, position: number) => {
+      const result = await vocabulary(page.request, {
+        action: "save",
+        text: "equipment",
+        context: position === 7 ? "Office equipment" : "The equipment room is",
+        meaningVi: "DEMO",
+        scope: { scope: "practice", id: session.id, position },
+      });
+      expect(
+        result.ok(),
+        `save at position ${position}: ${await result.text()}`,
+      ).toBeTruthy();
+      return ((await result.json()) as { id: string }).id;
+    };
+    const word = await save(first, 1);
+    expect(await save(first, 7)).toBe(word);
+    expect(await save(second, 1)).toBe(word);
+    expect(await save(second, 1)).toBe(word);
+    for (const [testId, part] of [
+      [fixture.id, "5"],
+      [fixture.id, "7"],
+      [otherTest.id, "5"],
+    ]) {
+      const params = new URLSearchParams({
+        sourceTest: testId,
+        sourcePart: part,
+        q: "equipment",
+        sourceGroups: "true",
+      });
+      const result = await page.request.get("/api/v1/vocabulary?" + params);
+      expect(result.ok()).toBeTruthy();
+      const payload = (await result.json()) as VocabularyResponse;
+      expect(payload.items.map((item) => item.id)).toEqual([word]);
+      expect(
+        payload.sourceGroups?.tests.find((group) => group.id === testId)?.parts,
+      ).toContainEqual({ part: Number(part), total: 1 });
+    }
+    await page.goto(
+      `/dashboard/vocabulary?sourceTest=${fixture.id}&sourcePart=7`,
+    );
+    await expect(
+      page.getByRole("button", { name: /^Part 7 / }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.getByRole("heading", { name: "equipment", exact: true }),
+    ).toBeVisible();
+
+    const config = await isolatedConfig();
+    const db = new Client({ connectionString: config.owner });
+    await db.connect();
+    try {
+      await db.query(
+        `WITH inserted AS (
+          INSERT INTO reading.dictionary_words(actor_id, term, normalized)
+          SELECT actor_id, $2 || i, $2 || i FROM reading.dictionary_words
+          CROSS JOIN generate_series(1,51) i WHERE id=$1 RETURNING actor_id,id
+        )
+        INSERT INTO reading.dictionary_word_sources(actor_id,word_id,test_id,part,test_title)
+        SELECT actor_id,id,$3,6,'DEMO / TEST DATA' FROM inserted`,
+        [word, "demo-pagination-" + runId, otherTest.id],
+      );
+    } finally {
+      await db.end();
+    }
+    const params = new URLSearchParams({
+      sourceTest: otherTest.id,
+      sourcePart: "6",
+      sourceGroups: "true",
+    });
+    const firstPage = await page.request.get("/api/v1/vocabulary?" + params);
+    expect(firstPage.ok()).toBeTruthy();
+    const firstData = (await firstPage.json()) as VocabularyResponse;
+    expect(firstData.total).toBe(51);
+    expect(firstData.items).toHaveLength(50);
+    expect(
+      firstData.sourceGroups?.tests.find((group) => group.id === otherTest.id)
+        ?.parts,
+    ).toContainEqual({ part: 6, total: 51 });
+    params.set("cursor", firstData.nextCursor!);
+    const secondPage = await page.request.get("/api/v1/vocabulary?" + params);
+    expect(secondPage.ok()).toBeTruthy();
+    expect(
+      ((await secondPage.json()) as VocabularyResponse).items,
+    ).toHaveLength(1);
+  });
+
   test("native Review selection spans evidence nodes without rewriting evidence or answers", async ({
     page,
   }) => {
@@ -951,9 +1090,16 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
         await page.request.get("/api/v1/exam-sessions/" + session.id)
       ).json()) as Session
     ).answers;
-    await selectApplicationText(paragraph, "use the north entrance");
+    await selectApplicationText(paragraph, "use the north entrance", true);
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
     await page.keyboard.press("Escape");
     expect(
@@ -991,6 +1137,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .filter({ hasText: "The equipment room" })
       .first();
     await selectApplicationText(prompt, "equipment");
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    expect(requests).toBe(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup.getByRole("alert")).toContainText(
       "DEMO provider unavailable",
@@ -998,13 +1149,14 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     expect(requests).toBe(1);
     // A provider outage must not prevent the separate manual-meaning save flow.
     // Do not equate an unavailable AI response with a disabled personal notebook.
+    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
     await popup
       .getByLabel("Nghĩa cá nhân")
       .fill("DEMO manual meaning during outage " + runId);
     await expect(
-      popup.getByRole("button", { name: "Lưu từ", exact: true }),
+      popup.getByRole("button", { name: /^Thêm vào/ }),
     ).toBeEnabled();
-    await popup.getByRole("button", { name: "Lưu từ", exact: true }).click();
+    await popup.getByRole("button", { name: /^Thêm vào/ }).click();
     await expect(
       popup.getByText("Đã lưu từ vào giỏ từ vựng.", { exact: true }),
     ).toBeVisible();

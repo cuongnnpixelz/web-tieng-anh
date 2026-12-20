@@ -279,7 +279,7 @@ test("13R fresh database to Full Reading, portable V2 and pinned V1", async ({
   async function startExam() {
     await page.goto("/reading?q=" + encodeURIComponent(fixture.test.title));
     await page
-      .getByRole("link", { name: "Chọn đề " + fixture.test.title, exact: true })
+      .getByRole("link", { name: "Thi thử · " + fixture.test.title, exact: true })
       .click();
     await page.getByRole("button", { name: "Bắt đầu làm bài" }).click();
     await expect(page.getByRole("radio").first()).toBeVisible();
@@ -334,18 +334,23 @@ test("13R fresh database to Full Reading, portable V2 and pinned V1", async ({
     counts: { correct: 0, incorrect: 1, unanswered: 99 },
     estimatedReading: null,
   });
-  await page.getByRole("link", { name: "Chữa câu sai", exact: true }).click();
+  await page.getByRole("button", { name: "Xem lại bài thi" }).click();
+  await page.getByLabel("Trạng thái", { exact: true }).selectOption("incorrect");
   await expect(page.getByText(explanation, { exact: true })).toBeVisible();
   await expect(page.locator("mark[data-evidence]")).toHaveText("at the depot");
   await page.screenshot({ path: dir + "/full-review-version-1.png" });
 
   await page.goto("/reading");
-  const year = page.getByLabel("Năm đề thi");
-  await year.selectOption("2024");
-  await page.getByRole("button", { name: "Áp dụng" }).click();
-  await expect(page.getByText(/1 lượt hoàn thành/)).toBeVisible();
-  await page.getByRole("link", { name: "Luyện Part 7 · " + fixture.test.title }).click();
-  await expect(page.getByRole("tab", { name: "Luyện theo Part" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("link", { name: "Năm 2024", exact: true }).click();
+  const card = page.locator(".test-card").filter({ hasText: fixture.test.title });
+  await expect(card.getByText("Đã hoàn thành", { exact: true })).toBeVisible();
+  const practice = card.getByRole("link", { name: /^Luyện tập/ });
+  await practice.click();
+  await expect(page.getByRole("heading", { name: "Luyện tập" })).toBeVisible();
+  await page.getByRole("checkbox", { name: /^Part 5/ }).uncheck();
+  await page.getByRole("checkbox", { name: /^Part 6/ }).uncheck();
+  await expect(page.getByRole("checkbox", { name: /^Part 7/ })).toBeChecked();
+  await page.goto(page.url() + "&part=7");
   await expect(page.getByRole("checkbox", { name: /^Part 7/ })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: /^Part [56]/ }).first()).not.toBeChecked();
   await page.goto("/reading?year=1999");

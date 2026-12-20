@@ -101,22 +101,13 @@
   border-color: var(--workspace-rule);
 }
 
-.learner-frame :is(.dashboard-header, .result-hero) .button.primary {
+.learner-frame .dashboard-header .button.primary {
   background: #d9f2df;
   color: #163d28;
 }
 
-.learner-frame .result-hero .button.outline {
-  color: var(--workspace-text);
-  border-color: var(--workspace-muted);
-}
-
-.learner-frame .result-hero .button.outline:hover {
-  background: #29573e;
-}
-
 .learner-frame
-  :is(.dashboard-header, .result-hero, .exam-header)
+  :is(.dashboard-header, .exam-header)
   :focus-visible {
   outline-color: #a4e0b7;
 }

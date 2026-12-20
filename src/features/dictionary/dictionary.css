@@ -9,6 +9,66 @@
   gap: 0.5rem 1rem;
   padding-block: 0.35rem 0.75rem;
 }
+.dictionary-lookup-trigger {
+  position: fixed;
+  z-index: 79;
+  min-width: 3rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  color: var(--primary-strong);
+  background: var(--surface);
+  box-shadow: 0 4px 18px #0003;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dictionary-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.dictionary-modes button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.dictionary-modes button[aria-pressed="true"] {
+  border-color: var(--primary-strong);
+  color: var(--primary-strong);
+  font-weight: 700;
+}
+.dictionary-lookup-trigger:focus-visible,
+.dictionary-modes button:focus-visible {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: 2px;
+}
+.dictionary-modes button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.dictionary-save-actions button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vocabulary-source {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+}
+.vocabulary-source select {
+  width: 100%;
+  min-width: 0;
+}
 .exam-option-content > span:first-child {
   align-self: flex-start;
   max-width: 100%;
@@ -184,7 +244,6 @@
 .vocabulary-flashcard h3 {
   font: 1.8rem var(--font-reading);
 }
-::highlight(dictionary-saved),
 ::highlight(dictionary-yellow) {
   background: #ffe6a2;
   color: #453207;

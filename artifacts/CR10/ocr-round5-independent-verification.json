@@ -1,0 +1,170 @@
+{
+  "status": "PASS_TARGETED_RELEASE",
+  "round": "round5",
+  "database": "reading_cr05_engine_final",
+  "targets": [
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+      "payloadSha256": "7b5627e85d5bd3889e579fdd621186ab87832b2aba4f353610d3319431814795",
+      "allKeysUnchanged": true
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+      "payloadSha256": "2db7b618457557c8eca5009d60ee75ca6489e52144cb3db054e0ba89febd5a5e",
+      "allKeysUnchanged": true
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+      "payloadSha256": "4b5fde3982d588d93bd6a65967dc378529bad654646409ae8610c7c806bd1fb9",
+      "allKeysUnchanged": true
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "c212a4f2-0710-4236-8672-851f087c9857",
+      "payloadSha256": "647fa520e932f55bfc0740b8f1a453ade9c9db7c6d69ffb8a169dd3f80bd1151",
+      "allKeysUnchanged": true
+    }
+  ],
+  "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797150030930",
+  "backupDumpSha256": "fc724285d8bd8b5baf5f3e2844e19a56cd847d83e857827f5bd968887d11f79a",
+  "backupMediaFilesVerified": 621,
+  "sourcePackagesUnchanged": 27,
+  "historyTableChecks": {
+    "exam_sessions": {
+      "rows": 82,
+      "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+    },
+    "session_questions": {
+      "rows": 5017,
+      "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+    },
+    "user_answers": {
+      "rows": 3096,
+      "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+    },
+    "question_flags": {
+      "rows": 5,
+      "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+    },
+    "exam_submissions": {
+      "rows": 45,
+      "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+    },
+    "exam_results": {
+      "rows": 45,
+      "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+    },
+    "part_results": {
+      "rows": 123,
+      "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+    },
+    "question_results": {
+      "rows": 3867,
+      "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+    },
+    "practice_checks": {
+      "rows": 60,
+      "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+    },
+    "saved_questions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "user_vocabulary": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrong_answer_records": {
+      "rows": 49,
+      "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+    }
+  },
+  "copyScores": [
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "22c285a0-09fb-4d3d-bcbd-0aaab4cd7c6a",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "22d30a44-00ec-4aee-add2-36a8dc165cb2",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "f0c680e6-dc71-4e14-9244-a40f59ef7c57",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "be0e7d53-fd04-4bdb-b5bc-e7411462ad6a",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "localScores": [
+    {
+      "slug": "ets-2024-reading-test-06",
+      "versionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-08",
+      "versionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2024-reading-test-09",
+      "versionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-03",
+      "versionId": "c212a4f2-0710-4236-8672-851f087c9857",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "prePublicationSentinelSessionsPinned": 4,
+  "transaction": "REPEATABLE READ READ ONLY",
+  "scope": "This completed release only; later changes outside its targets require separate catalog/source reconciliation.",
+  "currentCatalogScope": {
+    "evidence": "artifacts/CR10/ocr-current-state.json",
+    "scope": "PASS records the read-only check at the release checkpoint. Current version state is reported separately.",
+    "targets": [
+      {
+        "slug": "ets-2024-reading-test-06",
+        "receiptVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+        "currentVersionId": "54a97805-92c3-45fd-a0e2-26c58fc68179",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      },
+      {
+        "slug": "ets-2024-reading-test-08",
+        "receiptVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+        "currentVersionId": "9e0dd23d-a4f1-4ad4-8533-d157d709f7d0",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      },
+      {
+        "slug": "ets-2024-reading-test-09",
+        "receiptVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+        "currentVersionId": "ce909362-da98-40ce-b1f8-b3a732031af4",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      },
+      {
+        "slug": "ets-2025-reading-test-03",
+        "receiptVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
+        "currentVersionId": "c212a4f2-0710-4236-8672-851f087c9857",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      }
+    ]
+  }
+}

@@ -18,6 +18,7 @@ import {
   explanationPrompt,
   generateExplanation,
   providerConfig,
+  ProviderError,
   type ProviderId,
 } from "./ai-providers";
 
@@ -232,7 +233,8 @@ export async function runExplanation(
     if (
       entry &&
       !regenerate &&
-      ["pending_review", "needs_review"].includes(entry.state)
+      (entry.state === "pending_review" ||
+        (entry.state === "needs_review" && !retry))
     )
       return { status: entry.state } as const;
     if (entry?.state === "failed" && !regenerate && !retry)
@@ -306,19 +308,25 @@ export async function runExplanation(
   let usage: Awaited<ReturnType<typeof generateExplanation>> | undefined;
   let verified: VerifiedExplanation | undefined;
   let code: string | undefined;
+  let retryAfterSeconds: number | undefined;
   try {
     usage = await generateExplanation(config, claim.source, claim.prompt);
     let data: unknown;
     try {
       data = JSON.parse(usage.text);
     } catch {
-      throw new Error("INVALID_JSON");
+      throw new ProviderError("INVALID_JSON");
     }
     verified = verifyExplanation(claim.source, data, {
       requireCompleteness: true,
     });
   } catch (error) {
-    code = error instanceof Error ? error.message : "PROVIDER_ERROR";
+    if (error instanceof ProviderError) {
+      code = error.code;
+      retryAfterSeconds = error.retryAfterSeconds;
+    } else {
+      code = error instanceof Error ? error.message : "PROVIDER_ERROR";
+    }
   }
   const status = code
     ? "failed"
@@ -346,11 +354,12 @@ export async function runExplanation(
     );
     if (rows.length)
       await query(
-        `UPDATE reading.ai_explanation_usage SET state=$2,input_tokens=$3,
-      output_tokens=$4,cached_tokens=$5,estimated_cost=$6,error_code=$7 WHERE id=$1`,
+        `UPDATE reading.ai_explanation_usage SET state=$2,model=$3,input_tokens=$4,
+      output_tokens=$5,cached_tokens=$6,estimated_cost=$7,error_code=$8 WHERE id=$1`,
         [
           id,
           code ? "failed" : "completed",
+          usage?.model ?? config.model,
           usage?.input ?? null,
           usage?.output ?? null,
           usage?.cached ?? null,
@@ -362,6 +371,7 @@ export async function runExplanation(
   return {
     status,
     code,
+    ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
     ...(approvedDraft ? { explanation: approvedDraft } : {}),
   };
 }

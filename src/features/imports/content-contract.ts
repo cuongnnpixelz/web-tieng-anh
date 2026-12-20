@@ -53,10 +53,37 @@ type TableBlock = {
   columnAlign?: TextAlign[];
   dividerBefore?: boolean;
 };
+export type OcrBBoxPct = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
+
+export type OcrSpan = {
+  id: string;
+  text: string;
+  confidence?: number;
+  bboxPct: OcrBBoxPct;
+};
+
+export type OcrOverlay = {
+  sourceWidth: number;
+  sourceHeight: number;
+  engine?: string;
+  spans: OcrSpan[];
+};
+
 export type Block =
   | TextBlock
   | TableBlock
-  | { kind: "image"; id: string; mediaId: string; alt: string }
+  | {
+      kind: "image";
+      id: string;
+      mediaId: string;
+      alt: string;
+      ocrOverlay?: OcrOverlay;
+    }
   | { kind: "blank"; id: string; questionId: string; inlineLabel?: number };
 export type Collection = { slug: string; title: string; description?: string };
 export type PassageKind =
@@ -123,6 +150,7 @@ export type ContentPackage = {
     evidence?: {
       passageId: string;
       blockId: string;
+      field?: string;
       start: number;
       end: number;
       confirmed?: boolean;

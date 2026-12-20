@@ -1,0 +1,32 @@
+flowchart TD
+    IN(["PDF / Scan / XLSX Input"])
+    DET["Stage 1: PDF Type Detection<br/>(Native vs Hybrid vs Scan)"]
+    EXT["Stage 2: Layout + OCR Extraction<br/>(PP-Structure + PP-OCRv4 / PyMuPDF)"]
+    BUILD["Stage 3: Canonical Package Builder<br/>Sinh text/table/blank/image+ocrSpans"]
+    GATE{"Stage 4: Auto Audit Gate<br/>(validateContent + OCR Regex + Confidence)"}
+    REV["Human-in-the-loop Review UI<br/>Doi chieu anh goc vs HTML/OCR"]
+    PUB["Stage 5: Admin Import & Publish<br/>(mode=supersede, giu version cu)"]
+    DB[("PostgreSQL reading.*<br/>content_packages + media_assets")]
+    IN --> DET
+    DET --> EXT
+    EXT --> BUILD
+    BUILD --> GATE
+    GATE -->|"Canh bao / Conf < 80%"| REV
+    REV -->|"Da duyet"| PUB
+    GATE -->|"0 loi / 100% pass"| PUB
+    PUB -->|"Transaction + Checksum"| DB
+    classDef default fill:#f8fafc,stroke:#475569,color:#0f172a,stroke-width:1.5px;
+    classDef primary fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    classDef info fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px;
+    classDef danger fill:#fef2f2,stroke:#dc2626,color:#7f1d1d,stroke-width:1.5px;
+    classDef purple fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef slate fill:#e2e8f0,stroke:#334155,color:#0f172a,stroke-width:1.5px;
+    class IN slate;
+    class DET info;
+    class EXT info;
+    class BUILD purple;
+    class GATE warn;
+    class REV danger;
+    class PUB primary;
+    class DB primary;

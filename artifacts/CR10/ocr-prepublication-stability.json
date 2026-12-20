@@ -1,0 +1,30 @@
+{
+  "status": "STABLE_NO_CATALOG_WRITE_LOCKS",
+  "database": "reading_cr05_engine_final",
+  "observations": [
+    {
+      "capturedAt": "2026-12-13T08:13:36.996Z",
+      "tests": 27,
+      "versions": 184,
+      "catalogFingerprint": "38c468af41e9d4ca0c7c9ca23882c7db79d82bf200617889f805136e186347bc",
+      "catalogWriters": []
+    },
+    {
+      "capturedAt": "2026-12-13T08:13:42.067Z",
+      "tests": 27,
+      "versions": 184,
+      "catalogFingerprint": "38c468af41e9d4ca0c7c9ca23882c7db79d82bf200617889f805136e186347bc",
+      "catalogWriters": []
+    },
+    {
+      "capturedAt": "2026-12-13T08:13:47.138Z",
+      "tests": 27,
+      "versions": 184,
+      "catalogFingerprint": "38c468af41e9d4ca0c7c9ca23882c7db79d82bf200617889f805136e186347bc",
+      "catalogWriters": []
+    }
+  ],
+  "stable": true,
+  "noActiveWriter": true,
+  "scope": "Repeated observations and optimistic version/revision/payload checks protect this release; no claim that future writers cannot start."
+}

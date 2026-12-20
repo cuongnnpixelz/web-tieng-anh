@@ -1,0 +1,122 @@
+{
+  "status": "PASS_TARGETED_RELEASE",
+  "round": "round4",
+  "database": "reading_cr05_engine_final",
+  "targets": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "payloadSha256": "ab7c74996485d27f87e7489434bf13d81bdbfc99e61f461298d8491003a13cf1",
+      "allKeysUnchanged": true
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "payloadSha256": "c5cb8582735df71f8b2460f9621081ec20edd39171ae908dfcaf7977529ec023",
+      "allKeysUnchanged": true
+    }
+  ],
+  "backup": "D:\\TOEIC-PRACTICE\\.local-run\\cr10-backups\\before-ocr-1797149640364",
+  "backupDumpSha256": "4e5fb932eb1412308b4b4147d5efb5b0975ea95419bdba24c2d35931a4717710",
+  "backupMediaFilesVerified": 621,
+  "sourcePackagesUnchanged": 27,
+  "historyTableChecks": {
+    "exam_sessions": {
+      "rows": 82,
+      "sha256": "d3544eb0833dd18d862a5c2248acb672751a6324e304320af8877504d952ab8d"
+    },
+    "session_questions": {
+      "rows": 5017,
+      "sha256": "03ac549f869c40cdeb0ba0a9ab8331986ee1a9136928312fbd404730adcfc64d"
+    },
+    "user_answers": {
+      "rows": 3096,
+      "sha256": "8150cbf473f985c44c96a70c7963824ce6fcdbfbb1790c24acb41e93235c1a5a"
+    },
+    "question_flags": {
+      "rows": 5,
+      "sha256": "b0a15c1f43886e3f1b6d0f1d73587fb1ac5cb7a0cc5a7c5908521b1a662d8519"
+    },
+    "exam_submissions": {
+      "rows": 45,
+      "sha256": "c361596bf1c66c7e088be19d17e0abeb0df9728c195ec248e435b8ee273a2385"
+    },
+    "exam_results": {
+      "rows": 45,
+      "sha256": "28eb60f45b7c835deea7e06f4ba1a8afaaac273c4491e0da95907d1728f33d96"
+    },
+    "part_results": {
+      "rows": 123,
+      "sha256": "92924f75adbf5465a00c9224d86518e49e96c4787648ad9ae532a0b89799a80d"
+    },
+    "question_results": {
+      "rows": 3867,
+      "sha256": "00e5b627c63a1b7d076dbd5ac0987b4e654d29d8c7da5576167152928c5eaea4"
+    },
+    "practice_checks": {
+      "rows": 60,
+      "sha256": "6ea3b9bde4921f2d9c4eedd0b84d55b47fdd1f80d7964e35c3c74cbd771eaeb4"
+    },
+    "saved_questions": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "user_vocabulary": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "wrong_answer_records": {
+      "rows": 49,
+      "sha256": "5bf8214a52db917205c5eb61c04434e649d771e891c155c4269f2a5336d6b743"
+    }
+  },
+  "copyScores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "07f12535-e8fd-4744-bf2c-da6f57d79810",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "00d20da8-68d8-4699-b50d-720fbfd01225",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "localScores": [
+    {
+      "slug": "ets-2024-reading-test-01",
+      "versionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+      "correct": 100,
+      "total": 100
+    },
+    {
+      "slug": "ets-2025-reading-test-01",
+      "versionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+      "correct": 100,
+      "total": 100
+    }
+  ],
+  "prePublicationSentinelSessionsPinned": 2,
+  "transaction": "REPEATABLE READ READ ONLY",
+  "scope": "This completed release only; later changes outside its targets require separate catalog/source reconciliation.",
+  "currentCatalogScope": {
+    "evidence": "artifacts/CR10/ocr-current-state.json",
+    "scope": "PASS records the read-only check at the release checkpoint. Current version state is reported separately.",
+    "targets": [
+      {
+        "slug": "ets-2024-reading-test-01",
+        "receiptVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+        "currentVersionId": "19893bb3-e365-4a8f-ad90-ff697b44d187",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      },
+      {
+        "slug": "ets-2025-reading-test-01",
+        "receiptVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+        "currentVersionId": "d57e265c-d03c-4d09-876d-a79b38928120",
+        "receiptVersionState": "CURRENT_PUBLISHED"
+      }
+    ]
+  }
+}

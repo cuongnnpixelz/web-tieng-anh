@@ -218,13 +218,13 @@ async function isolatedConfig() {
   return config;
 }
 
-async function seedNativeFixture(request: APIRequestContext) {
+async function seedNativeFixture(request: APIRequestContext, fixtureId = runId) {
   const config = await isolatedConfig();
   const source = JSON.parse(
     await readFile("templates/reading-import-example.json", "utf8"),
   ) as ContentPackage;
-  source.test.slug = "demo-cr09-dictionary-" + runId;
-  source.test.title = "DEMO / TEST DATA — Dictionary " + runId;
+  source.test.slug = "demo-cr09-dictionary-" + fixtureId;
+  source.test.title = "DEMO / TEST DATA — Dictionary " + fixtureId;
   source.test.isDemo = true;
   source.questions[0].prompt = "The equipment room is ___ than the old one.";
   source.questions[1].prompt =
@@ -353,21 +353,22 @@ async function lookup(request: APIRequestContext, data: unknown) {
 async function startDemo(
   request: APIRequestContext,
   mode: "practice" | "mini_reading" = "practice",
+  selectedFixture = fixture,
 ) {
   const data =
     mode === "practice"
       ? {
-          testId: fixture.id,
-          versionId: fixture.versionId,
+          testId: selectedFixture.id,
+          versionId: selectedFixture.versionId,
           mode,
           partNumbers: [5, 6, 7],
           durationMinutes: null,
         }
       : {
-          testId: fixture.id,
-          versionId: fixture.versionId,
+          testId: selectedFixture.id,
+          versionId: selectedFixture.versionId,
           mode,
-          presetId: fixture.miniPresets[0].id,
+          presetId: selectedFixture.miniPresets[0].id,
         };
   const response = await request.post("/api/v1/exam-sessions", {
     headers: await mutationHeaders(request),
@@ -713,6 +714,9 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     await text.dblclick({ delay: 80 });
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
     await expect(page.locator("input[type='radio']:checked")).toHaveCount(0);
     const before = (await (
@@ -755,18 +759,29 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
 
   test("native table lookup saves a verified highlight without changing answers or evidence markup", async ({
     page,
-  }) => {
+  }, testInfo) => {
     const session = await startDemo(page.request);
-    await page.goto("/exam/" + session.id);
-    await page
-      .getByRole("button", { name: "Danh sách câu", exact: true })
-      .click();
-    await page.getByRole("button", { name: /^Câu 7,/ }).click();
     const cell = page.getByRole("cell", {
       name: "Office equipment",
       exact: true,
     });
-    await expect(cell).toBeVisible();
+    async function openTable() {
+      if (!(await cell.isVisible())) {
+        await page
+          .getByRole("button", { name: "Danh sách câu", exact: true })
+          .click();
+        await page.getByRole("button", { name: /^Câu 107,/ }).click();
+      }
+      await expect(cell).toBeVisible();
+      await expect(
+        page.getByRole("columnheader", { name: "Equipment" }),
+      ).toBeVisible();
+    }
+    const surface = page.locator(".dictionary-surface");
+    const automaticHighlight = () =>
+      page.evaluate(() => CSS.highlights.has("dictionary-saved"));
+    await page.goto("/exam/" + session.id);
+    await openTable();
     const readAnswers = async () =>
       (
         (await (
@@ -778,25 +793,39 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .locator("[data-evidence]")
       .evaluateAll((elements) => elements.map((element) => element.outerHTML));
     await selectApplicationText(cell, "equipment");
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
+    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
     await popup.getByLabel("Nghĩa cá nhân").fill("DEMO table meaning " + runId);
-    await popup.getByRole("button", { name: "Lưu từ", exact: true }).click();
+    await popup.getByRole("button", { name: /^Thêm vào/ }).click();
     await expect(
       popup.getByText("Đã lưu từ vào giỏ từ vựng.", { exact: true }),
     ).toBeVisible();
+    await expect(surface).toHaveAttribute("data-dictionary-highlight-count", "0");
+    expect(await automaticHighlight()).toBe(false);
     await popup.getByRole("button", { name: "Tô sáng", exact: true }).click();
     await expect(
       popup.getByText("Đã lưu tô sáng.", { exact: true }),
     ).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator(".dictionary-surface")).toHaveAttribute(
+    await expect(surface).toHaveAttribute(
       "data-dictionary-highlight-count",
-      /[1-9]/,
+      "1",
     );
     await cell.scrollIntoViewIfNeeded();
-    await demoScreenshot(page, "dictionary-native-table-highlight.png");
+    await page.screenshot({
+      path: testInfo.outputPath("dictionary-native-table-highlight.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
     expect(await readAnswers()).toEqual(before);
     expect(
       await page
@@ -817,6 +846,42 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
           highlight.source.versionId === session.versionId,
       ),
     ).toBe(true);
+    expect(saved.items.some((item) => item.term === "equipment")).toBe(true);
+
+    await page.reload();
+    await openTable();
+    await expect(surface).toHaveAttribute("data-dictionary-highlight-count", "1");
+    expect(await automaticHighlight()).toBe(false);
+    expect(
+      await cell.evaluate((element) =>
+        Array.from(CSS.highlights.get("dictionary-yellow") ?? [], (range) => ({
+          text: range.toString(),
+          inCell: element.contains(range.startContainer),
+        })),
+      ),
+    ).toEqual([{ text: "equipment", inCell: true }]);
+
+    const otherFixture = await seedNativeFixture(page.request, runId + "-other");
+    const otherSession = await startDemo(page.request, "practice", otherFixture);
+    const vocabularyLoaded = page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.pathname === "/api/v1/vocabulary" &&
+        url.searchParams.get("id") === otherSession.id &&
+        url.searchParams.get("position") === "7" &&
+        response.ok()
+      );
+    });
+    await page.goto("/exam/" + otherSession.id);
+    await openTable();
+    const otherVocabulary = (await (
+      await vocabularyLoaded
+    ).json()) as VocabularyResponse;
+    expect(
+      otherVocabulary.items.some((item) => item.term === "equipment"),
+    ).toBe(true);
+    await expect(surface).toHaveAttribute("data-dictionary-highlight-count", "0");
+    expect(await automaticHighlight()).toBe(false);
   });
 
   test("native vocabulary basket adds, deduplicates, edits, groups and reviews a flashcard", async ({
@@ -876,9 +941,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .getByRole("button", { name: "Lưu chỉnh sửa", exact: true })
       .click();
     await expect(
-      item.getByText("DEMO UI edited meaning", { exact: true }),
+      item.locator("p").filter({ hasText: /^DEMO UI edited meaning$/ }),
     ).toBeVisible();
-    await expect(item.getByText("DEMO UI note", { exact: true })).toBeVisible();
+    await expect(
+      item.locator("p").filter({ hasText: /^DEMO UI note$/ }),
+    ).toBeVisible();
     await basket.getByLabel("Tìm từ", { exact: true }).fill(text);
     await basket
       .getByLabel("Lọc bộ từ", { exact: true })
@@ -935,8 +1002,15 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       ).json()) as Session
     ).answers;
     await selectApplicationText(paragraph, "use the north entrance");
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
+    await expect(popup.locator(".dictionary-content")).not.toContainText(
+      "Đang tra cứu…",
+    );
     await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
     await page.keyboard.press("Escape");
     expect(
@@ -974,6 +1048,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       .filter({ hasText: "The equipment room" })
       .first();
     await selectApplicationText(prompt, "equipment");
+    const trigger = page.getByRole("button", { name: "Tra vùng chữ đã chọn" });
+    await expect(trigger).toBeVisible();
+    await expect(page.getByTestId("dictionary-popup")).toHaveCount(0);
+    expect(requests).toBe(0);
+    await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup.getByRole("alert")).toContainText(
       "DEMO provider unavailable",
@@ -981,13 +1060,14 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     expect(requests).toBe(1);
     // A provider outage must not prevent the separate manual-meaning save flow.
     // Do not equate an unavailable AI response with a disabled personal notebook.
+    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
     await popup
       .getByLabel("Nghĩa cá nhân")
       .fill("DEMO manual meaning during outage " + runId);
     await expect(
-      popup.getByRole("button", { name: "Lưu từ", exact: true }),
+      popup.getByRole("button", { name: /^Thêm vào/ }),
     ).toBeEnabled();
-    await popup.getByRole("button", { name: "Lưu từ", exact: true }).click();
+    await popup.getByRole("button", { name: /^Thêm vào/ }).click();
     await expect(
       popup.getByText("Đã lưu từ vào giỏ từ vựng.", { exact: true }),
     ).toBeVisible();

@@ -87,7 +87,7 @@
         {
           "id": "vi1",
           "kind": "text",
-          "text": "Th? vi?n s? m? l?i v?o th? Hai."
+          "text": "Thư viện sẽ mở lại vào thứ Hai."
         }
       ]
     },
@@ -240,7 +240,7 @@
         }
       ],
       "correctOption": 1,
-      "translationVi": "M?t nh?n vi?n s? ??n kh?ch m?i ? c?a ch?nh."
+      "translationVi": "Một nhân viên sẽ đón khách mời ở cửa chính."
     },
     {
       "id": "q61",
@@ -435,12 +435,12 @@
           "end": 29
         }
       ],
-      "translationVi": "C?c th?nh vi?n n?n s? d?ng l?i v?o n?o?",
+      "translationVi": "Các thành viên nên sử dụng lối vào nào?",
       "explanation": "The reminder tells readers to use the north entrance.",
       "vocabulary": [
         {
           "term": "entrance",
-          "meaningVi": "l?i v?o"
+          "meaningVi": "lối vào"
         }
       ]
     }

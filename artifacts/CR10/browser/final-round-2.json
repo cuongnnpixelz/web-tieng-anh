@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/TOEIC-PRACTICE/artifacts/CR10/test-results",
+        "outputDir": "D:/TOEIC-PRACTICE/artifacts/CR10/browser/runs/1797150931994/round-2/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -44,7 +44,7 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\test-results",
+        "outputDir": "D:\\TOEIC-PRACTICE\\artifacts\\CR10\\browser\\runs\\1797150931994\\round-2\\test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -115,7 +115,7 @@
         {
           "title": "CR10 native PostgreSQL acceptance — isolated DEMO/mock",
           "file": "cr10-acceptance.spec.ts",
-          "line": 273,
+          "line": 274,
           "column": 6,
           "specs": [
             {
@@ -134,12 +134,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3014,
+                      "duration": 2173,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:37.695Z",
+                      "startTime": "2026-12-13T08:38:26.033Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -149,7 +149,7 @@
               ],
               "id": "e8be6490cd51c579b324-dbdacf76d10613ddb151",
               "file": "cr10-acceptance.spec.ts",
-              "line": 290,
+              "line": 291,
               "column": 3
             },
             {
@@ -168,12 +168,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1757,
+                      "duration": 1354,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:41.736Z",
+                      "startTime": "2026-12-13T08:38:28.649Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -183,7 +183,7 @@
               ],
               "id": "e8be6490cd51c579b324-595eaebdc51aa4b29b14",
               "file": "cr10-acceptance.spec.ts",
-              "line": 347,
+              "line": 348,
               "column": 3
             },
             {
@@ -202,12 +202,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3177,
+                      "duration": 2941,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:43.512Z",
+                      "startTime": "2026-12-13T08:38:30.011Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -217,7 +217,7 @@
               ],
               "id": "e8be6490cd51c579b324-55e14149150e7fe005c5",
               "file": "cr10-acceptance.spec.ts",
-              "line": 376,
+              "line": 377,
               "column": 3
             },
             {
@@ -236,12 +236,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1056,
+                      "duration": 960,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:46.708Z",
+                      "startTime": "2026-12-13T08:38:32.961Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -251,7 +251,7 @@
               ],
               "id": "e8be6490cd51c579b324-c9637afb9e18c16d3638",
               "file": "cr10-acceptance.spec.ts",
-              "line": 478,
+              "line": 479,
               "column": 3
             },
             {
@@ -270,12 +270,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2305,
+                      "duration": 1710,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:47.780Z",
+                      "startTime": "2026-12-13T08:38:33.930Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -285,7 +285,7 @@
               ],
               "id": "e8be6490cd51c579b324-303e18d2d9200f1d3080",
               "file": "cr10-acceptance.spec.ts",
-              "line": 505,
+              "line": 506,
               "column": 3
             },
             {
@@ -304,12 +304,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4277,
+                      "duration": 3595,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:50.100Z",
+                      "startTime": "2026-12-13T08:38:35.647Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -319,7 +319,7 @@
               ],
               "id": "e8be6490cd51c579b324-60a57170b5601a99b463",
               "file": "cr10-acceptance.spec.ts",
-              "line": 539,
+              "line": 540,
               "column": 3
             },
             {
@@ -338,12 +338,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1389,
+                      "duration": 1015,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:54.394Z",
+                      "startTime": "2026-12-13T08:38:39.249Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -353,7 +353,7 @@
               ],
               "id": "e8be6490cd51c579b324-e93531d058fb1b432f2a",
               "file": "cr10-acceptance.spec.ts",
-              "line": 655,
+              "line": 656,
               "column": 3
             },
             {
@@ -372,12 +372,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2381,
+                      "duration": 1762,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:55.796Z",
+                      "startTime": "2026-12-13T08:38:40.273Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -387,7 +387,7 @@
               ],
               "id": "e8be6490cd51c579b324-418e0a71813449de8be2",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             },
             {
@@ -406,12 +406,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2586,
+                      "duration": 1737,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:27:58.193Z",
+                      "startTime": "2026-12-13T08:38:42.042Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -421,7 +421,7 @@
               ],
               "id": "e8be6490cd51c579b324-d3bf994de259237c1381",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             },
             {
@@ -440,16 +440,16 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 41658,
+                      "duration": 45961,
                       "errors": [],
                       "stdout": [
                         {
-                          "text": "CR10 respecting native session quota: waiting 40s\n"
+                          "text": "CR10 respecting native session quota: waiting 44s\n"
                         }
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:00.793Z",
+                      "startTime": "2026-12-13T08:38:43.790Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -459,7 +459,7 @@
               ],
               "id": "e8be6490cd51c579b324-4255eda68896a84fd6be",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             },
             {
@@ -478,12 +478,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2086,
+                      "duration": 1926,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:42.466Z",
+                      "startTime": "2026-12-13T08:39:29.759Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -493,7 +493,7 @@
               ],
               "id": "e8be6490cd51c579b324-de215d843a53fecc3c13",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             },
             {
@@ -512,12 +512,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2404,
+                      "duration": 1847,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:44.574Z",
+                      "startTime": "2026-12-13T08:39:31.695Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -527,7 +527,7 @@
               ],
               "id": "e8be6490cd51c579b324-3af261ab7461aa2059f4",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             },
             {
@@ -546,12 +546,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2405,
+                      "duration": 1778,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:46.995Z",
+                      "startTime": "2026-12-13T08:39:33.551Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -561,7 +561,7 @@
               ],
               "id": "e8be6490cd51c579b324-4c5fd1ef4eef57efdf87",
               "file": "cr10-acceptance.spec.ts",
-              "line": 695,
+              "line": 696,
               "column": 7
             }
           ]
@@ -597,12 +597,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 346,
+                      "duration": 205,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:49.718Z",
+                      "startTime": "2026-12-13T08:39:35.541Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -631,12 +631,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 243,
+                      "duration": 171,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:50.078Z",
+                      "startTime": "2026-12-13T08:39:35.753Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -665,12 +665,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 293,
+                      "duration": 202,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:50.335Z",
+                      "startTime": "2026-12-13T08:39:35.932Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -688,7 +688,7 @@
         {
           "title": "Native isolated app — mock DEMO provider only",
           "file": "cr10-dictionary.spec.ts",
-          "line": 437,
+          "line": 438,
           "column": 6,
           "specs": [
             {
@@ -707,12 +707,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 736,
+                      "duration": 541,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:50.640Z",
+                      "startTime": "2026-12-13T08:39:36.142Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -722,7 +722,7 @@
               ],
               "id": "8196d3fee21a8b900073-e02298c139ea10d29678",
               "file": "cr10-dictionary.spec.ts",
-              "line": 454,
+              "line": 455,
               "column": 3
             },
             {
@@ -741,12 +741,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 347,
+                      "duration": 196,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:51.751Z",
+                      "startTime": "2026-12-13T08:39:36.985Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -756,7 +756,7 @@
               ],
               "id": "8196d3fee21a8b900073-b8b62dc4f668de287cd9",
               "file": "cr10-dictionary.spec.ts",
-              "line": 576,
+              "line": 577,
               "column": 3
             },
             {
@@ -775,12 +775,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 765,
+                      "duration": 398,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:52.110Z",
+                      "startTime": "2026-12-13T08:39:37.189Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -790,7 +790,7 @@
               ],
               "id": "8196d3fee21a8b900073-5ee0e91b1a7a3f5d1d0f",
               "file": "cr10-dictionary.spec.ts",
-              "line": 606,
+              "line": 607,
               "column": 3
             },
             {
@@ -809,12 +809,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3423,
+                      "duration": 3150,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:52.891Z",
+                      "startTime": "2026-12-13T08:39:37.594Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -824,7 +824,7 @@
               ],
               "id": "8196d3fee21a8b900073-1efeb99a7b86af7c624b",
               "file": "cr10-dictionary.spec.ts",
-              "line": 719,
+              "line": 720,
               "column": 3
             },
             {
@@ -843,12 +843,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1899,
+                      "duration": 1382,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:56.325Z",
+                      "startTime": "2026-12-13T08:39:40.752Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -858,7 +858,7 @@
               ],
               "id": "8196d3fee21a8b900073-43dbdeac006c4541e9c3",
               "file": "cr10-dictionary.spec.ts",
-              "line": 773,
+              "line": 774,
               "column": 3
             },
             {
@@ -877,12 +877,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2496,
+                      "duration": 2504,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:28:58.234Z",
+                      "startTime": "2026-12-13T08:39:42.143Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -892,7 +892,7 @@
               ],
               "id": "8196d3fee21a8b900073-f51d51ff2556067332a5",
               "file": "cr10-dictionary.spec.ts",
-              "line": 839,
+              "line": 840,
               "column": 3
             },
             {
@@ -911,12 +911,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1486,
+                      "duration": 1143,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:29:00.743Z",
+                      "startTime": "2026-12-13T08:39:44.657Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -926,7 +926,7 @@
               ],
               "id": "8196d3fee21a8b900073-61a9a5fbce94ea426ce1",
               "file": "cr10-dictionary.spec.ts",
-              "line": 934,
+              "line": 940,
               "column": 3
             },
             {
@@ -945,12 +945,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1138,
+                      "duration": 1096,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:29:02.240Z",
+                      "startTime": "2026-12-13T08:39:45.807Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -960,7 +960,7 @@
               ],
               "id": "8196d3fee21a8b900073-ebc62cb19a8ac2a85fb2",
               "file": "cr10-dictionary.spec.ts",
-              "line": 973,
+              "line": 979,
               "column": 3
             },
             {
@@ -979,12 +979,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 527,
+                      "duration": 308,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T03:29:03.387Z",
+                      "startTime": "2026-12-13T08:39:46.910Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -994,7 +994,7 @@
               ],
               "id": "8196d3fee21a8b900073-64154d1ca9aef40b5412",
               "file": "cr10-dictionary.spec.ts",
-              "line": 1016,
+              "line": 1022,
               "column": 3
             }
           ]
@@ -1023,12 +1023,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 14427,
+                  "duration": 7233,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:29:03.951Z",
+                  "startTime": "2026-12-13T08:39:47.240Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1057,12 +1057,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 514,
+                  "duration": 388,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:29:18.641Z",
+                  "startTime": "2026-12-13T08:39:54.626Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1091,12 +1091,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 477,
+                  "duration": 274,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-13T03:29:19.168Z",
+                  "startTime": "2026-12-13T08:39:55.023Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1114,8 +1114,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T03:27:35.595Z",
-    "duration": 104805.54699999999,
+    "startTime": "2026-12-13T08:38:24.817Z",
+    "duration": 90931.141,
     "expected": 28,
     "skipped": 0,
     "unexpected": 0,

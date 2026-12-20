@@ -1,21 +1,23 @@
 [
   {
     "round": 1,
+    "status": "passed",
     "code": 0,
-    "durationMs": 115146,
-    "buildId": "_5LTrX2-4hbEUHZlwuyVz",
-    "visualMode": "baseline-update-once",
+    "durationMs": 95675,
+    "buildId": "piwj66xcQKi-fQ1rXpZIJ",
+    "artifactSha256": "5a6e7586eec16a1e52a19c234599d123c914326c17e52b5595c9f5176a0f1813",
+    "visualMode": "baseline-compare-no-update",
     "steps": [
       {
         "name": "playwright",
         "code": 0,
-        "durationMs": 112937,
+        "durationMs": 94553,
         "log": "artifacts/CR10/browser/baseline-playwright.log"
       }
     ],
     "teardown": {
       "code": 0,
-      "durationMs": 5
+      "durationMs": 3
     }
   }
 ]
