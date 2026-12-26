@@ -20,6 +20,10 @@ export type DictionarySource = {
   examYear?: number | null;
   part?: number | null;
 };
+export type DictionaryConfusable = {
+  term: string;
+  note: string;
+};
 export type DictionaryEntry = {
   term: string;
   lemma: string;
@@ -34,7 +38,7 @@ export type DictionaryEntry = {
   synonyms: string[];
   antonyms: string[];
   wordFamily: { term: string; partOfSpeech: string; meaningVi: string }[];
-  confusables: string[];
+  confusables: (string | DictionaryConfusable)[];
   toeicTip: string;
   source: "local" | "ai";
 };
@@ -152,6 +156,54 @@ export type VocabularyAction =
       scope: DictionaryScope;
     }
   | { action: "remove-highlight"; id: string; scope: DictionaryScope };
+export type SrsBucket = "all" | "due" | "new" | "mastered";
+
+export const srsBucketLabels: Record<SrsBucket, string> = {
+  all: "Tất cả",
+  due: "Cần ôn hôm nay",
+  new: "Mới",
+  mastered: "Đã thuộc",
+};
+
+export function classifySrsBucket(
+  item: Pick<VocabularyItem, "dueAt" | "intervalDays" | "repetitions" | "studied">,
+  nowMs = Date.now(),
+): Exclude<SrsBucket, "all"> {
+  const dueMs = new Date(item.dueAt).getTime();
+  const isDue = Number.isFinite(dueMs) && dueMs <= nowMs;
+  if (item.repetitions === 0 && !item.studied) return "new";
+  if (item.intervalDays >= 7 || (item.repetitions >= 2 && !isDue)) {
+    return "mastered";
+  }
+  return isDue ? "due" : "mastered";
+}
+
+export function matchesSrsBucket(
+  item: Pick<VocabularyItem, "dueAt" | "intervalDays" | "repetitions" | "studied">,
+  bucket: SrsBucket,
+  nowMs = Date.now(),
+): boolean {
+  if (bucket === "all") return true;
+  const dueMs = new Date(item.dueAt).getTime();
+  const isDue = Number.isFinite(dueMs) && dueMs <= nowMs;
+  if (bucket === "due") return isDue;
+  if (bucket === "new") return item.repetitions === 0 && !item.studied;
+  return item.intervalDays >= 7 || (item.repetitions >= 2 && !isDue);
+}
+
+export function vocabularySourceHref(
+  item: { source?: { scope: DictionaryScope } | null },
+): string | null {
+  const scope = item.source?.scope;
+  if (!scope?.id) return null;
+  if (scope.scope !== "result" && scope.scope !== "practice") return null;
+  const base =
+    scope.scope === "result"
+      ? `/results/${scope.id}/review`
+      : `/exam/${scope.id}`;
+  return `${base}?position=${scope.position ?? 1}`;
+}
+
 export type VocabularyMutationResponse = {
   accepted: true;
   id: string;
@@ -314,6 +366,63 @@ export function parseVocabularyAction(value: unknown): VocabularyAction | null {
 /** Intentionally conservative: an unverified inflection is never silently stemmed. */
 export function conservativeLemma(text: string): string {
   return normalizeDictionaryText(text).toLocaleLowerCase("en-US");
+}
+const PART_OF_SPEECH_VI: Record<string, string> = {
+  n: "danh từ",
+  "n.": "danh từ",
+  noun: "danh từ",
+  v: "động từ",
+  "v.": "động từ",
+  verb: "động từ",
+  adj: "tính từ",
+  "adj.": "tính từ",
+  adjective: "tính từ",
+  adv: "trạng từ",
+  "adv.": "trạng từ",
+  adverb: "trạng từ",
+  prep: "giới từ",
+  "prep.": "giới từ",
+  preposition: "giới từ",
+  conj: "liên từ",
+  "conj.": "liên từ",
+  conjunction: "liên từ",
+  pron: "đại từ",
+  "pron.": "đại từ",
+  pronoun: "đại từ",
+  det: "từ hạn định",
+  "det.": "từ hạn định",
+  determiner: "từ hạn định",
+  art: "mạo từ",
+  article: "mạo từ",
+  interj: "thán từ",
+  interjection: "thán từ",
+  "phrasal verb": "cụm động từ",
+  "phr v": "cụm động từ",
+  phrase: "cụm từ",
+  idiom: "thành ngữ",
+  modal: "động từ khuyết thiếu",
+  "modal verb": "động từ khuyết thiếu",
+  auxiliary: "trợ động từ",
+  "auxiliary verb": "trợ động từ",
+};
+export function formatPartOfSpeechVi(value: string): string {
+  const cleaned = normalizeDictionaryText(value);
+  if (!cleaned) return "";
+  return PART_OF_SPEECH_VI[cleaned.toLocaleLowerCase("en-US")] ?? cleaned;
+}
+export function normalizeConfusable(
+  item: string | DictionaryConfusable,
+): DictionaryConfusable {
+  if (typeof item === "string") {
+    const trimmed = normalizeDictionaryText(item);
+    const match = trimmed.match(/^([^\u2013\u2014-]+?)\s+[\u2013\u2014-]\s+(.+)$/u);
+    if (match) return { term: match[1].trim(), note: match[2].trim() };
+    return { term: trimmed, note: "" };
+  }
+  return {
+    term: normalizeDictionaryText(item.term),
+    note: normalizeDictionaryText(item.note),
+  };
 }
 export type SrsState = {
   intervalDays: number;

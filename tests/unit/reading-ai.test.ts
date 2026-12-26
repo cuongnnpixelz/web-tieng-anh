@@ -15,6 +15,7 @@ import {
 
 vi.mock("server-only", () => ({}));
 import {
+  mergeVocabularyItems,
   verifyExplanation,
   type AiExplanation,
   type AiSource,
@@ -281,5 +282,299 @@ describe("AI explanation verification", () => {
     });
     expect(verified.issues).toEqual([]);
     expect(verified.evidenceOffsets).toHaveLength(2);
+  });
+
+  it("renders question translation switch collapsed by default when translation exists", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { ExplanationText } = await import(
+      "../../src/features/reading/ai-ui"
+    );
+    const html = renderToStaticMarkup(
+      createElement(ExplanationText, {
+        content: {
+          ...example,
+          translation: "Ở đâu?",
+          optionTranslations: [
+            { ordinal: 1, translationVi: "Hướng Bắc" },
+            { ordinal: 2, translationVi: "Hướng Nam" },
+            { ordinal: 3, translationVi: "Hướng Đông" },
+            { ordinal: 4, translationVi: "Hướng Tây" },
+          ],
+        },
+      }),
+    );
+    expect(html).toContain('role="switch"');
+    expect(html).toContain('aria-checked="false"');
+    expect(html).toContain("Dịch câu hỏi");
+    expect(html).not.toContain("Ở đâu?");
+    expect(html).not.toContain("Hướng Bắc");
+  });
+
+  it("renders DauTOEIC-style Paraphrase pill box and strips duplicate prefix", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { ExplanationText } = await import(
+      "../../src/features/reading/ai-ui"
+    );
+    const html = renderToStaticMarkup(
+      createElement(ExplanationText, {
+        content: {
+          ...example,
+          paraphrase:
+            'Paraphrase: "log in from any device" (đăng nhập từ bất kỳ thiết bị nào) ~ "Log in with a secure code" (đăng nhập bằng mã bảo mật)',
+        },
+      }),
+    );
+    expect(html).toContain("ai-paraphrase-box");
+    expect(html).toContain('<span class="ai-paraphrase-badge">Paraphrase:</span>');
+    expect(html).not.toContain("Paraphrase: Paraphrase:");
+    expect(html).toContain("log in from any device");
+  });
+
+  it("matches non-breaking hyphens, multi-cell table rows, sibling blockIds, Part 6 blank quotes, and omits passageTranslations from INCOMPLETE_EXPLANATION", () => {
+    const richSource: AiSource = {
+      ...source,
+      passages: [
+        {
+          id: "p1",
+          blocks: [
+            { id: "b1", kind: "text", text: "It may just need a tune-up." },
+            { id: "b2", kind: "text", text: "Please avoid using sharp objects." },
+            {
+              id: "tasks",
+              kind: "table",
+              headers: ["Client", "Venue", "Items"],
+              rows: [
+                ["Longview Accounting", "Kenbridge Hotel", "Napkins, tablecloths"],
+                ["North Corp", "City Hall", "Chairs"],
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    // 1. Non-breaking hyphen U+2011 matches ASCII hyphen
+    const hyphen = verifyExplanation(richSource, {
+      ...example,
+      evidence: [
+        { passageId: "p1", blockId: "b1", quote: "It may just need a tune\u2011up." },
+      ],
+    });
+    expect(hyphen.issues).toEqual([]);
+    expect(hyphen.evidenceOffsets).toHaveLength(1);
+
+    // 2. Multi-cell CSV table row quote matches individual cells in that row
+    const tableRow = verifyExplanation(richSource, {
+      ...example,
+      evidence: [
+        {
+          passageId: "p1",
+          blockId: "tasks",
+          quote: '"Longview Accounting","Kenbridge Hotel","Napkins, tablecloths"',
+        },
+      ],
+    });
+    expect(tableRow.issues).toEqual([]);
+    expect(tableRow.evidenceOffsets).toHaveLength(3);
+
+    // 3. Wrong blockId auto-resolves uniquely to sibling block b2
+    const sibling = verifyExplanation(richSource, {
+      ...example,
+      evidence: [
+        {
+          passageId: "p1",
+          blockId: "wrong-id",
+          quote: "Please avoid using sharp objects.",
+        },
+      ],
+    });
+    expect(sibling.issues).toEqual([]);
+    expect(sibling.evidenceOffsets[0].blockId).toBe("b2");
+
+    // 4. Part 6 blank-* quote is ignored cleanly instead of INVALID_EVIDENCE
+    const part6Source: AiSource = {
+      ...source,
+      part: 6,
+      passages: [
+        {
+          id: "p6",
+          blocks: [
+            { id: "blank-132", kind: "blank", questionId: "q1", inlineLabel: 132 },
+          ],
+        },
+      ],
+    };
+    const p6 = verifyExplanation(part6Source, {
+      ...example,
+      evidence: [
+        { passageId: "p6", blockId: "blank-132", quote: "The plan must be active." },
+      ],
+    });
+    expect(p6.issues).toEqual([]);
+
+    // 5. Legacy/cached verification (default requireCompleteness=false) accepts valid explanation without passageTranslations
+    const completeWithoutPt = verifyExplanation(richSource, {
+      ...example,
+      translation: "Ở đâu?",
+      analysisSteps: ["Bước 1"],
+      testTips: ["Mẹo 1"],
+      optionTranslations: [
+        { ordinal: 1, translationVi: "A" },
+        { ordinal: 2, translationVi: "B" },
+        { ordinal: 3, translationVi: "C" },
+        { ordinal: 4, translationVi: "D" },
+      ],
+      evidence: [
+        { passageId: "p1", blockId: "b1", quote: "It may just need a tune-up." },
+      ],
+    });
+    expect(completeWithoutPt.issues).toEqual([]);
+  });
+
+  it("merges shared group vocabulary case-insensitively and keeps the richest metadata", () => {
+    const merged = mergeVocabularyItems([
+      [
+        { term: "Invoice", meaningVi: "hóa đơn" },
+        { term: "remit", meaningVi: "", ipa: "/rɪˈmɪt/" },
+        { term: "due date", meaningVi: "ngày đến hạn", partOfSpeech: "phr" },
+      ],
+      [
+        {
+          term: " invoice ",
+          meaningVi: "hóa đơn thanh toán",
+          partOfSpeech: "n",
+          ipa: "/ˈɪnvɔɪs/",
+          cefrLevel: "B2",
+        },
+        {
+          term: "REMIT",
+          meaningVi: "thanh toán",
+          partOfSpeech: "v",
+          cefrLevel: "C1",
+        },
+        { term: "   ", meaningVi: "bỏ qua", partOfSpeech: "n" },
+      ],
+    ]);
+    expect(merged).toHaveLength(3);
+    expect(merged[0]).toEqual({
+      term: "Invoice",
+      meaningVi: "hóa đơn",
+      partOfSpeech: "n",
+      ipa: "/ˈɪnvɔɪs/",
+      cefrLevel: "B2",
+    });
+    expect(merged[1]).toEqual({
+      term: "remit",
+      meaningVi: "thanh toán",
+      partOfSpeech: "v",
+      ipa: "/rɪˈmɪt/",
+      cefrLevel: "C1",
+    });
+    expect(merged[2]).toEqual({
+      term: "due date",
+      meaningVi: "ngày đến hạn",
+      partOfSpeech: "phr",
+    });
+  });
+
+  it("keeps cached legacy vocabulary valid and accepts enriched profile metadata", () => {
+    const legacy = verifyExplanation(source, {
+      ...example,
+      vocabulary: [{ term: "invoice", meaningVi: "hóa đơn" }],
+    });
+    expect(legacy.issues).toEqual([]);
+    expect(legacy.content.vocabulary[0]).toEqual({
+      term: "invoice",
+      meaningVi: "hóa đơn",
+    });
+
+    const enriched = verifyExplanation(source, {
+      ...example,
+      vocabulary: [
+        {
+          term: "invoice",
+          meaningVi: "hóa đơn",
+          partOfSpeech: "n",
+          ipa: "/ˈɪnvɔɪs/",
+          cefrLevel: "B2",
+        },
+      ],
+    });
+    expect(enriched.issues).toEqual([]);
+    expect(enriched.content.vocabulary[0]).toMatchObject({
+      term: "invoice",
+      partOfSpeech: "n",
+      ipa: "/ˈɪnvɔɪs/",
+      cefrLevel: "B2",
+    });
+
+    expect(() =>
+      verifyExplanation(source, {
+        ...example,
+        vocabulary: [
+          { term: "invoice", meaningVi: "hóa đơn", unknown: "x" },
+        ],
+      }),
+    ).toThrow("INVALID_JSON");
+  });
+
+  it("renders the recommended vocabulary card for Part 5 and keeps the compact list for Part 7", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { ExplanationText } = await import(
+      "../../src/features/reading/ai-ui"
+    );
+    const vocabulary = [
+      {
+        term: "invoice",
+        meaningVi: "hóa đơn",
+        partOfSpeech: "n",
+        ipa: "/ˈɪnvɔɪs/",
+        cefrLevel: "B2",
+      },
+      {
+        term: "remit",
+        meaningVi: "thanh toán",
+        partOfSpeech: "v",
+        ipa: "/rɪˈmɪt/",
+        cefrLevel: "C1",
+      },
+    ];
+    const dictionaryScope = {
+      scope: "result" as const,
+      id: "result-id",
+      position: 87,
+    };
+    const part5 = renderToStaticMarkup(
+      createElement(ExplanationText, {
+        content: { ...example, vocabulary },
+        part: 5,
+        dictionaryScope,
+      }),
+    );
+    expect(part5).toContain("ai-vocab-card");
+    expect(part5).toContain("Từ vựng nên học");
+    expect(part5).toContain("2 từ");
+    expect(part5).toContain("+ Thêm tất cả (2)");
+    expect(part5).toContain("Chi tiết");
+    expect(part5).toContain("invoice");
+    expect(part5).toContain("hóa đơn");
+    expect(part5).toContain("B2");
+    expect(part5).toContain("role=\"switch\"");
+    expect(part5).toContain('aria-checked="true"');
+    expect(part5).not.toContain("ai-vocabulary-list");
+
+    const part7 = renderToStaticMarkup(
+      createElement(ExplanationText, {
+        content: { ...example, vocabulary },
+        part: 7,
+        dictionaryScope,
+      }),
+    );
+    expect(part7).toContain("ai-vocabulary-list");
+    expect(part7).toContain("invoice");
+    expect(part7).not.toContain("ai-vocab-card");
   });
 });

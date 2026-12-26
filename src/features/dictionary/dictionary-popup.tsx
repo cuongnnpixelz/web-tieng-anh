@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Button } from "@/components/reading-ui";
 import {
   dictionaryKind,
-  type DictionaryKind,
+  formatPartOfSpeechVi,
+  normalizeConfusable,
   type DictionaryScope,
   type LookupResponse,
   type VocabularyCollection,
@@ -22,7 +30,6 @@ import {
   type TextSelection,
 } from "./use-text-selection";
 
-const tabs = ["Nghĩa", "Cụm từ", "Ví dụ", "Đồng nghĩa", "Họ từ"];
 export function DictionaryPopup({
   selection,
   scope,
@@ -41,17 +48,15 @@ export function DictionaryPopup({
   onBlocked: () => void;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
   const id = useId();
-  const [tab, setTab] = useState(0);
-  const [kind, setKind] = useState<DictionaryKind>(() =>
-    dictionaryKind(selection.term),
-  );
+  const kind = dictionaryKind(selection.term);
   const [response, setResponse] = useState<LookupResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [attempt, setAttempt] = useState(0);
-  const [generate, setGenerate] = useState(true);
+  const [lookup, setLookup] = useState({ generate: true });
   const [meaning, setMeaning] = useState("");
+  const [editing, setEditing] = useState(false);
   const [collectionId, setCollectionId] = useState("");
   const [newCollection, setNewCollection] = useState("");
   const [busy, setBusy] = useState(false);
@@ -70,13 +75,13 @@ export function DictionaryPopup({
       selection.context,
       scope,
       controller.signal,
-      generate,
+      lookup.generate,
       kind,
     )
       .then((result) => {
         if (!active) return;
         setResponse(result);
-        setMeaning(result.entry?.meaningVi ?? "");
+        setMeaning((current) => current || result.entry?.meaningVi || "");
         setLoading(false);
       })
       .catch((reason: unknown) => {
@@ -99,7 +104,11 @@ export function DictionaryPopup({
       controller.abort();
     };
     // scopeKey captures the complete serializable authorization scope.
-  }, [selection.term, selection.context, scopeKey, attempt, generate, kind]);
+  }, [selection.term, selection.context, scopeKey, lookup, kind]);
+
+  useLayoutEffect(() => {
+    if (editing) editor.current?.focus();
+  }, [editing]);
 
   useLayoutEffect(() => {
     const place = () => {
@@ -109,17 +118,35 @@ export function DictionaryPopup({
       const width = viewport?.width ?? window.innerWidth;
       const height = viewport?.height ?? window.innerHeight;
       const topOffset = viewport?.offsetTop ?? 0;
+      const mobile = window.innerWidth <= 600;
+      const keyboardInset = Math.max(
+        0,
+        window.innerHeight - height - topOffset,
+      );
+      if (mobile) {
+        box.style.setProperty("--dictionary-bottom", `${keyboardInset}px`);
+        box.style.setProperty(
+          "--dictionary-height",
+          `${keyboardInset ? Math.max(0, height - 12) : height * 0.76}px`,
+        );
+      }
       const rect = selection.range.getBoundingClientRect();
       const anchor = rect.width || rect.height ? rect : selection.rect;
       const leftOffset = viewport?.offsetLeft ?? 0;
       if (
         scope.scope !== "library" &&
         !selection.related &&
+        !(
+          mobile &&
+          keyboardInset > 0 &&
+          box.contains(document.activeElement)
+        ) &&
         !isDictionaryAnchorVisible(selection.range)
       ) {
         onClose();
         return;
       }
+      if (mobile) return;
       const left = Math.max(
         leftOffset + 12,
         Math.min(anchor.left, width + leftOffset - box.offsetWidth - 12),
@@ -190,6 +217,7 @@ export function DictionaryPopup({
   }, [onClose]);
 
   async function mutate(action: "save" | "highlight" | "collection") {
+    if (busy || loading || (action === "save" && !meaning.trim())) return;
     setBusy(true);
     setNotice("");
     try {
@@ -217,6 +245,7 @@ export function DictionaryPopup({
       if (action === "collection") {
         setCollectionId(result.id);
         setNewCollection("");
+        setSaved(false);
       }
       if (action === "save") setSaved(true);
       setNotice(
@@ -243,14 +272,55 @@ export function DictionaryPopup({
     }
   }
   const entry = response?.entry;
+  const partOfSpeechVi = entry?.partOfSpeech
+    ? formatPartOfSpeechVi(entry.partOfSpeech)
+    : "";
+  const confusables = entry?.confusables
+    ? entry.confusables.map(normalizeConfusable).filter((item) => item.term)
+    : [];
   const source = response?.source;
-  const destination =
-    source?.testId && source.part && source.testTitle
-      ? {
-          label: `Thêm vào Part ${source.part} · ${source.testTitle}`,
-          href: `/dashboard/vocabulary?${new URLSearchParams({ sourceTest: source.testId, sourcePart: String(source.part) })}`,
-        }
-      : { label: "Thêm vào giỏ từ", href: "/dashboard/vocabulary" };
+  const sourceLabel =
+    source?.part && source.testTitle
+      ? `Part ${source.part} · ${source.testTitle}`
+      : "";
+  const basketHref =
+    source?.testId && source.part
+      ? `/dashboard/vocabulary?${new URLSearchParams({ sourceTest: source.testId, sourcePart: String(source.part) })}`
+      : "/dashboard/vocabulary";
+  const formId = `${id}-save`;
+  const editorId = `${id}-meaning`;
+  const highlightTerms = [entry?.term, entry?.lemma]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value))
+    .filter(
+      (value, index, all) =>
+        all.findIndex((item) => item.toLowerCase() === value.toLowerCase()) ===
+        index,
+    )
+    .sort((a, b) => b.length - a.length);
+  const highlightTerm = (text: string): ReactNode[] => {
+    if (!highlightTerms.length) return [text];
+    const pattern = new RegExp(
+      `(?<![\\p{L}\\p{N}])(${highlightTerms
+        .map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("|")})(?![\\p{L}\\p{N}])`,
+      "giu",
+    );
+    let last = 0;
+    const nodes: ReactNode[] = [];
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index ?? 0;
+      if (start > last) nodes.push(text.slice(last, start));
+      nodes.push(
+        <mark className="dictionary-example-term" key={start}>
+          {match[0]}
+        </mark>,
+      );
+      last = start + match[0].length;
+    }
+    if (last < text.length) nodes.push(text.slice(last));
+    return nodes;
+  };
   const related = (term: string) => (
     <button
       className="dictionary-term"
@@ -261,16 +331,15 @@ export function DictionaryPopup({
       {term}
     </button>
   );
-  const retry = () => {
+  const requestLookup = (generate: boolean) => {
     setLoading(true);
     setError("");
-    setResponse(null);
-    setAttempt((value) => value + 1);
+    setLookup({ generate });
   };
   return createPortal(
     <div
       ref={panel}
-      className="dictionary-popup stack"
+      className="dictionary-popup"
       data-dictionary-ui
       data-testid="dictionary-popup"
       role="dialog"
@@ -280,261 +349,246 @@ export function DictionaryPopup({
       style={position}
       onKeyDown={(event) => event.stopPropagation()}
     >
-      <div className="section-title dictionary-heading">
+      <header className="section-title dictionary-heading">
         <div>
-          <h2 lang="en">{entry?.lemma || selection.term}</h2>
-          {entry?.partOfSpeech && <p className="muted">{entry.partOfSpeech}</p>}
+          <div className="dictionary-title-row">
+            <h2 lang="en" title={selection.term}>
+              {selection.term}
+            </h2>
+            {entry?.cefr && (
+              <span className="dictionary-level" aria-label={"Cấp độ " + entry.cefr}>
+                {entry.cefr}
+              </span>
+            )}
+          </div>
+          {partOfSpeechVi && (
+            <p className="dictionary-pos">{partOfSpeechVi}</p>
+          )}
         </div>
         <Button variant="outline" onClick={onClose} aria-label="Đóng từ điển">
           Đóng
         </Button>
-      </div>
-      {entry?.lemma && entry.lemma !== selection.term && (
-        <p className="dictionary-selection" lang="en">
-          {selection.term}
-        </p>
-      )}
-      <div className="dictionary-modes" role="group" aria-label="Kiểu tra cứu">
-        {(["word", "phrase", "sentence"] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={kind === value}
-            disabled={busy}
-            onClick={() => {
-              if (kind === value) return;
-              setResponse(null);
-              setMeaning("");
-              setError("");
-              setNotice("");
-              setSaved(false);
-              setTab(0);
-              setLoading(true);
-              setKind(value);
-            }}
-          >
-            {{ word: "Từ", phrase: "Cụm từ", sentence: "Câu" }[value]}
-          </button>
-        ))}
-      </div>
-      <div className="actions">
-        <Button
-          variant="outline"
-          onClick={() => void speakTerm(selection.term, "US").then(setNotice)}
+      </header>
+      <div className="dictionary-scroll stack">
+        <div
+          className="dictionary-pronunciation"
+          role="group"
+          aria-label="Phát âm tổng hợp của thiết bị"
         >
-          Nghe US
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => void speakTerm(selection.term, "UK").then(setNotice)}
-        >
-          Nghe UK
-        </Button>
-        <small className="muted">Giọng tổng hợp của thiết bị</small>
-      </div>
-      {(entry?.ipaUs || entry?.ipaUk || entry?.cefr) && (
-        <p>
-          {entry.ipaUs && `US /${entry.ipaUs}/ `}
-          {entry.ipaUk && `UK /${entry.ipaUk}/ `}
-          {entry.cefr && `· ${entry.cefr}`}
-        </p>
-      )}
-      {entry && (
-        <p className="dictionary-source">
-          {entry.source === "ai"
-            ? "AI · Nội dung có thể chưa chính xác"
-            : "LOCAL · Dữ liệu cục bộ"}
-          {response?.cacheHit && " · Đã lưu trên máy chủ"}
-        </p>
-      )}
-      <div
-        role="tablist"
-        aria-label="Nội dung từ điển"
-        className="dictionary-tabs"
-      >
-        {tabs.map((name, index) => (
-          <button
-            key={name}
-            type="button"
-            id={`${id}-tab-${index}`}
-            role="tab"
-            aria-selected={tab === index}
-            aria-controls={`${id}-panel`}
-            tabIndex={tab === index ? 0 : -1}
-            onClick={() => setTab(index)}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                event.preventDefault();
-                const next =
-                  (index +
-                    (event.key === "ArrowRight" ? 1 : -1) +
-                    tabs.length) %
-                  tabs.length;
-                setTab(next);
-                document.getElementById(`${id}-tab-${next}`)?.focus();
-              }
-            }}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <div
-        role="tabpanel"
-        id={`${id}-panel`}
-        aria-labelledby={`${id}-tab-${tab}`}
-        className="dictionary-content stack"
-        aria-busy={loading}
-      >
-        {loading ? (
-          <p role="status">Đang tra cứu…</p>
-        ) : error ? (
-          <div role="alert" className="stack">
-            <p>{error}</p>
-            <Button variant="outline" onClick={retry}>
-              Thử tra lại
-            </Button>
-          </div>
-        ) : !entry ? (
-          <div className="stack">
-            <p>
-              Chưa tìm thấy nghĩa. Bạn vẫn có thể thêm nghĩa cá nhân và lưu.
-            </p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setLoading(true);
-                setError("");
-                setGenerate(true);
-                if (generate) setAttempt((value) => value + 1);
-              }}
-            >
-              Thử tra bằng AI
-            </Button>
-            <small className="muted">
-              Chỉ dùng cấu hình miễn phí đã được máy chủ cho phép và còn hạn
-              mức.
-            </small>
-          </div>
-        ) : (
-          <>
-            {tab === 0 && (
-              <>
-                <p>{entry.meaningVi || "Chưa có nghĩa theo ngữ cảnh."}</p>
-                {entry.otherMeanings.map((value, index) => (
-                  <p key={index}>{value}</p>
-                ))}
-                {entry.toeicTip && <p className="notice">{entry.toeicTip}</p>}
-                {entry.confusables.length > 0 && (
-                  <div>
-                    <h3>Dễ nhầm</h3>
-                    <div className="actions">
-                      {entry.confusables.map(related)}
-                    </div>
-                  </div>
+          {(["US", "UK"] as const).map((accent) => {
+            const ipa = accent === "US" ? entry?.ipaUs : entry?.ipaUk;
+            return (
+              <div key={accent}>
+                <Button
+                  variant="outline"
+                  aria-label={"Nghe " + accent}
+                  onClick={() =>
+                    void speakTerm(entry?.lemma || selection.term, accent).then(
+                      setNotice,
+                    )
+                  }
+                >
+                  {accent}
+                </Button>
+                {ipa && (
+                  <span className="dictionary-ipa" lang="en">
+                    /{ipa}/
+                  </span>
                 )}
-              </>
-            )}
-            {tab === 1 &&
-              (entry.collocations.length ? (
-                entry.collocations.map((item, index) => (
-                  <div key={index}>
-                    {related(item.term)}
-                    <p>{item.meaningVi}</p>
-                  </div>
-                ))
-              ) : (
-                <p>Chưa có cụm từ.</p>
-              ))}
-            {tab === 2 &&
-              (entry.examples.length ? (
-                entry.examples.map((item, index) => (
-                  <div key={index}>
-                    <p lang="en">{item.en}</p>
-                    <p className="muted">{item.vi}</p>
-                  </div>
-                ))
-              ) : (
-                <p>Chưa có ví dụ.</p>
-              ))}
-            {tab === 3 && (
-              <>
-                <h3>Đồng nghĩa</h3>
-                <div className="actions">
-                  {entry.synonyms.length ? (
-                    entry.synonyms.map(related)
-                  ) : (
-                    <p>Chưa có dữ liệu.</p>
-                  )}
+              </div>
+            );
+          })}
+        </div>
+        {entry?.lemma &&
+          entry.lemma.toLocaleLowerCase("en") !==
+            selection.term.toLocaleLowerCase("en") && (
+            <div className="dictionary-lemma">
+              <span>Dạng gốc</span>
+              {related(entry.lemma)}
+            </div>
+          )}
+        <div className="dictionary-content stack" aria-busy={loading}>
+          {loading ? (
+            <p role="status">Đang tra cứu…</p>
+          ) : error ? (
+            <div className="stack">
+              <p role="alert">{error}</p>
+              <Button
+                variant="outline"
+                disabled={busy}
+                onClick={() => requestLookup(lookup.generate)}
+              >
+                {lookup.generate ? "Tra lại bằng AI" : "Thử tra lại"}
+              </Button>
+            </div>
+          ) : !entry ? (
+            <div className="stack">
+              <p>
+                Chưa tìm thấy nghĩa. Bạn có thể tra bằng AI hoặc tự nhập nghĩa.
+              </p>
+              <Button
+                variant="outline"
+                disabled={busy}
+                onClick={() => requestLookup(true)}
+              >
+                Tra bằng AI
+              </Button>
+            </div>
+          ) : (
+            <>
+              {entry.meaningVi && (
+                <div className="dictionary-meaning-group">
+                  <h3 className="dictionary-meaning-label">
+                    {kind === "sentence"
+                      ? "Bản dịch"
+                      : selection.context
+                        ? "Nghĩa trong câu này"
+                        : "Nghĩa tiếng Việt"}
+                    {partOfSpeechVi && " · " + partOfSpeechVi}
+                  </h3>
+                  <section className="dictionary-meaning">
+                    <p className="dictionary-definition">{entry.meaningVi}</p>
+                    {entry.source === "ai" && (
+                      <p className="dictionary-source">
+                        AI · Nội dung có thể chưa chính xác
+                      </p>
+                    )}
+                  </section>
                 </div>
-                <h3>Trái nghĩa</h3>
-                <div className="actions">
-                  {entry.antonyms.length ? (
-                    entry.antonyms.map(related)
-                  ) : (
-                    <p>Chưa có dữ liệu.</p>
-                  )}
-                </div>
-              </>
-            )}
-            {tab === 4 &&
-              (entry.wordFamily.length ? (
-                entry.wordFamily.map((item, index) => (
-                  <div key={index}>
-                    {related(item.term)} <small>{item.partOfSpeech}</small>
-                    <p>{item.meaningVi}</p>
-                  </div>
-                ))
-              ) : (
-                <p>Chưa có họ từ.</p>
-              ))}
-          </>
-        )}
-      </div>
-      <form
-        className="dictionary-save stack"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void mutate("save");
-        }}
-      >
-        <div className="actions dictionary-save-actions">
-          <Button type="submit" disabled={busy || loading}>
-            {destination.label}
-          </Button>
-          {saved && (
-            <Link href={destination.href} className="text-link">
-              Mở giỏ từ vựng
-            </Link>
+              )}
+              {entry.otherMeanings.length > 0 && (
+                <section className="dictionary-alternatives">
+                  <h3>Nghĩa khác</h3>
+                  {entry.otherMeanings.map((value, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      disabled={busy}
+                      aria-pressed={meaning === value}
+                      onClick={() => {
+                        const restore = meaning === value;
+                        setMeaning(restore ? entry.meaningVi : value);
+                        setSaved(false);
+                        setNotice(
+                          restore
+                            ? "Đã chọn lại nghĩa chính để lưu."
+                            : "Đã chọn nghĩa để lưu.",
+                        );
+                      }}
+                    >
+                      {value}
+                    </button>
+                  ))}
+                </section>
+              )}
+              {entry.collocations.length > 0 && (
+                <section className="dictionary-detail">
+                  <h3>Cụm từ</h3>
+                  <ul>
+                    {entry.collocations.map((item, index) => (
+                      <li key={index}>
+                        {related(item.term)} {item.meaningVi}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {(
+                [
+                  ["Đồng nghĩa", entry.synonyms],
+                  ["Trái nghĩa", entry.antonyms],
+                ] as const
+              ).map(([label, terms]) =>
+                terms.length ? (
+                  <section key={label} className="dictionary-detail">
+                    <h3>{label}</h3>
+                    <div className="dictionary-related">
+                      {terms.map(related)}
+                    </div>
+                  </section>
+                ) : null,
+              )}
+              {entry.wordFamily.length > 0 && (
+                <section className="dictionary-detail">
+                  <h3>Họ từ</h3>
+                  <ul>
+                    {entry.wordFamily.map((item, index) => (
+                      <li key={index}>
+                        {related(item.term)}{" "}
+                        {item.partOfSpeech && (
+                          <small>{formatPartOfSpeechVi(item.partOfSpeech)}</small>
+                        )}
+                        {item.meaningVi && <p>{item.meaningVi}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {confusables.length > 0 && (
+                <section className="dictionary-detail dictionary-confusables">
+                  <h3>Dễ nhầm với</h3>
+                  <ul>
+                    {confusables.map((item, index) => (
+                      <li key={index}>
+                        {related(item.term)}
+                        {item.note && (
+                          <span className="dictionary-confusable-note">
+                            {" – "}
+                            {item.note}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {entry.toeicTip && (
+                <section className="dictionary-tip">
+                  <h3>Mẹo TOEIC</h3>
+                  <p>{entry.toeicTip}</p>
+                </section>
+              )}
+              {entry.examples.length > 0 && (
+                <section className="dictionary-detail dictionary-examples">
+                  <h3>Ví dụ</h3>
+                  <ul>
+                    {entry.examples.map((item, index) => (
+                      <li key={index}>
+                        <p lang="en">{highlightTerm(item.en)}</p>
+                        {item.vi && <p className="muted">{item.vi}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </>
           )}
         </div>
-        <details>
-          <summary>Nghĩa cá nhân và bộ từ</summary>
-          <label className="field">
-            Nghĩa cá nhân
-            <textarea
-              aria-label="Nghĩa cá nhân"
-              value={meaning}
-              onChange={(event) => setMeaning(event.target.value)}
-              maxLength={2000}
-              rows={2}
-            />
-          </label>
-          <label className="field">
-            Bộ từ
-            <select
-              aria-label="Bộ từ"
-              value={collectionId}
-              onChange={(event) => setCollectionId(event.target.value)}
-            >
-              <option value="">Tất cả từ đã lưu</option>
-              {collections.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
+        <form
+          id={formId}
+          className="dictionary-save stack"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void mutate("save");
+          }}
+        >
+          <div id={editorId} hidden={!editing}>
+            <label className="field">
+              Nghĩa cá nhân
+              <textarea
+                ref={editor}
+                value={meaning}
+                disabled={busy}
+                onChange={(event) => {
+                  setMeaning(event.target.value);
+                  setSaved(false);
+                  setNotice("");
+                }}
+                maxLength={2000}
+                rows={2}
+              />
+            </label>
+          </div>
           <details>
             <summary>Bộ từ mới</summary>
             <div className="dictionary-inline">
@@ -547,41 +601,87 @@ export function DictionaryPopup({
               <Button
                 type="button"
                 variant="outline"
-                disabled={busy || !newCollection.trim()}
+                disabled={busy || loading || !newCollection.trim()}
                 onClick={() => void mutate("collection")}
               >
                 Tạo bộ từ
               </Button>
             </div>
           </details>
-        </details>
-        {scope.scope !== "library" && (
-          <div className="dictionary-inline">
-            <label>
-              Màu tô sáng
-              <select
-                aria-label="Màu tô sáng"
-                value={color}
-                onChange={(event) => setColor(event.target.value)}
+          {scope.scope !== "library" && (
+            <div className="dictionary-inline">
+              <label>
+                Màu tô sáng
+                <select
+                  aria-label="Màu tô sáng"
+                  value={color}
+                  onChange={(event) => setColor(event.target.value)}
+                >
+                  <option value="yellow">Vàng</option>
+                  <option value="green">Xanh lá</option>
+                  <option value="blue">Xanh dương</option>
+                  <option value="pink">Hồng</option>
+                </select>
+              </label>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={busy || loading || Boolean(error)}
+                onClick={() => void mutate("highlight")}
               >
-                <option value="yellow">Vàng</option>
-                <option value="green">Xanh lá</option>
-                <option value="blue">Xanh dương</option>
-                <option value="pink">Hồng</option>
-              </select>
-            </label>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={busy || loading || Boolean(error)}
-              onClick={() => void mutate("highlight")}
-            >
-              Tô sáng
-            </Button>
-          </div>
+                Tô sáng
+              </Button>
+            </div>
+          )}
+        </form>
+      </div>
+      <footer className="dictionary-footer">
+        {sourceLabel && (
+          <p className="dictionary-origin">Nguồn bài tập · {sourceLabel}</p>
         )}
-      </form>
-      {notice && <p role="status">{notice}</p>}
+        <div className="dictionary-save-actions">
+          <select
+            aria-label="Bộ từ"
+            value={collectionId}
+            disabled={busy}
+            onChange={(event) => {
+              setCollectionId(event.target.value);
+              setSaved(false);
+              setNotice("");
+            }}
+          >
+            <option value="">Giỏ từ vựng</option>
+            {collections.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+          <Button
+            variant="outline"
+            aria-controls={editorId}
+            aria-expanded={editing}
+            disabled={busy || loading}
+            onClick={() => setEditing((current) => !current)}
+          >
+            Sửa
+          </Button>
+          <Button
+            form={formId}
+            type="submit"
+            aria-label={collectionId ? "Thêm vào bộ từ" : "Thêm vào giỏ"}
+            disabled={busy || loading || !meaning.trim()}
+          >
+            Thêm
+          </Button>
+        </div>
+        {notice && <p role="status">{notice}</p>}
+        {saved && (
+          <Link href={basketHref} className="text-link">
+            Mở giỏ từ vựng
+          </Link>
+        )}
+      </footer>
     </div>,
     document.fullscreenElement ?? document.body,
   );

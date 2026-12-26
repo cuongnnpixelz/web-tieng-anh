@@ -478,8 +478,21 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     });
     expect(changed.status()).toBe(200);
     expect(await changed.json()).toMatchObject({
-      status: "not_found",
-      cacheHit: false,
+      status: "ready",
+      cacheHit: true,
+      entry: first.entry,
+    });
+    const changedCase = await lookup(request, {
+      ...query,
+      text: text.toUpperCase(),
+      context: "DEMO uppercase context " + runId,
+      generate: false,
+    });
+    expect(changedCase.status()).toBe(200);
+    expect(await changedCase.json()).toMatchObject({
+      status: "ready",
+      cacheHit: true,
+      entry: first.entry,
     });
     const localSession = await startDemo(request);
     const local = await lookup(request, {
@@ -536,6 +549,16 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     expect(await phraseHit.json()).toMatchObject({
       status: "ready",
       cacheHit: true,
+    });
+    const phraseChangedContext = await lookup(request, {
+      ...phrase,
+      context: "DEMO different phrase context " + runId,
+      generate: false,
+    });
+    expect(phraseChangedContext.status()).toBe(200);
+    expect(await phraseChangedContext.json()).toMatchObject({
+      status: "not_found",
+      cacheHit: false,
     });
     const sentence = await lookup(request, {
       text: "DEMO equipment is available for " + runId + ".",
@@ -714,10 +737,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     await text.dblclick({ delay: 80 });
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
-    await expect(popup.locator(".dictionary-content")).not.toContainText(
-      "Đang tra cứu…",
-    );
-    await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
+    const definition = popup.locator(".dictionary-definition");
+    const ai = popup.getByRole("button", { name: "Tra bằng AI", exact: true });
+    await expect(definition.or(ai)).toBeVisible();
+    if (await ai.isVisible()) await ai.click();
+    await expect(definition).toBeVisible();
     await expect(page.locator("input[type='radio']:checked")).toHaveCount(0);
     const before = (await (
       await page.request.get("/api/v1/exam-sessions/" + session.id)
@@ -799,11 +823,12 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
-    await expect(popup.locator(".dictionary-content")).not.toContainText(
-      "Đang tra cứu…",
-    );
-    await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
-    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
+    const definition = popup.locator(".dictionary-definition");
+    const ai = popup.getByRole("button", { name: "Tra bằng AI", exact: true });
+    await expect(definition.or(ai)).toBeVisible();
+    if (await ai.isVisible()) await ai.click();
+    await expect(definition).toBeVisible();
+    await popup.getByRole("button", { name: "Sửa", exact: true }).click();
     await popup.getByLabel("Nghĩa cá nhân").fill("DEMO table meaning " + runId);
     await popup.getByRole("button", { name: /^Thêm vào/ }).click();
     await expect(
@@ -816,10 +841,7 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
       popup.getByText("Đã lưu tô sáng.", { exact: true }),
     ).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(surface).toHaveAttribute(
-      "data-dictionary-highlight-count",
-      "1",
-    );
+    await expect(surface).toHaveAttribute("data-dictionary-highlight-count", "1");
     await cell.scrollIntoViewIfNeeded();
     await page.screenshot({
       path: testInfo.outputPath("dictionary-native-table-highlight.png"),
@@ -850,7 +872,10 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
 
     await page.reload();
     await openTable();
-    await expect(surface).toHaveAttribute("data-dictionary-highlight-count", "1");
+    await expect(surface).toHaveAttribute(
+      "data-dictionary-highlight-count",
+      "1",
+    );
     expect(await automaticHighlight()).toBe(false);
     expect(
       await cell.evaluate((element) =>
@@ -1008,10 +1033,11 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     await trigger.click();
     const popup = page.getByRole("dialog", { name: "Từ điển thông minh" });
     await expect(popup).toBeVisible();
-    await expect(popup.locator(".dictionary-content")).not.toContainText(
-      "Đang tra cứu…",
-    );
-    await expect(popup.getByLabel("Nghĩa cá nhân")).not.toHaveValue("");
+    const definition = popup.locator(".dictionary-definition");
+    const ai = popup.getByRole("button", { name: "Tra bằng AI", exact: true });
+    await expect(definition.or(ai)).toBeVisible();
+    if (await ai.isVisible()) await ai.click();
+    await expect(definition).toBeVisible();
     await page.keyboard.press("Escape");
     expect(
       await marks.evaluateAll((elements) =>
@@ -1060,7 +1086,7 @@ test.describe("Native isolated app — mock DEMO provider only", () => {
     expect(requests).toBe(1);
     // A provider outage must not prevent the separate manual-meaning save flow.
     // Do not equate an unavailable AI response with a disabled personal notebook.
-    await popup.getByText("Nghĩa cá nhân và bộ từ", { exact: true }).click();
+    await popup.getByRole("button", { name: "Sửa", exact: true }).click();
     await popup
       .getByLabel("Nghĩa cá nhân")
       .fill("DEMO manual meaning during outage " + runId);

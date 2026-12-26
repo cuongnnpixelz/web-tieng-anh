@@ -406,3 +406,26 @@
 ### Mở câu đã nộp trong bảng kết quả — 20/12/2026
 
 - PO yêu cầu bấm ô hoặc một số trong nhóm để mở đúng câu ngay dưới bảng. Trang dùng lại nội dung chỉ xem của bài đã nộp trong lúc lời giải bị khóa. Bấm số tổng hiện danh sách đủ số câu của nhóm và giữ bảng gốc cùng đường dẫn tới đúng vị trí được chọn.
+
+### Đánh giá popup tra từ — 20/12/2026
+
+- PO yêu cầu đánh giá mức dễ sử dụng của Đậu TOEIC và ByeTOEIC. Đề xuất ưu tiên hiển thị trực tiếp nghĩa tiếng Việt trong câu theo mẫu ByeTOEIC, và tham khảo đích lưu theo đề/Part của Đậu TOEIC. Phạm vi yêu cầu là đánh giá giao diện. [Kết quả CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#đối-chiếu-trực-tiếp-trên-chrome--20122026)
+
+- PO yêu cầu tiếp tục nghiên cứu bằng REA và Chrome DevTools rồi làm lại popup. Bản cập nhật đặt nghĩa chính đầu vùng cuộn, hiển thị nguồn đề/Part và giữ bộ chọn giỏ ở chân popup. Nghĩa khác được chọn làm nghĩa lưu nếu người học muốn. [Ghi nhận triển khai](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#thiết-kế-lại-popup-toeic-practice--20122026)
+
+- PO chốt ByeTOEIC làm mẫu cho luồng popup. Dùng một vùng cuộn liền mạch, hàng Sửa và Thêm ở chân, và nút Tra bằng AI khi tra dữ liệu sẵn có không có kết quả. Giữ nhận diện TOEIC Practice và dùng API từ điển hiện có. [Ghi nhận CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#luồng-popup-theo-byetoeic--20122026)
+
+### Wave 1 Reading UX Tools (Highlight, Strikethrough, Split-Pane, Full-Width) — 23/12/2026
+
+- PO phê duyệt kế hoạch [2026-12-23-wave1-reading-ux-tools.md](superpowers/plans/2026-12-23-wave1-reading-ux-tools.md) và giao triển khai toàn bộ 5 task.
+- Mọi dữ liệu highlight (`reading-highlights:v1:${versionId}`), gạch bỏ đáp án (`reading-eliminations:v1:${sessionId}`) và tỉ lệ chia cột (`reading-split-ratio:v1`) lưu cục bộ trên thiết bị (`localStorage`), không gửi lên API đồng bộ/chấm điểm và không phá vỡ khóa Mock Test hay schema DB hiện hữu.
+- Thanh công cụ highlight luôn đặt phía **trên** vùng chọn để tránh va chạm nút `Tra` của Smart Dictionary ở phía dưới; đánh dấu `data-study-ui` + `data-dictionary-ui`.
+- Chặn gạch bỏ đáp án đang chọn, tự bỏ gạch khi chọn lại, và giữ nguyên menu chuột phải gốc khi đang bôi đen văn bản trong đáp án.
+- Hydrate `localStorage` trong `useEffect` (khởi tạo mặc định `55%` trên SSR) để tránh lỗi hydration mismatch; giữ đồng bộ nút `Đoạn văn rộng` (`55% ↔ 64%`) để tương thích các kiểm thử hiện có.
+
+### Card Từ vựng nên học Reading — 23/12/2026
+
+- PO giao thực hiện `recommended_vocabulary_card_plan.md`: một thẻ tương tác trong lời giải Part 5, giữ danh sách gọn từng câu ở Part 6–7 và thêm một thẻ gộp khử trùng cuối cột phải cho mỗi nhóm đoạn văn, không phát sinh thêm lượt gọi LLM.
+- Giữ tương thích ngược với lời giải AI đã cache: metadata từ loại, IPA và CEFR là tùy chọn; dữ liệu cũ thiếu các trường này vẫn hợp lệ và giao diện báo `Chưa có phiên âm`. `Chi tiết` bật mặc định để lộ IPA/audio ngay khi có dữ liệu.
+- Lưu vào Giỏ từ vựng thông minh thử `scope` nguồn trước. Nếu API không định vị được duy nhất từ/cụm từ trong nguồn (`AMBIGUOUS_SOURCE` hoặc `TEXT_OUTSIDE_SOURCE`), lưu dự phòng ở phạm vi `library` với nghĩa AI để không làm hỏng lượt `+ Thêm tất cả`; các từ này không có liên kết về câu gốc. Không bỏ qua chặn từ điển khi đang thi thử nghiêm túc hoặc các lỗi mạng/quyền khác.
+- Không commit hay push; cây làm việc tiếp tục chứa các thay đổi trước đó ngoài phạm vi thẻ từ vựng.

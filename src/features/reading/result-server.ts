@@ -113,7 +113,8 @@ export async function submittedExam(
       (item) => item.position === active.position,
     );
     if (!content || !currentQuestion) return null;
-    return { result, attempt, active, content, currentQuestion };
+    const scores = await resultQuestionScores(query, id).catch(() => []);
+    return { result, attempt, active, content, currentQuestion, scores };
   });
 }
 

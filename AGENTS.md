@@ -1,62 +1,56 @@
-# Workspace Rules — TOEIC Listening & Reading Platform (`D:\TOEIC-PRACTICE`)
+# Workspace Rules — TOEIC Reading Personal Platform (`D:\TOEIC-PRACTICE`)
 
-> Antigravity Workspace Rules (PRE-00). Always active for `D:\TOEIC-PRACTICE`.
+> Always-on workspace rules for `D:\TOEIC-PRACTICE` (`web-tieng-anh`). Keep global invariants here; load domain workflows on demand from `.agents/skills/`.
 
 ## 1. Project Scope & Hard Boundaries
 
-- **Target product**: TOEIC Listening & Reading mock-test and practice web platform (research, design, build, test, optimize).
-- **Phase gating**: Never start implementing product code or analyzing reference sites unless explicitly instructed by the active task.
-- **Compliance & Ethics**:
+- **Active product scope (`CR-02` & `CR-04`)**: Personal, single-user TOEIC Reading Part 5–7 web application running locally on Windows (`127.0.0.1` loopback), opening directly to the personal Dashboard with Full Reading (`100 questions / 75 minutes`), Practice, Mini Reading, Review, Smart Dictionary, and local Content Management.
+- **Phase gating & environment reality**:
+  - Listening, exam audio, Full L&R 200-question tests, total score 990, and public Internet deployment remain in Phase 2 / backlog ([PERSONAL_USE_SCOPE.md](docs/product/PERSONAL_USE_SCOPE.md), [READING_FIRST_SCOPE.md](docs/product/READING_FIRST_SCOPE.md)). Never expand scope or treat `research/` proposals as approved PO decisions unless explicitly instructed.
+  - Primary runtime uses local PostgreSQL native (or optional local Supabase) with separate DB roles. Never assume hosted Supabase Cloud or Vercel production.
+- **Compliance, Data & Ethics**:
   - Never bypass authentication, paywalls, rate limits, CAPTCHAs, or access controls.
-  - Never copy copyrighted test questions, audio, images, or proprietary branding from reference sites (`dauenglish.com`, `byetoeic.com`). Use research strictly for UX, functional structure, and architecture insights.
-  - Never commit or expose API keys, tokens, OAuth files, or credentials.
+  - Never copy copyrighted test questions, audio, images, or proprietary branding from reference sites (`dauenglish.com`, `byetoeic.com`).
+  - Never commit, log, or expose API keys, DSNs, tokens, `.env*` secrets, or personal backups.
+  - Never reset, drop, truncate, seed, or destructively migrate the user's personal database, and never discard or overwrite uncommitted workspace changes.
 
 ## 2. Skill Activation & Priority Policy
 
-- **Never activate all skills at once.** Load only the skills required for the active task phase.
-- **Primary vs. Supporting rule**: Use the designated primary skill for each domain; load supporting skills only when needed. See [SKILL_ACTIVATION_POLICY.md](docs/tools/SKILL_ACTIVATION_POLICY.md) for the full 13-domain matrix.
-- Quick routing:
-  - **Product Planning**: Primary `brainstorming` + `writing-plans`; Supporting `using-superpowers`, `executing-plans`
-  - **Website Research**: Primary `webanalyze` CLI + built-in `browser` / `search_web`; Supporting `playwright` MCP, `chrome-devtools` MCP
-  - **Reverse Engineering**: Primary `reverse-engineer-anything` (`rea` MCP/CLI)
-  - **UI/UX Design**: Primary `ui-ux-pro-max`; Supporting `frontend-design`, `ui-styling`, `web-design-guidelines`, `figma-*`
-  - **Frontend & Performance**: Primary `vercel-react-best-practices`; Supporting `vercel-composition-patterns`, `vercel-react-view-transitions`
-  - **Backend & Database**: Primary `supabase` + `supabase-postgres-best-practices`
-  - **Code Intelligence**: Primary `codegraph` (`codegraph_explore` / CLI) once `src/` exists
-  - **Testing**: Primary `test-driven-development` + `playwright` (`@playwright/test` / `webapp-testing`); Supporting `playwright` MCP, `verification-before-completion`
-  - **Multi-agent**: Primary built-in `invoke_subagent` / `run_workflow`; Supporting `dispatching-parallel-agents`, `subagent-driven-development`
+- **Never activate all skills at once.** Select **1 primary project-local skill** from `.agents/skills/` for the active domain (plus at most **2 conditional supporting skills** when boundaries genuinely overlap; load QA at verification time).
+- **Single routing authority**: Follow [SKILL_ACTIVATION_POLICY.md](docs/tools/SKILL_ACTIVATION_POLICY.md) for all domain routing across the 7 project-local TOEIC skills (`toeic-reading-ui-ux`, `toeic-reading-exam-runtime`, `toeic-reading-content-pipeline`, `toeic-learning-review-dictionary`, `toeic-ai-provider-governance`, `toeic-postgres-data-safety`, `toeic-reading-regression-qa`) and optional global skills.
+- **Cross-agent portability**: Machine-global skills/plugins (e.g., Superpowers, UI/UX Pro Max, Vercel, Supabase) are optional helpers—use them only when actually detected in the current agent runtime (do not assume Antigravity's global inventory exists identically in Codex).
 
 ## 3. Token, Quota & Tool Economy
 
 Follow [TOKEN_OPTIMIZATION_POLICY.md](docs/tools/TOKEN_OPTIMIZATION_POLICY.md):
-- Activate only task-relevant skills; never load `vercel-react-native-skills` or unrelated platform skills for web tasks.
-- Prefer `codegraph_explore` / `codegraph` CLI over multi-file grep-and-read loops once `src/` is indexed.
-- Prefer CLI tools (`playwright-cli`, `chrome-devtools` CLI, `webanalyze.exe`) over full MCP sessions for single-shot checks.
-- Persist research and architecture findings into `research/*.md` and `docs/*.md` so subsequent tasks do not re-analyze.
-- Read targeted file line ranges rather than whole repositories.
-- Never invoke duplicate tools (e.g., both `playwright` MCP and `chrome-devtools` MCP) for the same step unless cross-checking.
-- Never automatically trigger paid external APIs without explicit user approval.
+- Activate only task-relevant skills; never load `vercel-react-native-skills` or unrelated platform skills.
+- Prefer `codegraph_explore` / `codegraph` CLI over multi-file grep-and-read loops once `src/` is indexed, then read targeted line ranges (`StartLine`/`EndLine`).
+- Prefer CLI tools (`playwright-cli`, `chrome-devtools` CLI, `webanalyze.exe`) over full MCP sessions for single-shot checks; never invoke duplicate browser MCP tools on the same check without cross-check justification.
+- Default AI features to mock/fixtures with `$0` budget; never trigger live/paid external APIs without explicit user approval.
 
 ## 4. Windows Runtime Conventions
 
+- **Node / npm**: Invoke `npm.cmd` / `npx.cmd` in Windows PowerShell 5.1.
 - **Python**: `python` on `PATH` resolves to the Microsoft Store stub (`WindowsApps\python.exe`). Always invoke Python 3.12 via `C:\Users\ACER\AppData\Local\Programs\Python\Python312\python.exe` (or `py`).
 - **Webanalyze**: Installed outside repo at `C:\Users\ACER\.local\bin\webanalyze\webanalyze.exe` (run with working directory `C:\Users\ACER\.local\bin\webanalyze` or `-apps C:\Users\ACER\.local\bin\webanalyze\technologies.json`).
 - **Tool isolation**: Never clone third-party tool repositories or install tool binaries inside `D:\TOEIC-PRACTICE\src`.
 
-## 5. Session Continuity & Stage-Gate Governance (TASK 00)
+## 5. Session Continuity & Stage-Gate Governance
 
-- **New Session Bootstrap**: At the start of every session, read [07_PROJECT_PROGRESS.md](docs/07_PROJECT_PROGRESS.md) and [08_DECISION_LOG.md](docs/08_DECISION_LOG.md) first, then consult [09_TASK_SKILL_MCP_MATRIX.md](docs/09_TASK_SKILL_MCP_MATRIX.md) for the active task's allowed skills and tools. Do not re-read past conversation transcripts when project docs already capture the state.
-- **Stage-Gate Discipline**: Never advance from `TASK N` to `TASK N+1` without explicit Product Owner approval of Gate `GN` against [05_ACCEPTANCE_CRITERIA.md](docs/05_ACCEPTANCE_CRITERIA.md). Always update [07_PROJECT_PROGRESS.md](docs/07_PROJECT_PROGRESS.md) and [08_DECISION_LOG.md](docs/08_DECISION_LOG.md) before closing a task.
-- **Evidence-Based & Defer Tech Lock-in**: Distinguish observed facts from hypotheses in all research/design docs. Do not lock in application frameworks or databases before PO approval of `ADR-001` in `TASK 05R`, the architecture milestone that replaces the former `TASK 07`.
-- **Framework First & Data-Driven Guardrail (CR-01)**: Never hardcode questions, answers, test lists, media URLs, or explanations in source code. Keep all test data separate via Admin/Import & `test_version` versioning; label any self-authored sample data clearly as `DEMO` / `TEST DATA`. Focus reference-site research strictly on UI/UX, workflows, and engine architecture—never catalog question counts or copy exam content.
+- **New Session Bootstrap**:
+  1. Read `AGENTS.md` and [WORKSPACE_AGENT_BRIEF.md](docs/tools/WORKSPACE_AGENT_BRIEF.md) first, and check `git status --short` before editing any file.
+  2. Read only the relevant sections of [07_PROJECT_PROGRESS.md](docs/07_PROJECT_PROGRESS.md) and [08_DECISION_LOG.md](docs/08_DECISION_LOG.md) rather than loading both full files unconditionally on every turn—while treating `07_PROJECT_PROGRESS.md` and `08_DECISION_LOG.md` as the canonical sources of truth for progress and PO decisions.
+  3. Route skills via [SKILL_ACTIVATION_POLICY.md](docs/tools/SKILL_ACTIVATION_POLICY.md) (see [09_TASK_SKILL_MCP_MATRIX.md](docs/09_TASK_SKILL_MCP_MATRIX.md) for historical Stage-Gate milestones) and read the selected `.agents/skills/<skill>/SKILL.md`.
+- **Stage-Gate & Evidence Discipline**: Never advance Stage Gates without explicit PO approval against [05_ACCEPTANCE_CRITERIA.md](docs/05_ACCEPTANCE_CRITERIA.md). Distinguish verified facts, inferences, proposals, and unverified items; never claim tests passed without running them.
+- **Framework First & Data-Driven Guardrail (`CR-01`)**: Never hardcode questions, answers, test lists, media URLs, or explanations in source code. Keep all test data separate via Admin/Import & immutable `Published` `test_version` versioning; label synthetic fixtures clearly as `DEMO` / `TEST DATA`; AI never alters canonical answer keys or scores.
 
-## 6. Delivery sequence (CR-02)
+## 6. Delivery Sequence (`CR-02` & `CR-04`)
 
-- Phase 1 delivers Reading Part 5–7, Full Reading 100 questions / 75 minutes, Practice, and Mini Reading. Phase 2 holds Listening, audio, Full L&R, and total score 990. See [Reading First Scope](docs/product/READING_FIRST_SCOPE.md) and the [roadmap](docs/product/READING_IMPLEMENTATION_ROADMAP.md).
+- Phase 1 delivers personal local Reading Part 5–7, Full Reading `100 questions / 75 minutes`, Practice, Mini Reading, Review, Smart Dictionary, and Content Management. Phase 2 holds Listening, audio, Full L&R, and total score 990. See [Personal Use Scope](docs/product/PERSONAL_USE_SCOPE.md), [Reading First Scope](docs/product/READING_FIRST_SCOPE.md), and the [roadmap](docs/product/READING_IMPLEMENTATION_ROADMAP.md).
 
 ## 7. GitHub Sync Workflow
 
-- **Trigger `"up github"`**: Whenever the user says `"up github"` (case-insensitive), inspect `git status` and `git diff` to verify no secrets, `.env*` (other than `.env.example`), or `.local-run/` files are staged, then run `git add -A`, `git commit` with a concise descriptive message, and `git push origin main` to `https://github.com/cuongnnpixelz/web-tieng-anh`.
+- **Trigger `"up github"`**: Do not commit or push unless explicitly requested. Whenever the user says `"up github"` (case-insensitive), inspect `git status` and `git diff` to verify no secrets, `.env*` (other than `.env.example`), or `.local-run/` files are staged, then run `git add -A`, `git commit` with a concise descriptive message, and `git push origin main` to `https://github.com/cuongnnpixelz/web-tieng-anh`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

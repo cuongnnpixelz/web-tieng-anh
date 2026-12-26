@@ -90,4 +90,15 @@ describe("Reading learner analytics", () => {
       recommendations({ ...empty, attempts: 1, full_attempts: 1, goal: 400 }),
     ).toEqual([]);
   });
+
+  it("accepts valid error causes and rejects unknown causes in filtersFrom", () => {
+    expect(filtersFrom(new URLSearchParams("cause=paraphrase_trap"))).toEqual({
+      cause: "paraphrase_trap",
+    });
+    expect(filtersFrom(new URLSearchParams("cause=vocab&part=7"))).toEqual({
+      cause: "vocab",
+      part: "7",
+    });
+    expect(filtersFrom(new URLSearchParams("cause=unknown_reason"))).toBeNull();
+  });
 });

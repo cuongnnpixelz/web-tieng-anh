@@ -2,6 +2,13 @@ import Ajv from "ajv";
 import type { Block, Part } from "@/features/imports/content-contract";
 import type { Option } from "./contract";
 import { blockTextFields } from "./evidence";
+import type { AiVocabularyItem } from "./ai-vocabulary";
+
+export {
+  mergeVocabularyItems,
+  vocabularyTermKey,
+  type AiVocabularyItem,
+} from "./ai-vocabulary";
 
 export type AiSource = {
   versionId: string;
@@ -19,7 +26,7 @@ export type AiExplanation = {
   optionExplanations: { ordinal: Option; text: string }[];
   grammar: string;
   translation: string;
-  vocabulary: { term: string; meaningVi: string }[];
+  vocabulary: AiVocabularyItem[];
   evidence: { passageId: string; blockId: string; quote: string }[];
   paraphrase: string;
   suggestedAnswer: Option;
@@ -64,7 +71,20 @@ const coreExplanationSchema = object({
   vocabulary: {
     type: "array",
     maxItems: 20,
-    items: object({ term: str, meaningVi: str }),
+    // Metadata enrichment is optional so cached legacy explanations
+    // ({ term, meaningVi }) stay valid without another provider request.
+    items: {
+      type: "object",
+      properties: {
+        term: str,
+        meaningVi: str,
+        partOfSpeech: str,
+        ipa: str,
+        cefrLevel: str,
+      },
+      required: ["term", "meaningVi"],
+      additionalProperties: false,
+    },
   },
   evidence: {
     type: "array",
@@ -123,9 +143,20 @@ type EvidenceMatch = {
 function normalizePunctuationChar(ch: string) {
   if (ch === "“" || ch === "”" || ch === "„" || ch === "‟") return '"';
   if (ch === "‘" || ch === "’" || ch === "‚" || ch === "‛") return "'";
-  if (ch === "–" || ch === "—" || ch === "−") return "-";
+  if (
+    ch === "\u2010" ||
+    ch === "\u2011" ||
+    ch === "\u2012" ||
+    ch === "\u2013" ||
+    ch === "\u2014" ||
+    ch === "\u2015" ||
+    ch === "\u2212"
+  )
+    return "-";
   return ch;
 }
+
+const INVISIBLE_CHAR_RE = /[\u00AD\u200B-\u200D\uFEFF]/;
 
 function findNormalizedMatch(
   rawText: string,
@@ -147,7 +178,10 @@ function findNormalizedMatch(
       : [match, match];
   }
   const collapsedQuote = Array.from(
-    normalizedQuote.replace(/\s+/g, " ").trim(),
+    normalizedQuote
+      .replace(/[\u00AD\u200B-\u200D\uFEFF]/g, "")
+      .replace(/[\s\u00A0\u202F]+/g, " ")
+      .trim(),
   )
     .map(normalizePunctuationChar)
     .join("");
@@ -160,7 +194,11 @@ function findNormalizedMatch(
     const cp = text.codePointAt(i)!;
     const width = cp > 0xffff ? 2 : 1;
     const ch = text.slice(i, i + width);
-    if (/\s/.test(ch)) {
+    if (INVISIBLE_CHAR_RE.test(ch)) {
+      i += width;
+      continue;
+    }
+    if (/[\s\u00A0\u202F]/.test(ch)) {
       if (collapsed.length > 0) {
         if (!inWhitespace) {
           collapsed += " ";
@@ -216,10 +254,109 @@ function findNormalizedMatch(
     : [match, match];
 }
 
+function splitMultiCellQuote(quote: string): string[] {
+  const trimmed = quote.trim();
+  const quotedCells = [...trimmed.matchAll(/"([^"]+)"/g)].map((m) =>
+    m[1].trim(),
+  );
+  if (quotedCells.length >= 2) return quotedCells.filter(Boolean);
+  if (trimmed.includes("|")) {
+    const pipeCells = trimmed
+      .split("|")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (pipeCells.length >= 2) return pipeCells;
+  }
+  return [];
+}
+
+function findTableRowMatches(
+  block: Block,
+  normalizedQuote: string,
+): EvidenceMatch[] {
+  if (block.kind !== "table") return [];
+  const parts = splitMultiCellQuote(normalizedQuote);
+  if (parts.length < 2) return [];
+  const candidateRows: { field: string; text: string }[][] = [];
+  if (block.headers?.length) {
+    candidateRows.push(
+      block.headers.map((text, col) => ({
+        field: `table:header:${col}`,
+        text,
+      })),
+    );
+  }
+  block.rows?.forEach((row, rowIndex) => {
+    candidateRows.push(
+      row.map((text, col) => ({
+        field: `table:${rowIndex}:${col}`,
+        text,
+      })),
+    );
+  });
+  const matchingRows: EvidenceMatch[][] = [];
+  for (const cells of candidateRows) {
+    const rowMatches: EvidenceMatch[] = [];
+    const usedFields = new Set<string>();
+    let allMatched = true;
+    for (const part of parts) {
+      const hits = cells
+        .filter((cell) => !usedFields.has(cell.field))
+        .flatMap((cell) => findNormalizedMatch(cell.text, part, cell.field));
+      if (hits.length !== 1) {
+        allMatched = false;
+        break;
+      }
+      usedFields.add(hits[0].field!);
+      rowMatches.push(hits[0]);
+    }
+    if (allMatched && rowMatches.length >= 2) {
+      matchingRows.push(rowMatches);
+    }
+  }
+  return matchingRows.length === 1 ? matchingRows[0] : [];
+}
+
+function matchBlockEvidence(block: Block, normalizedQuote: string) {
+  const fields = blockTextFields(block).map((entry) => ({
+    text: entry.text,
+    field: entry.field || undefined,
+  }));
+  const direct = fields.flatMap(({ text: raw, field }) =>
+    findNormalizedMatch(raw, normalizedQuote, field),
+  );
+  const hasEllipsis = /(?:\.\.\.|…)/.test(normalizedQuote);
+  if (direct.length && (hasEllipsis || direct.length === 1)) {
+    return direct;
+  }
+  if (!direct.length && block.kind === "table") {
+    return findTableRowMatches(block, normalizedQuote);
+  }
+  return [];
+}
+
+export function isSoftEvidenceOnlyIssue(issues: readonly string[]): boolean {
+  return (
+    issues.length > 0 &&
+    issues.every(
+      (issue) =>
+        issue === "MISSING_EVIDENCE" ||
+        issue === "INVALID_EVIDENCE" ||
+        issue === "INCOMPLETE_EXPLANATION",
+    )
+  );
+}
+
 export function verifyExplanation(
   source: AiSource,
   input: unknown,
-  { requireCompleteness = false }: { requireCompleteness?: boolean } = {},
+  {
+    requireCompleteness = false,
+    coveredPassageIds,
+  }: {
+    requireCompleteness?: boolean;
+    coveredPassageIds?: ReadonlySet<string>;
+  } = {},
 ): VerifiedExplanation {
   if (
     !validate(input) ||
@@ -241,6 +378,7 @@ export function verifyExplanation(
         (!source.passages.length ||
           source.passages.some(
             (passage) =>
+              !coveredPassageIds?.has(passage.id) &&
               !input.passageTranslations?.some(
                 (translation) => translation.passageId === passage.id,
               ),
@@ -283,28 +421,61 @@ export function verifyExplanation(
     issues.push("INVALID_ENRICHMENT");
   const evidenceOffsets: VerifiedExplanation["evidenceOffsets"] = [];
   for (const { passageId, blockId, quote } of input.evidence) {
-    const block = source.passages
-      .find((p) => p.id === passageId)
-      ?.blocks.find((b) => b.id === blockId);
     const normalized = quote.normalize("NFC");
-    const fields = block
-      ? blockTextFields(block).map((entry) => ({
-          text: entry.text,
-          field: entry.field || undefined,
-        }))
-      : [];
-    const matches = fields.flatMap(({ text: raw, field }) =>
-      findNormalizedMatch(raw, normalized, field),
-    );
-    const hasEllipsis = /(?:\.\.\.|…)/.test(normalized);
-    if (!matches.length || (!hasEllipsis && matches.length !== 1)) {
+    const targetPassage = source.passages.find((p) => p.id === passageId);
+    const targetBlock = targetPassage?.blocks.find((b) => b.id === blockId);
+
+    // 1. Try the declared passageId + blockId first.
+    let resolvedPassageId = passageId;
+    let resolvedBlockId = blockId;
+    let matches = targetBlock ? matchBlockEvidence(targetBlock, normalized) : [];
+
+    // 2. Fallback: search sibling blocks in the same passage, then all passages.
+    if (!matches.length) {
+      const searchPassages = targetPassage
+        ? [targetPassage, ...source.passages.filter((p) => p.id !== passageId)]
+        : source.passages;
+      const candidates: {
+        passageId: string;
+        blockId: string;
+        matches: EvidenceMatch[];
+      }[] = [];
+      for (const passage of searchPassages) {
+        for (const block of passage.blocks) {
+          if (block.kind === "blank") continue;
+          const found = matchBlockEvidence(block, normalized);
+          if (found.length) {
+            candidates.push({
+              passageId: passage.id,
+              blockId: block.id,
+              matches: found,
+            });
+          }
+        }
+        if (candidates.length) break;
+      }
+      if (candidates.length === 1) {
+        resolvedPassageId = candidates[0].passageId;
+        resolvedBlockId = candidates[0].blockId;
+        matches = candidates[0].matches;
+      }
+    }
+
+    if (!matches.length) {
+      // Part 5/6 do not require passage evidence; ignore blank-* or non-passage quotes.
+      if (
+        source.part !== 7 &&
+        (targetBlock?.kind === "blank" || blockId.startsWith("blank-"))
+      ) {
+        continue;
+      }
       issues.push("INVALID_EVIDENCE");
       continue;
     }
     for (const { field, start, end } of matches) {
       evidenceOffsets.push({
-        passageId,
-        blockId,
+        passageId: resolvedPassageId,
+        blockId: resolvedBlockId,
         ...(field ? { field } : {}),
         start,
         end,

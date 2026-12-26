@@ -47,19 +47,18 @@ export default async function ResultPage({
     );
   if (!data.status) notFound();
   const result = data.result;
-  const questions =
-    result && (result.mode === "full_reading" || result.mode === "mini_reading")
-      ? await withExam((query) => resultQuestionScores(query, id))
-          .then((items) =>
-            items?.length === result.counts.total
-              ? items
-              : ("unavailable" as const),
-          )
-          .catch(() => {
-            console.error("Reading question results could not be loaded.");
-            return "unavailable" as const;
-          })
-      : undefined;
+  const questions = result
+    ? await withExam((query) => resultQuestionScores(query, id))
+        .then((items) =>
+          items?.length === result.counts.total
+            ? items
+            : ("unavailable" as const),
+        )
+        .catch(() => {
+          console.error("Reading question results could not be loaded.");
+          return "unavailable" as const;
+        })
+    : undefined;
   const score =
     filter === "correct" || filter === "incorrect" || filter === "unanswered"
       ? filter

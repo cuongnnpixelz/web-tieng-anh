@@ -20,6 +20,7 @@ import { TestCard } from "@/features/reading/test-card";
 import { Configuration } from "@/features/reading/configuration";
 import { ResumeList } from "@/features/reading/resume-list";
 import { ResultSummary } from "@/features/reading/result-summary";
+import { ReviewQuestionDrawer } from "@/features/reading/review-question-drawer";
 
 const test: TestSummary = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -376,5 +377,105 @@ describe("CR10 existing results remain authoritative", () => {
     expect(unavailable).toContain('name="unsynced" value="1"');
     expect(unavailable).toContain("350");
     expect(unavailable).not.toContain("?filter=");
+  });
+
+  it.each([
+    ["practice", "Luyện theo Part"],
+    ["wrong_retry", "Luyện lại câu sai"],
+  ] as const)(
+    "renders question grid and clickable score filters for %s mode",
+    (mode, badgeLabel) => {
+      const questions: QuestionResult[] = [
+        {
+          position: 1,
+          ordinal: 1,
+          part: 5,
+          groupId: null,
+          questionId: test.id,
+          state: "correct",
+          selectedOption: 1,
+          flagged: false,
+        },
+        {
+          position: 2,
+          ordinal: 5,
+          part: 5,
+          groupId: null,
+          questionId: test.id,
+          state: "incorrect",
+          selectedOption: 2,
+          flagged: false,
+        },
+        {
+          position: 3,
+          ordinal: 10,
+          part: 5,
+          groupId: null,
+          questionId: test.id,
+          state: "unanswered",
+          selectedOption: null,
+          flagged: false,
+        },
+      ];
+      const counts = {
+        total: 3,
+        correct: 1,
+        incorrect: 1,
+        unanswered: 1,
+        accuracyPct: 100 / 3,
+      };
+      const html = renderToStaticMarkup(
+        createElement(ResultSummary, {
+          result: { ...result, mode, estimatedReading: null, counts },
+          parts: [{ part: 5, counts }],
+          questions,
+        }),
+      );
+
+      expect(html).toContain(badgeLabel);
+      expect(html).toContain("Bảng câu hỏi");
+      expect(html).toContain("Part 5 <small>3 câu</small>");
+      expect(html).toContain('aria-label="Câu 101, Đúng"');
+      expect(html).toContain('aria-label="Câu 105, Sai"');
+      expect(html).toContain('aria-label="Câu 110, Bỏ trống"');
+      expect(html).toContain(
+        `/results/${result.id}?position=2#result-selected-question`,
+      );
+      for (const state of ["correct", "incorrect", "unanswered"]) {
+        expect(html).toContain(
+          `/results/${result.id}?filter=${state}#result-question-detail`,
+        );
+      }
+    },
+  );
+
+  it("renders bottom navigation trigger with current index and prev/next links in ReviewQuestionDrawer", () => {
+    const html = renderToStaticMarkup(
+      createElement(ReviewQuestionDrawer, {
+        items: [
+          { position: 1, ordinal: 1, part: 5, state: "correct", flagged: false },
+          { position: 2, ordinal: 2, part: 5, state: "incorrect", flagged: true },
+          { position: 3, ordinal: 31, part: 6, state: "unanswered", flagged: false },
+        ],
+        activePosition: 2,
+        activePart: 5,
+        activeOrdinal: 2,
+        counts: { correct: 1, incorrect: 1, unanswered: 1 },
+        previousHref: `/results/${result.id}/review?position=1`,
+        nextHref: `/results/${result.id}/review?position=3`,
+        hrefPrefix: `/results/${result.id}/review?position=`,
+      }),
+    );
+
+    expect(html).toContain("Part 5");
+    expect(html).toContain("Câu 102");
+    expect(html).toContain("2/3");
+    expect(html).toContain('aria-label="Câu trước"');
+    expect(html).toContain('aria-label="Câu tiếp"');
+    expect(html).toContain('aria-label="Danh sách câu hỏi (2/3)"');
+    expect(html).toContain(`/results/${result.id}/review?position=1`);
+    expect(html).toContain(`/results/${result.id}/review?position=3`);
+    // Drawer starts closed so the reading workspace is unobstructed on initial load
+    expect(html).not.toContain("review-drawer-backdrop");
   });
 });

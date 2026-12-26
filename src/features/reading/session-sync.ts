@@ -6,7 +6,12 @@ import {
   submitExam,
   updateWriter,
 } from "./client";
-import type { Option, PracticeCheck, Session } from "./contract";
+import type {
+  Option,
+  PassageTranslation,
+  PracticeCheck,
+  Session,
+} from "./contract";
 import {
   acquireDraft,
   DraftOwnershipError,
@@ -52,6 +57,8 @@ export type SyncView = ReturnType<typeof initialView> & {
   ready: boolean;
 };
 
+const EMPTY_TRANSLATIONS: PassageTranslation[] = [];
+
 export function initialView(session: Session) {
   return {
     answers: session.answers,
@@ -59,7 +66,8 @@ export function initialView(session: Session) {
     checked: new Map(
       (session.checked ?? []).map((item) => [item.position, item]),
     ),
-    passageTranslations: session.practicePassageTranslations ?? [],
+    passageTranslations:
+      session.practicePassageTranslations ?? EMPTY_TRANSLATIONS,
     position: session.cursorPosition,
     clock: sampleClock(session),
   };
@@ -108,6 +116,8 @@ export class SessionSync {
   private checkTask?: Promise<PracticeCheck>;
   private readonly key: string;
   private snapshot: Session;
+  private cachedCheckedSource?: PracticeCheck[];
+  private cachedCheckedMap = new Map<number, PracticeCheck>();
   private clock: ClockSample;
   private draft: Draft;
   private writer = "";
@@ -267,6 +277,16 @@ export class SessionSync {
       !["in_progress", "paused"].includes(this.clock.timing.status)
     );
   }
+  private checkedMap() {
+    const source = this.snapshot.checked;
+    if (source !== this.cachedCheckedSource) {
+      this.cachedCheckedSource = source;
+      this.cachedCheckedMap = new Map(
+        (source ?? []).map((item) => [item.position, item]),
+      );
+    }
+    return this.cachedCheckedMap;
+  }
   private emit() {
     const patch = withoutCheckedChoices(
       pendingPatch(this.draft),
@@ -292,10 +312,9 @@ export class SessionSync {
     else if (this.clock.timing.lastSavedAt) state = "synced";
     this.onView({
       ...shown,
-      checked: new Map(
-        (this.snapshot.checked ?? []).map((item) => [item.position, item]),
-      ),
-      passageTranslations: this.snapshot.practicePassageTranslations ?? [],
+      checked: this.checkedMap(),
+      passageTranslations:
+        this.snapshot.practicePassageTranslations ?? EMPTY_TRANSLATIONS,
       clock: this.clock,
       state,
       conflict: this.conflict,

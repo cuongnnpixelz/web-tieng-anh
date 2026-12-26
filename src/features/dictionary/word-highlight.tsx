@@ -123,9 +123,17 @@ export function WordHighlights({
       typeof Highlight === "undefined"
     )
       return;
+    const stored = JSON.parse(highlightsKey) as DictionaryHighlight[];
+    if (!stored.length) {
+      for (const name of ["yellow", "green", "blue", "pink"])
+        CSS.highlights.delete("dictionary-" + name);
+      host.dataset.dictionaryHighlightCount = "0";
+      return () => {
+        delete host.dataset.dictionaryHighlightCount;
+      };
+    }
     const paint = () => {
       const colors = new Map<string, Range[]>();
-      const stored = JSON.parse(highlightsKey) as DictionaryHighlight[];
       for (const item of stored) {
         const range = sourceRange(host, item);
         if (!range) continue;
@@ -145,14 +153,23 @@ export function WordHighlights({
         [...colors.values()].reduce((sum, values) => sum + values.length, 0),
       );
     };
+    let rafId: number | null = null;
+    const schedulePaint = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        paint();
+      });
+    };
     paint();
-    const observer = new MutationObserver(paint);
+    const observer = new MutationObserver(schedulePaint);
     observer.observe(host, {
       childList: true,
       subtree: true,
       characterData: true,
     });
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       observer.disconnect();
       for (const name of ["yellow", "green", "blue", "pink"])
         CSS.highlights.delete("dictionary-" + name);

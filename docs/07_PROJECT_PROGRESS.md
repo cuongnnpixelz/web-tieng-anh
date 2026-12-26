@@ -358,3 +358,30 @@
 
 - Đã cập nhật cổng 3000 để mở đúng câu hỏi, đoạn văn và lựa chọn đã nộp ngay dưới bảng. Khi còn lượt thi thử khác, nội dung hiển thị ở chế độ chỉ xem và người học có thể tải lại lời giải sau khi lượt đó kết thúc.
 - Production build, lint, 13 ca Vitest và 3 ca Chromium tập trung đạt, gồm Full Reading và Mini Reading có lượt thi song song. Dùng Chrome DevTools MCP đối chiếu chính lượt trong ảnh của PO: các câu 104, 101, 108 và 131 mở đúng, nhóm đúng có 4 câu, nhóm sai có 11 câu và nhóm bỏ trống có 85 câu. Từng nhóm khớp với bảng 100 ô và giữ nhóm khi chọn câu bên trong.
+
+### Đối chiếu popup tra từ trên Đậu TOEIC và ByeTOEIC — 20/12/2026
+
+- Đã thử luồng tra từ và tra cụm trên Chrome trong Practice Part 5, đồng thời quan sát cách hiển thị nghĩa và nút lưu. [Kết quả CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#đối-chiếu-trực-tiếp-trên-chrome--20122026)
+
+### Thiết kế lại popup tra từ — 20/12/2026
+
+- Đã đưa nghĩa tiếng Việt lên đầu, thêm thao tác chọn nghĩa để lưu và giữ bộ chọn giỏ ở chân popup. Chrome DevTools kiểm tra Practice DEMO trên desktop. Đạt ESLint, TypeScript, 80 ca Vitest và 13 ca Chromium, gồm popup 390 px và luồng khi dịch vụ tra cứu lỗi. [Ghi nhận CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#thiết-kế-lại-popup-toeic-practice--20122026)
+
+### Luồng popup theo ByeTOEIC — 20/12/2026
+
+- Đã chuyển popup sang một vùng cuộn, thêm hàng chọn bộ, Sửa và Thêm, đồng thời yêu cầu bấm Tra bằng AI khi dữ liệu sẵn có thiếu nghĩa. Chrome DevTools xác minh popup Practice DEMO, vị trí cố định và focus vào ô sửa nghĩa. [Ghi nhận CR09](../research/CR09-smart-dictionary/01_WEBSITE_COMPARISON.md#luồng-popup-theo-byetoeic--20122026)
+- Đạt ESLint, TypeScript, 80 ca Vitest và 13 ca Chromium CR10. Đã chụp desktop và 390 px ở chế độ sáng và tối với dữ liệu DEMO. Chromium xác nhận lưu đúng nghĩa và bộ từ mới, nguồn Part 7, hai bước tra có và không có AI, và nhập nghĩa thủ công khi AI lỗi.
+
+### Wave 1 — Highlight/Gạch chân, Gạch bỏ đáp án, Thanh kéo chia 2 cột & Phòng thi Full-width — 23/12/2026
+
+- Đã tách bộ định vị văn bản Unicode NFC từ `study-notes.tsx` sang `src/features/reading/text-anchor.ts` (giữ nguyên tương thích `StudyNotes` và khóa `reading-study:v1:*`).
+- Đã triển khai `passage-highlights.ts` + `passage-highlighter.tsx`: thanh mini nổi phía **trên** vùng chữ bôi đen trong đoạn văn (Vàng / Xanh lá / Hồng / Gạch chân / `Bỏ tô`), không đè nút `Tra` phía dưới của Smart Dictionary, dùng CSS Custom Highlight API (`passage-hl-*`), lưu thiết bị `reading-highlights:v1:${versionId}` (tối đa 200 mục), dùng chung cho Mock Test, Practice và Review.
+- Đã triển khai `option-eliminations.ts` + tích hợp vào `QuestionPanel` & `ExamController`: click chuột phải hoặc nút `×` cạnh từng đáp án A–D để gạch ngang đáp án loại trừ (`reading-eliminations:v1:${sessionId}`), bảo vệ không mất đáp án đang chọn, tự bỏ gạch khi chọn lại và giữ nguyên menu chuột phải gốc khi đang bôi đen chữ.
+- Đã triển khai `split-pane.tsx` (`35%–70%`, `reading-split-ratio:v1`, nhấp đúp đặt lại `55%`, hỗ trợ phím mũi tên/`Home`/`End`/`Enter`, đồng bộ nút `Đoạn văn rộng`) và mở rộng phòng thi lên full-width (`calc(100% - 1.5rem)`) giống trang Chữa đề.
+- Kiểm chứng: `typecheck` (0 lỗi), `eslint` (0 lỗi), `vitest` (`301 passed | 16 skipped`, gồm 16 unit test mới), `test:bundle` (26 asset client sạch), `next build` đạt và khởi động lại `http://127.0.0.1:3000`. Kiểm tra Chromium trực tiếp (1440px & 390px, sáng/tối) đạt 0 console/page error, 0 HTTP 4xx/5xx, 0 tràn ngang mobile; xác minh thực tế vòng đời highlight (`apply → reload → Bỏ tô`), kéo chia cột (`779 → 901px`, `63.6%`, reset `55%`), nút `Đoạn văn rộng` (`64% ↔ 55%`), gạch bỏ đáp án A (`×`) và B (chuột phải) bền qua reload và bảo toàn menu ngữ cảnh khi bôi chữ. [Kế hoạch](superpowers/plans/2026-12-23-wave1-reading-ux-tools.md).
+
+### Card Từ vựng nên học Reading — 23/12/2026
+
+- Đã triển khai `RecommendedVocabularyCard` với công tắc bật/tắt, `Chi tiết` ẩn/hiện IPA và nút nghe US, `+ Thêm` từng từ, `+ Thêm tất cả`, trạng thái đã lưu và thông báo lỗi. Part 5 dùng thẻ đầy đủ ngay trong lời giải AI; Part 6–7 giữ danh sách gọn từng câu và thêm một thẻ gộp, khử trùng theo chuẩn hóa NFC ở cuối cột câu hỏi cho cả Review và Practice. Không thêm lượt gọi LLM nào.
+- Mở rộng prompt và schema lời giải với `partOfSpeech`, `ipa`, `cefrLevel` tùy chọn; lời giải cũ vẫn hợp lệ và hiển thị `Chưa có phiên âm` khi thiếu dữ liệu. Khi lưu, ưu tiên `scope` của câu hỏi để giữ liên kết nguồn; từ không định vị được duy nhất trong nguồn vẫn được lưu vào giỏ với phạm vi thư viện thay vì chặn cả lượt thêm tất cả.
+- Kiểm chứng: `typecheck`, ESLint các tệp thay đổi, 41 ca Vitest của `reading-ai` và `cr10-ai-validation`, production build và `test:bundle` (26 asset) đều đạt. Trên cổng 3000: Part 7 nhóm 186–190 hiển thị thẻ gộp 14 từ (khử trùng `attentiveness`), cách mục kế tiếp 16px; công tắc, `Chi tiết`, nút âm thanh, `+ Thêm` và `+ Thêm tất cả` hoạt động, cả 14 từ chuyển `✓ Đã thêm`, 11 từ có liên kết về câu gốc và 3 từ lưu dự phòng không có liên kết nguồn. Part 5 câu 101 hiển thị thẻ 7 từ nội tuyến; không có console error. Bản dựng mới đang chạy tại `http://127.0.0.1:3000`.

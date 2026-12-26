@@ -8,8 +8,13 @@ import {
   loadVocabulary,
 } from "./dictionary-client";
 import {
+  classifySrsBucket,
   dictionaryKind,
+  matchesSrsBucket,
+  srsBucketLabels,
+  vocabularySourceHref,
   type DictionaryScope,
+  type SrsBucket,
   type VocabularyAction,
   type VocabularyItem,
   type VocabularyResponse,
@@ -42,9 +47,45 @@ export function VocabularyBasket({
   const [meaning, setMeaning] = useState("");
   const [collectionName, setCollectionName] = useState("");
   const [cards, setCards] = useState(false);
+  const [srsBucket, setSrsBucket] = useState<SrsBucket>("all");
   const [flipped, setFlipped] = useState(false);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [cursor, setCursor] = useState("");
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("toeic.flashcard.state");
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as {
+        cards?: boolean;
+        srsBucket?: SrsBucket;
+        reviewed?: string[];
+      };
+      if (typeof parsed.cards === "boolean") setCards(parsed.cards);
+      if (
+        parsed.srsBucket &&
+        ["all", "due", "new", "mastered"].includes(parsed.srsBucket)
+      ) {
+        setSrsBucket(parsed.srsBucket);
+      }
+      if (Array.isArray(parsed.reviewed)) {
+        setReviewed(parsed.reviewed.filter((v): v is string => typeof v === "string"));
+      }
+    } catch {
+      // Ignore storage errors in private browsing.
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        "toeic.flashcard.state",
+        JSON.stringify({ cards, srsBucket, reviewed }),
+      );
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [cards, srsBucket, reviewed]);
   const generation = useRef(0);
   const lookupInput = useRef<HTMLInputElement>(null);
   const [selection, setSelection] = useState<TextSelection | null>(null);
@@ -133,8 +174,23 @@ export function VocabularyBasket({
     }
   }, []);
 
-  const items = useMemo(() => data?.items ?? [], [data]);
+  const rawItems = useMemo(() => data?.items ?? [], [data]);
+  const srsCounts = useMemo(() => {
+    const now = Date.now();
+    return {
+      all: rawItems.length,
+      due: rawItems.filter((item) => matchesSrsBucket(item, "due", now)).length,
+      new: rawItems.filter((item) => matchesSrsBucket(item, "new", now)).length,
+      mastered: rawItems.filter((item) => matchesSrsBucket(item, "mastered", now)).length,
+    };
+  }, [rawItems]);
+  const items = useMemo(() => {
+    const now = Date.now();
+    return rawItems.filter((item) => matchesSrsBucket(item, srsBucket, now));
+  }, [rawItems, srsBucket]);
   const card = items.find((item) => !reviewed.includes(item.id));
+  const cardSourceHref = card ? vocabularySourceHref(card) : null;
+  const cardSrsStatus = card ? classifySrsBucket(card) : null;
   const sourceGroups = data?.sourceGroups;
   const currentTest = sourceGroups?.tests.find((group) => group.id === test);
   const chooseSource = (nextTest: string, nextPart = "") => {
@@ -463,6 +519,27 @@ export function VocabularyBasket({
             {data.total} từ đã lưu · Hiển thị {items.length} từ
             {data.nextCursor ? " trên trang này" : ""}
           </p>
+          <div
+            className="srs-bucket-pills"
+            role="group"
+            aria-label="Phân nhóm ôn tập SRS"
+          >
+            {(["all", "due", "new", "mastered"] as const).map((bucket) => (
+              <button
+                key={bucket}
+                type="button"
+                className="srs-bucket-pill"
+                aria-pressed={srsBucket === bucket}
+                onClick={() => {
+                  setSrsBucket(bucket);
+                  setReviewed([]);
+                  setFlipped(false);
+                }}
+              >
+                {srsBucketLabels[bucket]} ({srsCounts[bucket]})
+              </button>
+            ))}
+          </div>
           {cards ? (
             <div
               className="vocabulary-flashcard"
@@ -470,14 +547,37 @@ export function VocabularyBasket({
             >
               {card ? (
                 <>
-                  <p className="eyebrow">
-                    {reviewed.length + 1} / {items.length}
-                  </p>
+                  <div className="flashcard-meta-row">
+                    <p className="eyebrow">
+                      {reviewed.length + 1} / {items.length}
+                    </p>
+                    {cardSrsStatus && (
+                      <span
+                        className="flashcard-srs-badge"
+                        data-srs={cardSrsStatus}
+                      >
+                        {srsBucketLabels[cardSrsStatus]}
+                        {card.intervalDays > 0
+                          ? ` · ${card.intervalDays} ngày`
+                          : ""}
+                      </span>
+                    )}
+                  </div>
                   <h3 lang="en">{card.term}</h3>
                   {flipped && (
                     <div className="stack" data-testid="flashcard-back">
                       <p>{card.meaningVi || "Chưa có nghĩa cá nhân."}</p>
                       {card.note && <p className="muted">{card.note}</p>}
+                      {cardSourceHref && (
+                        <div>
+                          <a
+                            className="text-link flashcard-source-link"
+                            href={cardSourceHref}
+                          >
+                            Xem câu gốc →
+                          </a>
+                        </div>
+                      )}
                     </div>
                   )}
                   <div className="actions">
@@ -499,7 +599,7 @@ export function VocabularyBasket({
                   </div>
                   {flipped && (
                     <div className="actions" aria-label="Đánh giá ghi nhớ">
-                      {["Học lại", "Khó", "Nhớ", "Dễ"].map((label, grade) => (
+                      {["Quên", "Khó", "Tốt", "Dễ"].map((label, grade) => (
                         <Button
                           variant="outline"
                           key={label}

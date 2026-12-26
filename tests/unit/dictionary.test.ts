@@ -1,12 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  classifySrsBucket,
   dictionaryKind,
+  formatPartOfSpeechVi,
+  matchesSrsBucket,
+  normalizeConfusable,
   normalizeDictionaryText,
   conservativeLemma,
   parseDictionaryScope,
   parseLookupRequest,
   parseVocabularyAction,
   scheduleReview,
+  vocabularySourceHref,
   type DictionarySource,
 } from "../../src/features/dictionary/dictionary-contract";
 import { dictionaryCacheKey } from "../../src/features/dictionary/dictionary-cache";
@@ -20,7 +25,10 @@ vi.mock("server-only", () => ({}));
 const generatedDemo = {
   term: "equipment",
   lemma: "equipment",
-  partOfSpeech: "noun",
+  partOfSpeech: "danh từ",
+  ipaUs: "ɪˈkwɪpmənt",
+  ipaUk: "ɪˈkwɪpmənt",
+  cefr: "B1",
   meaningVi: "DEMO / TEST DATA — thiết bị",
   otherMeanings: [],
   collocations: [{ term: "office equipment", meaningVi: "thiết bị văn phòng" }],
@@ -33,7 +41,12 @@ const generatedDemo = {
   synonyms: [],
   antonyms: [],
   wordFamily: [],
-  confusables: [],
+  confusables: [
+    {
+      term: "device",
+      note: "device chỉ từng thiết bị đơn lẻ, equipment là danh từ không đếm được chỉ trang thiết bị nói chung.",
+    },
+  ],
   toeicTip: "",
 };
 
@@ -60,6 +73,26 @@ describe("dictionary normalization preserves lexical ambiguity", () => {
     expect(normalizeDictionaryText("  booking  ")).toBe("booking");
   });
 
+  it("normalizes Vietnamese part-of-speech labels and confusable items", () => {
+    expect(formatPartOfSpeechVi("noun")).toBe("danh từ");
+    expect(formatPartOfSpeechVi("Verb")).toBe("động từ");
+    expect(formatPartOfSpeechVi("adj.")).toBe("tính từ");
+    expect(formatPartOfSpeechVi("danh từ")).toBe("danh từ");
+    expect(normalizeConfusable("job")).toEqual({ term: "job", note: "" });
+    expect(
+      normalizeConfusable("job – job là công việc cụ thể, career là sự nghiệp."),
+    ).toEqual({
+      term: "job",
+      note: "job là công việc cụ thể, career là sự nghiệp.",
+    });
+    expect(
+      normalizeConfusable({
+        term: "  carrier ",
+        note: " hãng vận chuyển ",
+      }),
+    ).toEqual({ term: "carrier", note: "hãng vận chuyển" });
+  });
+
   it.each([
     ["equipment", "word"],
     ["check-in", "word"],
@@ -76,6 +109,46 @@ describe("dictionary normalization preserves lexical ambiguity", () => {
       expect(dictionaryKind(text)).toBe(kind);
     },
   );
+
+  it("classifies SRS buckets and builds verified flashcard source links", () => {
+    const now = Date.parse("2026-12-23T12:00:00Z");
+    const newWord = {
+      dueAt: "2026-12-23T11:00:00Z",
+      intervalDays: 0,
+      repetitions: 0,
+      studied: false,
+    };
+    const dueWord = {
+      dueAt: "2026-12-23T10:00:00Z",
+      intervalDays: 1,
+      repetitions: 1,
+      studied: true,
+    };
+    const masteredWord = {
+      dueAt: "2026-12-30T12:00:00Z",
+      intervalDays: 7,
+      repetitions: 3,
+      studied: true,
+    };
+    expect(classifySrsBucket(newWord, now)).toBe("new");
+    expect(matchesSrsBucket(newWord, "due", now)).toBe(true);
+    expect(matchesSrsBucket(newWord, "new", now)).toBe(true);
+    expect(classifySrsBucket(dueWord, now)).toBe("due");
+    expect(classifySrsBucket(masteredWord, now)).toBe("mastered");
+    expect(matchesSrsBucket(masteredWord, "due", now)).toBe(false);
+
+    expect(
+      vocabularySourceHref({
+        source: { scope: { scope: "result", id: "abc", position: 47 } },
+      }),
+    ).toBe("/results/abc/review?position=47");
+    expect(
+      vocabularySourceHref({
+        source: { scope: { scope: "practice", id: "xyz", position: 12 } },
+      }),
+    ).toBe("/exam/xyz?position=12");
+    expect(vocabularySourceHref({ source: null })).toBeNull();
+  });
 });
 
 const id = "8e592350-7a28-486a-8a17-b0f0c7dc472d";
@@ -302,13 +375,32 @@ describe("deterministic SRS scheduling", () => {
 });
 
 describe("dictionary AI boundary — all HTTP is stubbed", () => {
-  it("keeps pronunciation/CEFR unknown and marks generated data explicitly", () => {
-    expect(validateDictionaryAi(generatedDemo)).toMatchObject({
+  it("sanitizes IPA/CEFR, preserves structured confusables, and marks generated data explicitly", () => {
+    expect(
+      validateDictionaryAi({
+        ...generatedDemo,
+        ipaUs: "/ɪˈkwɪpmənt/",
+        ipaUk: "  /ɪˈkwɪpmənt/ ",
+      }),
+    ).toMatchObject({
       meaningVi: generatedDemo.meaningVi,
+      ipaUs: "ɪˈkwɪpmənt",
+      ipaUk: "ɪˈkwɪpmənt",
+      cefr: "B1",
+      confusables: generatedDemo.confusables,
+      source: "ai",
+    });
+    expect(
+      validateDictionaryAi({
+        ...generatedDemo,
+        ipaUs: "",
+        ipaUk: "",
+        cefr: "",
+      }),
+    ).toMatchObject({
       ipaUs: null,
       ipaUk: null,
       cefr: null,
-      source: "ai",
     });
   });
 
@@ -320,8 +412,9 @@ describe("dictionary AI boundary — all HTTP is stubbed", () => {
     { ...generatedDemo, meaningVi: "x".repeat(4001) },
     { ...generatedDemo, synonyms: Array.from({ length: 13 }, () => "extra") },
     { ...generatedDemo, collocations: [{ term: "x" }] },
-    { ...generatedDemo, ipaUs: "invented pronunciation" },
-    { ...generatedDemo, cefr: "C2" },
+    { ...generatedDemo, confusables: ["plain-string-not-object"] },
+    { ...generatedDemo, ipaUs: "x".repeat(121) },
+    { ...generatedDemo, cefr: "D1" },
     JSON.parse('{"__proto__":{"polluted":true}}'),
   ])(
     "rejects malformed, oversized or unauthorized generated fields %#",
@@ -392,7 +485,7 @@ describe("dictionary AI boundary — all HTTP is stubbed", () => {
       inputTokens: 600,
       outputTokens: 400,
       provider: "groq",
-      entry: { cefr: null, ipaUs: null },
+      entry: { cefr: "B1", ipaUs: "ɪˈkwɪpmənt", ipaUk: "ɪˈkwɪpmənt" },
     });
     const payload = JSON.parse(String(http.mock.calls[0][1]?.body));
     expect(payload.messages[1].content).toContain(

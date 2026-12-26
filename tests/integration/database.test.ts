@@ -30,7 +30,12 @@ describe("disposable PostgreSQL engine — Foundation migrations", () => {
     const result = await db.query<{ count: number }>(
       "SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema = 'reading' AND table_type = 'BASE TABLE'",
     );
-    expect(result.rows[0]?.count).toBe(61);
+    expect(result.rows[0]?.count).toBe(63);
+    expect(
+      (await db.query<{ name: string }>(
+        "SELECT to_regclass('reading.ai_passage_translations')::text AS name",
+      )).rows[0]?.name,
+    ).toBe("reading.ai_passage_translations");
     expect(
       (await db.query<{ name: string }>(
         "SELECT to_regclass('reading.practice_checks')::text AS name",

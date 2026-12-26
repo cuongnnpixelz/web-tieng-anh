@@ -1,10 +1,15 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { withContentDb } from "@/features/imports/content-runtime";
-import type { Query } from "@/features/imports/content-write";
+import {
+  canonicalJson,
+  sha256,
+  type Query,
+} from "@/features/imports/content-write";
 import {
   explanationKey,
   isAutoApproveEnabled,
+  promptVersion,
   reserveExplanationCost,
   resolveExplanationState,
 } from "./ai-policy";
@@ -133,9 +138,9 @@ export async function promotePendingExplanation(
   if (
     !entry ||
     !isAutoApproveEnabled() ||
-    entry.state !== "pending_review" ||
+    (entry.state !== "pending_review" && entry.state !== "needs_review") ||
     !entry.draft ||
-    entry.issues.length > 0
+    entry.draft.issues.length > 0
   ) {
     return entry;
   }
@@ -143,8 +148,8 @@ export async function promotePendingExplanation(
     rows: [updated],
   } = await query<Entry>(
     `UPDATE reading.ai_explanations
-    SET state='approved', draft=$2, approved=$2, updated_at=now()
-    WHERE cache_key=$1 AND state='pending_review' AND draft IS NOT NULL AND cardinality(issues)=0
+    SET state='approved', draft=$2, approved=$2, issues='{}'::text[], updated_at=now()
+    WHERE cache_key=$1 AND state IN ('pending_review','needs_review') AND draft IS NOT NULL
       AND draft->'content'=$2::jsonb->'content'
     RETURNING state,draft,approved,issues`,
     [key, entry.draft],
@@ -177,6 +182,146 @@ export async function reviewExplanation(
     if (!rows[0]) throw new Error("NOT_EDITABLE");
     return rows[0];
   });
+}
+
+export function passageCacheKey(passage: AiSource["passages"][number]) {
+  return sha256(canonicalJson({ passage, language: "vi", promptVersion }));
+}
+
+export async function loadCachedPassageTranslations(
+  query: Query,
+  source: AiSource,
+) {
+  const result = new Map<string, string>();
+  const officialIds = new Set<string>();
+  if (source.part === 5 || !source.passages.length) {
+    return { translations: result, officialIds };
+  }
+  const passageIds = source.passages.map((p) => p.id);
+  const officialRows = await query<{ passage_id: string }>(
+    `SELECT passage_id FROM reading.passage_translations
+     WHERE version_id=$1 AND passage_id=ANY($2::uuid[]) AND jsonb_array_length(blocks)>0`,
+    [source.versionId, passageIds],
+  );
+  for (const row of officialRows.rows) officialIds.add(row.passage_id);
+
+  const keyToPassageId = new Map<string, string>();
+  for (const passage of source.passages) {
+    if (!officialIds.has(passage.id)) {
+      keyToPassageId.set(passageCacheKey(passage), passage.id);
+    }
+  }
+  if (keyToPassageId.size > 0) {
+    const cachedRows = await query<{
+      cache_key: string;
+      translation_vi: string;
+    }>(
+      `SELECT cache_key, translation_vi FROM reading.ai_passage_translations
+       WHERE cache_key=ANY($1::text[])`,
+      [[...keyToPassageId.keys()]],
+    );
+    for (const row of cachedRows.rows) {
+      const pid = keyToPassageId.get(row.cache_key);
+      if (pid && row.translation_vi.trim()) {
+        result.set(pid, row.translation_vi);
+      }
+    }
+  }
+
+  // Fallback for legacy group explanations cached before passage-level caching.
+  const missingIds = passageIds.filter(
+    (id) => !officialIds.has(id) && !result.has(id),
+  );
+  if (missingIds.length > 0) {
+    const siblingRows = await query<{
+      payload: VerifiedExplanation | null;
+    }>(
+      `SELECT COALESCE(e.approved, e.draft) AS payload
+       FROM reading.ai_explanations e
+       JOIN reading.questions q ON (q.version_id, q.id) = (e.version_id, e.question_id)
+       WHERE q.version_id=$1
+         AND q.group_id=(SELECT group_id FROM reading.questions WHERE version_id=$1 AND id=$2)
+         AND COALESCE(e.approved, e.draft) IS NOT NULL
+         AND e.state IN ('approved', 'pending_review')
+       ORDER BY q.ordinal ASC`,
+      [source.versionId, source.questionId],
+    );
+    for (const row of siblingRows.rows) {
+      const list = row.payload?.content?.passageTranslations;
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        if (
+          item?.passageId &&
+          item.translationVi?.trim() &&
+          missingIds.includes(item.passageId) &&
+          !result.has(item.passageId)
+        ) {
+          result.set(item.passageId, item.translationVi);
+        }
+      }
+    }
+  }
+  return { translations: result, officialIds };
+}
+
+async function savePassageTranslations(
+  query: Query,
+  source: AiSource,
+  translations:
+    | readonly { passageId: string; translationVi: string }[]
+    | undefined,
+  provider: string,
+  model: string,
+) {
+  if (!translations?.length) return;
+  const byId = new Map(source.passages.map((p) => [p.id, p]));
+  for (const item of translations) {
+    const passage = byId.get(item.passageId);
+    if (!passage || !item.translationVi.trim()) continue;
+    await query(
+      `INSERT INTO reading.ai_passage_translations(cache_key,version_id,passage_id,translation_vi,provider,model,updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,now())
+       ON CONFLICT (cache_key) DO UPDATE
+       SET translation_vi=EXCLUDED.translation_vi,provider=EXCLUDED.provider,model=EXCLUDED.model,updated_at=now()`,
+      [
+        passageCacheKey(passage),
+        source.versionId,
+        passage.id,
+        item.translationVi,
+        provider,
+        model,
+      ],
+    );
+  }
+}
+
+export function mergeExplanationPassages(
+  explanation: VerifiedExplanation | null | undefined,
+  source: AiSource,
+  cached: ReadonlyMap<string, string>,
+): VerifiedExplanation | null {
+  if (!explanation) return null;
+  if (source.part === 5 || !source.passages.length) return explanation;
+  const own = new Map(
+    (explanation.content.passageTranslations ?? []).map((t) => [
+      t.passageId,
+      t.translationVi,
+    ]),
+  );
+  const merged = source.passages
+    .map((p) => ({
+      passageId: p.id,
+      translationVi: cached.get(p.id) ?? own.get(p.id) ?? "",
+    }))
+    .filter((t) => t.translationVi.trim().length > 0);
+  if (!merged.length) return explanation;
+  return {
+    ...explanation,
+    content: {
+      ...explanation.content,
+      passageTranslations: merged,
+    },
+  };
 }
 
 export async function runExplanation(
@@ -212,7 +357,16 @@ export async function runExplanation(
         WHERE cache_key=$2 AND state='completed' ORDER BY created_at DESC LIMIT 1`,
         [id, key],
       );
-      return { status: "approved", explanation: entry.approved } as const;
+      const { translations: cachedPassages } =
+        await loadCachedPassageTranslations(query, source);
+      return {
+        status: "approved",
+        explanation: mergeExplanationPassages(
+          entry.approved,
+          source,
+          cachedPassages,
+        ),
+      } as const;
     }
     if (entry?.state === "running") {
       const expired = await query(
@@ -245,12 +399,20 @@ export async function runExplanation(
     // Provider/model configuration is irrelevant when usable content exists.
     const config = providerConfig(provider, model);
     if (!config.enabled) throw new Error("PROVIDER_DISABLED");
+    const { translations: cachedPassages, officialIds } =
+      await loadCachedPassageTranslations(query, source);
+    const coveredPassageIds = new Set<string>([
+      ...officialIds,
+      ...cachedPassages.keys(),
+    ]);
     const prompt =
-      explanationPrompt(source) +
+      explanationPrompt(source, {
+        skipPassageTranslationIds: [...coveredPassageIds],
+      }) +
       (sections
         ? "\nInclude only these optional enrichment fields: " +
           JSON.stringify(sections) +
-          ". Always keep the required explanation, options, answer, question translation, analysisSteps, testTips, optionTranslations, translations for every source passage in Parts 6/7, and any mandatory evidence."
+          ". Always keep the required explanation, options, answer, question translation, analysisSteps, testTips, optionTranslations, translations for any uncached source passage in Parts 6/7, and any mandatory evidence."
         : "");
     const inputBound = Buffer.byteLength(prompt) + 1024;
     if (inputBound > 32000) throw new Error("INPUT_TOO_LARGE");
@@ -300,7 +462,7 @@ export async function runExplanation(
         entry?.state === "failed" ? 1 : 0,
       ],
     );
-    return { source, key, prompt, config };
+    return { source, key, prompt, config, coveredPassageIds, cachedPassages };
   });
   if ("status" in claim) return claim;
   const config = claim.config;
@@ -319,6 +481,7 @@ export async function runExplanation(
     }
     verified = verifyExplanation(claim.source, data, {
       requireCompleteness: true,
+      coveredPassageIds: claim.coveredPassageIds,
     });
   } catch (error) {
     if (error instanceof ProviderError) {
@@ -352,7 +515,7 @@ export async function runExplanation(
         verified?.issues ?? (code ? [code] : []),
       ],
     );
-    if (rows.length)
+    if (rows.length) {
       await query(
         `UPDATE reading.ai_explanation_usage SET state=$2,model=$3,input_tokens=$4,
       output_tokens=$5,cached_tokens=$6,estimated_cost=$7,error_code=$8 WHERE id=$1`,
@@ -367,11 +530,30 @@ export async function runExplanation(
           code ?? null,
         ],
       );
+      if (
+        !code &&
+        verified &&
+        (status === "approved" || status === "pending_review")
+      ) {
+        await savePassageTranslations(
+          query,
+          claim.source,
+          verified.content.passageTranslations,
+          config.id,
+          usage?.model ?? config.model,
+        );
+      }
+    }
   });
+  const mergedApproved = mergeExplanationPassages(
+    approvedDraft,
+    claim.source,
+    claim.cachedPassages,
+  );
   return {
     status,
     code,
     ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
-    ...(approvedDraft ? { explanation: approvedDraft } : {}),
+    ...(mergedApproved ? { explanation: mergedApproved } : {}),
   };
 }

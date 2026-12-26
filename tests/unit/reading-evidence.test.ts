@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { evidenceFor, markedText, questionEvidence } from "@/features/reading/evidence";
-import { StructuredContent } from "@/features/reading/structured-content";
+import { ActiveQuestion, SelectQuestion, StructuredContent } from "@/features/reading/structured-content";
 import type { ExamBlock, ExamPassage, ExamQuestion } from "@/features/reading/contract";
 import type { Evidence } from "@/features/reading/result-contract";
 
@@ -71,7 +71,7 @@ describe("version-scoped Reading evidence", () => {
     ).toEqual({ valid: [ref, next], invalidCount: 5 });
   });
 
-  it("keeps a Part 7 question's color when earlier questions are hidden", () => {
+  it("keeps Part 6 and Part 7 question colors and questionIds when earlier questions are hidden", () => {
     const first: ExamQuestion = {
       id: "question-1",
       position: 1,
@@ -81,16 +81,56 @@ describe("version-scoped Reading evidence", () => {
       options: [],
     };
     const second = { ...first, id: "question-2", position: 2, ordinal: 154 };
-    const earlierPart = { ...first, part: 6 as const };
+    const part6 = { ...first, id: "question-p6", part: 6 as const, ordinal: 131 };
+    const part5 = { ...first, id: "question-p5", part: 5 as const, ordinal: 101 };
     const [onlySecond] = questionEvidence([second, first], (item) =>
       item.id === second.id ? [ref] : [],
     );
-    expect(onlySecond.question).toEqual({ number: 154, color: 1 });
+    expect(onlySecond.question).toEqual({
+      number: 154,
+      color: 1,
+      questionId: "question-2",
+    });
     expect(questionEvidence([first, second], () => [ref])[0].question).toEqual({
       number: 153,
       color: 0,
+      questionId: "question-1",
     });
-    expect(questionEvidence([earlierPart], () => [ref])).toEqual([ref]);
+    expect(questionEvidence([part6], () => [ref])[0].question).toEqual({
+      number: 131,
+      color: 0,
+      questionId: "question-p6",
+    });
+    expect(questionEvidence([part5], () => [ref])).toEqual([ref]);
+  });
+
+  it("renders clickable inline evidence badge buttons with active state without altering text offsets", () => {
+    const html = renderToStaticMarkup(
+      createElement(
+        SelectQuestion.Provider,
+        { value: () => {} },
+        createElement(
+          ActiveQuestion.Provider,
+          { value: "q-151" },
+          createElement(StructuredContent, {
+            blocks: [{ kind: "text", id: "text", text: "Come to Virens" }],
+            highlights: [
+              {
+                ...ref,
+                start: 0,
+                end: 14,
+                question: { number: 151, color: 0, questionId: "q-151" },
+              },
+            ],
+          }),
+        ),
+      ),
+    );
+    expect(html).toContain('<button type="button" class="evidence-question-badge"');
+    expect(html).toContain('aria-label="Đến dẫn chứng câu 151"');
+    expect(html).toContain('data-evidence-question="151"');
+    expect(html).toContain('data-active="true"');
+    expect(html.replace(/<[^>]+>/g, "")).toBe("Come to Virens");
   });
 
   it("labels overlapping excerpts without inserting characters into the passage", () => {

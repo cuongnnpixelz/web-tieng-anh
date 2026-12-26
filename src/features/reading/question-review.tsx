@@ -12,12 +12,14 @@ export function QuestionReview({
   translated,
   bookmark,
   evidence,
+  hasAiExplanation = false,
 }: {
   question: ExamQuestion;
   info: Explanation;
   translated: boolean;
   evidence?: ReactNode;
   bookmark?: { id: string; questions: string[]; vocabulary: string[] };
+  hasAiExplanation?: boolean;
 }) {
   return (
     <div className="stack" data-review-question={question.position}>
@@ -98,7 +100,11 @@ export function QuestionReview({
         <summary>Giải thích</summary>
         <div className="stack review-explanation-content">
           {evidence}
-          <p>{info.explanation || "Chưa có lời giải biên soạn cho câu này."}</p>
+          {(info.explanation || !hasAiExplanation) && (
+            <p>
+              {info.explanation || "Chưa có lời giải biên soạn cho câu này."}
+            </p>
+          )}
           {info.grammar && (
             <>
               <h3>Ngữ pháp và cấu trúc</h3>

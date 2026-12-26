@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { draftKey } from "@/features/reading/drafts";
+import { SessionSync, type SyncView } from "@/features/reading/session-sync";
 import {
   clockReading,
   warningMinutes,
@@ -217,5 +218,71 @@ describe("08R exam synchronization", () => {
         19000,
       ).elapsed,
     ).toBe(1500);
+  });
+
+  it("preserves checked Map and passageTranslations references across non-check emits", () => {
+    const views: SyncView[] = [];
+    const session: Session = {
+      id: writerId,
+      actorId: "owner-1",
+      testId: writerId,
+      versionId: writerId,
+      title: "Demo",
+      mode: "practice",
+      status: "in_progress",
+      selectedParts: [5],
+      revision: 1,
+      cursorPosition: 1,
+      startedAt: stamp,
+      deadlineAt: null,
+      serverNow: stamp,
+      elapsedMs: 0,
+      lastSavedAt: null,
+      submission: null,
+      answers: {},
+      flags: [],
+      manifest: [
+        {
+          position: 1,
+          questionId: writerId,
+          part: 5,
+          ordinal: 1,
+          groupId: null,
+        },
+      ],
+    };
+    const sync = new SessionSync(session, (view) => views.push(view));
+    const emit = () => (sync as unknown as { emit(): void }).emit();
+    emit();
+    emit();
+    expect(views).toHaveLength(2);
+    expect(views[1]?.checked).toBe(views[0]?.checked);
+    expect(views[1]?.passageTranslations).toBe(views[0]?.passageTranslations);
+  });
+
+  it("reverts an immediate option selection back to empty or previous answer cleanly", () => {
+    const emptyDraft: Draft = {
+      ...draft,
+      baseline: {},
+      pending: { changes: [] },
+    };
+    const selectedThenCleared = combine(
+      { changes: [{ position: 1, option: 1 }] },
+      { changes: [{ position: 1, option: null }] },
+    );
+    expect(applyPatch(emptyDraft, selectedThenCleared).answers).toEqual({});
+
+    const existingDraft: Draft = {
+      ...draft,
+      baseline: { 1: 2 },
+      pending: { changes: [] },
+    };
+    const changedThenReverted = combine(
+      { changes: [{ position: 1, option: 1 }] },
+      { changes: [{ position: 1, option: 2 }] },
+    );
+    expect(applyPatch(existingDraft, changedThenReverted).answers).toEqual({
+      1: 2,
+    });
   });
 });

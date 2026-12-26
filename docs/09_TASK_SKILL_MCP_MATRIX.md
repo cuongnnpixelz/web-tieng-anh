@@ -1,7 +1,7 @@
 # 09 — Task, Skill & MCP Orchestration Matrix (`v0.2 — CR-01`)
 
-> Quản lý chính xác quan hệ ánh xạ giữa từng giai đoạn (`TASK 00` → `TASK 10`) với hệ sinh thái **Skill**, **MCP Server** và **CLI/Framework**.
-> Kế thừa [SKILL_ACTIVATION_POLICY.md](tools/SKILL_ACTIVATION_POLICY.md) và [TOKEN_OPTIMIZATION_POLICY.md](tools/TOKEN_OPTIMIZATION_POLICY.md).
+> Quản lý quan hệ ánh xạ lịch sử giữa từng giai đoạn Stage-Gate (`TASK 00` → `TASK 10`, `04R` → `15R`) với hệ sinh thái **Skill**, **MCP Server** và **CLI/Framework**.
+> **Định tuyến Skill hiện hành (Single Source of Truth)**: Mọi nhiệm vụ trên mã nguồn hiện tại sử dụng 7 Skills project-local tại `.agents/skills/` theo bảng định tuyến duy nhất trong [SKILL_ACTIVATION_POLICY.md](tools/SKILL_ACTIVATION_POLICY.md), kết hợp [WORKSPACE_AGENT_BRIEF.md](tools/WORKSPACE_AGENT_BRIEF.md) và [TOKEN_OPTIMIZATION_POLICY.md](tools/TOKEN_OPTIMIZATION_POLICY.md).
 
 ---
 

@@ -23,14 +23,27 @@ const input = {
   kind: "word" as const,
 };
 describe("dictionary AI isolation and validation", () => {
-  it("leaves unsupported pronunciation and proficiency data unset", () => {
+  it("normalizes optional pronunciation and proficiency data and rejects invalid CEFR", () => {
     expect(validateDictionaryAi(demo)).toMatchObject({
       source: "ai",
       ipaUs: null,
       ipaUk: null,
       cefr: null,
     });
-    expect(() => validateDictionaryAi({ ...demo, ipaUs: "invented" })).toThrow(
+    expect(
+      validateDictionaryAi({
+        ...demo,
+        ipaUs: "/ˈdemoʊ/",
+        ipaUk: "/ˈdeməʊ/",
+        cefr: "B1",
+      }),
+    ).toMatchObject({
+      source: "ai",
+      ipaUs: "ˈdemoʊ",
+      ipaUk: "ˈdeməʊ",
+      cefr: "B1",
+    });
+    expect(() => validateDictionaryAi({ ...demo, cefr: "Z9" })).toThrow(
       "INVALID_JSON",
     );
   });

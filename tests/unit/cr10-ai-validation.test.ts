@@ -332,4 +332,18 @@ describe("CR10 AI structured output boundary", () => {
       evidenceOffsets: [],
     });
   });
+
+  it("allows omitting passageTranslations when coveredPassageIds already covers the passage", () => {
+    const input = complete();
+    input.passageTranslations = [];
+    expect(
+      verifyExplanation(source, input, {
+        requireCompleteness: true,
+        coveredPassageIds: new Set(["passage"]),
+      }).issues,
+    ).toEqual([]);
+    expect(
+      explanationPrompt(source, { skipPassageTranslationIds: ["passage"] }),
+    ).toContain("đặt passageTranslations là []");
+  });
 });

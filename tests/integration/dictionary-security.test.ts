@@ -106,11 +106,12 @@ describe("CR09 dictionary SQL security on isolated PGlite", () => {
         "SELECT relname,relrowsecurity FROM pg_class WHERE relnamespace='reading'::regnamespace AND relkind='r' AND (relname LIKE 'dictionary_%' OR relname LIKE 'dict_%_cache')",
       )
     ).rows;
-    expect(rows).toHaveLength(10);
+    expect(rows).toHaveLength(11);
     expect(rows.every((row) => row.relrowsecurity)).toBe(true);
     await asRole("reading_app");
     await deny("SELECT * FROM reading.dictionary_words", [], "42501");
     await deny("SELECT * FROM reading.dictionary_word_sources", [], "42501");
+    await deny("SELECT * FROM reading.dictionary_word_lookups", [], "42501");
     await deny("SELECT * FROM reading.dict_context_cache", [], "42501");
     await deny("SELECT * FROM reading.answer_keys", [], "42501");
     await deny(
@@ -202,6 +203,7 @@ describe("CR09 dictionary SQL security on isolated PGlite", () => {
       "P0903",
     );
     await deny("SELECT * FROM reading.dict_lexical_cache", [], "P0903");
+    await deny("SELECT * FROM reading.dictionary_word_lookups", [], "P0903");
     await asRole("reading_app", bob);
     expect(
       (
@@ -279,6 +281,145 @@ describe("CR09 dictionary SQL security on isolated PGlite", () => {
         )
       ).rows[0].name,
     ).toBe("reading.dictionary_words");
+  });
+
+  it("isolates permanent word lookups per actor via RLS", async () => {
+    await db.query(
+      "INSERT INTO reading.dictionary_word_lookups(actor_id,normalized,term,entry) VALUES($1,'apply','Apply',$3),($2,'apply','apply',$4)",
+      [
+        actorA,
+        actorB,
+        { term: "Apply", meaningVi: "nộp đơn (A)", source: "ai" },
+        { term: "apply", meaningVi: "áp dụng (B)", source: "ai" },
+      ],
+    );
+    await asRole("reading_author");
+    expect(
+      (
+        await db.query<{ term: string; meaning: string }>(
+          "SELECT term, entry->>'meaningVi' AS meaning FROM reading.dictionary_word_lookups",
+        )
+      ).rows,
+    ).toEqual([{ term: "Apply", meaning: "nộp đơn (A)" }]);
+    await deny(
+      "INSERT INTO reading.dictionary_word_lookups(actor_id,normalized,term,entry) VALUES($1,'forged','forged',$2)",
+      [actorB, { term: "forged", meaningVi: "x", source: "ai" }],
+      "42501",
+    );
+    await deny(
+      "UPDATE reading.dictionary_word_lookups SET actor_id=$1",
+      [actorB],
+      "42501",
+    );
+  });
+
+  it("backfills legacy word cache entries into dictionary_word_lookups choosing oldest per actor", async () => {
+    const upgradeDb = new PGlite();
+    try {
+      const migrations = readdirSync("supabase/migrations")
+        .filter((name) => name.endsWith(".sql"))
+        .sort();
+      const target = "20261222100000_dictionary_word_lookups.sql";
+      for (const name of migrations) {
+        if (name === target) break;
+        await upgradeDb.exec(readFileSync("supabase/migrations/" + name, "utf8"));
+      }
+      const actors = await upgradeDb.query<{ id: string }>(
+        "INSERT INTO reading.actors(kind,auth_user_id) VALUES('administrator',$1),('learner',$2) RETURNING id",
+        [alice, bob],
+      );
+      const a1 = actors.rows[0].id;
+      const a2 = actors.rows[1].id;
+      const kOld = "1".repeat(64);
+      const kNew = "2".repeat(64);
+      const kApplied = "3".repeat(64);
+      const kActorB = "4".repeat(64);
+      const kOrphan = "5".repeat(64);
+      const kFailed = "6".repeat(64);
+      const kPhrase = "7".repeat(64);
+      // Oldest Apply (>30 days expired) in context cache + newer apply in lexical cache
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_context_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-10-01T00:00:00Z','2026-10-31T00:00:00Z')",
+        [kOld, { term: "Apply", meaningVi: "nộp đơn (cũ nhất)", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_lexical_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-12-01T00:00:00Z','2026-12-31T00:00:00Z')",
+        [kNew, { term: "apply", meaningVi: "áp dụng (mới hơn)", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_context_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-11-01T00:00:00Z','2026-12-01T00:00:00Z')",
+        [kApplied, { term: "applied", meaningVi: "đã nộp đơn", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_context_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-11-15T00:00:00Z','2026-12-15T00:00:00Z')",
+        [kActorB, { term: "apply", meaningVi: "áp dụng (hồ sơ B)", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_lexical_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-11-10T00:00:00Z','2026-12-10T00:00:00Z')",
+        [kOrphan, { term: "orphan", meaningVi: "không có nhật ký", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_lexical_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-11-10T00:00:00Z','2026-12-10T00:00:00Z')",
+        [kFailed, { term: "failedword", meaningVi: "chỉ có lượt lỗi", source: "ai" }],
+      );
+      await upgradeDb.query(
+        "INSERT INTO reading.dict_translation_cache(cache_key,payload,updated_at,expires_at) VALUES($1,$2,'2026-11-10T00:00:00Z','2026-12-10T00:00:00Z')",
+        [kPhrase, { term: "apply for", meaningVi: "nộp đơn xin", source: "ai" }],
+      );
+      await upgradeDb.query(
+        `INSERT INTO reading.dictionary_usage(actor_id,cache_key,provider,model,state,created_at) VALUES
+          ($1,$3,'groq','model-old','completed','2026-10-01T00:00:00Z'),
+          ($1,$4,'groq','model-new','completed','2026-12-01T00:00:00Z'),
+          ($1,$5,'groq','model-old','completed','2026-11-01T00:00:00Z'),
+          ($2,$6,'groq','model-b','completed','2026-11-15T00:00:00Z'),
+          ($1,$7,'groq','model-fail','failed','2026-11-10T00:00:00Z'),
+          ($1,$8,'groq','model-phrase','completed','2026-11-10T00:00:00Z')`,
+        [a1, a2, kOld, kNew, kApplied, kActorB, kFailed, kPhrase],
+      );
+      await upgradeDb.exec(
+        readFileSync("supabase/migrations/" + target, "utf8"),
+      );
+      const migrated = (
+        await upgradeDb.query<{
+          actor_id: string;
+          normalized: string;
+          term: string;
+          meaning: string;
+          model: string;
+        }>(
+          "SELECT actor_id, normalized, term, entry->>'meaningVi' AS meaning, model FROM reading.dictionary_word_lookups ORDER BY actor_id, normalized",
+        )
+      ).rows;
+      expect(migrated).toEqual(
+        [
+          {
+            actor_id: a1,
+            normalized: "applied",
+            term: "applied",
+            meaning: "đã nộp đơn",
+            model: "model-old",
+          },
+          {
+            actor_id: a1,
+            normalized: "apply",
+            term: "Apply",
+            meaning: "nộp đơn (cũ nhất)",
+            model: "model-old",
+          },
+          {
+            actor_id: a2,
+            normalized: "apply",
+            term: "apply",
+            meaning: "áp dụng (hồ sơ B)",
+            model: "model-b",
+          },
+        ].sort((x, y) =>
+          (x.actor_id + x.normalized).localeCompare(y.actor_id + y.normalized),
+        ),
+      );
+    } finally {
+      await upgradeDb.close();
+    }
   });
 
   it("does not resolve a disabled actor or take identity from caller-controlled search_path", async () => {

@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useRouter } from "next/navigation";
 import { Button, ButtonLink, ReadingSkeleton } from "@/components/reading-ui";
 import { loadWindow } from "./client";
@@ -23,10 +30,28 @@ import {
   questionEvidence,
 } from "./evidence";
 import type { VerifiedExplanation } from "./ai-content";
+import {
+  mergeVocabularyItems,
+  type AiVocabularyItem,
+} from "./ai-vocabulary";
 import type { Evidence } from "./result-contract";
-import { AiFeedback } from "./ai-ui";
+import {
+  AiFeedback,
+  RecommendedVocabularyCard,
+  readAi,
+  type AiStatus,
+} from "./ai-ui";
 import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 import { StudyNotes } from "./study-notes";
+import { PassageHighlighter } from "./passage-highlighter";
+import {
+  clearOptionElimination,
+  loadEliminations,
+  saveEliminations,
+  toggleElimination,
+  type EliminationMap,
+} from "./option-eliminations";
+import { SplitPaneResizer, useSplitRatio } from "./split-pane";
 import {
   ReadingFontControl,
   type ReadingFontSize,
@@ -64,10 +89,19 @@ export function ExamController({
     ) ?? manifest[0];
   const [readingSize, setReadingSize] = useState<ReadingFontSize>("standard");
   const [focusMode, setFocusMode] = useState(false);
-  const [widePassage, setWidePassage] = useState(false);
+  const split = useSplitRatio();
+  const splitBodyRef = useRef<HTMLDivElement>(null);
   const [showGroup, setShowGroup] = useState(true);
+  const [showEvidence, setShowEvidence] = useState(true);
+  const hydratedAi = useRef(new Set<number>());
   const [instantFeedback, setInstantFeedback] = useState(false);
   const [aiRefs, setAiRefs] = useState<Record<number, Evidence[]>>({});
+  const [aiVocab, setAiVocab] = useState<Record<number, AiVocabularyItem[]>>(
+    {},
+  );
+  const [aiPassageTranslations, setAiPassageTranslations] = useState<
+    Record<string, string>
+  >({});
   const receiveAiEvidence = useCallback(
     (target: number, value: VerifiedExplanation) => {
       const refs = aiEvidence(value, session.versionId, target);
@@ -76,11 +110,55 @@ export function ExamController({
           ? previous
           : { ...previous, [target]: refs },
       );
+      const vocabulary = value.content.vocabulary ?? [];
+      setAiVocab((previous) =>
+        previous[target] &&
+        JSON.stringify(previous[target]) === JSON.stringify(vocabulary)
+          ? previous
+          : { ...previous, [target]: vocabulary },
+      );
+      const translations = value.content.passageTranslations;
+      if (translations?.length) {
+        setAiPassageTranslations((previous) => {
+          let changed = false;
+          const next = { ...previous };
+          for (const item of translations) {
+            if (item.translationVi?.trim() && next[item.passageId] !== item.translationVi) {
+              next[item.passageId] = item.translationVi;
+              changed = true;
+            }
+          }
+          return changed ? next : previous;
+        });
+      }
     },
     [session.versionId],
   );
   const [fullscreen, setFullscreen] = useState(false);
   const [toolError, setToolError] = useState("");
+  const [eliminations, setEliminations] = useState<EliminationMap>({});
+  useEffect(() => {
+    try {
+      setEliminations(loadEliminations(window.localStorage, session.id));
+    } catch {
+      setEliminations({});
+    }
+  }, [session.id]);
+  const handleToggleEliminate = useCallback(
+    (questionId: string, option: Option, selectedOption?: Option) => {
+      setEliminations((prev) => {
+        const next = toggleElimination(prev, questionId, option, selectedOption);
+        if (next === prev) return prev;
+        try {
+          saveEliminations(window.localStorage, session.id, next);
+        } catch {
+          /* Ignore storage errors. */
+        }
+        return next;
+      });
+    },
+    [session.id],
+  );
   const shell = useRef<HTMLDivElement>(null);
   const checkBusy = useRef(false);
   const [selectedPosition, setSelectedPosition] = useState<number | undefined>(
@@ -186,6 +264,48 @@ export function ExamController({
       session.versionId,
     ],
   );
+  useEffect(() => {
+    if (!isPractice || !showEvidence || !activeWindow?.passages.length) return;
+    const targets = activeWindow.questions.filter((item) => {
+      if (item.part !== 6 && item.part !== 7) return false;
+      const visible = showGroup || item.position === position;
+      return (
+        visible &&
+        sync.checked.has(item.position) &&
+        !Object.hasOwn(aiRefs, item.position) &&
+        !hydratedAi.current.has(item.position)
+      );
+    });
+    if (!targets.length) return;
+    const controller = new AbortController();
+    for (const item of targets) {
+      hydratedAi.current.add(item.position);
+      void readAi<AiStatus>(
+        { scope: "session", id: session.id, position: String(item.position) },
+        controller.signal,
+      )
+        .then((res) => {
+          if (!controller.signal.aborted && res.explanation) {
+            receiveAiEvidence(item.position, res.explanation);
+          }
+        })
+        .catch(() => {
+          // Cache-only hydration; fail silently when uncached or aborted.
+        });
+    }
+    return () => controller.abort();
+  }, [
+    isPractice,
+    showEvidence,
+    activeWindow,
+    showGroup,
+    position,
+    sync.checked,
+    aiRefs,
+    session.id,
+    receiveAiEvidence,
+  ]);
+
   const filledBlanks = useMemo(() => {
     if (!isPractice || !activeWindow) return undefined;
     const map = new Map<string, string>();
@@ -209,8 +329,8 @@ export function ExamController({
     () => progress(manifest, answers),
     [manifest, answers],
   );
-  const previous = move(manifest, position, "previous");
-  const next = move(manifest, position, "next");
+  const previous = move(manifest, position, "previous", { byGroup: showGroup });
+  const next = move(manifest, position, "next", { byGroup: showGroup });
 
   const fetchWindow = useCallback(
     (item: (typeof manifest)[number]) => {
@@ -286,8 +406,13 @@ export function ExamController({
     [manifest, position, sync.state],
   );
 
+  const deferredCheckUntil = useRef<Record<number, number>>({});
   const choose = useCallback(
-    (option: Option | null, targetPosition = position) => {
+    (
+      option: Option | null,
+      targetPosition = position,
+      options?: { fromOptionText?: boolean },
+    ) => {
       const targetQuestion = activeWindow?.questions.find(
         (item) => item.position === targetPosition,
       );
@@ -300,10 +425,27 @@ export function ExamController({
           !targetQuestion.options.some((item) => item.ordinal === option))
       )
         return;
+      if (options?.fromOptionText && option !== null) {
+        deferredCheckUntil.current[targetPosition] = Date.now() + 300;
+      } else {
+        delete deferredCheckUntil.current[targetPosition];
+      }
+      if (option !== null) {
+        setEliminations((prev) => {
+          const next = clearOptionElimination(prev, targetQuestion.id, option);
+          if (next === prev) return prev;
+          try {
+            saveEliminations(window.localStorage, session.id, next);
+          } catch {
+            /* Ignore storage errors. */
+          }
+          return next;
+        });
+      }
       setCheckError(undefined);
       engine.current?.edit({ changes: [{ position: targetPosition, option }] });
     },
-    [activeWindow, sync.checked, checking, locked, position],
+    [activeWindow, sync.checked, checking, locked, position, session.id],
   );
   const handleCheck = useCallback(
     async (targetPosition = position) => {
@@ -344,6 +486,25 @@ export function ExamController({
       : question
         ? [question]
         : [];
+  const practiceGroupVocabulary =
+    isPractice && question && question.part !== 5
+      ? mergeVocabularyItems(
+          visibleQuestions.map((item) => {
+            const checked = sync.checked.get(item.position);
+            if (!checked) return [];
+            const official = (checked.explanation.vocabulary ?? [])
+              .filter((vocab) => vocab.term?.trim())
+              .map((vocab) => ({
+                term: vocab.term,
+                meaningVi: vocab.meaningVi ?? "",
+                ...(vocab.partOfSpeech
+                  ? { partOfSpeech: vocab.partOfSpeech }
+                  : {}),
+              }));
+            return [...official, ...(aiVocab[item.position] ?? [])];
+          }),
+        )
+      : [];
   const pendingChecks = visibleQuestions.filter(
     (item) =>
       answers[item.position] !== undefined && !sync.checked.has(item.position),
@@ -367,6 +528,18 @@ export function ExamController({
     if (!pending) return;
     const key = `${pending.position}:${answers[pending.position]}`;
     if (autoAttempt.current === key) return;
+    const waitMs =
+      (deferredCheckUntil.current[pending.position] ?? 0) - Date.now();
+    if (waitMs > 0) {
+      const timer = setTimeout(() => {
+        delete deferredCheckUntil.current[pending.position];
+        if (autoAttempt.current === key) return;
+        autoAttempt.current = key;
+        void handleCheck(pending.position);
+      }, waitMs);
+      return () => clearTimeout(timer);
+    }
+    delete deferredCheckUntil.current[pending.position];
     autoAttempt.current = key;
     void handleCheck(pending.position);
   }, [
@@ -522,6 +695,18 @@ export function ExamController({
       setSubmitting(false);
     }
   }
+  const selectQuestionById = useCallback(
+    (id: string) => {
+      const target = manifest.find((item) => item.questionId === id);
+      if (!target) return;
+      navigate(target.position);
+      const card = document
+        .getElementById("exam-question")
+        ?.querySelector<HTMLElement>(`[data-position="${target.position}"]`);
+      card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    },
+    [manifest, navigate],
+  );
   const navProps = {
     manifest,
     active: position,
@@ -544,7 +729,7 @@ export function ExamController({
         className="exam-shell"
         data-reading-size={readingSize}
         data-focus={focusMode}
-        data-wide-passage={widePassage}
+        data-wide-passage={split.isWide}
       >
         <header className="exam-header">
           <div className="exam-heading">
@@ -662,12 +847,21 @@ export function ExamController({
           >
             {fullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"}
           </Button>
+          {isPractice && activeWindow?.passages.length ? (
+            <Button
+              variant="outline"
+              aria-pressed={showEvidence}
+              onClick={() => setShowEvidence((current) => !current)}
+            >
+              Dẫn chứng
+            </Button>
+          ) : null}
           {entry.groupId !== null && (
             <Button
               variant="outline"
               className="wide-passage-control"
-              aria-pressed={widePassage}
-              onClick={() => setWidePassage(!widePassage)}
+              aria-pressed={split.isWide}
+              onClick={split.toggleWide}
             >
               Đoạn văn rộng
             </Button>
@@ -757,26 +951,59 @@ export function ExamController({
             </div>
           )}
         </div>
-        <div className="exam-body" data-has-passage={entry.groupId !== null}>
+        <div
+          ref={splitBodyRef}
+          className="exam-body"
+          data-has-passage={entry.groupId !== null}
+          style={
+            entry.groupId !== null
+              ? ({ "--split-left": `${split.ratio}%` } as CSSProperties)
+              : undefined
+          }
+        >
           {activeWindow?.passages.length ? (
-            <SelectQuestion.Provider
-              value={(id) => {
-                const target = manifest.find((item) => item.questionId === id);
-                if (target) navigate(target.position);
-              }}
-            >
+            <SelectQuestion.Provider value={selectQuestionById}>
               <ActiveQuestion.Provider value={entry.questionId}>
                 <PassagePanel
                   key={activeKey}
                   passages={activeWindow.passages}
-                  highlights={activeEvidence?.valid}
+                  highlights={showEvidence ? activeEvidence?.valid : []}
                   filledBlanks={filledBlanks}
                   translations={
-                    isPractice ? sync.passageTranslations : undefined
+                    isPractice
+                      ? [
+                          ...(sync.passageTranslations ?? []),
+                          ...activeWindow.passages
+                            .filter(
+                              (p) =>
+                                !sync.passageTranslations?.some(
+                                  (t) => t.passageId === p.id,
+                                ) && aiPassageTranslations[p.id],
+                            )
+                            .map((p) => ({
+                              passageId: p.id,
+                              blocks: [
+                                {
+                                  kind: "text" as const,
+                                  id: `ai-tr-${p.id}`,
+                                  text: aiPassageTranslations[p.id],
+                                },
+                              ],
+                            })),
+                        ]
+                      : undefined
                   }
                 />
               </ActiveQuestion.Provider>
             </SelectQuestion.Provider>
+          ) : null}
+          {activeWindow?.passages.length ? (
+            <SplitPaneResizer
+              containerRef={splitBodyRef}
+              ratio={split.ratio}
+              onChange={split.setRatio}
+              onReset={split.resetRatio}
+            />
           ) : null}
           <section
             className="exam-pane question-pane"
@@ -856,7 +1083,9 @@ export function ExamController({
                               : undefined
                           }
                           evidence={refs}
-                          choose={(option) => choose(option, item.position)}
+                          choose={(option, options) =>
+                            choose(option, item.position, options)
+                          }
                           flag={() => {
                             if (!locked)
                               engine.current?.edit({
@@ -870,9 +1099,21 @@ export function ExamController({
                           }}
                           onCheck={() => void handleCheck(item.position)}
                           onJumpEvidence={jumpToEvidence}
+                          hasAiExplanation={Object.hasOwn(aiRefs, item.position)}
+                          eliminated={
+                            eliminations[item.id]
+                              ? new Set(eliminations[item.id])
+                              : undefined
+                          }
+                          onToggleEliminate={(option) =>
+                            handleToggleEliminate(
+                              item.id,
+                              option,
+                              answers[item.position],
+                            )
+                          }
                         />
                         {checked &&
-                          item.position === position &&
                           !checked.explanation.explanation?.trim() &&
                           !checked.explanation.explanationTranslationVi?.trim() && (
                             <AiFeedback
@@ -886,12 +1127,33 @@ export function ExamController({
                               scope="practice"
                               id={session.id}
                               position={item.position}
-                              autoGenerate
+                              part={item.part}
+                              dictionaryScope={{
+                                scope: "practice",
+                                id: session.id,
+                                position: item.position,
+                              }}
+                              autoGenerate={item.position === position}
+                              hidePassageTranslations={
+                                !!activeWindow?.passages.length
+                              }
                             />
                           )}
                       </div>
                     );
                   })}
+                  {isPractice && practiceGroupVocabulary.length > 0 && (
+                    <div className="ai-vocab-group">
+                      <RecommendedVocabularyCard
+                        items={practiceGroupVocabulary}
+                        scope={{
+                          scope: "practice",
+                          id: session.id,
+                          position,
+                        }}
+                      />
+                    </div>
+                  )}
                   {(isPractice || session.mode === "wrong_retry") && (
                     <StudyNotes
                       key={entry.questionId}
@@ -1076,6 +1338,9 @@ export function ExamController({
           </div>
           <Navigator {...navProps} />
         </dialog>
+        {activeWindow?.passages.length ? (
+          <PassageHighlighter root={shell} versionId={session.versionId} />
+        ) : null}
       </div>
     </DictionaryProvider>
   );

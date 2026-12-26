@@ -452,6 +452,39 @@ export async function resultRoute(request: Request, segments: string[]) {
   const [id, action, questionId, detail] = segments;
   if (!isUuid(id) || segments.length > 4) return notFound();
   try {
+    if (
+      action === "questions" &&
+      detail === "error-cause" &&
+      isUuid(questionId) &&
+      request.method === "PUT"
+    ) {
+      const rejected = await rejectMutation(request);
+      if (rejected) return rejected;
+      const input = await body(request);
+      if (!input || Object.keys(input).some((key) => key !== "cause"))
+        return invalid();
+      const cause = input.cause ?? null;
+      const validCauses = [
+        "vocab",
+        "grammar",
+        "missed_evidence",
+        "paraphrase_trap",
+        "time_pressure",
+      ];
+      if (
+        cause !== null &&
+        (typeof cause !== "string" || !validCauses.includes(cause))
+      )
+        return invalid();
+      const response = await withLearning((query) =>
+        query<{ value: { questionId: string; cause: string | null } | null }>(
+          "SELECT reading.learning_set_error_cause($1,$2,$3) AS value",
+          [id, questionId, cause],
+        ),
+      );
+      const value = response?.rows[0].value;
+      return value ? output({ accepted: true, ...value }) : notFound();
+    }
     const kind =
       action === "questions" && detail === "saved"
         ? "saved-questions"

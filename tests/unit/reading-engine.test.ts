@@ -96,6 +96,40 @@ describe("exam interactions", () => {
     expect(move(manifest, 2, 5)).toBeUndefined();
     expect(move(manifest, 3, "next")).toBeUndefined();
   });
+  it("jumps by passage group and lands on the first question when byGroup is enabled", () => {
+    const fullManifest: ManifestEntry[] = [
+      { position: 1, ordinal: 30, part: 5, groupId: null, questionId: "q130" },
+      { position: 2, ordinal: 31, part: 6, groupId: "g6-1", questionId: "q131" },
+      { position: 3, ordinal: 32, part: 6, groupId: "g6-1", questionId: "q132" },
+      { position: 4, ordinal: 33, part: 6, groupId: "g6-1", questionId: "q133" },
+      { position: 5, ordinal: 34, part: 6, groupId: "g6-1", questionId: "q134" },
+      { position: 6, ordinal: 35, part: 6, groupId: "g6-2", questionId: "q135" },
+      { position: 7, ordinal: 36, part: 6, groupId: "g6-2", questionId: "q136" },
+      { position: 8, ordinal: 47, part: 7, groupId: "g7-1", questionId: "q147" },
+      { position: 9, ordinal: 48, part: 7, groupId: "g7-1", questionId: "q148" },
+    ];
+    // Part 5 -> Part 6 first question, and Part 6 -> Part 5
+    expect(move(fullManifest, 1, "next", { byGroup: true })).toBe(2);
+    expect(move(fullManifest, 2, "previous", { byGroup: true })).toBe(1);
+    expect(move(fullManifest, 4, "previous", { byGroup: true })).toBe(1);
+
+    // Group-to-group forward from first or middle question
+    expect(move(fullManifest, 2, "next", { byGroup: true })).toBe(6);
+    expect(move(fullManifest, 4, "next", { byGroup: true })).toBe(6);
+    expect(move(fullManifest, 6, "next", { byGroup: true })).toBe(8);
+    expect(move(fullManifest, 8, "next", { byGroup: true })).toBeUndefined();
+    expect(move(fullManifest, 9, "next", { byGroup: true })).toBeUndefined();
+
+    // Group-to-group backward always lands on the first question of the previous group
+    expect(move(fullManifest, 8, "previous", { byGroup: true })).toBe(6);
+    expect(move(fullManifest, 9, "previous", { byGroup: true })).toBe(6);
+    expect(move(fullManifest, 7, "previous", { byGroup: true })).toBe(2);
+    expect(move(fullManifest, 1, "previous", { byGroup: true })).toBeUndefined();
+
+    // Falls back to single-question stepping when byGroup is false
+    expect(move(fullManifest, 2, "next", { byGroup: false })).toBe(3);
+    expect(move(fullManifest, 7, "previous", { byGroup: false })).toBe(6);
+  });
   it("changes or clears one answer without affecting others or flags", () => {
     const A = setAnswer({ 1: 2, 3: 1 }, 1, 4);
     const F = setFlag(new Set<number>(), 1, true);
@@ -173,5 +207,21 @@ describe("exam interactions", () => {
     expect(html).toContain("____ [131]");
     expect(html).not.toContain("____ [231]");
     expect(JSON.stringify(blocks)).toBe(original);
+  });
+
+  it("starts a new paragraph before a blank when the preceding text ends with a newline and marks filled blanks", () => {
+    const html = renderToStaticMarkup(
+      createElement(StructuredContent, {
+        blocks: [
+          { kind: "text", id: "t1", role: "body", text: "First paragraph ends.\n" },
+          { kind: "blank", id: "b1", questionId: "q134", inlineLabel: 134 },
+          { kind: "text", id: "t2", role: "body", text: "opens the next paragraph." },
+        ],
+        filledBlanks: new Map([["q134", "A. Should"]]),
+      }),
+    );
+    expect(html).toContain("</p><p class=\"passage-text\">");
+    expect(html).toContain('data-filled="true"');
+    expect(html).toContain("A. Should");
   });
 });

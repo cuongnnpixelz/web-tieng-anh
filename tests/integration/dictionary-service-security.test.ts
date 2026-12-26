@@ -42,6 +42,13 @@ vi.mock("@/features/imports/content-runtime", () => ({
           });
         return { rows: [{ actor: "00000000-0000-4000-8000-000000000901" }] };
       }
+      if (sql.includes("SELECT entry FROM reading.dictionary_word_lookups")) {
+        if (harness.blockAfterCacheRead) {
+          harness.active = true;
+          return { rows: [{ entry: harness.entry }] };
+        }
+        return { rows: [] };
+      }
       if (sql.includes("SELECT payload FROM reading.dict_")) {
         if (harness.blockAfterCacheRead) {
           harness.active = true;
@@ -51,8 +58,11 @@ vi.mock("@/features/imports/content-runtime", () => ({
       }
       if (sql.includes("count(*) FILTER"))
         return { rows: [{ minute: "0", day: "0", tokens: "0" }] };
-      if (sql.startsWith("INSERT INTO reading.dict_"))
-        return { rows: [{ cache_key: "DEMO" }] };
+      if (
+        sql.startsWith("INSERT INTO reading.dict_") ||
+        sql.startsWith("INSERT INTO reading.dictionary_word_lookups")
+      )
+        return { rows: [{ cache_key: "DEMO", normalized: "demo" }] };
       return { rows: [] };
     }, "00000000-0000-4000-8000-000000000901"),
 }));
@@ -128,8 +138,10 @@ describe("CR09 service assistance delivery guards (mocked provider and DB)", () 
     expect(
       harness.queries.some(
         (sql) =>
-          sql.startsWith("UPDATE reading.dict_") &&
-          sql.includes("SET payload="),
+          (sql.startsWith("UPDATE reading.dict_") &&
+            sql.includes("SET payload=")) ||
+          (sql.startsWith("UPDATE reading.dictionary_word_lookups") &&
+            sql.includes("SET entry=")),
       ),
     ).toBe(false);
     expect(

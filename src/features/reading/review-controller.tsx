@@ -1,9 +1,22 @@
 "use client";
-import { AiFeedback, ResultAiBatch } from "./ai-ui";
+import {
+  AiFeedback,
+  RecommendedVocabularyCard,
+  ResultAiBatch,
+  readAi,
+  type AiStatus,
+} from "./ai-ui";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { Button, ButtonLink, ReadingSkeleton } from "@/components/reading-ui";
-import { loadReview } from "./client";
+import { loadReview, mutation } from "./client";
 import { modeLabels, type ExamQuestion } from "./contract";
 import {
   aiEvidence,
@@ -16,12 +29,15 @@ import {
   type ReadingFontSize,
 } from "./reading-font-control";
 import type { VerifiedExplanation } from "./ai-content";
+import {
+  mergeVocabularyItems,
+  type AiVocabularyItem,
+} from "./ai-vocabulary";
 import type { Evidence } from "./result-contract";
-import { windowKey } from "./exam-state";
+import { move, windowKey } from "./exam-state";
 import {
   accepts,
   reviewFilters,
-  scoreLabels,
   type QuestionResult,
   type Result,
   type ReviewFilter,
@@ -32,12 +48,23 @@ import {
   SelectQuestion,
   StructuredContent,
 } from "./structured-content";
+import {
+  errorCauseLabels,
+  type ErrorCause,
+} from "@/features/learning/model";
 import { QuestionReview } from "./question-review";
+import { compactPassageTypes, passageTypes } from "./exam-panels";
 import { identityMutation } from "@/features/identity/ui/mutation";
 import { DictionaryProvider } from "@/features/dictionary/dictionary-provider";
 import { StudyNotes } from "./study-notes";
+import { PassageHighlighter } from "./passage-highlighter";
+import { SplitPaneResizer, useSplitRatio } from "./split-pane";
 import { readingNumber } from "./question-number";
 import { RepeatActions } from "./result-actions";
+import {
+  ReviewQuestionDrawer,
+  type ReviewDrawerItem,
+} from "./review-question-drawer";
 import "./practice-tools.css";
 
 function PersonalCorrection({
@@ -105,7 +132,11 @@ export function ReviewController({
   initial: ReviewWindow | null;
   initialFilter: ReviewFilter;
   initialPosition: number;
-  bookmarks?: { questions: string[]; vocabulary: string[] } | null;
+  bookmarks?: {
+    questions: string[];
+    vocabulary: string[];
+    causes?: Record<string, string>;
+  } | null;
 }) {
   const [filter, setFilter] = useState(initialFilter);
   const [part, setPart] = useState(0);
@@ -113,9 +144,57 @@ export function ReviewController({
   const [translated, setTranslated] = useState(false);
   const [readingSize, setReadingSize] = useState<ReadingFontSize>("standard");
   const [showGroup, setShowGroup] = useState(true);
-  const [widePassage, setWidePassage] = useState(false);
+  const [showEvidence, setShowEvidence] = useState(true);
+  const [causes, setCauses] = useState<Record<string, ErrorCause>>(
+    () => (bookmarks?.causes as Record<string, ErrorCause> | undefined) ?? {},
+  );
+  const [causeBusy, setCauseBusy] = useState<string | null>(null);
+  const hydratedAi = useRef(new Set<number>());
+
+  const toggleErrorCause = useCallback(
+    async (questionId: string, nextCause: ErrorCause) => {
+      if (causeBusy === questionId) return;
+      const current = causes[questionId];
+      const value = current === nextCause ? null : nextCause;
+      setCauseBusy(questionId);
+      setCauses((prev) => {
+        const copy = { ...prev };
+        if (value) copy[questionId] = value;
+        else delete copy[questionId];
+        return copy;
+      });
+      try {
+        await mutation(
+          `/results/${result.id}/questions/${questionId}/error-cause`,
+          "PUT",
+          { cause: value },
+          undefined,
+          true,
+          "/api/v1",
+        );
+      } catch {
+        setCauses((prev) => {
+          const copy = { ...prev };
+          if (current) copy[questionId] = current;
+          else delete copy[questionId];
+          return copy;
+        });
+      } finally {
+        setCauseBusy(null);
+      }
+    },
+    [causeBusy, causes, result.id],
+  );
+  const split = useSplitRatio();
+  const reviewSplitRef = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const [aiRefs, setAiRefs] = useState<Record<number, Evidence[]>>({});
+  const [aiVocab, setAiVocab] = useState<Record<number, AiVocabularyItem[]>>(
+    {},
+  );
+  const [aiPassageTranslations, setAiPassageTranslations] = useState<
+    Record<string, string>
+  >({});
   const receiveAiEvidence = useCallback(
     (target: number, value: VerifiedExplanation) => {
       const refs = aiEvidence(value, result.versionId, target);
@@ -124,6 +203,27 @@ export function ReviewController({
           ? previous
           : { ...previous, [target]: refs },
       );
+      const vocabulary = value.content.vocabulary ?? [];
+      setAiVocab((previous) =>
+        previous[target] &&
+        JSON.stringify(previous[target]) === JSON.stringify(vocabulary)
+          ? previous
+          : { ...previous, [target]: vocabulary },
+      );
+      const translations = value.content.passageTranslations;
+      if (translations?.length) {
+        setAiPassageTranslations((previous) => {
+          let changed = false;
+          const next = { ...previous };
+          for (const item of translations) {
+            if (item.translationVi?.trim() && next[item.passageId] !== item.translationVi) {
+              next[item.passageId] = item.translationVi;
+              changed = true;
+            }
+          }
+          return changed ? next : previous;
+        });
+      }
     },
     [result.versionId],
   );
@@ -147,6 +247,20 @@ export function ReviewController({
   const active =
     filtered.find((item) => item.position === position) ?? filtered[0];
   const activeIndex = active ? filtered.indexOf(active) : -1;
+  const previousPosition = active
+    ? move(filtered, active.position, "previous", { byGroup: showGroup })
+    : undefined;
+  const nextPosition = active
+    ? move(filtered, active.position, "next", { byGroup: showGroup })
+    : undefined;
+  const previousEntry =
+    previousPosition !== undefined
+      ? filtered.find((item) => item.position === previousPosition)
+      : undefined;
+  const nextEntry =
+    nextPosition !== undefined
+      ? filtered.find((item) => item.position === nextPosition)
+      : undefined;
   const key = active ? windowKey(active) : "";
   const data = windows[key];
   const q = data?.content.questions.find(
@@ -160,6 +274,34 @@ export function ReviewController({
         : { valid: [], invalidCount: 0 },
     [data, info, result.versionId],
   );
+  const groupVocabulary = useMemo(() => {
+    if (!data || !active || active.part === 5) return [];
+    const groupQuestions =
+      showGroup && active.groupId !== null
+        ? data.content.questions.filter((item) =>
+            filtered.some((entry) => entry.questionId === item.id),
+          )
+        : q
+          ? [q]
+          : [];
+    return mergeVocabularyItems(
+      groupQuestions.map((item) => {
+        const itemInfo = data.items.find(
+          (entry) => entry.questionId === item.id,
+        );
+        const official = (itemInfo?.vocabulary ?? [])
+          .filter((vocab) => vocab.term.trim())
+          .map((vocab) => ({
+            term: vocab.term,
+            meaningVi: vocab.meaningVi ?? "",
+            ...(vocab.partOfSpeech
+              ? { partOfSpeech: vocab.partOfSpeech }
+              : {}),
+          }));
+        return [...official, ...(aiVocab[item.position] ?? [])];
+      }),
+    );
+  }, [data, active, showGroup, filtered, q, aiVocab]);
   const passageEvidence = useMemo(
     () =>
       data
@@ -211,6 +353,48 @@ export function ReviewController({
   }, [evidence.invalidCount, info]);
 
   useEffect(() => {
+    if (!showEvidence || !data || !data.content.passages.length) return;
+    const targets = data.content.questions.filter((item) => {
+      if (item.part !== 6 && item.part !== 7) return false;
+      const visible = showGroup
+        ? filtered.some((entry) => entry.questionId === item.id)
+        : item.position === active?.position;
+      return (
+        visible &&
+        !Object.hasOwn(aiRefs, item.position) &&
+        !hydratedAi.current.has(item.position)
+      );
+    });
+    if (!targets.length) return;
+    const controller = new AbortController();
+    for (const item of targets) {
+      hydratedAi.current.add(item.position);
+      void readAi<AiStatus>(
+        { scope: "result", id: result.id, position: String(item.position) },
+        controller.signal,
+      )
+        .then((res) => {
+          if (!controller.signal.aborted && res.explanation) {
+            receiveAiEvidence(item.position, res.explanation);
+          }
+        })
+        .catch(() => {
+          // Cache-only hydration; fail silently when uncached or aborted.
+        });
+    }
+    return () => controller.abort();
+  }, [
+    showEvidence,
+    data,
+    showGroup,
+    filtered,
+    active?.position,
+    aiRefs,
+    result.id,
+    receiveAiEvidence,
+  ]);
+
+  useEffect(() => {
     if (!active || data) return;
     let subscribed = true;
     let request = inFlight.current.get(key);
@@ -259,9 +443,9 @@ export function ReviewController({
         return;
       const target =
         event.key === "["
-          ? filtered[activeIndex - 1]
+          ? previousEntry
           : event.key === "]"
-            ? filtered[activeIndex + 1]
+            ? nextEntry
             : undefined;
       if (target) {
         event.preventDefault();
@@ -270,7 +454,7 @@ export function ReviewController({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [filtered, activeIndex]);
+  }, [previousEntry, nextEntry]);
 
   function jumpEvidence(id: string) {
     const panel = passagePanel.current;
@@ -298,10 +482,10 @@ export function ReviewController({
         ref={root}
         className="result-layout review-layout"
         data-reading-size={readingSize}
-        data-wide-passage={widePassage}
+        data-wide-passage={split.isWide}
       >
         <header className="section-title review-heading">
-          <div className="stack">
+          <div className="review-heading-meta">
             <h1>Chữa đề</h1>
             <p className="muted">
               {result.testTitle} · {modeLabels[result.mode]}
@@ -347,8 +531,9 @@ export function ReviewController({
             </label>
             <Button
               variant="outline"
-              aria-pressed={widePassage}
-              onClick={() => setWidePassage(!widePassage)}
+              className="wide-passage-control"
+              aria-pressed={split.isWide}
+              onClick={split.toggleWide}
             >
               Đoạn văn rộng
             </Button>
@@ -376,6 +561,15 @@ export function ReviewController({
             >
               {translated ? "Ẩn bản dịch" : "Hiện bản dịch"}
             </Button>
+            {data && data.content.passages.length > 0 && (
+              <Button
+                variant="outline"
+                aria-pressed={showEvidence}
+                onClick={() => setShowEvidence((current) => !current)}
+              >
+                Dẫn chứng
+              </Button>
+            )}
             <ReadingFontControl
               value={readingSize}
               onChange={setReadingSize}
@@ -388,33 +582,6 @@ export function ReviewController({
               </p>
             )}
           </div>
-          <details className="review-navigator" open={initialFilter !== "all"}>
-            <summary>Danh sách câu ({filtered.length})</summary>
-            <nav className="result-questions" aria-label="Đi đến câu">
-              {filtered.map((item) => (
-                <Button
-                  variant="outline"
-                  key={item.questionId}
-                  className="result-number"
-                  data-score={item.state}
-                  aria-current={
-                    active?.position === item.position ? "step" : undefined
-                  }
-                  aria-label={
-                    "Câu " +
-                    readingNumber(item.ordinal) +
-                    ", " +
-                    scoreLabels[item.state] +
-                    (item.flagged ? ", đã đánh dấu" : "")
-                  }
-                  onClick={() => jump(item)}
-                >
-                  {readingNumber(item.ordinal)}
-                  {item.flagged && <span aria-hidden="true"> ⚑</span>}
-                </Button>
-              ))}
-            </nav>
-          </details>
         </section>
         {!active ? (
           <p className="card" role="status">
@@ -444,8 +611,14 @@ export function ReviewController({
           )
         ) : (
           <div
+            ref={reviewSplitRef}
             className="review-split"
             data-passage={data.content.passages.length > 0}
+            style={
+              data.content.passages.length > 0
+                ? ({ "--split-left": `${split.ratio}%` } as CSSProperties)
+                : undefined
+            }
           >
             {data.content.passages.length > 0 && (
               <section
@@ -463,16 +636,34 @@ export function ReviewController({
                   </a>
                 </div>
                 {data.content.passages.length > 1 && (
-                  <nav className="actions" aria-label="Chuyển văn bản">
-                    {data.content.passages.map((passage) => (
-                      <a
-                        className="text-link"
-                        key={passage.id}
-                        href={"#review-passage-" + passage.id}
-                      >
-                        Văn bản {passage.order}
-                      </a>
-                    ))}
+                  <nav
+                    className="passage-jumps"
+                    data-compact={
+                      data.content.passages.length >= 3 ? "true" : undefined
+                    }
+                    aria-label="Chuyển văn bản"
+                  >
+                    {data.content.passages.map((passage) => {
+                      const compact = data.content.passages.length >= 3;
+                      const typeLabel = compact
+                        ? (compactPassageTypes[passage.kind] ?? "Văn bản")
+                        : (passageTypes[passage.kind] ?? "Văn bản");
+                      return (
+                        <a
+                          className="button outline"
+                          key={passage.id}
+                          href={"#review-passage-" + passage.id}
+                        >
+                          {compact
+                            ? `VB ${passage.order}`
+                            : `Văn bản ${passage.order}`}
+                          <span className="passage-jump-kind">
+                            {" · "}
+                            {typeLabel}
+                          </span>
+                        </a>
+                      );
+                    })}
                   </nav>
                 )}
                 {q.part === 6 && (
@@ -489,7 +680,14 @@ export function ReviewController({
                     const target = filtered.find(
                       (item) => item.questionId === id,
                     );
-                    if (target) jump(target);
+                    if (!target) return;
+                    jump(target);
+                    const card = document
+                      .getElementById("review-question")
+                      ?.querySelector<HTMLElement>(
+                        `[data-position="${target.position}"]`,
+                      );
+                    card?.scrollIntoView({ behavior: "smooth", block: "nearest" });
                   }}
                 >
                   <ActiveQuestion.Provider value={q.id}>
@@ -515,9 +713,13 @@ export function ReviewController({
                         <div lang="en">
                           <StructuredContent
                             blocks={passage.blocks}
-                            highlights={passageEvidence.filter(
-                              (ref) => ref.passageId === passage.id,
-                            )}
+                            highlights={
+                              showEvidence
+                                ? passageEvidence.filter(
+                                    (ref) => ref.passageId === passage.id,
+                                  )
+                                : []
+                            }
                             filledBlanks={completions}
                           />
                         </div>
@@ -525,7 +727,10 @@ export function ReviewController({
                     ))}
                   </ActiveQuestion.Provider>
                 </SelectQuestion.Provider>
-                {translated && (
+                {(translated ||
+                  data.content.passages.some(
+                    (p) => aiPassageTranslations[p.id],
+                  )) && (
                   <div
                     className="review-translation stack"
                     id="review-passage-translation"
@@ -535,11 +740,14 @@ export function ReviewController({
                       const translation = data.passageTranslations.find(
                         (item) => item.passageId === passage.id,
                       );
+                      const aiText = aiPassageTranslations[passage.id];
                       return (
                         <section className="stack" key={passage.id}>
                           <h4>{passage.title}</h4>
                           {translation?.blocks.length ? (
                             <StructuredContent blocks={translation.blocks} />
+                          ) : aiText ? (
+                            <p>{aiText}</p>
                           ) : (
                             <p>Chưa có bản dịch.</p>
                           )}
@@ -549,6 +757,14 @@ export function ReviewController({
                   </div>
                 )}
               </section>
+            )}
+            {data.content.passages.length > 0 && (
+              <SplitPaneResizer
+                containerRef={reviewSplitRef}
+                ratio={split.ratio}
+                onChange={split.setRatio}
+                onReset={split.resetRatio}
+              />
             )}
             <article
               className="card stack review-pane"
@@ -564,15 +780,15 @@ export function ReviewController({
               <div className="exam-step-controls review-steps">
                 <Button
                   variant="outline"
-                  disabled={activeIndex <= 0}
-                  onClick={() => jump(filtered[activeIndex - 1])}
+                  disabled={!previousEntry}
+                  onClick={() => previousEntry && jump(previousEntry)}
                 >
                   ← Câu trước
                 </Button>
                 <Button
                   variant="outline"
-                  disabled={activeIndex >= filtered.length - 1}
-                  onClick={() => jump(filtered[activeIndex + 1])}
+                  disabled={!nextEntry}
+                  onClick={() => nextEntry && jump(nextEntry)}
                 >
                   Câu tiếp →
                 </Button>
@@ -614,6 +830,7 @@ export function ReviewController({
                       question={item}
                       info={itemInfo}
                       translated={translated}
+                      hasAiExplanation={Object.hasOwn(aiRefs, item.position)}
                       bookmark={
                         bookmarks ? { id: result.id, ...bookmarks } : undefined
                       }
@@ -656,8 +873,39 @@ export function ReviewController({
                         ) : undefined
                       }
                     />
-                    {item.position === active.position &&
-                      !itemInfo.explanation?.trim() &&
+                    {itemInfo.state !== "correct" && (
+                      <div
+                        className="error-cause-bar"
+                        role="group"
+                        aria-label={`Nguyên nhân sai câu ${readingNumber(item.ordinal)}`}
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        <span className="error-cause-label">Nguyên nhân sai:</span>
+                        <div className="error-cause-pills">
+                          {(
+                            Object.entries(errorCauseLabels) as [
+                              ErrorCause,
+                              string,
+                            ][]
+                          ).map(([key, label]) => {
+                            const selected = causes[item.id] === key;
+                            return (
+                              <button
+                                key={key}
+                                type="button"
+                                className="error-cause-pill"
+                                aria-pressed={selected}
+                                disabled={causeBusy === item.id}
+                                onClick={() => void toggleErrorCause(item.id, key)}
+                              >
+                                {label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                    {!itemInfo.explanation?.trim() &&
                       !itemInfo.explanationTranslationVi?.trim() && (
                         <AiFeedback
                           onEvidence={receiveAiEvidence}
@@ -668,11 +916,32 @@ export function ReviewController({
                           scope="result"
                           id={result.id}
                           position={item.position}
+                          part={item.part}
+                          dictionaryScope={{
+                            scope: "result",
+                            id: result.id,
+                            position: item.position,
+                          }}
+                          hidePassageTranslations={
+                            data.content.passages.length > 0
+                          }
                         />
                       )}
                   </div>
                 );
               })}
+              {active.part !== 5 && groupVocabulary.length > 0 && (
+                <div className="ai-vocab-group">
+                  <RecommendedVocabularyCard
+                    items={groupVocabulary}
+                    scope={{
+                      scope: "result",
+                      id: result.id,
+                      position: active.position,
+                    }}
+                  />
+                </div>
+              )}
               <StudyNotes
                 key={q.id}
                 root={root}
@@ -692,6 +961,36 @@ export function ReviewController({
             </article>
           </div>
         )}
+        <ReviewQuestionDrawer
+          items={filtered.map(
+            (item): ReviewDrawerItem => ({
+              position: item.position,
+              ordinal: item.ordinal,
+              part: item.part,
+              state: item.state,
+              flagged: item.flagged,
+            }),
+          )}
+          activePosition={active?.position}
+          activePart={active?.part}
+          activeOrdinal={active?.ordinal}
+          counts={result.counts}
+          activeFilter={filter}
+          onFilterChange={setFilter}
+          onPrevious={
+            previousEntry ? () => jump(previousEntry) : undefined
+          }
+          onNext={nextEntry ? () => jump(nextEntry) : undefined}
+          onSelect={(targetPosition) => {
+            const target = filtered.find(
+              (item) => item.position === targetPosition,
+            );
+            if (target) jump(target);
+          }}
+        />
+        {data?.content.passages.length ? (
+          <PassageHighlighter root={root} versionId={result.versionId} />
+        ) : null}
       </div>
     </DictionaryProvider>
   );

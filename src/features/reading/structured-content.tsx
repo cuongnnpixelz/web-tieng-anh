@@ -43,6 +43,7 @@ function Blank({
         type="button"
         className="blank-marker blank-jump"
         data-active={active}
+        data-filled={filled ? "true" : undefined}
         data-inline={label !== undefined && !filled ? true : undefined}
         aria-label={`Đến câu ${label === undefined ? "có chỗ trống" : readingNumber(label)}`}
         aria-pressed={active}
@@ -55,6 +56,7 @@ function Blank({
     <span
       className="blank-marker"
       data-active={active}
+      data-filled={filled ? "true" : undefined}
       data-inline={label !== undefined && !filled ? true : undefined}
       aria-label={
         filled
@@ -88,7 +90,16 @@ function groupBlocks(blocks: ExamBlock[]) {
   for (const block of blocks) {
     if (isBodyRunBlock(block)) {
       // Each text block is a paragraph unless a blank joins its two fragments.
-      if (block.kind === "text" && run.at(-1)?.kind === "text") flush();
+      // Flush before a blank when the preceding text explicitly ends a paragraph.
+      const prev = run.at(-1);
+      if (
+        (block.kind === "text" && prev?.kind === "text") ||
+        (block.kind === "blank" &&
+          prev?.kind === "text" &&
+          /\n\s*$/.test(prev.text))
+      ) {
+        flush();
+      }
       run.push(block);
     } else {
       flush();
@@ -150,16 +161,40 @@ function styledSegments(
 
 function EvidenceBadges({ questions }: { questions: EvidenceQuestion[] }) {
   // CSS renders the number so selection and evidence offsets use only passage text.
-  return questions.map(({ number, color }) => (
-    <span
-      key={number}
-      className="evidence-question-badge"
-      role="img"
-      aria-label={`Dẫn chứng câu ${number}`}
-      data-evidence-question={number}
-      data-evidence-color={color}
-    />
-  ));
+  const activeQuestionId = useContext(ActiveQuestion);
+  const select = useContext(SelectQuestion);
+  return questions.map(({ number, color, questionId }) => {
+    const isActive = Boolean(questionId && activeQuestionId === questionId);
+    if (select && questionId) {
+      return (
+        <button
+          key={number}
+          type="button"
+          className="evidence-question-badge"
+          aria-label={`Đến dẫn chứng câu ${number}`}
+          aria-pressed={isActive}
+          data-evidence-question={number}
+          data-evidence-color={color}
+          data-active={isActive ? "true" : undefined}
+          onClick={(event) => {
+            event.stopPropagation();
+            select(questionId);
+          }}
+        />
+      );
+    }
+    return (
+      <span
+        key={number}
+        className="evidence-question-badge"
+        role="img"
+        aria-label={`Dẫn chứng câu ${number}`}
+        data-evidence-question={number}
+        data-evidence-color={color}
+        data-active={isActive ? "true" : undefined}
+      />
+    );
+  });
 }
 
 const KV_META_LINE =
@@ -201,6 +236,23 @@ function splitSegmentsByRange(
   return out;
 }
 
+const INSERT_MARKER_PATTERN = /([—–-]\s*\[\d+\]\s*[—–-])/g;
+
+function renderTextWithMarkers(text: string): ReactNode {
+  if (!text.includes("[")) return text;
+  const parts = text.split(INSERT_MARKER_PATTERN);
+  if (parts.length === 1) return text;
+  return parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="insert-marker">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 function renderStyledSegments(segments: StyledSegment[], inlineBadges = true) {
   return segments.map((segment) => {
     const colors = segment.colors;
@@ -230,10 +282,10 @@ function renderStyledSegments(segments: StyledSegment[], inlineBadges = true) {
         {inlineBadges && !!segment.labels.length && (
           <EvidenceBadges questions={segment.labels} />
         )}
-        {segment.text}
+        {renderTextWithMarkers(segment.text)}
       </mark>
     ) : (
-      segment.text
+      renderTextWithMarkers(segment.text)
     );
     const styled = wrapSegment(
       content,
@@ -251,7 +303,7 @@ function renderRichText(
   inlineBadges = true,
 ) {
   const spans = item.spans ?? [];
-  if (!refs.length && !spans.length) return item.text;
+  if (!refs.length && !spans.length) return renderTextWithMarkers(item.text);
   return renderStyledSegments(
     styledSegments(item.text, refs, spans),
     inlineBadges,

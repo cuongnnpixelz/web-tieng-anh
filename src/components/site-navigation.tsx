@@ -81,7 +81,7 @@ export function WorkspaceFrame({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main-content">
         Đến nội dung chính
       </a>
-      {!exam && (
+      {!exam && !review && (
         <header className="site-header">
           <div className="wrap header-inner">
             <Brand />
@@ -100,7 +100,7 @@ export function WorkspaceFrame({ children }: { children: ReactNode }) {
           </div>
         </header>
       )}
-      {!admin && !exam && (
+      {!admin && !exam && !review && (
         <dialog
           className="native-dialog learner-menu"
           key={path}

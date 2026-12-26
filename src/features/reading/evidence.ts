@@ -4,7 +4,11 @@ import type { Evidence } from "./result-contract";
 import type { VerifiedExplanation } from "./ai-content";
 import { readingNumber } from "./question-number";
 
-export type EvidenceQuestion = { number: number; color: number };
+export type EvidenceQuestion = {
+  number: number;
+  color: number;
+  questionId?: string;
+};
 export type PassageEvidence = Evidence & { question?: EvidenceQuestion };
 
 export function questionEvidence(
@@ -15,8 +19,12 @@ export function questionEvidence(
     .sort((a, b) => a.position - b.position)
     .flatMap((question, index) => {
       const refs = visibleRefs(question);
-      if (question.part !== 7) return refs;
-      const label = { number: readingNumber(question.ordinal), color: index % 5 };
+      if (question.part !== 6 && question.part !== 7) return refs;
+      const label = {
+        number: readingNumber(question.ordinal),
+        color: index % 5,
+        questionId: question.id,
+      };
       return refs.map((ref) => ({ ...ref, question: label }));
     });
 }

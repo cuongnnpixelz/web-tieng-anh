@@ -63,6 +63,15 @@ export type Analytics = {
   activity: Activity[];
   practice_stats?: PracticeStats;
 };
+export const errorCauseLabels = {
+  vocab: "Từ vựng",
+  grammar: "Ngữ pháp",
+  missed_evidence: "Bỏ sót dẫn chứng",
+  paraphrase_trap: "Bẫy paraphrase",
+  time_pressure: "Thiếu thời gian",
+} as const;
+export type ErrorCause = keyof typeof errorCauseLabels;
+
 export type NotebookKind = "wrong-answers" | "saved-questions" | "vocabulary";
 export type Entry = {
   id: string;
@@ -76,6 +85,7 @@ export type Entry = {
   saved_at?: string;
   occurrence_count?: number;
   review_status?: keyof typeof reviewLabels;
+  error_cause?: ErrorCause | null;
   flagged?: boolean;
   selected_option?: number;
   first_at?: string;
@@ -135,6 +145,7 @@ export function filtersFrom(params: URLSearchParams): Filters | null {
     part: ["5", "6", "7"],
     bucket: ["day", "week", "month"],
     review: Object.keys(reviewLabels),
+    cause: Object.keys(errorCauseLabels),
     flagged: ["true"],
     studied: ["true", "false"],
   };

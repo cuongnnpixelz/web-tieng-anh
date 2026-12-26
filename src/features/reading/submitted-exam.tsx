@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Button, ButtonLink } from "@/components/reading-ui";
 import {
   modeLabels,
@@ -8,6 +7,10 @@ import {
 } from "./contract";
 import { readingNumber } from "./question-number";
 import type { submittedExam } from "./result-server";
+import {
+  ReviewQuestionDrawer,
+  type ReviewDrawerItem,
+} from "./review-question-drawer";
 import { StructuredContent } from "./structured-content";
 
 type SubmittedExam = NonNullable<Awaited<ReturnType<typeof submittedExam>>>;
@@ -70,7 +73,14 @@ export function SubmittedQuestion({
 }
 
 export function SubmittedExam({ data }: { data: SubmittedExam }) {
-  const { result, attempt, active, content, currentQuestion: question } = data;
+  const {
+    result,
+    attempt,
+    active,
+    content,
+    currentQuestion: question,
+    scores,
+  } = data;
   const answer = attempt.answers[active.position];
   const index = attempt.manifest.findIndex(
     (item) => item.position === active.position,
@@ -79,6 +89,15 @@ export function SubmittedExam({ data }: { data: SubmittedExam }) {
   const atPosition = (position: number) => path + "?position=" + position;
   const previous = attempt.manifest[index - 1];
   const next = attempt.manifest[index + 1];
+  const scoreMap = new Map(scores.map((item) => [item.position, item.state]));
+  const flagSet = new Set(attempt.flags);
+  const drawerItems: ReviewDrawerItem[] = attempt.manifest.map((item) => ({
+    position: item.position,
+    ordinal: item.ordinal,
+    part: item.part,
+    state: scoreMap.get(item.position),
+    flagged: flagSet.has(item.position),
+  }));
 
   return (
     <div className="result-layout review-layout">
@@ -93,7 +112,7 @@ export function SubmittedExam({ data }: { data: SubmittedExam }) {
           Về kết quả
         </ButtonLink>
       </header>
-      <div className="notice actions">
+      <div className="submitted-notice-bar" role="status">
         <p>
           Đáp án đúng và lời giải hiện sau khi lượt thi thử đang mở kết thúc.
         </p>
@@ -104,25 +123,6 @@ export function SubmittedExam({ data }: { data: SubmittedExam }) {
           </Button>
         </form>
       </div>
-      <details className="card review-navigator">
-        <summary>Danh sách câu ({attempt.manifest.length})</summary>
-        <nav className="result-questions" aria-label="Đi đến câu">
-          {attempt.manifest.map((item) => (
-            <Link
-              key={item.position}
-              className="result-number"
-              href={atPosition(item.position)}
-              prefetch={false}
-              aria-current={
-                item.position === active.position ? "step" : undefined
-              }
-              aria-label={"Câu " + readingNumber(item.ordinal)}
-            >
-              {readingNumber(item.ordinal)}
-            </Link>
-          ))}
-        </nav>
-      </details>
       <div className="review-split" data-passage={content.passages.length > 0}>
         {content.passages.length > 0 && (
           <div className="review-pane stack" aria-label="Đoạn văn">
@@ -136,25 +136,20 @@ export function SubmittedExam({ data }: { data: SubmittedExam }) {
           <SubmittedQuestion
             question={question}
             answer={answer}
-            flagged={attempt.flags.includes(active.position)}
+            flagged={flagSet.has(active.position)}
           />
-          <nav className="actions" aria-label="Chuyển câu">
-            {previous && (
-              <ButtonLink
-                variant="outline"
-                href={atPosition(previous.position)}
-              >
-                Câu trước
-              </ButtonLink>
-            )}
-            {next && (
-              <ButtonLink variant="outline" href={atPosition(next.position)}>
-                Câu tiếp
-              </ButtonLink>
-            )}
-          </nav>
         </section>
       </div>
+      <ReviewQuestionDrawer
+        items={drawerItems}
+        activePosition={active.position}
+        activePart={active.part}
+        activeOrdinal={active.ordinal}
+        counts={result.counts}
+        previousHref={previous ? atPosition(previous.position) : undefined}
+        nextHref={next ? atPosition(next.position) : undefined}
+        hrefPrefix={path + "?position="}
+      />
     </div>
   );
 }

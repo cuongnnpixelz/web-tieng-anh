@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/reading-ui";
+import { AiFeedback } from "./ai-ui";
 import { readingNumber } from "./question-number";
 import { QuestionReview } from "./question-review";
 import {
@@ -72,9 +73,20 @@ export function ResultQuestionPanel({
             ? `${reviewFilters[filter]} (${matches.length})`
             : "Chi tiết câu hỏi"}
         </h2>
-        <Link href={resultQuestionHref(id, { unsynced })} prefetch={false}>
-          Đóng chi tiết
-        </Link>
+        <div className="actions">
+          {complete && (
+            <Link
+              className="text-link"
+              href={`/results/${id}/review?position=${active.position}`}
+              prefetch={false}
+            >
+              Mở trong Chữa đề (2 cột)
+            </Link>
+          )}
+          <Link href={resultQuestionHref(id, { unsynced })} prefetch={false}>
+            Đóng chi tiết
+          </Link>
+        </div>
       </div>
 
       {matches && (
@@ -113,7 +125,18 @@ export function ResultQuestionPanel({
           />
         )}
         {question && info && (
-          <QuestionReview question={question} info={info} translated={false} />
+          <>
+            <QuestionReview question={question} info={info} translated={false} />
+            {!info.explanation?.trim() &&
+              !info.explanationTranslationVi?.trim() && (
+                <AiFeedback
+                  scope="result"
+                  id={id}
+                  position={active.position}
+                  autoGenerate={false}
+                />
+              )}
+          </>
         )}
         <SubmittedPassages passages={passages} />
 

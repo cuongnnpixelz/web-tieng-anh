@@ -6,6 +6,7 @@ import { NotebookEdit, RetryQuestions } from "./actions";
 import {
   dateFormat,
   duration,
+  errorCauseLabels,
   notebookLabels,
   pct,
   recommendations,
@@ -314,6 +315,17 @@ export function FilterForm({
             <select name="review" defaultValue={filters.review ?? ""}>
               <option value="">Tất cả</option>
               {Object.entries(reviewLabels).map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Nguyên nhân sai
+            <select name="cause" defaultValue={filters.cause ?? ""}>
+              <option value="">Tất cả nguyên nhân</option>
+              {Object.entries(errorCauseLabels).map(([id, label]) => (
                 <option key={id} value={id}>
                   {label}
                 </option>
@@ -717,6 +729,14 @@ function EntryCard({ item, view }: { item: Entry; view: NotebookKind }) {
       {item.review_status && (
         <p>
           {reviewLabels[item.review_status]} · {item.occurrence_count} lần sai
+          {item.error_cause && (
+            <>
+              {" · "}
+              <span className="error-cause-tag">
+                {errorCauseLabels[item.error_cause]}
+              </span>
+            </>
+          )}
           {item.flagged ? " · Đã đánh dấu" : ""}
           {item.selected_option
             ? " · Đã chọn " + "ABCD"[item.selected_option - 1]
@@ -781,6 +801,7 @@ export function Notebook({
       [
         "part",
         "review",
+        "cause",
         "minWrong",
         "q",
         "from",

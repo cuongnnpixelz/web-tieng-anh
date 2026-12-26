@@ -12,6 +12,7 @@ import { isUuid, type ExamWindow } from "@/features/reading/contract";
 import { isProvider, providerConfig } from "@/features/reading/ai-providers";
 import { generateDictionaryEntry } from "./dictionary-ai";
 import {
+  conservativeLemma,
   dictionaryKind,
   normalizeDictionaryText,
   parseLookupRequest,
@@ -293,11 +294,6 @@ function localEntry(
     source: "local",
   };
 }
-const tables = {
-  lexical: "reading.dict_lexical_cache",
-  contextual: "reading.dict_context_cache",
-  translation: "reading.dict_translation_cache",
-} as const;
 export async function lookupDictionary(
   request: LookupRequest,
 ): Promise<LookupResponse> {
@@ -310,25 +306,28 @@ export async function lookupDictionary(
   const config = providerConfig(provider);
   const actorId = await dictionaryDb(async (_query, actor) => actor);
   const kind = request.kind ?? dictionaryKind(request.text);
-  const cacheKind =
-    kind !== "word"
-      ? "translation"
-      : resolved.context
-        ? "contextual"
-        : "lexical";
-  const key = sha256(
-    canonicalJson({
-      actorId,
-      text: request.text,
-      context: resolved.context,
-      source: resolved.source?.fingerprint ?? null,
-      kind,
-      provider,
-      model: config.model,
-      prompt: "dictionary-v2",
-    }),
-  );
-  const table = tables[cacheKind];
+  const isWord = kind === "word";
+  const normalized = conservativeLemma(request.text);
+  const key = isWord
+    ? sha256(
+        canonicalJson({
+          actorId,
+          normalized,
+          kind: "word",
+        }),
+      )
+    : sha256(
+        canonicalJson({
+          actorId,
+          text: request.text,
+          context: resolved.context,
+          source: resolved.source?.fingerprint ?? null,
+          kind,
+          provider,
+          model: config.model,
+          prompt: "dictionary-v2",
+        }),
+      );
   const ready = (
     entry: DictionaryEntry,
     cacheHit: boolean,
@@ -345,22 +344,34 @@ export async function lookupDictionary(
         [randomUUID(), actor, key, provider, config.model],
       );
     });
-  const local = await dictionaryDb(async (query, actor) => {
+  const existing = await dictionaryDb(async (query, actor) => {
     const saved = (
       await query<{ entry: DictionaryEntry; meaning_vi: string; term: string }>(
         "SELECT entry,meaning_vi,term FROM reading.dictionary_words WHERE actor_id=$1 AND normalized=$2 AND meaning_vi<>''",
-        [actor, request.text.toLocaleLowerCase()],
+        [actor, normalized],
       )
     ).rows[0];
     if (saved)
-      return saved.entry
-        ? { ...saved.entry, meaningVi: saved.meaning_vi }
-        : localEntry(request.text, {
-            ...saved,
-            part_of_speech: null,
-            example: null,
-            context: null,
-          });
+      return {
+        entry: saved.entry
+          ? { ...saved.entry, meaningVi: saved.meaning_vi }
+          : localEntry(request.text, {
+              ...saved,
+              part_of_speech: null,
+              example: null,
+              context: null,
+            }),
+        cacheHit: false,
+      };
+    if (isWord) {
+      const permanent = (
+        await query<{ entry: DictionaryEntry }>(
+          "SELECT entry FROM reading.dictionary_word_lookups WHERE actor_id=$1 AND normalized=$2 AND entry IS NOT NULL",
+          [actor, normalized],
+        )
+      ).rows[0];
+      if (permanent) return { entry: permanent.entry, cacheHit: true };
+    }
     const row = (
       await query<{
         term: string;
@@ -373,24 +384,21 @@ export async function lookupDictionary(
         [resolved.versionId, request.text],
       )
     ).rows[0];
-    return row ? localEntry(request.text, row) : null;
-  });
-  if (local) {
-    await recordHit();
-    return ready(local, false);
-  }
-  const cached = await dictionaryDb(
-    async (query) =>
-      (
+    if (row) return { entry: localEntry(request.text, row), cacheHit: false };
+    if (!isWord) {
+      const cached = (
         await query<{ payload: DictionaryEntry }>(
-          `SELECT payload FROM ${table} WHERE cache_key=$1 AND payload IS NOT NULL AND expires_at>now()`,
+          "SELECT payload FROM reading.dict_translation_cache WHERE cache_key=$1 AND payload IS NOT NULL AND expires_at>now()",
           [key],
         )
-      ).rows[0],
-  );
-  if (cached) {
+      ).rows[0];
+      if (cached) return { entry: cached.payload, cacheHit: true };
+    }
+    return null;
+  });
+  if (existing) {
     await recordHit();
-    return ready(cached.payload, true);
+    return ready(existing.entry, existing.cacheHit);
   }
   if (!request.generate)
     return {
@@ -407,8 +415,17 @@ export async function lookupDictionary(
     throw new DictionaryFault("PROVIDER_DISABLED", 503);
   const claim = randomUUID();
   const usageId = randomUUID();
-  await dictionaryDb(async (query, actor) => {
+  const claimed = await dictionaryDb(async (query, actor) => {
     await query("SELECT pg_advisory_xact_lock(1842830771)");
+    if (isWord) {
+      const existingWord = (
+        await query<{ entry: DictionaryEntry }>(
+          "SELECT entry FROM reading.dictionary_word_lookups WHERE actor_id=$1 AND normalized=$2 AND entry IS NOT NULL",
+          [actor, normalized],
+        )
+      ).rows[0];
+      if (existingWord) return { existing: existingWord.entry };
+    }
     const {
       rows: [usage],
     } = await query<{ minute: string; day: string; tokens: string }>(
@@ -421,27 +438,56 @@ export async function lookupDictionary(
       Number(usage.tokens) + 5000 > 180000
     )
       throw new DictionaryFault("RATE_LIMIT", 429);
-    const { rows } = await query(
-      `INSERT INTO ${table}(cache_key,claim_id,claimed_at,expires_at) VALUES($1,$2,now(),now()+interval '30 days') ON CONFLICT(cache_key) DO UPDATE SET payload=NULL,claim_id=$2,claimed_at=now(),updated_at=now() WHERE (${table.split(".")[1]}.payload IS NULL OR ${table.split(".")[1]}.expires_at<=now()) AND (${table.split(".")[1]}.claimed_at IS NULL OR ${table.split(".")[1]}.claimed_at<now()-interval '45 seconds') RETURNING cache_key`,
-      [key, claim],
-    );
+    const { rows } = isWord
+      ? await query(
+          `INSERT INTO reading.dictionary_word_lookups(actor_id,normalized,term,provider,model,claim_id,claimed_at)
+           VALUES($1,$2,$3,$4,$5,$6,now())
+           ON CONFLICT(actor_id,normalized) DO UPDATE
+             SET term=excluded.term,provider=excluded.provider,model=excluded.model,claim_id=excluded.claim_id,claimed_at=now(),updated_at=now()
+             WHERE reading.dictionary_word_lookups.entry IS NULL
+               AND (reading.dictionary_word_lookups.claimed_at IS NULL OR reading.dictionary_word_lookups.claimed_at<now()-interval '45 seconds')
+           RETURNING normalized`,
+          [actor, normalized, request.text, provider, config.model, claim],
+        )
+      : await query(
+          `INSERT INTO reading.dict_translation_cache(cache_key,claim_id,claimed_at,expires_at)
+           VALUES($1,$2,now(),now()+interval '30 days')
+           ON CONFLICT(cache_key) DO UPDATE
+             SET payload=NULL,claim_id=$2,claimed_at=now(),updated_at=now()
+             WHERE (dict_translation_cache.payload IS NULL OR dict_translation_cache.expires_at<=now())
+               AND (dict_translation_cache.claimed_at IS NULL OR dict_translation_cache.claimed_at<now()-interval '45 seconds')
+           RETURNING cache_key`,
+          [key, claim],
+        );
     if (!rows.length) throw new DictionaryFault("LOOKUP_RUNNING", 409);
     await query(
       "INSERT INTO reading.dictionary_usage(id,actor_id,cache_key,provider,model,state,reserved_tokens) VALUES($1,$2,$3,$4,$5,'running',5000)",
       [usageId, actor, key, provider, config.model],
     );
+    return { existing: null as DictionaryEntry | null };
   });
+  if (claimed.existing) {
+    await recordHit();
+    return ready(claimed.existing, true);
+  }
   try {
     const generated = await generateDictionaryEntry(
       { text: request.text, context: resolved.context, kind },
       provider,
     );
     const entry = { ...generated.entry, term: request.text };
-    await dictionaryDb(async (query) => {
-      await query(
-        `UPDATE ${table} SET payload=$3,claim_id=NULL,claimed_at=NULL,updated_at=now(),expires_at=now()+interval '30 days' WHERE cache_key=$1 AND claim_id=$2`,
-        [key, claim, entry],
-      );
+    await dictionaryDb(async (query, actor) => {
+      if (isWord) {
+        await query(
+          "UPDATE reading.dictionary_word_lookups SET entry=$3,claim_id=NULL,claimed_at=NULL,updated_at=now() WHERE actor_id=$1 AND normalized=$2 AND claim_id=$4 AND entry IS NULL",
+          [actor, normalized, entry, claim],
+        );
+      } else {
+        await query(
+          "UPDATE reading.dict_translation_cache SET payload=$3,claim_id=NULL,claimed_at=NULL,updated_at=now(),expires_at=now()+interval '30 days' WHERE cache_key=$1 AND claim_id=$2",
+          [key, claim, entry],
+        );
+      }
       await query(
         "UPDATE reading.dictionary_usage SET state='completed',input_tokens=$2,output_tokens=$3 WHERE id=$1",
         [usageId, generated.inputTokens, generated.outputTokens],
@@ -449,11 +495,18 @@ export async function lookupDictionary(
     });
     return ready(entry, false);
   } catch (error) {
-    await dictionaryDb(async (query) => {
-      await query(
-        `UPDATE ${table} SET claim_id=NULL,claimed_at=NULL WHERE cache_key=$1 AND claim_id=$2`,
-        [key, claim],
-      );
+    await dictionaryDb(async (query, actor) => {
+      if (isWord) {
+        await query(
+          "DELETE FROM reading.dictionary_word_lookups WHERE actor_id=$1 AND normalized=$2 AND claim_id=$3 AND entry IS NULL",
+          [actor, normalized, claim],
+        );
+      } else {
+        await query(
+          "UPDATE reading.dict_translation_cache SET claim_id=NULL,claimed_at=NULL WHERE cache_key=$1 AND claim_id=$2",
+          [key, claim],
+        );
+      }
       await query(
         "UPDATE reading.dictionary_usage SET state='failed' WHERE id=$1",
         [usageId],
@@ -681,7 +734,7 @@ export async function mutateVocabulary(
           [
             actor,
             term,
-            term.toLocaleLowerCase(),
+            conservativeLemma(term),
             meaning || entry?.meaningVi || "",
             note,
             entry,

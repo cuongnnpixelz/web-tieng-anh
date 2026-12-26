@@ -47,7 +47,11 @@ export default async function ReviewPage({
     const {
       rows: [{ value: bookmarks }],
     } = await query<{
-      value: { questions: string[]; vocabulary: string[] } | null;
+      value: {
+        questions: string[];
+        vocabulary: string[];
+        causes?: Record<string, string>;
+      } | null;
     }>("SELECT reading.learning_review_marks($1) AS value", [id]);
     return {
       result,

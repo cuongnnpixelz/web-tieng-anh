@@ -60,6 +60,7 @@ async function dispatch(
               "questionIds",
               "part",
               "review",
+              "cause",
               "minWrong",
               "q",
               "from",
@@ -85,6 +86,7 @@ async function dispatch(
       for (const name of [
         "part",
         "review",
+        "cause",
         "minWrong",
         "q",
         "from",

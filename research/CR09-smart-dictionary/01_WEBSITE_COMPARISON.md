@@ -17,3 +17,23 @@ Tập mẫu thực dùng: reviewed, promptly, technical support, equipment, book
 ## Hướng thiết kế rút ra
 
 Ưu tiên nghĩa theo ngữ cảnh và nguồn dữ liệu rõ ràng; popup không chiếm toàn trang ở desktop, có tab và màn hình nhỏ cuộn được. Lưu từ tùy ý, chọn bộ từ, phát âm có trạng thái khi thiếu giọng đọc. Không sao chép nội dung từ điển, câu hỏi hoặc phong cách thương hiệu của đối thủ. Tính năng Listening chờ giai đoạn được mở.
+
+## Đối chiếu trực tiếp trên Chrome — 20/12/2026
+
+Đã thử bấm đúp một từ, bôi một cụm rồi bấm Tra, và quan sát nút lưu trong Practice Part 5 của cả hai web. Mỗi web dùng một mẫu từ và một mẫu cụm khác nhau.
+
+- **ByeTOEIC** hiển thị ngay nghĩa tiếng Việt trong câu, kèm Anh–Việt, phiên âm, US/UK và CEFR trong mẫu từ. Hàng chọn bộ từ, Sửa và Thêm nằm ở chân popup. Mẫu cụm cần bấm thêm Tra bằng AI để lấy nghĩa.
+- **Đậu TOEIC** mở flashcard ở mặt tiếng Anh trong mẫu từ và cụm. Đã bấm lật thẻ từ để xem nghĩa tiếng Việt. Nút thêm thẻ nằm trong thẻ và đích lưu hiển thị theo đề/Test/Part. Mẫu cụm tải được kết quả ngay sau khi bấm Tra.
+- ByeTOEIC thuận tiện hơn khi cần đọc nhanh nghĩa tiếng Việt. Đậu TOEIC thuận tiện hơn khi muốn tự nhớ nghĩa và gom thẻ theo bài. Chưa gửi thao tác lưu thật, chạy lượt AI tính hạn mức hoặc thử trên điện thoại. Các mẫu khác nhau không đủ để so sánh độ phủ từ điển.
+
+## Thiết kế lại popup TOEIC Practice — 20/12/2026
+
+- Dùng REA 6.7.0 qua CDP để quan sát trang hướng dẫn từ vựng công khai của Đậu TOEIC và kho đề công khai của ByeTOEIC. Chrome DevTools xác nhận lại hướng dẫn thao tác của Đậu TOEIC. Đánh giá nội dung popup của cả hai web dựa trên phiên Practice đã thử trực tiếp ở mục trên.
+- Bản TOEIC Practice đưa nghĩa theo ngữ cảnh lên đầu, giữ bộ chọn giỏ và nút lưu trong hàng chân popup, đồng thời ghi nguồn đề và Part ngay phía trên. Chọn một nghĩa khác để dùng khi lưu hoặc bấm lại để trở về nghĩa chính. Các nút này dùng dữ liệu và quy trình của dự án.
+- Chrome DevTools xác nhận mở popup desktop trong Practice DEMO. 13 ca Chromium kiểm tra tra từ, chọn nghĩa lưu, thanh lưu trên màn hình 390 px, giỏ từ, tô sáng, Review, lỗi dịch vụ và quy tắc trong thi thử. Dữ liệu kiểm thử dùng AI mô phỏng.
+
+## Luồng popup theo ByeTOEIC — 20/12/2026
+
+- REA quan sát kho đề công khai qua CDP. Phiên riêng hiện yêu cầu đăng nhập, nên đối chiếu nội dung popup với mẫu Practice CR09 đã quan sát trong phiên có quyền truy cập. Nút **Sửa** trên ByeTOEIC được quan sát trong mẫu trước, còn thao tác sửa và lưu được kiểm thử trên DEMO của TOEIC Practice. Quy trình đo dùng [hướng dẫn Chrome DevTools](../environment/04_CHROME_DEVTOOLS_TEST.md).
+- Bản triển khai dùng một vùng cuộn theo thứ tự nghĩa trong câu, nghĩa khác, cụm từ, đồng nghĩa/trái nghĩa, họ từ, từ dễ nhầm, mẹo TOEIC và ví dụ. Hàng chọn bộ, Sửa, Thêm luôn hiển thị. Part đứng trước tên đề để vẫn đọc được khi tên đề dài trên màn hình nhỏ.
+- Lần tra đầu đọc dữ liệu cục bộ và cache. Nút **Tra bằng AI** hiện khi không có kết quả. Chỉ thao tác bấm nút mới gửi yêu cầu tạo nghĩa. Có thể chọn nghĩa khác hoặc tự nhập nghĩa trước khi thêm vào giỏ. Khi thêm trùng, giỏ ghi nhận bộ từ và nguồn mới theo cơ chế lưu hiện có. Nghĩa đã lưu có thể chỉnh trong Giỏ từ vựng.

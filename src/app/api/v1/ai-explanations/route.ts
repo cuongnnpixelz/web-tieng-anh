@@ -11,9 +11,12 @@ import {
   providerConfig,
   ProviderError,
 } from "@/features/reading/ai-providers";
+import { isSoftEvidenceOnlyIssue } from "@/features/reading/ai-content";
 import {
   aiDb,
   loadAiQuestion,
+  loadCachedPassageTranslations,
+  mergeExplanationPassages,
   promotePendingExplanation,
   readExplanation,
   reviewExplanation,
@@ -141,6 +144,17 @@ async function status(target: Target, studio: boolean) {
         WHERE cache_key=$2 AND state='completed' ORDER BY created_at DESC LIMIT 1`,
         [randomUUID(), key],
       );
+    const fallbackDraft =
+      !studio &&
+      !entry?.approved &&
+      entry?.draft &&
+      isSoftEvidenceOnlyIssue(entry.draft.issues)
+        ? entry.draft
+        : null;
+    const { translations: cachedPassages } =
+      entry?.approved || fallbackDraft || (studio && entry?.draft)
+        ? await loadCachedPassageTranslations(query, source)
+        : { translations: new Map<string, string>() };
     return {
       status:
         entry?.approved && !studio
@@ -148,9 +162,21 @@ async function status(target: Target, studio: boolean) {
           : entry?.expired
             ? "failed"
             : (entry?.state ?? "missing"),
-      explanation: entry?.approved ?? null,
+      explanation: mergeExplanationPassages(
+        entry?.approved ?? fallbackDraft,
+        source,
+        cachedPassages,
+      ),
+      ...(fallbackDraft ? { issues: fallbackDraft.issues } : {}),
       ...(studio
-        ? { draft: entry?.draft ?? null, issues: entry?.issues ?? [] }
+        ? {
+            draft: mergeExplanationPassages(
+              entry?.draft,
+              source,
+              cachedPassages,
+            ),
+            issues: entry?.issues ?? [],
+          }
         : {}),
     };
   });

@@ -15,3 +15,5 @@ supabase/.branches/
 .code-review-graph/
 .vercel/
 .local-run/
+
+.pinpoint/

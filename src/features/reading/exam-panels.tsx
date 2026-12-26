@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Button, Tooltip } from "@/components/reading-ui";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import { StructuredContent } from "./structured-content";
@@ -19,13 +19,29 @@ import type { PassageEvidence } from "./evidence";
 import type { Part } from "@/features/imports/content-contract";
 import { useDictionaryEnabled } from "@/features/dictionary/dictionary-provider";
 
-const passageTypes: Record<string, string> = {
+export const passageTypes: Record<string, string> = {
   email: "Email",
   letter: "Thư",
   memo: "Thông báo nội bộ",
   chat: "Tin nhắn",
   receipt: "Hóa đơn / Biên lai",
   invoice: "Hóa đơn / Biên lai",
+  webpage: "Trang web",
+  notice: "Thông báo",
+  advertisement: "Quảng cáo",
+  article: "Bài viết",
+  schedule: "Lịch trình",
+  form: "Biểu mẫu",
+  text: "Văn bản",
+};
+
+export const compactPassageTypes: Record<string, string> = {
+  email: "Email",
+  letter: "Thư",
+  memo: "Nội bộ",
+  chat: "Tin nhắn",
+  receipt: "Hóa đơn",
+  invoice: "Hóa đơn",
   webpage: "Trang web",
   notice: "Thông báo",
   advertisement: "Quảng cáo",
@@ -48,7 +64,29 @@ export const PassagePanel = memo(function PassagePanel({
 }) {
   const targetIds = useRef<Map<string, HTMLElement>>(new Map());
   const panel = useRef<HTMLElement>(null);
+  const [activePassageId, setActivePassageId] = useState<string | undefined>(
+    passages[0]?.id,
+  );
+  useEffect(() => {
+    setActivePassageId(passages[0]?.id);
+  }, [passages]);
+  function handleScroll() {
+    if (passages.length <= 1) return;
+    const container = panel.current;
+    if (!container) return;
+    const containerTop = container.getBoundingClientRect().top;
+    let currentId = passages[0]?.id;
+    for (const passage of passages) {
+      const el = targetIds.current.get(passage.id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top - containerTop <= 96) {
+        currentId = passage.id;
+      }
+    }
+    setActivePassageId((prev) => (prev === currentId ? prev : currentId));
+  }
   function jump(id: string) {
+    setActivePassageId(id);
     const target = targetIds.current.get(id);
     if (!target) return;
     const container = panel.current;
@@ -56,7 +94,7 @@ export const PassagePanel = memo(function PassagePanel({
       container.scrollTop +=
         target.getBoundingClientRect().top -
         container.getBoundingClientRect().top -
-        20;
+        72;
     else target.scrollIntoView({ block: "start" });
     target.focus({ preventScroll: true });
   }
@@ -64,6 +102,7 @@ export const PassagePanel = memo(function PassagePanel({
     <section
       className="exam-pane passage-pane"
       ref={panel}
+      onScroll={handleScroll}
       tabIndex={0}
       id="exam-passages"
       aria-label="Đoạn văn"
@@ -76,16 +115,33 @@ export const PassagePanel = memo(function PassagePanel({
           )}
         </div>
         {passages.length > 1 && (
-          <nav className="passage-jumps" aria-label="Chuyển văn bản">
-            {passages.map((passage) => (
-              <Button
-                variant="outline"
-                key={passage.id}
-                onClick={() => jump(passage.id)}
-              >
-                Văn bản {passage.order}
-              </Button>
-            ))}
+          <nav
+            className="passage-jumps"
+            data-compact={passages.length >= 3 ? "true" : undefined}
+            aria-label="Chuyển văn bản"
+          >
+            {passages.map((passage) => {
+              const isActive = activePassageId === passage.id;
+              const compact = passages.length >= 3;
+              const typeLabel = compact
+                ? (compactPassageTypes[passage.kind] ?? "Văn bản")
+                : (passageTypes[passage.kind] ?? "Văn bản");
+              return (
+                <Button
+                  variant="outline"
+                  key={passage.id}
+                  data-active={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={() => jump(passage.id)}
+                >
+                  {compact ? `VB ${passage.order}` : `Văn bản ${passage.order}`}
+                  <span className="passage-jump-kind">
+                    {" · "}
+                    {typeLabel}
+                  </span>
+                </Button>
+              );
+            })}
           </nav>
         )}
         {passages.map((passage) => {
@@ -159,6 +215,9 @@ export function QuestionPanel({
   onCheck,
   onJumpEvidence,
   headingId = "question-heading",
+  hasAiExplanation = false,
+  eliminated,
+  onToggleEliminate,
 }: {
   question: ExamQuestion;
   answer: Option | undefined;
@@ -170,19 +229,47 @@ export function QuestionPanel({
   checking?: boolean;
   checkError?: string;
   evidence?: { valid: Evidence[]; invalidCount: number };
-  choose: (option: Option | null) => void;
+  choose: (
+    option: Option | null,
+    options?: { fromOptionText?: boolean },
+  ) => void;
   flag: () => void;
   onCheck?: () => void;
   onJumpEvidence?: (evidenceId: string) => void;
   headingId?: string;
+  hasAiExplanation?: boolean;
+  eliminated?: ReadonlySet<Option>;
+  onToggleEliminate?: (option: Option) => void;
 }) {
   const checked = isPractice ? practiceCheck : undefined;
   const dictionaryTextSelection = useDictionaryEnabled();
   const selected = checked?.selectedOption ?? answer;
   const answerLocked = locked || checking || Boolean(checked);
   const info = checked?.explanation;
-  const pendingChoice = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const textRevert = useRef<{
+    previous: Option | undefined;
+    timer: ReturnType<typeof setTimeout>;
+  } | null>(null);
+  const chooseRef = useRef(choose);
+  const answerLockedRef = useRef(answerLocked);
+  useEffect(() => {
+    chooseRef.current = choose;
+    answerLockedRef.current = answerLocked;
+  });
   const optionRoot = useRef<HTMLFieldSetElement>(null);
+  const clearTextRevert = () => {
+    if (textRevert.current) {
+      clearTimeout(textRevert.current.timer);
+      textRevert.current = null;
+    }
+  };
+  const revertTextChoice = () => {
+    const pending = textRevert.current;
+    if (!pending) return;
+    clearTimeout(pending.timer);
+    textRevert.current = null;
+    if (!answerLockedRef.current) chooseRef.current(pending.previous ?? null);
+  };
   useEffect(() => {
     const cancelForSelection = () => {
       const selection = window.getSelection();
@@ -191,14 +278,21 @@ export function QuestionPanel({
         selection?.anchorNode &&
         optionRoot.current?.contains(selection.anchorNode)
       ) {
-        if (pendingChoice.current) clearTimeout(pendingChoice.current);
-        pendingChoice.current = null;
+        const pending = textRevert.current;
+        if (!pending) return;
+        clearTimeout(pending.timer);
+        textRevert.current = null;
+        if (!answerLockedRef.current)
+          chooseRef.current(pending.previous ?? null);
       }
     };
     document.addEventListener("selectionchange", cancelForSelection);
     return () => {
       document.removeEventListener("selectionchange", cancelForSelection);
-      if (pendingChoice.current) clearTimeout(pendingChoice.current);
+      if (textRevert.current) {
+        clearTimeout(textRevert.current.timer);
+        textRevert.current = null;
+      }
     };
   }, [question.id]);
   return (
@@ -256,15 +350,28 @@ export function QuestionPanel({
           const extra = info?.optionExplanations.find(
             (opt) => opt.ordinal === item.ordinal,
           );
+          const isEliminated = !checked && Boolean(eliminated?.has(item.ordinal));
+          const canEliminate =
+            Boolean(onToggleEliminate) &&
+            !answerLocked &&
+            selected !== item.ordinal;
           return (
             <label
               className="exam-option"
               key={item.ordinal}
               data-selected={selected === item.ordinal}
               data-score={scoreState}
+              data-eliminated={isEliminated ? "true" : undefined}
+              onContextMenu={(event) => {
+                if (!canEliminate) return;
+                const selection = window.getSelection();
+                if (selection && !selection.isCollapsed) return;
+                event.preventDefault();
+                onToggleEliminate?.(item.ordinal);
+              }}
               onClick={(event) => {
-                // The radio and keyboard stay immediate. Delay only a text click
-                // so a second click can select a word without changing answers.
+                // Select immediately on text click (0ms) and revert if a second
+                // click or text selection follows within the double-click window.
                 if (
                   !dictionaryEnabled ||
                   !dictionaryTextSelection ||
@@ -273,24 +380,30 @@ export function QuestionPanel({
                 )
                   return;
                 event.preventDefault();
-                if (pendingChoice.current) clearTimeout(pendingChoice.current);
-                if (
-                  answerLocked ||
-                  event.detail > 1 ||
-                  !window.getSelection()?.isCollapsed
-                )
+                if (answerLocked) return;
+                if (event.detail > 1 || !window.getSelection()?.isCollapsed) {
+                  revertTextChoice();
                   return;
-                pendingChoice.current = setTimeout(() => {
-                  choose(item.ordinal);
-                  pendingChoice.current = null;
-                }, 350);
+                }
+                clearTextRevert();
+                if (item.ordinal === selected) return;
+                textRevert.current = {
+                  previous: answer,
+                  timer: setTimeout(() => {
+                    textRevert.current = null;
+                  }, 350),
+                };
+                choose(item.ordinal, { fromOptionText: true });
               }}
             >
               <input
                 type="radio"
                 name={"question-" + question.id}
                 checked={selected === item.ordinal}
-                onChange={() => choose(item.ordinal)}
+                onChange={() => {
+                  clearTextRevert();
+                  choose(item.ordinal);
+                }}
               />
               <span className="option-letter" aria-hidden="true">
                 {String.fromCharCode(64 + item.ordinal)}
@@ -328,6 +441,25 @@ export function QuestionPanel({
                   />
                 </span>
               )}
+              {onToggleEliminate && !checked && (
+                <button
+                  type="button"
+                  className="option-strike-btn"
+                  data-study-ui
+                  data-dictionary-ui
+                  aria-pressed={isEliminated}
+                  aria-label={`${isEliminated ? "Bỏ gạch" : "Gạch bỏ"} đáp án ${optionLetter(item.ordinal)}`}
+                  title="Chuột phải hoặc bấm để gạch bỏ đáp án loại trừ"
+                  disabled={!canEliminate}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onToggleEliminate(item.ordinal);
+                  }}
+                >
+                  ×
+                </button>
+              )}
             </label>
           );
         })}
@@ -346,7 +478,10 @@ export function QuestionPanel({
             variant="outline"
             className="clear-answer"
             disabled={locked || checking}
-            onClick={() => choose(null)}
+            onClick={() => {
+              clearTextRevert();
+              choose(null);
+            }}
           >
             Bỏ chọn đáp án
           </Button>
@@ -378,15 +513,17 @@ export function QuestionPanel({
               <strong>{optionLetter(checked.correctOption)}</strong>
             </p>
           </div>
-          <div>
-            <h3>Lời giải</h3>
-            <p>
-              {info.explanation || "Chưa có lời giải biên soạn cho câu này."}
-            </p>
-            {info.explanationTranslationVi && (
-              <p className="muted">{info.explanationTranslationVi}</p>
-            )}
-          </div>
+          {(info.explanation || !hasAiExplanation) && (
+            <div>
+              <h3>Lời giải</h3>
+              <p>
+                {info.explanation || "Chưa có lời giải biên soạn cho câu này."}
+              </p>
+              {info.explanationTranslationVi && (
+                <p className="muted">{info.explanationTranslationVi}</p>
+              )}
+            </div>
+          )}
           {info.grammar && (
             <div>
               <h3>Ngữ pháp và cấu trúc</h3>
